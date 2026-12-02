@@ -1,0 +1,295 @@
+/* Design tokens — black, white and neutral greys, with gold as the only accent.
+   Shape, motion and layout tokens are shared; colour tokens come in a light and a dark set.
+   The :root:not([data-theme]) blocks cover the moment before the theme script has run. */
+
+/* ============================================
+   SHARED TOKENS
+   ============================================ */
+:root {
+  /* Radii — controls, cards and panels step up in size, never one radius for everything */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
+  --radius-4xl: 14px;
+
+  /* Gold: the brand gold on white (5:1), and the same gold lightened for black (8.2:1) */
+  --gold: #8b6b00;
+  --gold-tint: #c9a227;
+  --gold-tint-hover: #dcb94a;
+
+  /* Focus */
+  --outline-focus: 2px solid var(--color-accent);
+  --outline-offset: 2px;
+
+  /* Motion */
+  --transition-fast: 0.12s ease;
+  --transition-base: 0.18s ease;
+  --transition-slow: 0.3s ease;
+
+  /* Spacing scale: every distance on the site is one of these */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Rhythm: the scale applied to page structure, phone to desktop */
+  --section-space: clamp(3rem, 1.6rem + 6.8vw, 7.5rem);
+  --head-gap: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  --column-gap: 2rem;
+  --page-head-top: clamp(3rem, 2.1rem + 3.9vw, 5.5rem);
+  --page-head-bottom: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
+
+  /* Layout: 1200px of content inside the gutters */
+  --header-height: 4rem;
+  --container-width: 80rem;
+  --gutter: 1.5rem;
+  --measure: 32em;
+
+  /* Type scale, phone to desktop */
+  --text-title: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);
+  --text-heading: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-number: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
+  --text-price: clamp(1.875rem, 1.65rem + 1vw, 2.5rem);
+  --text-article-title: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+  --text-article-heading: clamp(1.5rem, 1.35rem + 0.7vw, 1.875rem);
+  --text-card-title: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+}
+
+@media (min-width: 640px) {
+  :root { --gutter: 2.5rem; }
+}
+
+/* ============================================
+   LIGHT THEME
+   ============================================ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-bg:               #fbfbfa;
+  --color-background:       #fbfbfa;
+  --color-surface:          #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-wash:             #f4f4f2;
+  --color-bg-secondary:     #f4f4f2;
+  --color-card:             #ffffff;
+
+  /* Text */
+  --color-text:           #0a0a0a;
+  --color-foreground:     #0a0a0a;
+  --color-text-secondary: #4b4b4b;
+  --color-muted:          #6b6b6b;
+  --color-secondary:      #4b4b4b;
+
+  /* Rules */
+  --color-border:        #e6e6e3;
+  --color-border-strong: #cfcfcb;
+  --color-border-subtle: #efefec;
+  --color-border-accent: rgba(139, 107, 0, 0.35);
+
+  /* Accent: gold for text and details, black for solid buttons */
+  --color-accent:            var(--gold);
+  --color-accent-hover:      #6f5600;
+  --color-accent-fill:       #0a0a0a;
+  --color-accent-fill-hover: #262626;
+  --color-accent-contrast:   #ffffff;
+  --color-accent-5:          rgba(139, 107, 0, 0.05);
+  --color-accent-10:         rgba(139, 107, 0, 0.1);
+  --color-accent-20:         rgba(139, 107, 0, 0.2);
+
+  /* Interactive states */
+  --color-hover:  rgba(10, 10, 10, 0.04);
+  --color-active: rgba(10, 10, 10, 0.08);
+
+  /* Status (text-safe on white) */
+  --color-success: #047857;
+  --color-warning: var(--gold);
+  --color-error:   #b42318;
+  --color-info:    #4b4b4b;
+
+  /* Inverse band (closing calls to action) */
+  --color-band:        #0a0a0a;
+  --color-band-text:   #f7f7f5;
+  --color-band-muted:  #b8b8b4;
+  --color-band-border: rgba(255, 255, 255, 0.16);
+
+  /* Code */
+  --color-code-bg: #f4f4f2;
+
+  /* Logos shown in one colour, unaltered: black on light, white on dark */
+  --color-logo-mono: #000000;
+
+  /* Elevation, for floating layers only */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.16);
+}
+
+/* ============================================
+   DARK THEME
+   ============================================ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg:               #0a0a0a;
+  --color-background:       #0a0a0a;
+  --color-surface:          #121212;
+  --color-surface-elevated: #171717;
+  --color-wash:             #131313;
+  --color-bg-secondary:     #131313;
+  --color-card:             #121212;
+
+  --color-text:           #f5f5f3;
+  --color-foreground:     #f5f5f3;
+  --color-text-secondary: #b8b8b4;
+  --color-muted:          #94948f;
+  --color-secondary:      #b8b8b4;
+
+  --color-border:        #262626;
+  --color-border-strong: #3a3a3a;
+  --color-border-subtle: #1c1c1c;
+  --color-border-accent: rgba(201, 162, 39, 0.4);
+
+  --color-accent:            var(--gold-tint);
+  --color-accent-hover:      var(--gold-tint-hover);
+  --color-accent-fill:       var(--gold-tint);
+  --color-accent-fill-hover: var(--gold-tint-hover);
+  --color-accent-contrast:   #0a0a0a;
+  --color-accent-5:          rgba(201, 162, 39, 0.06);
+  --color-accent-10:         rgba(201, 162, 39, 0.12);
+  --color-accent-20:         rgba(201, 162, 39, 0.22);
+
+  --color-hover:  rgba(255, 255, 255, 0.04);
+  --color-active: rgba(255, 255, 255, 0.08);
+
+  --color-success: #4ade80;
+  --color-warning: var(--gold-tint);
+  --color-error:   #f87171;
+  --color-info:    #b8b8b4;
+
+  --color-band:        #161616;
+  --color-band-text:   #f5f5f3;
+  --color-band-muted:  #b8b8b4;
+  --color-band-border: rgba(255, 255, 255, 0.12);
+
+  --color-code-bg: #131313;
+
+  /* Logos shown in one colour, unaltered: black on light, white on dark */
+  --color-logo-mono: #ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.7);
+}
+
+/* ============================================
+   SYSTEM PREFERENCE FALLBACKS (before JS sets data-theme)
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg:               #0a0a0a;
+    --color-background:       #0a0a0a;
+    --color-surface:          #121212;
+    --color-surface-elevated: #171717;
+    --color-wash:             #131313;
+    --color-bg-secondary:     #131313;
+    --color-card:             #121212;
+    --color-text:           #f5f5f3;
+    --color-foreground:     #f5f5f3;
+    --color-text-secondary: #b8b8b4;
+    --color-muted:          #94948f;
+    --color-secondary:      #b8b8b4;
+    --color-border:        #262626;
+    --color-border-strong: #3a3a3a;
+    --color-border-subtle: #1c1c1c;
+    --color-border-accent: rgba(201, 162, 39, 0.4);
+    --color-accent:            var(--gold-tint);
+    --color-accent-hover:      var(--gold-tint-hover);
+    --color-accent-fill:       var(--gold-tint);
+    --color-accent-fill-hover: var(--gold-tint-hover);
+    --color-accent-contrast:   #0a0a0a;
+    --color-accent-5:          rgba(201, 162, 39, 0.06);
+    --color-accent-10:         rgba(201, 162, 39, 0.12);
+    --color-accent-20:         rgba(201, 162, 39, 0.22);
+    --color-hover:  rgba(255, 255, 255, 0.04);
+    --color-active: rgba(255, 255, 255, 0.08);
+    --color-success: #4ade80;
+    --color-warning: var(--gold-tint);
+    --color-error:   #f87171;
+    --color-info:    #b8b8b4;
+    --color-band:        #161616;
+    --color-band-text:   #f5f5f3;
+    --color-band-muted:  #b8b8b4;
+    --color-band-border: rgba(255, 255, 255, 0.12);
+    --color-code-bg: #131313;
+
+    /* Logos shown in one colour, unaltered: black on light, white on dark */
+    --color-logo-mono: #ffffff;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.7);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --color-bg:               #fbfbfa;
+    --color-background:       #fbfbfa;
+    --color-surface:          #ffffff;
+    --color-surface-elevated: #ffffff;
+    --color-wash:             #f4f4f2;
+    --color-bg-secondary:     #f4f4f2;
+    --color-card:             #ffffff;
+    --color-text:           #0a0a0a;
+    --color-foreground:     #0a0a0a;
+    --color-text-secondary: #4b4b4b;
+    --color-muted:          #6b6b6b;
+    --color-secondary:      #4b4b4b;
+    --color-border:        #e6e6e3;
+    --color-border-strong: #cfcfcb;
+    --color-border-subtle: #efefec;
+    --color-border-accent: rgba(139, 107, 0, 0.35);
+    --color-accent:            var(--gold);
+    --color-accent-hover:      #6f5600;
+    --color-accent-fill:       #0a0a0a;
+    --color-accent-fill-hover: #262626;
+    --color-accent-contrast:   #ffffff;
+    --color-accent-5:          rgba(139, 107, 0, 0.05);
+    --color-accent-10:         rgba(139, 107, 0, 0.1);
+    --color-accent-20:         rgba(139, 107, 0, 0.2);
+    --color-hover:  rgba(10, 10, 10, 0.04);
+    --color-active: rgba(10, 10, 10, 0.08);
+    --color-success: #047857;
+    --color-warning: var(--gold);
+    --color-error:   #b42318;
+    --color-info:    #4b4b4b;
+    --color-band:        #0a0a0a;
+    --color-band-text:   #f7f7f5;
+    --color-band-muted:  #b8b8b4;
+    --color-band-border: rgba(255, 255, 255, 0.16);
+    --color-code-bg: #f4f4f2;
+
+    /* Logos shown in one colour, unaltered: black on light, white on dark */
+    --color-logo-mono: #000000;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+    --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.16);
+  }
+}

@@ -1,0 +1,488 @@
+/* The film after the hero, as part of the dark page rather than a player on it. The section is the film's own
+   background colour, so the hero runs straight into it and the picture has no edge: it is feathered into the dark.
+   Scrolling pins it under the header and grows it until it fills the screen, holds it there for a moment and lets
+   go; below it the page fades from dark into the next section. The script only reports how far the growth has come
+   (--film-e, 0 to 1) and where the picture sits; the look is here. Without a sticky stage (an old browser, or no
+   script) it is the same dark band with the picture in it. There are no reduced-motion rules on purpose: the film
+   and its growth are the same for everyone, and the pause button is always there. */
+
+.promo-film {
+  /* The film's own background: the colour of its rim over 30 frames of each cut of version 2 (mean #090908 and #0a0a09,
+     median #080808; the open picture inside is #0a0a0a and the corners vignette down to #060606). The hero's is #0a0a0a,
+     one step lighter, and the join between them is feathered. If the film is rendered again, measure it again. */
+  --film-ink-rgb: 9 9 9;
+  --film-ink: rgb(var(--film-ink-rgb));
+  --film-ratio: 1.77778; /* 16:9; portrait screens get the 4:5 cut */
+  --film-run-ratio: 1.25; /* how far the page scrolls while the film is pinned, in screens */
+  --film-grow-from: 0.05; /* where in that scroll the growth starts and ends; the film holds after that */
+  --film-grow-to: 0.72;
+  --film-max-crop: 1.1; /* the most the full-screen picture may be cropped beyond fitting whole */
+
+  /* Where the film draws its "Book a call" on the last card, as a share of the picture, and the size of its text in
+     hundredths of the picture's width (measured on the last full frame of each cut, at 1920 and 1080 wide). The live
+     button sits exactly over it. */
+  --cta-x: 39.583%;
+  --cta-y: 42.963%;
+  --cta-w: 20.833%;
+  --cta-h: 8.889%;
+  --cta-font: 1.91;
+  --cta-line: 0.0833; /* the outline, 1.6px of the film's 1920 */
+
+  /* What is round the picture while it is still a card. In the dark theme that is the film's own colour, and the
+     picture melts into it. The light theme keeps the page light there, so the picture is a dark screen with round
+     corners and a soft shadow; as it grows the page dims into the film's colour, where the corners and the shadow no
+     longer show, so the full-screen film is exactly the dark one. Below it the page fades back into the light. */
+  --film-rest: var(--film-ink); /* the section's colour with no growth running */
+  --film-surround: transparent; /* the stage's colour round the card, before the dimming */
+  --film-corner: 0px;
+  --film-shadow: 0;
+  --film-clip: visible;
+  --film-reach: -2px; /* how far the feathers reach past the picture (see the feather, below) */
+  --film-glass: rgba(10, 10, 10, 0.72);
+  --film-again: transparent;
+  --film-fade-from: var(--film-rest);
+
+  position: relative;
+  background: var(--film-rest);
+  color-scheme: dark;
+}
+
+/* A dark screen on the light page: the controls get a solid enough backing to read on either */
+:root[data-theme='light'] .promo-film {
+  --film-rest: var(--color-bg);
+  --film-surround: var(--color-bg);
+  --film-corner: var(--radius-3xl);
+  --film-shadow: 0.22;
+  --film-clip: clip;
+  --film-reach: 0px;
+  --film-glass: rgba(10, 10, 10, 0.86);
+  --film-again: var(--film-glass);
+}
+
+/* the same, for the moment before the theme script has run */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .promo-film {
+    --film-rest: var(--color-bg);
+    --film-surround: var(--color-bg);
+    --film-corner: var(--radius-3xl);
+    --film-shadow: 0.22;
+    --film-clip: clip;
+    --film-reach: 0px;
+    --film-glass: rgba(10, 10, 10, 0.86);
+    --film-again: var(--film-glass);
+  }
+}
+
+@media (orientation: portrait) {
+  .promo-film {
+    --film-ratio: 0.8;
+    --cta-x: 28.704%;
+    --cta-y: 40%;
+    --cta-w: 42.593%;
+    --cta-h: 8%;
+    --cta-font: 3.9;
+    --cta-line: 0.148; /* 1.6px of the film's 1080 */
+  }
+}
+
+/* a shorter pin on phones and upright screens */
+@media (orientation: portrait), (max-width: 767px) {
+  .promo-film {
+    --film-run-ratio: 0.9;
+  }
+}
+
+/* The hero's black runs on into the film's: the join is feathered, so not even a step of one in the colour shows */
+.promo-film::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5rem;
+  background: linear-gradient(to bottom, var(--hero-ink, #0a0a0a), transparent);
+  pointer-events: none;
+}
+
+/* --film-e is set here by the script, so the dimming is worked out here and not on the section */
+.promo-film-stage {
+  background: color-mix(in srgb, var(--film-ink) calc(var(--film-e, 0) * 100%), var(--film-surround));
+}
+
+.promo-film-view {
+  position: relative;
+  padding: clamp(2rem, 8vw, 5rem) var(--gutter);
+}
+
+/* The card holds its shape before anything loads, so nothing below it moves */
+.promo-film-card {
+  position: relative;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  aspect-ratio: var(--film-ratio);
+}
+
+.promo-film-frame {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  overflow: var(--film-clip);
+  border-radius: var(--film-corner);
+  background: var(--film-ink) center / cover no-repeat;
+  box-shadow: 0 1.5rem 4rem -1rem rgb(0 0 0 / calc(var(--film-shadow) * (1 - var(--film-e, 0))));
+}
+
+/* The film's own picture is a little darker than its background towards the corners (a vignette); this lifts anything
+   darker than the page to the page's colour and leaves everything lighter alone, so the picture's edge has no ring */
+.promo-film-floor {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--film-ink);
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+/* No box: the picture's edges melt into the page in the film's own colour, in a soft eased fade that stays clear of
+   the film's own margins (its words start 7% in). Where the picture runs off the screen the fade is off the screen too.
+   It reaches 2px past the picture: where the picture sits between two pixels its last row is only partly drawn, and a
+   fade that stopped at the same line would leave a fifth of the film's brightest line there as a hairline. On the light
+   page the picture is clipped to its card instead, so there the fade stops at the card's edge. */
+.promo-film-frame::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: var(--film-reach);
+  background:
+    linear-gradient(to right, rgb(var(--film-ink-rgb)), rgb(var(--film-ink-rgb) / 0.85) 14%, rgb(var(--film-ink-rgb) / 0.5) 38%, rgb(var(--film-ink-rgb) / 0.17) 66%, transparent 100%) left / 8% 100% no-repeat,
+    linear-gradient(to left, rgb(var(--film-ink-rgb)), rgb(var(--film-ink-rgb) / 0.85) 14%, rgb(var(--film-ink-rgb) / 0.5) 38%, rgb(var(--film-ink-rgb) / 0.17) 66%, transparent 100%) right / 8% 100% no-repeat,
+    linear-gradient(to bottom, rgb(var(--film-ink-rgb)), rgb(var(--film-ink-rgb) / 0.85) 14%, rgb(var(--film-ink-rgb) / 0.5) 38%, rgb(var(--film-ink-rgb) / 0.17) 66%, transparent 100%) top / 100% 12% no-repeat,
+    linear-gradient(to top, rgb(var(--film-ink-rgb)), rgb(var(--film-ink-rgb) / 0.85) 14%, rgb(var(--film-ink-rgb) / 0.5) 38%, rgb(var(--film-ink-rgb) / 0.17) 66%, transparent 100%) bottom / 100% 12% no-repeat;
+  pointer-events: none;
+}
+
+/* While the picture is still a card its sides melt away further than they do once it fills the screen: the film's
+   ribbons and sliding pages run off its sides, and this lets them go into the page instead of ending on a line. It lets
+   go as the picture grows, so the words at the film's margins are at full strength on the big picture, and it keeps clear
+   of the top, where the film sets its titles. */
+.promo-film-veil {
+  position: absolute;
+  z-index: 2;
+  inset: var(--film-reach);
+  background:
+    linear-gradient(to right, rgb(var(--film-ink-rgb)), rgb(var(--film-ink-rgb) / 0.9) 8%, rgb(var(--film-ink-rgb) / 0.6) 26%, rgb(var(--film-ink-rgb) / 0.3) 48%, rgb(var(--film-ink-rgb) / 0.1) 72%, transparent 100%) left / 15% 100% no-repeat,
+    linear-gradient(to left, rgb(var(--film-ink-rgb)), rgb(var(--film-ink-rgb) / 0.9) 8%, rgb(var(--film-ink-rgb) / 0.6) 26%, rgb(var(--film-ink-rgb) / 0.3) 48%, rgb(var(--film-ink-rgb) / 0.1) 72%, transparent 100%) right / 15% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 18%, #000 42%);
+  mask-image: linear-gradient(to bottom, transparent 18%, #000 42%);
+  opacity: calc(1 - var(--film-e, 0));
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* The poster arrives with the film, after the page has loaded, so it never competes with the hero */
+.promo-film-frame[data-armed] {
+  background-image: url('/video/maxwell-film-16x9.webp');
+}
+
+@media (orientation: portrait) {
+  .promo-film-frame[data-armed] {
+    background-image: url('/video/maxwell-film-4x5.webp');
+  }
+}
+
+/* When the browser will not start the film by itself, the poster is shown over it, with a play button */
+.promo-film-frame[data-blocked]::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: inherit;
+}
+
+.promo-film-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The live "Book a call", laid over the one drawn on the film's last card. It is in the page, and takes clicks, from the
+   first frame of the drawn one (see ctaPoint), while the film is still playing; only its picture waits, as the delay
+   below, until the drawn one is fully in, so the two never add up to a brighter button in the middle of the fade (an
+   opacity of 0 still takes clicks and shows the pointer). It covers the drawn one with the same
+   fill, the same outline and the same gold, so the swap is a fade and nothing seems to change. Fill, outline and
+   text colour were tuned until the difference between it and the drawn one, as the browser shows each, was as small as
+   it gets (the film's own picture is softer than live text, so they are close, not equal). The drawn button's glow
+   is part of the film and stays under the live one, so the live one adds none of its own. The outline is an inset ring
+   rather than a border so that it can be a fraction of a pixel wide, as the drawn one is on most screens. Its size is a
+   share of the picture's width, so it keeps its place at every size and while the picture grows. */
+.promo-film-cta {
+  position: absolute;
+  z-index: 3;
+  top: var(--cta-y);
+  left: var(--cta-x);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cta-w);
+  height: var(--cta-h);
+  padding-top: 0.1em; /* the drawn text sits a hair lower in its pill than centred text does */
+  border: 0;
+  border-radius: 999px;
+  background: radial-gradient(ellipse 50% 73% at 50% 50%, rgb(50 43 16), rgb(44 38 14) 50%, rgb(30 25 11));
+  box-shadow: inset 0 0 0 calc(var(--cta-line) * 1cqw) #c2af63;
+  color: #d8be62;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-size: calc(var(--cta-font) * 1cqw);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  animation: promo-film-cta-in 0.4s ease 0.7s both;
+  transition: color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.promo-film-cta:hover {
+  box-shadow:
+    inset 0 0 0 calc(var(--cta-line) * 1cqw) #efcd64,
+    0 0 2.4cqw rgba(201, 162, 39, 0.3);
+  color: #f4de96;
+}
+
+@media (forced-colors: active) {
+  .promo-film-cta {
+    border: 1px solid ButtonText;
+  }
+}
+
+.promo-film-cta:focus-visible {
+  outline: 2px solid var(--gold-tint);
+  outline-offset: 0.5cqw;
+}
+
+@keyframes promo-film-cta-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Captions and buttons keep to the page, not to the picture: they neither grow with it nor sit on its feathered edge */
+.promo-film-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Captions in the site's own type, low and centred, clear of the controls in the top corner */
+.promo-film-caption {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 5svh, 2.5rem);
+  width: max-content;
+  max-width: min(44rem, 90%);
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: pre-line;
+}
+
+.promo-film-caption span {
+  padding: 0.12em 0.45em;
+  border-radius: var(--radius-sm);
+  background: rgba(10, 10, 10, 0.8);
+  color: #f7f7f5;
+  font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.125rem);
+  line-height: 1.75;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* On the page's right edge, like the hero's own pause button, clear of the captions */
+.promo-film-controls {
+  position: absolute;
+  top: var(--space-4);
+  right: max(var(--gutter), calc((100% - var(--container-width)) / 2 + var(--gutter)));
+  display: flex;
+  gap: var(--space-2);
+  pointer-events: auto;
+}
+
+.promo-film-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-md);
+  background: var(--film-glass);
+  color: #e6e6e3;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition-base), border-color var(--transition-base);
+}
+
+.promo-film-button:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.promo-film-button:focus-visible,
+.promo-film-start:focus-visible {
+  outline: 2px solid var(--gold-tint);
+  outline-offset: 2px;
+}
+
+/* The sound button says what it does; gold until the visitor has heard the film, so it reads as the invitation */
+.promo-film-sound {
+  padding-inline: var(--space-3);
+}
+
+.promo-film-sound[data-invite] {
+  border-color: rgba(201, 162, 39, 0.65);
+}
+
+.promo-film-sound[data-invite]:hover {
+  border-color: var(--gold-tint);
+}
+
+/* After the film: a small, quiet way to see it again, never started by anything but a click */
+.promo-film-button[data-again] {
+  padding-inline: var(--space-3);
+  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--film-again);
+  color: #b8b8b4;
+}
+
+.promo-film-button[data-again]:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.promo-film-start {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0 0 0 0.2rem;
+  border: 1px solid var(--gold-tint);
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.72);
+  color: var(--gold-tint);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  transition: color var(--transition-base), border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.promo-film-start:hover {
+  border-color: var(--gold-tint-hover);
+  background: rgba(10, 10, 10, 0.88);
+  color: var(--gold-tint-hover);
+}
+
+/* a full 44px target for a thumb, and captions that are never below 16px */
+@media (max-width: 1023px) {
+  .promo-film-button {
+    min-width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .promo-film-caption span {
+    font-size: 1rem;
+  }
+}
+
+/* Below the film the page fades from the film's dark into whatever follows, in the theme's own colour, rather than
+   ending on an edge. The fade takes the place of the next section's top padding. */
+.promo-film-fade {
+  height: calc(var(--section-space) + clamp(2rem, 8svh, 5rem));
+  background: linear-gradient(to bottom, var(--film-fade-from), var(--color-bg));
+  background: linear-gradient(
+    to bottom,
+    var(--film-fade-from) 0%,
+    color-mix(in srgb, var(--color-bg) 4%, var(--film-fade-from)) 20%,
+    color-mix(in srgb, var(--color-bg) 20%, var(--film-fade-from)) 40%,
+    color-mix(in srgb, var(--color-bg) 55%, var(--film-fade-from)) 60%,
+    color-mix(in srgb, var(--color-bg) 90%, var(--film-fade-from)) 80%,
+    var(--color-bg) 100%
+  );
+}
+
+.promo-film + .section {
+  padding-top: 0;
+}
+
+/* ---- The pin ----
+   Needs a sticky stage that can work, so it is only built where the browser has everything it takes. Elsewhere
+   the picture in its dark band, above, is the whole story. */
+@media (scripting: enabled) {
+  @supports (overflow: clip) and (height: 100lvh) and (container-type: size) and selector(:has(*)) {
+    /* The page's body hides sideways overflow, which makes it a scroll container, and nothing sticks inside one.
+       Clipping hides the same overflow without becoming a scroll container; the window still does the scrolling. */
+    body:has(.promo-film-track) {
+      overflow-x: clip;
+    }
+
+    /* the pin always lets go with the film full screen, in its own colour, so the fade below starts from that */
+    .promo-film {
+      --film-fade-from: var(--film-ink);
+    }
+
+    /* The runway: the stage pins for as long as it takes the page to scroll this far. Its height is set in screens
+       (the large one, so a phone's collapsing toolbar never shows what is behind) plus the distance of the pin. */
+    .promo-film-track {
+      position: relative;
+      height: calc(100lvh - var(--header-height) + 100svh * var(--film-run-ratio));
+    }
+
+    .promo-film-stage {
+      position: sticky;
+      top: var(--header-height);
+      height: calc(100lvh - var(--header-height));
+      overflow: clip;
+    }
+
+    /* What a visitor is certain to see, with a phone's toolbars out: the picture fills this, never the stage below it */
+    .promo-film-view {
+      height: calc(100svh - var(--header-height));
+      padding: 0;
+      overflow: clip;
+    }
+
+    /* The picture starts as the biggest 16:9 (or 4:5) box that fits in the dark with room round it */
+    .promo-film-slot {
+      display: grid;
+      place-items: center;
+      height: 100%;
+      padding: clamp(0.75rem, 6svh, 3.5rem) clamp(1rem, 7vw, 7rem);
+      container-type: size;
+    }
+
+    .promo-film-card {
+      width: min(100cqw, calc(100cqh * var(--film-ratio)));
+      max-width: none;
+      margin-inline: 0;
+    }
+  }
+}

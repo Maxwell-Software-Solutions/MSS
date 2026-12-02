@@ -1,0 +1,533 @@
+/* Home page hero: near-black with white lines in the dark theme, near-white with black lines in the light one, and
+   the gold light in both. Everything here is scoped to .hero-stage, or to pages that contain it, so the rest of the
+   site is untouched. The colours are set once here, per theme; the rules below only use them. */
+
+html:has(.hero-stage) {
+  --hero-ink: #0a0a0a;
+  --hero-text: #f7f7f5;
+  --hero-text-2: #cfcfcb;
+  --hero-muted: #b5b5b0;
+  --hero-nav-text-2: #d5d5d1;
+  --hero-border: rgba(255, 255, 255, 0.18);
+  --hero-border-strong: rgba(255, 255, 255, 0.42);
+  --hero-nav-border: rgba(255, 255, 255, 0.24);
+  --hero-hover: rgba(255, 255, 255, 0.1);
+  --hero-active: rgba(255, 255, 255, 0.16);
+  --hero-accent: var(--gold-tint);
+  --hero-accent-hover: var(--gold-tint-hover);
+  --hero-fill: var(--gold-tint);
+  --hero-fill-hover: var(--gold-tint-hover);
+  --hero-fill-text: #0a0a0a;
+  --hero-glass: rgba(10, 10, 10, 0.72);
+  --hero-glass-hover: #1f1f1f;
+  /* the lines and their gold light, as r g b: the poster reads them here and the live lines read them in the renderer */
+  --ribbon-line: 235 235 235;
+  --ribbon-gold: 201 162 39;
+  /* the CSS light tints the lines: multiply leaves a black page as it is, screen lifts a light one by 2 levels at most */
+  --hero-glow-blend: multiply;
+  --hero-scheme: dark;
+}
+
+/* Light: the site's own light page colour, black text and lines, and the brand gold, which holds 5:1 on it. The text
+   is a step darker than the site's own, so it stays above 4.5:1 where a line runs behind it. */
+:root[data-theme='light']:has(.hero-stage) {
+  --hero-ink: #fbfbfa;
+  --hero-text: #0a0a0a;
+  --hero-text-2: #333333;
+  --hero-muted: #4b4b4b;
+  --hero-nav-text-2: #333333;
+  --hero-border: rgba(10, 10, 10, 0.2);
+  --hero-border-strong: rgba(10, 10, 10, 0.5);
+  --hero-nav-border: rgba(10, 10, 10, 0.2);
+  --hero-hover: rgba(10, 10, 10, 0.05);
+  --hero-active: rgba(10, 10, 10, 0.1);
+  --hero-accent: var(--gold);
+  --hero-accent-hover: #6f5600;
+  --hero-fill: #0a0a0a;
+  --hero-fill-hover: #262626;
+  --hero-fill-text: #ffffff;
+  --hero-glass: rgba(251, 251, 250, 0.8);
+  --hero-glass-hover: #f0f0ee;
+  --ribbon-line: 26 26 26;
+  --ribbon-gold: 139 107 0;
+  --hero-glow-blend: screen;
+  --hero-scheme: light;
+}
+
+/* the same, for the moment before the theme script has run */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]):has(.hero-stage) {
+    --hero-ink: #fbfbfa;
+    --hero-text: #0a0a0a;
+    --hero-text-2: #333333;
+    --hero-muted: #4b4b4b;
+    --hero-nav-text-2: #333333;
+    --hero-border: rgba(10, 10, 10, 0.2);
+    --hero-border-strong: rgba(10, 10, 10, 0.5);
+    --hero-nav-border: rgba(10, 10, 10, 0.2);
+    --hero-hover: rgba(10, 10, 10, 0.05);
+    --hero-active: rgba(10, 10, 10, 0.1);
+    --hero-accent: var(--gold);
+    --hero-accent-hover: #6f5600;
+    --hero-fill: #0a0a0a;
+    --hero-fill-hover: #262626;
+    --hero-fill-text: #ffffff;
+    --hero-glass: rgba(251, 251, 250, 0.8);
+    --hero-glass-hover: #f0f0ee;
+    --ribbon-line: 26 26 26;
+    --ribbon-gold: 139 107 0;
+    --hero-glow-blend: screen;
+    --hero-scheme: light;
+  }
+}
+
+.hero-stage {
+  --color-text: var(--hero-text);
+  --color-foreground: var(--hero-text);
+  --color-text-secondary: var(--hero-text-2);
+  --color-secondary: var(--hero-text-2);
+  --color-muted: var(--hero-muted);
+  --color-border: var(--hero-border);
+  --color-border-strong: var(--hero-border-strong);
+  --color-accent: var(--hero-accent);
+  --color-accent-hover: var(--hero-accent-hover);
+  --color-accent-fill: var(--hero-fill);
+  --color-accent-fill-hover: var(--hero-fill-hover);
+  --color-accent-contrast: var(--hero-fill-text);
+  --color-hover: var(--hero-hover);
+  --color-active: var(--hero-active);
+  color-scheme: var(--hero-scheme);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: calc(-1 * var(--header-height));
+  padding-top: calc(var(--header-height) + 2rem);
+  padding-top: calc(var(--header-height) + clamp(1.25rem, 4svh, 4rem));
+  padding-bottom: clamp(3rem, 30svh - 6rem, 18rem);
+  overflow: hidden;
+  background: var(--hero-ink);
+  color: var(--color-text);
+}
+
+.hero-ribbon,
+.hero-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The poster is on screen from the first paint. It stays quiet while the live lines draw over it,
+   lets go once they have nearly crossed the page, and comes up to full strength if they never arrive. */
+.hero-poster {
+  fill: none;
+  stroke: rgb(var(--ribbon-line));
+  stroke-width: 0.9;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+
+.hero-poster path {
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-stage[data-ribbon='live'] .hero-poster {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease 0.9s, visibility 0s linear 2.1s;
+}
+
+.hero-stage[data-ribbon='static'] .hero-poster {
+  opacity: 1;
+}
+
+.hero-stage[data-ribbon='static'] .hero-ribbon {
+  display: none;
+}
+
+/* The gold light in plain CSS: it crosses the poster from the first paint, and keeps going for anyone
+   without live lines. The blend tints only the lines and leaves the page colour, so only the light moves. */
+.hero-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(var(--ribbon-gold)) 50%, transparent);
+  /* the tilted gradient is already gold at the band's side edges on a tall phone hero; this keeps them soft */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
+  mix-blend-mode: var(--hero-glow-blend);
+  pointer-events: none;
+  animation: hero-glow 4s linear infinite;
+}
+
+@keyframes hero-glow {
+  from {
+    transform: translateX(60%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+
+.hero-stage[data-ribbon='live'] .hero-glow {
+  display: none;
+}
+
+.hero-stage[data-paused] .hero-glow,
+html[data-hero-passed] .hero-glow {
+  animation-play-state: paused;
+}
+
+/* Stops the motion for anyone who wants it still, on this visit and later ones. On the page's right edge,
+   clear of the text. */
+.hero-pause {
+  position: absolute;
+  z-index: 3;
+  right: max(var(--gutter), calc((100% - var(--container-width)) / 2 + var(--gutter)));
+  bottom: var(--space-5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--hero-glass);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-base), border-color var(--transition-base);
+}
+
+.hero-pause:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+/* a full 44px target for a thumb */
+@media (max-width: 1023px) {
+  .hero-pause {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.hero-copy {
+  position: relative;
+  max-width: 41rem;
+}
+
+/* The scrim follows the text block, so it covers any language at any width. It protects the text
+   over the poster; the live lines fade themselves out under the text in the shader instead. */
+.hero-copy::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -3rem;
+  bottom: -5rem;
+  left: -100vw;
+  right: -9rem;
+  background: var(--hero-ink);
+  opacity: 0.82;
+  -webkit-mask-image:
+    linear-gradient(to left, transparent, #000 9rem),
+    linear-gradient(to top, transparent, #000 5rem);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to left, transparent, #000 9rem),
+    linear-gradient(to top, transparent, #000 5rem);
+  mask-composite: intersect;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* gives way only once the poster has gone, and comes back at once if the poster does */
+.hero-stage[data-ribbon='live'] .hero-copy::before {
+  opacity: 0;
+  transition: opacity 0.5s ease 2.1s;
+}
+
+/* Reduced motion skips the draw-on, so the lines are at full strength from the first paint and the two
+   layers simply cross-fade. From then on it is everyone's hero: the lines drift and the light travels. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-poster {
+    opacity: 1;
+    transition: none;
+  }
+
+  .hero-ribbon {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .hero-stage[data-ribbon='live'] .hero-ribbon {
+    opacity: 1;
+  }
+
+  .hero-stage[data-ribbon='live'] .hero-poster {
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  }
+
+  .hero-stage[data-ribbon='live'] .hero-copy::before {
+    transition-delay: 0.4s;
+  }
+}
+
+.hero-title {
+  font-size: clamp(2rem, min(1.35rem + 3.3vw, 9.5svh), 4.25rem);
+  font-weight: 450;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+}
+
+.hero-lede {
+  max-width: 36rem;
+  margin-top: clamp(1rem, 2.8svh, 1.5rem);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--color-secondary);
+}
+
+/* Spacing tightens on short screens so the ribbon still shows on the first screen */
+.hero-actions {
+  margin-top: clamp(1.5rem, 4.4svh, 2.25rem);
+}
+
+.hero-values {
+  margin-top: clamp(1.25rem, 3.6svh, 2rem);
+}
+
+/* The outline button carries its own backing, so its label never sits directly on a line */
+.hero-stage .hero-btn-quiet {
+  background: var(--hero-glass);
+}
+
+.hero-stage .hero-btn-quiet:hover {
+  background: var(--hero-glass-hover);
+}
+
+/* Phones and portrait screens: the ribbon takes the space left below the text. The live lines read
+   the poster's box, so this one rule places both. */
+@media (max-width: 767px), (max-aspect-ratio: 10/11) {
+  .hero-stage {
+    justify-content: flex-start;
+    padding-bottom: 0;
+  }
+
+  .hero-band {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: clamp(8rem, 24svh, 16rem);
+  }
+
+  .hero-poster {
+    inset: auto 0 calc((100% + 30px) / -15);
+    height: calc((100% + 30px) / 0.75);
+  }
+
+  .hero-copy::before {
+    bottom: -3rem;
+    -webkit-mask-image:
+      linear-gradient(to left, transparent, #000 9rem),
+      linear-gradient(to top, transparent, #000 3rem);
+    mask-image:
+      linear-gradient(to left, transparent, #000 9rem),
+      linear-gradient(to top, transparent, #000 3rem);
+  }
+}
+
+/* The one-line subheading is for phones */
+.hero-lede-short {
+  display: none;
+}
+
+/* Below 1024px the header has its own Book a call button, so the hero keeps one booking prompt, not two */
+@media (max-width: 1023px) {
+  .hero-calendly {
+    display: none;
+  }
+}
+
+/* ---- Phones: one full screen. The headline at the top, the ribbon filling the screen behind it, and one
+   gold action at the bottom within reach of a thumb. Each text block carries its own scrim, so the
+   shader's fade under the text is switched off (--ribbon-cover). ---- */
+@media (max-width: 767px) {
+  .hero-stage {
+    --ribbon-cover: none;
+    --hero-scrim: color-mix(in srgb, var(--hero-ink) 72%, transparent);
+    --hero-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+    padding-top: calc(var(--header-height) + clamp(1rem, 4svh, 2.5rem));
+    padding-bottom: var(--space-5);
+  }
+
+  .hero-content,
+  .hero-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+
+  /* The ribbon runs wider than the screen, so it keeps the proportions it has on a desktop: noise
+     coming in low on the left, the twist in the middle and the wave rising behind the headline. */
+  .hero-band {
+    position: absolute;
+    inset: -2% 0 10%;
+    min-height: 0;
+  }
+
+  .hero-poster {
+    inset: 0 auto 0 -35%;
+    width: 165%;
+    height: 100%;
+  }
+
+  .hero-copy::before {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, min(12vw, 6.4svh), 3.5rem);
+    line-height: 1.02;
+  }
+
+  .hero-lede {
+    position: relative;
+    max-width: 24rem;
+    margin-top: var(--space-4);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .hero-lede-full {
+    display: none;
+  }
+
+  .hero-lede-short {
+    display: inline;
+  }
+
+  .hero-actions {
+    position: relative;
+    margin-top: auto;
+    padding-top: var(--space-6);
+    gap: var(--space-2);
+  }
+
+  .hero-values {
+    display: none;
+  }
+
+  .hero-lede::before,
+  .hero-actions::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: -100vw;
+    right: -100vw;
+    pointer-events: none;
+  }
+
+  .hero-lede::before {
+    top: -100svh;
+    bottom: -4rem;
+    background: linear-gradient(to top, transparent, var(--hero-scrim) 4rem);
+  }
+
+  .hero-actions::before {
+    top: -2rem;
+    bottom: -100svh;
+    background: linear-gradient(to bottom, transparent, var(--hero-scrim) 4rem);
+  }
+
+  /* the second action is a quiet text link */
+  .hero-stage .hero-btn-quiet,
+  .hero-stage .hero-btn-quiet:hover,
+  .hero-stage .hero-btn-quiet:active {
+    align-self: flex-start;
+    justify-content: flex-start;
+    width: auto;
+    min-height: 44px;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .hero-stage .hero-btn-quiet:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.3em;
+  }
+
+  .hero-stage .hero-btn-quiet::after {
+    content: '';
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    background: var(--color-accent);
+    -webkit-mask: var(--hero-arrow) center / contain no-repeat;
+    mask: var(--hero-arrow) center / contain no-repeat;
+    transition: transform var(--transition-base);
+  }
+
+  .hero-stage .hero-btn-quiet:hover::after {
+    transform: translateX(3px);
+  }
+}
+
+/* a phone on its side is already wide, so the ribbon only spans the screen */
+@media (max-width: 767px) and (orientation: landscape) {
+  .hero-poster {
+    left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .hero-stage .hero-btn-quiet::after {
+    transition: none;
+  }
+
+  .hero-stage .hero-btn-quiet:hover::after {
+    transform: none;
+  }
+}
+
+/* ---- Header over the hero ---- */
+html:has(.hero-stage) .site-header {
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+html:has(.hero-stage):not([data-hero-passed]) .site-header {
+  background: color-mix(in srgb, var(--hero-ink) 72%, transparent);
+  border-bottom-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html:has(.hero-stage):not([data-hero-passed]) :is(.site-logo, .nav-links, .menu-toggle, .header-book) {
+  --color-bg: var(--hero-ink);
+  --color-text: var(--hero-text);
+  --color-text-secondary: var(--hero-nav-text-2);
+  --color-border: var(--hero-nav-border);
+  --color-hover: var(--hero-hover);
+  --color-active: var(--hero-active);
+  --color-accent: var(--hero-accent);
+}
