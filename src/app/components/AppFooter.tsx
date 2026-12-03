@@ -12,6 +12,8 @@ const primaryLinks = [
   { href: '/case-studies', label: 'Case studies' },
   { href: '/services#process-heading', label: 'Consulting process' },
   { href: '/blog', label: 'Insights & articles' },
+  // Our own free app; the product name is the same in both languages
+  { href: '/read-aloud-for-code', label: 'Read Aloud for Code' },
 ];
 
 const resourceLinks = [
