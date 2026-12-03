@@ -369,6 +369,30 @@ export const PAGES: Record<string, PageMetadata> = {
     canonical: '/lt/sarasu-palyginimas',
     modifiedTime: '2026-11-06T00:00:00Z',
   },
+  // Free Windows app; its privacy policy is a page of its own, as the Microsoft Store listing links to one
+  readAloudForCode: {
+    title: 'Read Aloud for Code: Free Windows App',
+    description:
+      'Free Windows app that reads Claude Code replies aloud as they arrive, plus any snipped screen area or selection. Offline voices, nothing collected.',
+    keywords: [
+      'read aloud for code',
+      'Claude Code text to speech',
+      'read aloud Windows app',
+      'text to speech for developers',
+      'read screen text aloud',
+      'offline text to speech Windows',
+    ],
+    canonical: '/read-aloud-for-code',
+    modifiedTime: '2026-12-03T00:00:00Z',
+  },
+  readAloudPrivacy: {
+    title: 'Read Aloud for Code Privacy Policy',
+    description:
+      'Read Aloud for Code runs on your PC and collects nothing. What it reads, what it keeps on your PC, and the optional Azure voices.',
+    keywords: ['read aloud for code privacy', 'privacy policy'],
+    canonical: '/read-aloud-for-code/privacy',
+    modifiedTime: '2026-12-03T00:00:00Z',
+  },
 };
 
 // ============================================================================

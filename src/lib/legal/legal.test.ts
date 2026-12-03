@@ -1,5 +1,5 @@
-import { LEGAL_DOCS } from './index';
-import { COMPANY, LEGAL_UPDATED } from './company';
+import { LEGAL_DATES, LEGAL_DOCS } from './index';
+import { COMPANY } from './company';
 import type { LegalBlock, LegalDoc, LegalLanguage } from './types';
 
 const KINDS = Object.keys(LEGAL_DOCS) as Array<keyof typeof LEGAL_DOCS>;
@@ -14,7 +14,14 @@ const KNOWN_MAILBOXES = new Set<string>([
   COMPANY.emails.legal,
   'ada@ada.lt',
 ]);
-const INTERNAL_PATHS = new Set(['/privacy', '/terms', '/security', '/contact', '/.well-known/security.txt']);
+const INTERNAL_PATHS = new Set([
+  '/privacy',
+  '/terms',
+  '/security',
+  '/contact',
+  '/.well-known/security.txt',
+  '/read-aloud-for-code',
+]);
 
 /** Every string in a block, in order, so markup and links can be checked wherever they are. */
 function textsOf(block: LegalBlock): string[] {
@@ -114,9 +121,9 @@ describe('legal documents', () => {
     }
   });
 
-  it.each(ALL_DOCS)('%s (%s): carries its language, the current date and no empty text', (_kind, lang, doc) => {
+  it.each(ALL_DOCS)('%s (%s): carries its language, the current date and no empty text', (kind, lang, doc) => {
     expect(doc.lang).toBe(lang);
-    expect(doc.updated).toBe(LEGAL_UPDATED[lang]);
+    expect(doc.updated).toBe(LEGAL_DATES[kind as keyof typeof LEGAL_DOCS][lang]);
     for (const text of [doc.title, doc.eyebrow, doc.intro, doc.meta.title, doc.meta.description, ...sectionTexts(doc)]) {
       expect(text.trim()).not.toBe('');
     }

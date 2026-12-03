@@ -30,12 +30,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       hireDeveloper: 0.8,
       documentCrossCheckLt: 0.8,
       listCompareLt: 0.7,
+      readAloudForCode: 0.7,
       contact: 0.7,
       consultingProcess: 0.6,
       founders: 0.6,
       privacy: 0.3,
       security: 0.3,
       terms: 0.3,
+      readAloudPrivacy: 0.3,
     };
 
     // Assign changefreq based on content type
@@ -52,12 +54,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       hireDeveloper: 'monthly',
       documentCrossCheckLt: 'monthly',
       listCompareLt: 'monthly',
+      readAloudForCode: 'monthly',
       contact: 'monthly',
       consultingProcess: 'monthly',
       founders: 'monthly',
       privacy: 'yearly',
       security: 'yearly',
       terms: 'yearly',
+      readAloudPrivacy: 'yearly',
     };
 
     return {
