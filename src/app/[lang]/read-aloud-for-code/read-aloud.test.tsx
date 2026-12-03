@@ -167,6 +167,14 @@ describe('Read Aloud for Code privacy policy', () => {
     expect(short.getByText(/We collect nothing/)).toBeInTheDocument();
     expect(short.getByText(/your own Azure Speech resource, with your own key/)).toBeInTheDocument();
     expect(short.getByText(/only after you say yes, and only on your own PC \(127\.0\.0\.1\)/)).toBeInTheDocument();
+    expect(short.getByText(/Microsoft’s online speech service/)).toBeInTheDocument();
+    expect(short.getByText(/choose a Kokoro or Windows voice in Settings/)).toBeInTheDocument();
+    const online = within(document.getElementById('online-voices') as HTMLElement);
+    expect(online.getByText(/does not pass through us/)).toBeInTheDocument();
+    expect(online.getByRole('link', { name: 'Microsoft Privacy Statement' })).toHaveAttribute(
+      'href',
+      'https://privacy.microsoft.com/privacystatement',
+    );
     const claude = within(document.getElementById('claude-code') as HTMLElement);
     expect(claude.getByText(/backup copy/)).toBeInTheDocument();
     expect(claude.getByText('Disconnect from Claude Code')).toBeInTheDocument();

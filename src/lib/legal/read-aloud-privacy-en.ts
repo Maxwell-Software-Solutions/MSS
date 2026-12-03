@@ -6,9 +6,11 @@ const office = COMPANY.street + ', ' + COMPANY.city + ', Lithuania';
 
 /**
  * Privacy policy of the Read Aloud for Code Windows app. Every claim here was checked against the app's code
- * (private repository) on 3 December 2026: the hook listener binds to 127.0.0.1 only, the only outgoing request is the
- * optional Azure Speech call, ONNX Runtime telemetry is switched off, and the app writes only its settings, the
- * DPAPI-protected Azure key, and backups of Claude Code's settings file.
+ * (private repository) for version 2.0 on 3 December 2026: the hook listener binds to 127.0.0.1 only, the outgoing
+ * requests are the built-in online voices (Microsoft's online speech service, the one Microsoft Edge's Read Aloud uses,
+ * over an encrypted connection, falling back to Kokoro and then the Windows voice) and the optional Azure Speech call,
+ * ONNX Runtime telemetry is switched off, and the app writes only its settings, the DPAPI-protected Azure key, and
+ * backups of Claude Code's settings file.
  */
 export const readAloudPrivacyEn: LegalDoc = {
   lang: 'en',
@@ -17,12 +19,12 @@ export const readAloudPrivacyEn: LegalDoc = {
   updatedLabel: 'Last updated',
   updated: READ_ALOUD_PRIVACY_UPDATED.en,
   intro:
-    'How the Read Aloud for Code app for Windows handles what it reads. In short: everything happens on your PC, and Maxwell Software Solutions collects nothing.',
+    'How the Read Aloud for Code app for Windows handles what it reads. In short: the online voices send the text being read to Microsoft to turn it into speech, everything else happens on your PC, and Maxwell Software Solutions collects nothing.',
   contentsLabel: 'Contents',
   meta: {
     title: 'Read Aloud for Code Privacy Policy',
     description:
-      'Read Aloud for Code runs on your PC and collects nothing. What it reads, what it keeps on your PC, and the optional Azure voices.',
+      'Read Aloud for Code collects nothing. What it reads, what stays on your PC, the online Microsoft voices, and the optional Azure voices.',
   },
   sections: [
     {
@@ -32,9 +34,10 @@ export const readAloudPrivacyEn: LegalDoc = {
         {
           kind: 'ul',
           items: [
-            'Read Aloud for Code runs on your PC. What it reads stays on your PC.',
+            'The default voices are online. When one reads, the text being read is sent to Microsoft’s online speech service, the one Microsoft Edge uses for Read Aloud, and the audio comes back. It does not pass through us.',
+            'To keep everything on your PC, choose a Kokoro or Windows voice in Settings. Everything else the app does happens on your PC.',
             'We collect nothing through the app: no account, no analytics, no telemetry, no tracking, no advertising.',
-            'The one exception is your choice. If you add your own Azure Speech key, the text being read is sent to your own Azure Speech resource, with your own key.',
+            'If you add your own Azure Speech key, the text being read is sent to your own Azure Speech resource, with your own key.',
             'The app connects to Claude Code only after you say yes, and only on your own PC (127.0.0.1).',
             'Questions: ' + contact + '.',
           ],
@@ -71,7 +74,7 @@ export const readAloudPrivacyEn: LegalDoc = {
             '**The session on screen.** To read only the session in front of you, the app looks at which window is in front and, for the Claude desktop app, at the session records that app keeps on your PC. It reads only which session is shown, not your conversations.',
             '**Snips.** When you draw a box, the app captures that area only and reads it with the text recognition built into Windows. A small model that runs on your PC decides which lines are interface text to leave out. The picture is not saved.',
             '**Selections.** To read highlighted text, the app copies it through the clipboard and then puts back what your clipboard held. If you have turned on clipboard history in Windows (Win+V), Windows may keep the copied text there.',
-            '**Voices.** The built-in Kokoro voices and the Windows voices make speech on your PC.',
+            '**Voices.** The built-in Kokoro voices and the Windows voices make speech on your PC. The online voices do not; see [Online voices](#online-voices).',
             'Text is held in memory only while it is read. The app does not save what it reads, and it sends no logs or crash reports of its own.',
           ],
         },
@@ -89,6 +92,24 @@ export const readAloudPrivacyEn: LegalDoc = {
             'If another reader is connected to Claude Code, the app keeps its entries aside and puts them back when you disconnect.',
             '**Disconnect from Claude Code** in the tray menu removes the entries. Uninstalling does not: Windows runs no clean-up step for Store apps. Disconnect first if you plan to uninstall.',
           ],
+        },
+      ],
+    },
+    {
+      id: 'online-voices',
+      title: 'Online voices',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'The app comes with Microsoft Edge’s online neural voices, with no key and no setup. The default voice is Sonia (British English). Ryan, Libby and a few other English voices are there too.',
+        },
+        {
+          kind: 'p',
+          text: 'When an online voice reads, the app sends the text being read over an encrypted connection to Microsoft’s online speech service, the same service the Read Aloud feature of Microsoft Edge uses, and gets the audio back. The text does not pass through us, and we never see it. Microsoft handles it under the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement).',
+        },
+        {
+          kind: 'p',
+          text: 'If you are offline or the service is slow, the Kokoro voice on your PC reads instead, and if it cannot, the Windows voice. To keep everything on your PC, choose a Kokoro or Windows voice in Settings. The window you see when you first start the app says this too.',
         },
       ],
     },

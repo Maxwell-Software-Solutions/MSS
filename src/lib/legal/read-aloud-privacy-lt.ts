@@ -12,12 +12,12 @@ export const readAloudPrivacyLt: LegalDoc = {
   updatedLabel: 'Atnaujinta',
   updated: READ_ALOUD_PRIVACY_UPDATED.lt,
   intro:
-    'Kaip Windows programa Read Aloud for Code tvarko tai, ką skaito. Trumpai: viskas vyksta jūsų kompiuteryje, o Maxwell Software Solutions nieko nerenka.',
+    'Kaip Windows programa Read Aloud for Code tvarko tai, ką skaito. Trumpai: internetiniai balsai skaitomą tekstą siunčia Microsoft, kad jis būtų paverstas kalba, visa kita vyksta jūsų kompiuteryje, o Maxwell Software Solutions nieko nerenka.',
   contentsLabel: 'Turinys',
   meta: {
     title: 'Read Aloud for Code privatumo politika',
     description:
-      'Read Aloud for Code veikia jūsų kompiuteryje ir nieko nerenka. Ką ji skaito, ką laiko jūsų kompiuteryje ir kaip veikia pasirenkami Azure balsai.',
+      'Read Aloud for Code nieko nerenka. Ką ji skaito, kas lieka jūsų kompiuteryje, kaip veikia internetiniai Microsoft balsai ir pasirenkami Azure balsai.',
   },
   sections: [
     {
@@ -27,9 +27,10 @@ export const readAloudPrivacyLt: LegalDoc = {
         {
           kind: 'ul',
           items: [
-            'Read Aloud for Code veikia jūsų kompiuteryje. Tai, ką ji skaito, lieka jūsų kompiuteryje.',
+            'Numatytieji balsai veikia internetu. Kai skaito toks balsas, skaitomas tekstas siunčiamas į Microsoft internetinę kalbos sintezės paslaugą, tą pačią, kurią naudoja Microsoft Edge funkcija „Skaityti garsiai“, ir grįžta garso įrašas. Per mus jis nekeliauja.',
+            'Jei norite, kad viskas liktų jūsų kompiuteryje, nustatymuose pasirinkite Kokoro arba Windows balsą. Visa kita programa daro jūsų kompiuteryje.',
             'Per programą mes nieko nerenkame: jokios paskyros, analitikos, telemetrijos, sekimo ar reklamos.',
-            'Vienintelė išimtis priklauso nuo jūsų. Jei įvedate savo Azure Speech raktą, skaitomas tekstas siunčiamas į jūsų pačių Azure Speech išteklių su jūsų raktu.',
+            'Jei įvedate savo Azure Speech raktą, skaitomas tekstas siunčiamas į jūsų pačių Azure Speech išteklių su jūsų raktu.',
             'Prie Claude Code programa jungiasi tik jums sutikus ir tik jūsų kompiuteryje (127.0.0.1).',
             'Klausimai: ' + contact + '.',
           ],
@@ -66,7 +67,7 @@ export const readAloudPrivacyLt: LegalDoc = {
             '**Ekrane matoma sesija.** Kad skaitytų tik priešais jus esančią sesiją, programa žiūri, kuris langas yra priekyje, o Claude darbalaukio programos atveju ir į sesijų įrašus, kuriuos ta programa laiko jūsų kompiuteryje. Ji sužino tik tai, kuri sesija rodoma, o ne jūsų pokalbius.',
             '**Iškarpos.** Kai apibrėžiate sritį, programa nufotografuoja tik ją ir atpažįsta tekstą Windows įdiegtu teksto atpažinimu. Nedidelis modelis jūsų kompiuteryje nusprendžia, kurios eilutės yra sąsajos tekstas ir praleidžiamos. Vaizdas nesaugomas.',
             '**Pažymėtas tekstas.** Kad perskaitytų pažymėtą tekstą, programa jį nukopijuoja per iškarpinę ir po to grąžina tai, kas iškarpinėje buvo. Jei Windows esate įjungę iškarpinės istoriją (Win+V), Windows nukopijuotą tekstą gali joje laikyti.',
-            '**Balsai.** Įdiegti Kokoro balsai ir Windows balsai kalbą kuria jūsų kompiuteryje.',
+            '**Balsai.** Įdiegti Kokoro balsai ir Windows balsai kalbą kuria jūsų kompiuteryje. Internetiniai balsai to nedaro, žr. [Internetiniai balsai](#online-voices).',
             'Tekstas laikomas atmintyje tik tol, kol skaitomas. Programa nesaugo to, ką skaito, ir pati nesiunčia jokių žurnalų ar strigčių ataskaitų.',
           ],
         },
@@ -84,6 +85,24 @@ export const readAloudPrivacyLt: LegalDoc = {
             'Jei prie Claude Code prijungta kita skaitymo programa, mūsų programa jos įrašus atideda ir grąžina, kai atsijungiate.',
             'Dėklo meniu punktas **Disconnect from Claude Code** įrašus pašalina. Programos pašalinimas jų nepašalina: Windows Store programoms nevykdo jokio valymo žingsnio. Jei ketinate programą pašalinti, pirmiausia atsijunkite.',
           ],
+        },
+      ],
+    },
+    {
+      id: 'online-voices',
+      title: 'Internetiniai balsai',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'Programoje jau yra Microsoft Edge internetiniai neuroniniai balsai, be jokio rakto ir nustatymų. Numatytasis balsas yra Sonia (britų anglų kalba). Taip pat galite rinktis Ryan, Libby ir kelis kitus anglų kalbos balsus.',
+        },
+        {
+          kind: 'p',
+          text: 'Kai skaito internetinis balsas, programa skaitomą tekstą šifruotu ryšiu siunčia į Microsoft internetinę kalbos sintezės paslaugą, tą pačią, kurią naudoja Microsoft Edge funkcija „Skaityti garsiai“, ir gauna garso įrašą. Tekstas nekeliauja per mus, ir mes jo niekada nematome. Microsoft jį tvarko pagal [Microsoft privatumo patvirtinimą](https://privacy.microsoft.com/privacystatement).',
+        },
+        {
+          kind: 'p',
+          text: 'Jei nėra interneto ryšio arba paslauga atsako lėtai, skaito Kokoro balsas jūsų kompiuteryje, o jei ir jis negali, Windows balsas. Jei norite, kad viskas liktų jūsų kompiuteryje, nustatymuose pasirinkite Kokoro arba Windows balsą. Tai pasakoma ir lange, kurį matote pirmą kartą paleidę programą.',
         },
       ],
     },

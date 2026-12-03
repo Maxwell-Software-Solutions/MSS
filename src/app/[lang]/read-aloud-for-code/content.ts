@@ -44,7 +44,7 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
     eyebrow: 'Free Windows app',
     title: 'Read Aloud for Code',
     lead: 'Hear Claude Code replies read aloud as they arrive, so you can look away while it works.',
-    body: 'Read Aloud for Code is a small tray app for Windows. It reads the reply of the session on your screen, any area of the screen you draw a box around, and the text you highlight. Everything runs on your PC.',
+    body: 'Read Aloud for Code is a small tray app for Windows. It reads the reply of the session on your screen, any area of the screen you draw a box around, and the text you highlight, in a natural Microsoft voice or in a voice that runs on your PC.',
     free: 'Free, with no account and no paid features.',
     video: {
       label: 'Demo video',
@@ -68,12 +68,12 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
           body: 'Highlight text in any app and press a hotkey to hear it, or to hear it from the highlight to the end. Your clipboard is put back afterwards.',
         },
         {
-          title: 'Natural voices, offline',
-          body: 'Kokoro voices in British English are built in and work with no internet connection. The voices that come with Windows are there too.',
+          title: 'Natural voices, no setup',
+          body: 'Microsoft Edge’s online neural voices are built in, with no key and no setup. Sonia reads in British English by default. For offline reading, Kokoro voices run on your PC and take over by themselves if you lose the connection. The Windows voices are there too.',
         },
         {
           title: 'Azure voices if you want them',
-          body: 'Add your own Azure Speech key to have a Microsoft neural voice read for you. The key is stored encrypted for your Windows user.',
+          body: 'Add your own Azure Speech key to use Azure neural voices through your own Azure account. The key is stored encrypted for your Windows user.',
         },
         {
           title: 'Out of your way',
@@ -105,12 +105,12 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
           term: 'Claude Code',
           def: 'Running on Windows itself, in Windows Terminal, the console or the Claude desktop app. Claude Code inside WSL is not supported yet.',
         },
-        { term: 'Internet', def: 'Only to install and update the app, and for the optional Azure voices.' },
+        { term: 'Internet', def: 'For the online voices, the optional Azure voices, and to install and update the app. Kokoro and Windows voices work offline.' },
       ],
     },
     privacy: {
       heading: 'Private by design',
-      body: 'What the app reads stays on your PC. We collect nothing: no account, no analytics, no tracking. The only text that ever leaves your PC is the text being read, and only if you add your own Azure key, to your own Azure resource.',
+      body: 'We collect nothing: no account, no analytics, no tracking. Snips, selections and your Claude Code sessions stay on your PC. When an online voice reads, the text being read goes to Microsoft’s speech service and the audio comes back, never through us. To keep everything on your PC, choose a Kokoro or Windows voice in Settings.',
       link: 'Read the privacy policy',
     },
     faq: {
@@ -140,14 +140,14 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
       contact: 'Questions or ideas? Write to us:',
     },
     trademark:
-      'Claude and Claude Code are trademarks of Anthropic, PBC. Microsoft and Azure are trademarks of the Microsoft group of companies.',
+      'Claude and Claude Code are trademarks of Anthropic, PBC. Microsoft, Microsoft Edge and Azure are trademarks of the Microsoft group of companies.',
     breadcrumb: { home: 'Home', page: 'Read Aloud for Code' },
   },
   lt: {
     eyebrow: 'Nemokama Windows programa',
     title: 'Read Aloud for Code',
     lead: 'Klausykitės Claude Code atsakymų, kai jie pasirodo, ir nežiūrėkite į ekraną, kol jis dirba.',
-    body: 'Read Aloud for Code yra nedidelė Windows programa sistemos dėkle. Ji perskaito ekrane matomos sesijos atsakymą, bet kurią ekrano sritį, kurią apibrėžiate, ir pažymėtą tekstą. Viskas veikia jūsų kompiuteryje.',
+    body: 'Read Aloud for Code yra nedidelė Windows programa sistemos dėkle. Ji perskaito ekrane matomos sesijos atsakymą, bet kurią ekrano sritį, kurią apibrėžiate, ir pažymėtą tekstą natūraliu Microsoft balsu arba balsu, veikiančiu jūsų kompiuteryje.',
     free: 'Nemokama, be paskyros ir be mokamų funkcijų.',
     video: {
       label: 'Demonstracinis vaizdo įrašas',
@@ -171,12 +171,12 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
           body: 'Pažymėkite tekstą bet kurioje programoje ir paspauskite klavišų derinį: jis bus perskaitytas, arba nuo pažymėtos vietos iki galo. Jūsų iškarpinė po to atkuriama.',
         },
         {
-          title: 'Natūralūs balsai be interneto',
-          body: 'Įdiegti Kokoro balsai britų anglų kalba veikia ir be interneto ryšio. Galite rinktis ir Windows balsus.',
+          title: 'Natūralūs balsai be nustatymų',
+          body: 'Programoje jau yra Microsoft Edge internetiniai neuroniniai balsai, be jokio rakto ir nustatymų. Numatytasis balsas Sonia skaito britų anglų kalba. Skaityti be interneto galite Kokoro balsais, kurie veikia jūsų kompiuteryje ir patys perima skaitymą, jei dingsta ryšys. Galite rinktis ir Windows balsus.',
         },
         {
           title: 'Azure balsai, jei norite',
-          body: 'Įveskite savo Azure Speech raktą, ir jums skaitys Microsoft neuroninis balsas. Raktas saugomas užšifruotas jūsų Windows naudotojui.',
+          body: 'Įveskite savo Azure Speech raktą ir naudokite Azure neuroninius balsus per savo Azure paskyrą. Raktas saugomas užšifruotas jūsų Windows naudotojui.',
         },
         {
           title: 'Netrukdo',
@@ -208,12 +208,12 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
           term: 'Claude Code',
           def: 'Veikiantis pačioje Windows: Windows Terminal, konsolėje arba Claude darbalaukio programoje. Claude Code WSL aplinkoje kol kas nepalaikomas.',
         },
-        { term: 'Internetas', def: 'Tik programai įdiegti ir atnaujinti bei pasirenkamiems Azure balsams.' },
+        { term: 'Internetas', def: 'Internetiniams balsams, pasirenkamiems Azure balsams ir programai įdiegti bei atnaujinti. Kokoro ir Windows balsai veikia be interneto.' },
       ],
     },
     privacy: {
       heading: 'Privatumas iš pat pradžių',
-      body: 'Ką programa skaito, lieka jūsų kompiuteryje. Mes nieko nerenkame: jokios paskyros, analitikos ar sekimo. Vienintelis tekstas, kuris gali palikti jūsų kompiuterį, yra skaitomas tekstas, ir tik tada, kai įvedate savo Azure raktą, į jūsų pačių Azure išteklių.',
+      body: 'Mes nieko nerenkame: jokios paskyros, analitikos ar sekimo. Iškarpos, pažymėtas tekstas ir jūsų Claude Code sesijos lieka jūsų kompiuteryje. Kai skaito internetinis balsas, skaitomas tekstas keliauja į Microsoft kalbos sintezės paslaugą ir grįžta garso įrašas, niekada per mus. Jei norite, kad viskas liktų jūsų kompiuteryje, nustatymuose pasirinkite Kokoro arba Windows balsą.',
       link: 'Skaityti privatumo politiką',
     },
     faq: {
@@ -243,7 +243,7 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
       contact: 'Klausimų ar idėjų? Rašykite mums:',
     },
     trademark:
-      'Claude ir Claude Code yra Anthropic, PBC prekių ženklai. Microsoft ir Azure yra Microsoft įmonių grupės prekių ženklai.',
+      'Claude ir Claude Code yra Anthropic, PBC prekių ženklai. Microsoft, Microsoft Edge ir Azure yra Microsoft įmonių grupės prekių ženklai.',
     breadcrumb: { home: 'Pradžia', page: 'Read Aloud for Code' },
   },
 };

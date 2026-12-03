@@ -373,7 +373,7 @@ export const PAGES: Record<string, PageMetadata> = {
   readAloudForCode: {
     title: 'Read Aloud for Code: Free Windows App',
     description:
-      'Free Windows app that reads Claude Code replies aloud as they arrive, plus any snipped screen area or selection. Offline voices, nothing collected.',
+      'Free Windows app that reads Claude Code replies aloud as they arrive, plus any snipped screen area or selection. Natural voices, nothing collected.',
     keywords: [
       'read aloud for code',
       'Claude Code text to speech',
@@ -388,7 +388,7 @@ export const PAGES: Record<string, PageMetadata> = {
   readAloudPrivacy: {
     title: 'Read Aloud for Code Privacy Policy',
     description:
-      'Read Aloud for Code runs on your PC and collects nothing. What it reads, what it keeps on your PC, and the optional Azure voices.',
+      'Read Aloud for Code collects nothing. What it reads, what stays on your PC, the online Microsoft voices, and the optional Azure voices.',
     keywords: ['read aloud for code privacy', 'privacy policy'],
     canonical: '/read-aloud-for-code/privacy',
     modifiedTime: '2026-12-03T00:00:00Z',
