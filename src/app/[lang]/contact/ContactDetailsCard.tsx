@@ -10,7 +10,7 @@ export default function ContactDetailsCard(): ReactElement {
 
   return (
     <aside className="contact-aside">
-      <h2>Prefer a direct line?</h2>
+      <h2>{ht('contactPage.direct.title', 'Prefer a direct line?')}</h2>
       <p className="measure mt-4 text-secondary">
         {ht(
           'contactPage.direct.body',
@@ -24,21 +24,21 @@ export default function ContactDetailsCard(): ReactElement {
 
       <div className="rows block-gap">
         <div>
-          <span className="text-sm text-muted">Phone</span>
+          <span className="text-sm text-muted">{ht('footer.phone', 'Phone')}</span>
           <a className="contact-link" href={CONTACT_PHONE_TEL}>
             {CONTACT_PHONE}
           </a>
         </div>
 
         <div>
-          <span className="text-sm text-muted">Email</span>
+          <span className="text-sm text-muted">{ht('footer.email', 'Email')}</span>
           <a className="contact-link break-words" href={CONTACT_EMAIL_MAILTO}>
             {CONTACT_EMAIL}
           </a>
         </div>
 
         <div>
-          <span className="text-sm text-muted">Hours</span>
+          <span className="text-sm text-muted">{ht('footer.hoursLabel', 'Hours')}</span>
           <p className="mt-1 text-foreground">{ht('contactPage.hours', 'Mon–Fri, 9:00–17:00 (Vilnius time)')}</p>
         </div>
       </div>

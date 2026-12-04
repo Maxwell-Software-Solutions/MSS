@@ -101,13 +101,13 @@ export default function HeaderNav(): ReactElement {
       <button
         type="button"
         className="menu-toggle"
-        aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-label={open ? ht('nav.menuClose', 'Close menu') : ht('nav.menuOpen', 'Open menu')}
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         onClick={toggle}
         data-test="menu-toggle"
       >
-        <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+        <span className="sr-only">{open ? ht('nav.menuClose', 'Close menu') : ht('nav.menuOpen', 'Open menu')}</span>
         <svg
           width="24"
           height="24"

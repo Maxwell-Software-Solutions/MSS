@@ -28,6 +28,7 @@ export interface Organization extends SchemaBase {
   };
   sameAs?: string[];
   contactPoint?: ContactPoint[];
+  [key: string]: unknown;
 }
 
 export interface ContactPoint {

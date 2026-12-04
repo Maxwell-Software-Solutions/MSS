@@ -33,7 +33,7 @@ export const SITE_OG_IMAGE = {
   url: '/opengraph-image',
   width: 1200,
   height: 630,
-  alt: `${SITE_CONFIG.name} — ${SITE_CONFIG.title}`,
+  alt: `${SITE_CONFIG.name}: ${SITE_CONFIG.title}`,
 };
 
 /**
@@ -49,28 +49,34 @@ export const SITE_OG_IMAGE = {
  * export const metadata = generateMetadata('about');
  * ```
  */
-export function generateMetadata(pageKey: string): Metadata {
+export function generateMetadata(pageKey: string, lang?: string): Metadata {
   if (!isValidPageKey(pageKey)) {
     throw new SEODataNotFoundError('page', pageKey);
   }
 
   const page = PAGES[pageKey]!;
   const image = SITE_OG_IMAGE;
+  // A page with Lithuanian metadata has two indexable versions: the clean path (English) and ?lang=lt (Lithuanian)
+  const ltPath = `${page.canonical}?lang=lt`;
+  const isLt = lang === 'lt' && !!page.lt;
+  const { title, description } = isLt ? page.lt! : page;
+  const canonical = isLt ? ltPath : page.canonical;
 
   return {
-    title: page.title,
-    description: page.description,
+    title,
+    description,
     keywords: page.keywords,
     alternates: {
-      canonical: page.canonical,
+      canonical,
+      ...(page.lt ? { languages: { en: page.canonical, lt: ltPath, 'x-default': page.canonical } } : {}),
     },
     openGraph: {
-      title: page.title,
-      description: page.description,
+      title,
+      description,
       type: page.ogType || 'website',
-      url: `${SITE_CONFIG.url}${page.canonical}`,
+      url: `${SITE_CONFIG.url}${canonical}`,
       siteName: SITE_CONFIG.name,
-      locale: SITE_CONFIG.locale,
+      locale: isLt ? SITE_CONFIG.alternateLocale : SITE_CONFIG.locale,
       images: [image],
       ...(page.publishedTime ? { publishedTime: page.publishedTime } : {}),
       ...(page.modifiedTime ? { modifiedTime: page.modifiedTime } : {}),
@@ -78,8 +84,8 @@ export function generateMetadata(pageKey: string): Metadata {
     twitter: {
       card: 'summary_large_image',
       site: SITE_CONFIG.social.twitter,
-      title: page.title,
-      description: page.description,
+      title,
+      description,
       images: [image.url],
     },
   };

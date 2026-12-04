@@ -179,7 +179,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps): ReactElement {
         <div className="mobile-nav-bottom-section">
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">Theme</span>
+              <span className="text-sm font-medium">{t('nav.theme')}</span>
               <ThemeToggle />
             </div>
 

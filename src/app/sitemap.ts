@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = CANONICAL_BASE_URL ?? SITE_CONFIG.url;
 
   // Static pages from PAGES registry
-  const staticPages = Object.entries(PAGES).map(([key, page]) => {
+  const staticPages = Object.entries(PAGES).flatMap(([key, page]) => {
     // Assign priority based on page importance
     const priorityMap: Record<string, number> = {
       home: 1.0,
@@ -60,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       terms: 'yearly',
     };
 
-    return {
+    const entry = {
       url: `${baseUrl}${page.canonical}`,
       // Only a page that records its own modified date gives one: the build time would change on every deploy and teach
       // search engines to ignore the field
@@ -68,6 +68,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: changefreqMap[key] || 'monthly',
       priority: priorityMap[key] || 0.5,
     };
+    if (!page.lt) return [entry];
+    // Pages with Lithuanian metadata: list both versions, each naming the other as its hreflang alternate
+    const languages = { en: entry.url, lt: `${entry.url}?lang=lt` };
+    return [
+      { ...entry, alternates: { languages } },
+      { ...entry, url: languages.lt, alternates: { languages } },
+    ];
   });
 
   // Blog posts from BLOG_POSTS registry

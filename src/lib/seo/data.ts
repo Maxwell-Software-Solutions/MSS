@@ -35,6 +35,8 @@ export interface PageMetadata {
   section?: string;
   /** Content tags */
   tags?: string[];
+  /** Lithuanian title and description, served at the same path with ?lang=lt */
+  lt?: { title: string; description: string };
 }
 
 /**
@@ -154,7 +156,7 @@ export const SITE_CONFIG: Readonly<SiteConfig> = {
   name: 'Maxwell Software Solutions',
   title: 'AI Software Development, Built for Production',
   description:
-    'AI software development company in Vilnius, Lithuania. We help businesses adopt AI, build AI agents that work inside their systems, and launch AI products.',
+    'Custom AI solutions for businesses in Lithuania and the EU: AI agents, business process automation, document checking and AI products. Based in Vilnius.',
   url: CANONICAL_BASE_URL,
   locale: 'en_US',
   alternateLocale: 'lt_LT',
@@ -217,7 +219,7 @@ export const KEYWORD_SETS = {
  */
 export const PAGES: Record<string, PageMetadata> = {
   home: {
-    title: 'AI Software Development in Vilnius, Lithuania | Maxwell',
+    title: 'Custom AI Solutions and Automation in Vilnius, Lithuania | Maxwell',
     description: SITE_CONFIG.description,
     keywords: [
       ...KEYWORD_SETS.ai,
@@ -229,14 +231,24 @@ export const PAGES: Record<string, PageMetadata> = {
     ],
     canonical: '/',
     ogType: 'website',
+    lt: {
+      title: 'DI sprendimai ir automatizavimas verslui Vilniuje | Maxwell',
+      description:
+        'DI sprendimai verslui Lietuvoje: DI agentai, verslo procesų automatizavimas, dokumentų tikrinimas ir DI produktai. Maxwell software solutions, MB, Vilnius.',
+    },
   },
   // Child pages get " | Maxwell" from the root title template
   about: {
-    title: 'About Us — AI Engineers in Vilnius, Lithuania',
+    title: 'About Us: AI Engineers in Vilnius, Lithuania',
     description:
       'Maxwell Software Solutions is an AI software development company in Vilnius, Lithuania. Our AI software engineers are grounded in architecture, testing and reliability. Meet the team.',
     keywords: [...KEYWORD_SETS.ai, 'AI engineers Vilnius', 'AI development team Lithuania', 'software consultancy Vilnius'],
     canonical: '/about',
+    lt: {
+      title: 'Apie mus: DI inžinieriai Vilniuje',
+      description:
+        'Maxwell software solutions, MB yra DI programinės įrangos kūrimo įmonė Vilniuje. Kuriame individualius DI sprendimus ir automatizavimą Lietuvos ir ES įmonėms.',
+    },
   },
   services: {
     title: 'AI Services in Vilnius: Agents, Adoption, Products',
@@ -244,13 +256,23 @@ export const PAGES: Record<string, PageMetadata> = {
       'AI services from Vilnius, Lithuania: AI adoption and strategy, AI agents and automation, AI product development and prototyping, on a foundation of audits, testing and CI/CD.',
     keywords: [...KEYWORD_SETS.ai, 'AI agents Vilnius', 'AI services Lithuania', ...KEYWORD_SETS.core, 'code quality audit Vilnius'],
     canonical: '/services',
+    lt: {
+      title: 'DI paslaugos verslui: agentai, automatizavimas, diegimas',
+      description:
+        'Dirbtinio intelekto paslaugos įmonėms Lietuvoje ir ES: DI diegimas ir strategija, DI agentai ir verslo procesų automatizavimas, DI produktai ir prototipai.',
+    },
   },
   contact: {
-    title: 'Contact Us — Vilnius, Lithuania',
+    title: 'Contact Us: Vilnius, Lithuania',
     description:
       'Talk to our team in Vilnius, Lithuania about AI adoption, AI agents or a new AI product, or about the quality and reliability of your software.',
     keywords: ['AI project inquiry', 'AI consulting contact', 'software consultancy Vilnius', ...KEYWORD_SETS.core],
     canonical: '/contact',
+    lt: {
+      title: 'Kontaktai: Vilnius, Lietuva',
+      description:
+        'Susisiekite dėl DI sprendimų, DI agentų ar verslo procesų automatizavimo jūsų įmonėje. Atsakome per vieną darbo dieną.',
+    },
   },
   blog: {
     title: 'Engineering Insights — Blog',
@@ -278,7 +300,7 @@ export const PAGES: Record<string, PageMetadata> = {
     canonical: '/terms',
   },
   caseStudies: {
-    title: 'Real AI Work — Case Studies',
+    title: 'Real AI Work: Case Studies',
     description:
       'Real AI work: AI document processing for a law firm, an AI review loop on a live website, a multi-model AI orchestrator and an LED neon-sign builder.',
     keywords: [
@@ -289,6 +311,11 @@ export const PAGES: Record<string, PageMetadata> = {
       'AI development company Vilnius',
     ],
     canonical: '/case-studies',
+    lt: {
+      title: 'Tikras DI darbas: atvejų studijos',
+      description:
+        'Ką esame sukūrę naudodami DI: dokumentų apdorojimas, DI agentas veikiančioje svetainėje ir kelių DI modelių orkestravimas.',
+    },
   },
   startASprint: {
     title: 'Start a Sprint — Sprint-in-a-Box Service',
@@ -535,6 +562,21 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
  * @constant
  */
 export const SERVICES: ReadonlyArray<ServiceOffering> = [
+  {
+    name: 'Custom AI Solutions for Business',
+    description:
+      'AI built around one business problem for companies in Lithuania and the EU: from the first use case to a system the team uses every day.',
+  },
+  {
+    name: 'Business Process Automation with AI',
+    description:
+      'Repetitive office work such as handling e-mails, orders, invoices and requests done by AI, with people approving the steps that matter.',
+  },
+  {
+    name: 'AI Document Checking and Data Extraction',
+    description:
+      'AI that reads contracts, invoices and forms, checks them against lists and rules, and fills the results into spreadsheets or business systems.',
+  },
   {
     name: 'AI Adoption and Strategy',
     description:

@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/lib/seo/data';
  */
 
 export const runtime = 'edge';
-export const alt = `${SITE_CONFIG.name} — ${SITE_CONFIG.title}`;
+export const alt = `${SITE_CONFIG.name}: ${SITE_CONFIG.title}`;
 export const size = OG_SIZE;
 export const contentType = 'image/png';
 

@@ -1,4 +1,5 @@
 import { SITE_CONFIG, SERVICES } from '../data';
+import { COMPANY } from '@/lib/legal/company';
 import type { Organization } from './types';
 
 /** The company's own profiles elsewhere, listed as sameAs in both schemas below */
@@ -7,7 +8,41 @@ const PROFILES = [
   SITE_CONFIG.social.github,
   SITE_CONFIG.social.rekvizitai,
   `https://x.com/${SITE_CONFIG.social.twitter.slice(1)}`,
+  'https://www.youtube.com/@MaxwellSoftSol',
+  'https://www.crunchbase.com/organization/maxwell-software-solutions',
+  'https://www.f6s.com/maxwell-software-solutions',
+  'https://wellfound.com/company/maxwell-software-solutions',
 ];
+
+/** Who the company is, in the words assistants and search engines match on: legal name, register code, where it works */
+const IDENTITY = {
+  legalName: COMPANY.registerName,
+  alternateName: ['Maxwell Software Solutions MB', 'Maxwell'],
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'Juridinių asmenų registro kodas (Lithuanian company code)',
+    value: COMPANY.code,
+  },
+  telephone: COMPANY.phone,
+  areaServed: [
+    { '@type': 'Country', name: 'Lithuania' },
+    { '@type': 'Place', name: 'European Union' },
+  ],
+  knowsAbout: [
+    'Custom AI solutions for business',
+    'AI agents',
+    'Business process automation',
+    'AI document checking',
+    'Generative AI and LLM integration',
+    'AI adoption and strategy',
+    'Dirbtinio intelekto sprendimai verslui',
+    'Verslo procesų automatizavimas',
+  ],
+  founder: ['Mantas Maxwell Brasiunas', 'Petras Rolinskij', 'Marek Wolosewicz'].map((name) => ({
+    '@type': 'Person',
+    name,
+  })),
+};
 
 /**
  * Enhanced Organization schema from central data
@@ -28,6 +63,7 @@ export function generateOrganizationSchema(): Organization {
     description: SITE_CONFIG.description,
     foundingDate: SITE_CONFIG.foundingDate,
     email: SITE_CONFIG.email,
+    ...IDENTITY,
     address: {
       '@type': 'PostalAddress' as const,
       ...(SITE_CONFIG.address.streetAddress ? { streetAddress: SITE_CONFIG.address.streetAddress } : {}),
@@ -59,8 +95,12 @@ export function generateOrganizationSchema(): Organization {
 export function generateLocalBusinessSchema(): object {
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'ProfessionalService',
     '@id': `${SITE_CONFIG.url}/#localbusiness`,
+    legalName: IDENTITY.legalName,
+    identifier: IDENTITY.identifier,
+    telephone: IDENTITY.telephone,
+    parentOrganization: { '@id': `${SITE_CONFIG.url}/#organization` },
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
     logo: `${SITE_CONFIG.url}/icon3.png`,
@@ -80,15 +120,12 @@ export function generateLocalBusinessSchema(): object {
       latitude: 54.6872,
       longitude: 25.2797,
     },
-    areaServed: [
-      { '@type': 'City', name: 'Vilnius' },
-      { '@type': 'Country', name: 'Lithuania' },
-      { '@type': 'Continent', name: 'Europe' },
-    ],
+    areaServed: [{ '@type': 'City', name: 'Vilnius' }, ...IDENTITY.areaServed],
+    knowsAbout: IDENTITY.knowsAbout,
     priceRange: '$$$',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'AI and Software Engineering Services',
+      name: 'Custom AI Solutions and Automation Services',
       itemListElement: SERVICES.map((service) => ({
         '@type': 'Offer',
         itemOffered: {

@@ -82,7 +82,7 @@ export const metadata: Metadata = {
         url: '/opengraph-image', // Next.js auto-discovers opengraph-image.tsx
         width: 1200,
         height: 630,
-        alt: `${SITE_CONFIG.name} — ${SITE_CONFIG.title}`,
+        alt: `${SITE_CONFIG.name}: ${SITE_CONFIG.title}`,
         type: 'image/png',
       },
     ],
@@ -178,7 +178,7 @@ export default async function RootLayout({
           {/* Enhanced Structured Data: Organization + WebSite + LocalBusiness (Vilnius) */}
           <StructuredData schema={[organizationSchemaNew, websiteSchema, localBusinessSchema]} />
           <a href="#main-content" className="skip-link">
-            Skip to main content
+            {fullTranslations['a11y.skipToContent'] ?? 'Skip to main content'}
           </a>
 
           <header className="site-header fixed top-0 left-0 right-0 z-50" role="banner">
