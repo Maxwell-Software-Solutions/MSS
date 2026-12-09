@@ -1,16 +1,24 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
+import { whenPageSettled } from '@/app/components/hero/whenPageSettled';
 import './demo-clip.css';
 
 const VIDEO = '/video/mss-shipment-check-1080x1080.mp4';
 const POSTER = '/video/mss-shipment-check-poster.webp';
 const CAPTION = 'Tikras paleidimas: trys dokumentai, viena neatitiktis';
 
+/** The file goes in only when the clip is about to play, so the page never waits for it. */
+function withSource(clip: HTMLVideoElement): HTMLVideoElement {
+  if (!clip.getAttribute('src')) clip.src = VIDEO;
+  return clip;
+}
+
 /**
  * The demo clip beside the hero text: muted, looping and inline on phones.
- * It starts by itself, except for visitors who ask their system for reduced motion: they see the poster and a play
- * button. The whole picture is one button, so anyone can pause it (or start it if the browser blocked autoplay).
+ * It starts by itself once the page has loaded and at least half of it is on screen; until then the poster shows and no
+ * video is fetched. Visitors who ask their system for reduced motion see the poster and a play button. The whole picture
+ * is one button, so anyone can pause it (or start it if the browser blocked autoplay).
  */
 export default function DemoClip(): ReactElement {
   const video = useRef<HTMLVideoElement>(null);
@@ -23,19 +31,46 @@ export default function DemoClip(): ReactElement {
     clip.muted = true;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduced.matches) setShowPlay(true);
-    else void Promise.resolve(clip.play()).catch(() => setShowPlay(true));
+
+    const start = (): void => {
+      if (reduced.matches) return;
+      void Promise.resolve(withSource(clip).play()).catch(() => setShowPlay(true));
+    };
+
+    // after the page's own load and first picture, when the browser is idle, and only once half of the clip is in view
+    let observer: IntersectionObserver | null = null;
+    const arm = (): void => {
+      if (typeof IntersectionObserver !== 'function') {
+        start();
+        return;
+      }
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.49)) return;
+          observer?.disconnect();
+          start();
+        },
+        { threshold: 0.5 }
+      );
+      observer.observe(clip);
+    };
+    const cancelArm = reduced.matches ? (): void => undefined : whenPageSettled(arm);
 
     const onChange = (): void => {
       if (reduced.matches) clip.pause();
     };
     reduced.addEventListener('change', onChange);
-    return () => reduced.removeEventListener('change', onChange);
+    return () => {
+      reduced.removeEventListener('change', onChange);
+      cancelArm();
+      observer?.disconnect();
+    };
   }, []);
 
   const toggle = useCallback(() => {
     const clip = video.current;
     if (!clip) return;
-    if (clip.paused) void Promise.resolve(clip.play()).catch(() => undefined);
+    if (clip.paused) void Promise.resolve(withSource(clip).play()).catch(() => undefined);
     else clip.pause();
   }, []);
 
@@ -44,12 +79,11 @@ export default function DemoClip(): ReactElement {
       <div className="doc-clip-frame">
         <video
           ref={video}
-          src={VIDEO}
           poster={POSTER}
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           aria-describedby="doc-clip-caption"
           onPlay={() => setShowPlay(false)}
           onPause={() => setShowPlay(true)}

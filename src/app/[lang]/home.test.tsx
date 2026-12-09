@@ -1,9 +1,15 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { renderWithProviders as render } from '@/test/test-utils';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Home from './HomePage';
 
 expect.extend(toHaveNoViolations);
+
+// The live ribbon needs WebGL2 and a worker, which jsdom has neither of: the renderer reports that it cannot start
+const mockStartRibbon = jest.fn((): null => null);
+jest.mock('@/app/components/hero/ribbonRenderer', () => ({
+  startRibbon: () => mockStartRibbon(),
+}));
 
 // Basic IntersectionObserver mock to immediately invoke visibility
 beforeAll(() => {
@@ -104,6 +110,27 @@ describe('Home page', () => {
   it('hides the animated canvas from assistive technology', () => {
     render(<Home />);
     expect(screen.getByTestId('hero-ribbon')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('starts the live ribbon only once the page has loaded, and keeps the poster if it cannot start', async () => {
+    mockStartRibbon.mockClear();
+    const readyState = jest.spyOn(document, 'readyState', 'get').mockReturnValue('loading');
+    try {
+      render(<Home />);
+      await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+      expect(mockStartRibbon).not.toHaveBeenCalled();
+      expect(screen.getByTestId('hero-stage')).not.toHaveAttribute('data-ribbon');
+
+      readyState.mockReturnValue('complete');
+      act(() => {
+        window.dispatchEvent(new Event('load'));
+      });
+      await waitFor(() => expect(mockStartRibbon).toHaveBeenCalledTimes(1));
+      await waitFor(() => expect(screen.getByTestId('hero-stage')).toHaveAttribute('data-ribbon', 'static'));
+      expect(screen.getByTestId('hero-poster')).toBeInTheDocument();
+    } finally {
+      readyState.mockRestore();
+    }
   });
 
   it('remembers a paused hero on later visits until play is pressed', () => {

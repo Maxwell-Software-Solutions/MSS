@@ -6,6 +6,7 @@ import CalendlyCTA from '../CalendlyCTA';
 import { useLanguage } from '@/lib/LanguageContext';
 import { POSTER_VIEWBOX, ribbonPosterLines } from './ribbon';
 import type { RibbonHandle } from './ribbonRenderer';
+import { whenPageSettled } from './whenPageSettled';
 import './hero.css';
 
 const posterLines = ribbonPosterLines();
@@ -102,8 +103,7 @@ export default function HeroStage(): ReactElement {
     const onMotionChange = (): void => ribbonRef.current?.setReduced(motion.matches);
     motion.addEventListener?.('change', onMotionChange);
 
-    // after first paint: the page is complete without this, so nothing waits on it
-    const boot = window.setTimeout(() => {
+    const boot = (): void => {
       import('./ribbonRenderer')
         .then(({ startRibbon }) => {
           if (cancelled) return;
@@ -123,11 +123,15 @@ export default function HeroStage(): ReactElement {
           ribbon.setPaused(pausedRef.current);
         })
         .catch(showPoster);
-    }, 0);
+    };
+
+    // once the page has loaded, its first picture is on screen and the browser is idle: the poster already shows the same
+    // picture, so nothing waits on the live lines, and they never compete with that first picture
+    const cancelBoot = whenPageSettled(boot);
 
     return () => {
       cancelled = true;
-      window.clearTimeout(boot);
+      cancelBoot();
       motion.removeEventListener?.('change', onMotionChange);
       observer.disconnect();
       root.removeAttribute('data-hero-passed');
