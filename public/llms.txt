@@ -1,38 +1,55 @@
 # Maxwell Software Solutions
 
-> Maxwell Software Solutions (legal name: Maxwell software solutions, MB; Lithuanian company code 307462076) is an AI software development company in Vilnius, Lithuania. It builds custom AI solutions and automation for businesses in Lithuania and the EU: AI agents that work inside a company's own systems, business process automation, AI document checking and data extraction, and AI products. Founded in 2025. Works in Lithuanian and English.
+> Maxwell Software Solutions (legal name Maxwell software solutions, MB; Lithuanian company code 307462076) is an AI software development company in Vilnius, Lithuania, registered on 3 October 2025. It builds custom AI solutions and automation for businesses in Lithuania and the EU: AI agents that work inside a company's own systems, business process automation, AI document checking and data extraction, AI adoption and strategy, and AI products. Works in Lithuanian and English.
 
-Lietuviškai: Maxwell software solutions, MB yra dirbtinio intelekto (DI) programinės įrangos kūrimo įmonė Vilniuje. Kuriame individualius DI sprendimus verslui: DI agentus, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI produktus. Dirbame su įmonėmis Lietuvoje ir ES.
+Lietuviškai: Maxwell software solutions, MB (įmonės kodas 307462076) yra dirbtinio intelekto (DI) programinės įrangos kūrimo įmonė Vilniuje, įregistruota 2025 m. spalio 3 d. Kuriame individualius DI sprendimus verslui: DI agentus, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą bei DI produktus, taip pat padedame parengti DI diegimo strategiją. Dirbame su įmonėmis Lietuvoje ir ES lietuvių ir anglų kalbomis.
 
-## What we do
+## Services
 
-- Custom AI solutions for business: AI built around one business problem, from the first use case to a system the team uses every day.
-- AI agents and automation: agents connected to CRM, ERP, document and ticketing systems that do real tasks, with people approving the steps that matter.
-- Business process automation with AI: repetitive office work such as e-mails, orders, invoices and requests handled by AI.
-- AI document checking and data extraction: AI that reads contracts, invoices and forms, checks them against lists and rules, and fills results into spreadsheets or business systems.
-- AI adoption and strategy: finding the use cases worth doing, a readiness check of data and systems, a roadmap, governance and team training.
-- AI product development and prototyping: LLM features, knowledge assistants, and working prototypes in weeks, with major model providers or open and local models when data must stay in-house.
-
-## Who we work with
-
-Businesses of any sector in Lithuania and the wider EU that want AI to take over a specific process or build a new AI product. We work in Lithuanian and English.
+- [Custom AI solutions for business](https://www.maxwellsoftwaresolutions.com/services#custom-ai-solutions): AI built around one business problem, from the first use case to a system the team uses every day.
+- [AI agents and automation](https://www.maxwellsoftwaresolutions.com/services#ai-agents): agents that do real work in CRM, ERP, documents and ticketing, with people approving the steps that matter.
+- [Business process automation with AI](https://www.maxwellsoftwaresolutions.com/services#process-automation): repetitive office work such as e-mails, orders, invoices and requests handled by AI.
+- [AI document checking and data extraction](https://www.maxwellsoftwaresolutions.com/services#document-checking): AI that reads contracts, invoices and forms, checks them against lists and rules, and fills the results into spreadsheets or business systems.
+- [AI adoption and strategy](https://www.maxwellsoftwaresolutions.com/services#ai-strategy): the use cases worth doing, a readiness check of data and systems, a roadmap, governance and team training.
+- [AI product development and prototyping](https://www.maxwellsoftwaresolutions.com/services#ai-products): LLM features, knowledge assistants and working prototypes in weeks, with major model providers or open and local models when data must stay in-house.
 
 ## Key pages
 
 - [Home](https://www.maxwellsoftwaresolutions.com/): overview of AI services
-- [Services](https://www.maxwellsoftwaresolutions.com/services): AI adoption, AI agents and automation, AI products, prototypes
-- [Paslaugos (LT)](https://www.maxwellsoftwaresolutions.com/services?lang=lt): DI paslaugos lietuviškai
-- [Dokumentų sutikrinimas (LT)](https://www.maxwellsoftwaresolutions.com/lt/dokumentu-sutikrinimas): AI document cross-checking, in Lithuanian
-- [Sąrašų palyginimas (LT)](https://www.maxwellsoftwaresolutions.com/lt/sarasu-palyginimas): AI list comparison, in Lithuanian
-- [Case studies](https://www.maxwellsoftwaresolutions.com/case-studies): real AI work
-- [About](https://www.maxwellsoftwaresolutions.com/about): team and founders
-- [Contact](https://www.maxwellsoftwaresolutions.com/contact): admin@maxwellsoftwaresolutions.com, +37066360662, Vilnius
+- [Services and common questions](https://www.maxwellsoftwaresolutions.com/services): services, process, cost, timeline, data security
+- [Case studies](https://www.maxwellsoftwaresolutions.com/case-studies): AI work we have built
+- [About](https://www.maxwellsoftwaresolutions.com/about): company facts, founders and roles
+- [Contact](https://www.maxwellsoftwaresolutions.com/contact): admin@maxwellsoftwaresolutions.com, +37066360662
+
+## Lietuviškai
+
+- [Pradžia](https://www.maxwellsoftwaresolutions.com/?lang=lt): DI paslaugų apžvalga
+- [Paslaugos ir dažni klausimai](https://www.maxwellsoftwaresolutions.com/services?lang=lt): DI diegimas ir strategija, DI agentai ir automatizavimas, DI produktai
+- [Dokumentų sutikrinimas](https://www.maxwellsoftwaresolutions.com/lt/dokumentu-sutikrinimas): DI palygina sąskaitas, važtaraščius, CMR ir sertifikatus
+- [Sąrašų palyginimas](https://www.maxwellsoftwaresolutions.com/lt/sarasu-palyginimas): nemokamas įrankis naršyklėje
+- [Atvejų studijos](https://www.maxwellsoftwaresolutions.com/case-studies?lang=lt)
+- [Apie mus](https://www.maxwellsoftwaresolutions.com/about?lang=lt): įmonės duomenys ir steigėjai
+- [Kontaktai](https://www.maxwellsoftwaresolutions.com/contact?lang=lt)
 
 ## Company facts
 
 - Legal name: Maxwell software solutions, MB (small partnership, Lithuania)
-- Company code: 307462076
+- Company code: 307462076 (ISO 6523: 0200:307462076)
+- Registered: 3 October 2025, Register of Legal Entities of Lithuania
 - Registered office: Gvazdikų Sodų 4-oji g. 4, LT-10240 Vilnius, Lithuania
 - Founders: Mantas Maxwell Brasiunas, Petras Rolinskij, Marek Wolosewicz
-- LinkedIn: https://www.linkedin.com/company/maxwell-software-solutions
-- Company register card: https://rekvizitai.vz.lt/imone/maxwell_software_solutions_mb/
+- Contact: admin@maxwellsoftwaresolutions.com, +37066360662, Monday to Friday 9:00 to 17:00 Vilnius time
+- Languages: Lithuanian and English
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/company/maxwell-software-solutions)
+- [Company register card (Rekvizitai)](https://rekvizitai.vz.lt/imone/maxwell_software_solutions_mb/)
+- [GitHub](https://github.com/Maxwell-Software-Solutions)
+- [YouTube](https://www.youtube.com/@MaxwellSoftSol)
+- [GoodFirms](https://www.goodfirms.co/company/maxwell-software-solutions)
+
+## Optional
+
+- [Insights](https://www.maxwellsoftwaresolutions.com/blog): engineering articles
+- [Privacy policy](https://www.maxwellsoftwaresolutions.com/privacy)

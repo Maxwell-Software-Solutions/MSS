@@ -2,10 +2,11 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import Page, { metadata } from './page';
 import sitemap from '@/app/sitemap';
-import { PAGES } from '@/lib/seo/data';
+import { CONTENT_UPDATED, PAGES } from '@/lib/seo/data';
 import { isLithuanianPath } from '@/lib/page-language';
 
 const PATH = '/lt/sarasu-palyginimas';
+const PAGE_URL = `https://www.maxwellsoftwaresolutions.com${PATH}`;
 const FIRST = 'Pirmas dokumentas (pvz., sąskaita)';
 const SECOND = 'Antras dokumentas (pvz., važtaraštis)';
 
@@ -14,13 +15,31 @@ const paste = (label: string, text: string): void => {
 };
 
 describe('Lithuanian list-compare page', () => {
-  it('has its own /lt/ address, a self-referencing hreflang and the Lithuanian locale', () => {
+  it('takes its own /lt/ address, a self-referencing hreflang and the Lithuanian locale from the registry', () => {
     expect(isLithuanianPath(PATH)).toBe(true);
     expect(PAGES.listCompareLt?.canonical).toBe(PATH);
-    expect(metadata.alternates?.canonical).toBe(PATH);
-    expect(metadata.alternates?.languages).toEqual({ lt: PATH, 'x-default': PATH });
-    expect(metadata.openGraph).toMatchObject({ locale: 'lt_LT', url: `https://www.maxwellsoftwaresolutions.com${PATH}` });
+    expect(metadata.alternates?.canonical).toBe(PAGE_URL);
+    expect(metadata.alternates?.languages).toEqual({ lt: PAGE_URL, 'x-default': PAGE_URL });
+    expect(metadata.openGraph).toMatchObject({ locale: 'lt_LT', url: PAGE_URL });
     expect(metadata.title).toEqual({ absolute: PAGES.listCompareLt?.title });
+  });
+
+  it('marks the page up as part of the website, with a Lithuanian breadcrumb', () => {
+    const { container } = render(<Page />);
+    const nodes = Array.from(container.querySelectorAll('script[type="application/ld+json"]')).map(
+      (script) => JSON.parse(script.textContent ?? '{}') as Record<string, unknown>
+    );
+    const webPage = nodes.find((node) => node['@type'] === 'WebPage') as Record<string, unknown>;
+    expect(webPage['@id']).toBe(`${PAGE_URL}#webpage`);
+    expect(webPage.isPartOf).toEqual({ '@id': 'https://www.maxwellsoftwaresolutions.com/#website' });
+    expect(webPage.inLanguage).toBe('lt');
+    const breadcrumb = nodes.find((node) => node['@type'] === 'BreadcrumbList') as {
+      itemListElement: Array<{ name: string; item: string }>;
+    };
+    expect(breadcrumb.itemListElement.map((item) => [item.name, item.item])).toEqual([
+      ['Pradžia', 'https://www.maxwellsoftwaresolutions.com/?lang=lt'],
+      ['Sąrašų palyginimas', PAGE_URL],
+    ]);
   });
 
   it('keeps title and description within search-result lengths', () => {
@@ -31,7 +50,7 @@ describe('Lithuanian list-compare page', () => {
   it('is in the sitemap', () => {
     const entry = sitemap().find((item) => item.url.endsWith(PATH));
     expect(entry).toBeDefined();
-    expect(entry?.lastModified).toEqual(new Date('2026-11-06T00:00:00Z'));
+    expect(entry?.lastModified).toEqual(new Date(CONTENT_UPDATED));
   });
 
   it('shows two labelled boxes, the sample button and the privacy note, and no result before both lists are in', () => {
@@ -97,13 +116,13 @@ describe('Lithuanian list-compare page', () => {
   it('points to the document-check page, with the offer text', () => {
     render(<Page />);
     expect(document.body.textContent).toContain(
-      'Sudėtingesniems dokumentams (PDF, skenuoti, užsienio kalbomis) – DI agentas su žmogaus patvirtinimu. Pirmą rinkinį patikriname nemokamai.',
+      'Sudėtingesniems dokumentams (PDF, skenuoti, užsienio kalbomis) siūlome DI agentą su žmogaus patvirtinimu. Pirmą rinkinį patikriname nemokamai.',
     );
     expect(screen.getByRole('link', { name: /Dokumentų sutikrinimas su DI agentu/ })).toHaveAttribute('href', '/lt/dokumentu-sutikrinimas');
   });
 
   // Client and employer names are not listed in this test: the repository is public
-  it('carries no price or em dash, and sends nothing anywhere', () => {
+  it('carries no price or dash, and sends nothing anywhere', () => {
     const fetchSpy = jest.fn();
     const original = global.fetch;
     global.fetch = fetchSpy;
@@ -113,7 +132,7 @@ describe('Lithuanian list-compare page', () => {
     const copy = container.cloneNode(true) as HTMLElement;
     copy.querySelectorAll('script').forEach((node) => node.remove());
     const text = copy.textContent ?? '';
-    expect(text).not.toMatch(/[€$£%—]|\bEUR\b|\bEur\b/);
+    expect(text).not.toMatch(/[€$£%\u2013\u2014]|\bEUR\b|\bEur\b/);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 

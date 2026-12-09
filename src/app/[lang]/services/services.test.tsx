@@ -1,73 +1,237 @@
-import { screen } from '@testing-library/react';
-import { renderWithProviders as render } from '@/test/test-utils';
+import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import type { ReactElement } from 'react';
+import Page, { generateMetadata } from './page';
 import ServicesPage from './ServicesPage';
+import { HUB_CONTENT, plainText, type HubLang } from './hub-content';
+import { PAGES, SERVICE_ANCHORS, type ServiceAnchor } from '@/lib/seo/data';
 
 expect.extend(toHaveNoViolations);
 
-describe('Services & Process page', () => {
-  it('renders the main heading', () => {
-    render(<ServicesPage />);
-    expect(screen.getByRole('heading', { level: 1, name: /AI services, built on solid engineering/i })).toBeInTheDocument();
+const SITE = 'https://www.maxwellsoftwaresolutions.com';
+const LANGS: HubLang[] = ['en', 'lt'];
+
+/** The key phrase each service's H2 must hold, per language (buyer queries Q3 to Q9, Q11 to Q13) */
+const KEY_PHRASES: Record<HubLang, Record<ServiceAnchor, RegExp>> = {
+  en: {
+    'custom-ai-solutions': /custom AI solutions/i,
+    'ai-agents': /custom AI agents for business/i,
+    'process-automation': /business process automation/i,
+    'document-checking': /AI document checking and data extraction/i,
+    'ai-strategy': /AI consultancy/i,
+    'ai-products': /AI product development/i,
+  },
+  lt: {
+    'custom-ai-solutions': /individualūs DI sprendimai/i,
+    'ai-agents': /DI agentų kūrimas verslui/i,
+    'process-automation': /verslo procesų automatizavimas su DI/i,
+    'document-checking': /dokumentų tikrinimas ir duomenų išgavimas su DI/i,
+    'ai-strategy': /DI diegimas įmonėje/i,
+    'ai-products': /DI produktų kūrimas/i,
+  },
+};
+
+/** Every kept engineering page, both /lt/ pages and the free tools must be linked from the hub */
+const LINKED_PAGES = [
+  '/services/code-audit',
+  '/start-a-sprint',
+  '/services/hire-developer',
+  '/services/fractional-cto',
+  '/advisory',
+  '/services/packages',
+  '/code-health-score',
+  '/website-scanner',
+  '/lt/sarasu-palyginimas',
+  '/lt/dokumentu-sutikrinimas',
+];
+
+/** The page as the server renders it: structured data and the visible page */
+async function renderPage(lang: HubLang): Promise<ReturnType<typeof render>> {
+  const element = (await Page({ params: Promise.resolve({ lang }) })) as ReactElement;
+  return render(element);
+}
+
+/** Parsed JSON-LD nodes in the rendered page */
+function jsonLd(container: HTMLElement): Array<Record<string, unknown>> {
+  return Array.from(container.querySelectorAll('script[type="application/ld+json"]')).map(
+    (script) => JSON.parse(script.textContent ?? '{}') as Record<string, unknown>
+  );
+}
+
+/** Visible text: everything except the structured data */
+function visibleText(container: HTMLElement): string {
+  const copy = container.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll('script').forEach((node) => node.remove());
+  return copy.textContent ?? '';
+}
+
+const words = (text: string): number => text.split(/\s+/).filter(Boolean).length;
+
+describe.each(LANGS)('services hub (%s)', (lang) => {
+  const hub = HUB_CONTENT[lang];
+
+  it('names what we do, for whom and where in the H1 and the opening lines', () => {
+    render(<ServicesPage lang={lang} />);
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent(lang === 'en' ? 'AI services for companies in Lithuania and the EU' : 'DI paslaugos įmonėms Lietuvoje ir ES');
+    expect(screen.getByText(hub.hero.lead)).toBeInTheDocument();
+    expect(screen.getByText(hub.hero.location)).toHaveTextContent(/Vilni/);
   });
 
-  it('renders the lead description', () => {
-    render(<ServicesPage />);
-    expect(screen.getByText(/We help companies adopt AI, build AI agents and launch AI products/i)).toBeInTheDocument();
+  it('leads with the six AI services, each its own section with the key phrase in its H2, 150+ words and its own call to action', () => {
+    const { container } = render(<ServicesPage lang={lang} />);
+    const h2s = screen.getAllByRole('heading', { level: 2 });
+    SERVICE_ANCHORS.forEach((anchor, index) => {
+      const section = container.querySelector(`section#${anchor}`) as HTMLElement;
+      expect(section).not.toBeNull();
+      const heading = within(section).getByRole('heading', { level: 2 });
+      // the services come first, in the registry's order
+      expect(h2s[index]).toBe(heading);
+      expect(heading.textContent).toMatch(KEY_PHRASES[lang][anchor]);
+      const body = Array.from(section.querySelectorAll('p'))
+        .map((p) => p.textContent ?? '')
+        .join(' ');
+      expect(words(body)).toBeGreaterThanOrEqual(150);
+      const buttons = Array.from(section.querySelectorAll('a.btn'));
+      expect(buttons).toHaveLength(1);
+      expect(buttons[0]).toHaveTextContent(hub.sections[index]!.cta.text);
+    });
   });
 
-  it('leads with the four AI services', () => {
-    render(<ServicesPage />);
-    const aiHeading = screen.getByRole('heading', { level: 2, name: /^AI services$/i });
-    const foundationHeading = screen.getByRole('heading', { level: 2, name: /the engineering foundation/i });
-    expect(aiHeading.compareDocumentPosition(foundationHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    for (const name of [/AI adoption and strategy/i, /AI agents and automation/i, /AI product development/i, /AI innovation and prototyping/i]) {
-      expect(screen.getByRole('heading', { level: 3, name })).toBeInTheDocument();
+  it('keeps the How we work heading id the footer links to, with the home page four steps', () => {
+    const { container } = render(<ServicesPage lang={lang} />);
+    const heading = container.querySelector('h2#process-heading');
+    expect(heading).toHaveTextContent(hub.process.heading);
+    const steps = heading!.closest('section')!.querySelectorAll('li.step h3');
+    expect(Array.from(steps).map((step) => step.textContent)).toEqual(hub.process.steps.map((step) => step.title));
+    expect(screen.getByText(hub.process.note)).toBeInTheDocument();
+  });
+
+  it('has the section ids of the plan and no duplicate ids', () => {
+    const { container } = render(<ServicesPage lang={lang} />);
+    for (const id of [...SERVICE_ANCHORS, 'engineering', 'faq', 'process-heading']) {
+      expect(container.querySelector(`#${id}`)).not.toBeNull();
+    }
+    const ids = Array.from(container.querySelectorAll('[id]')).map((node) => node.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('presents the software engineering services after the AI services, with links to every engineering page and both /lt/ pages', () => {
+    const { container } = render(<ServicesPage lang={lang} />);
+    const engineering = container.querySelector('section#engineering') as HTMLElement;
+    const lastService = container.querySelector(`section#${SERVICE_ANCHORS[SERVICE_ANCHORS.length - 1]}`)!;
+    expect(lastService.compareDocumentPosition(engineering) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(engineering).getByRole('heading', { level: 2 })).toHaveTextContent(hub.engineering.heading);
+    for (const card of hub.engineering.cards) {
+      expect(within(engineering).getByRole('heading', { level: 3, name: card.title })).toBeInTheDocument();
+    }
+    const hrefs = Array.from(container.querySelectorAll('a')).map((link) => link.getAttribute('href'));
+    for (const path of LINKED_PAGES) expect(hrefs).toContain(path);
+  });
+
+  it('keeps the page language on links to bilingual pages and leaves English-only and /lt/ links as they are', () => {
+    const { container } = render(<ServicesPage lang={lang} />);
+    const hrefs = Array.from(container.querySelectorAll('a')).map((link) => link.getAttribute('href') ?? '');
+    if (lang === 'lt') {
+      expect(hrefs).toContain('/contact?lang=lt');
+      expect(hrefs).toContain('/case-studies?lang=lt');
+      expect(hrefs).not.toContain('/contact');
+      expect(hrefs).not.toContain('/case-studies');
+    } else {
+      expect(hrefs).toContain('/contact');
+      expect(hrefs.some((href) => href.includes('lang='))).toBe(false);
+    }
+    // English-only and Lithuanian-only pages never get the parameter
+    for (const href of hrefs.filter((h) => !h.startsWith('/contact') && !h.startsWith('/case-studies'))) {
+      expect(href).not.toContain('lang=');
     }
   });
 
-  it('keeps every engineering service', () => {
-    render(<ServicesPage />);
-    expect(screen.getByText(/Code and AI readiness audit/i)).toBeInTheDocument();
-    expect(screen.getByText(/Reliability and monitoring/i)).toBeInTheDocument();
-    expect(screen.getByText(/Refactoring and modernisation/i)).toBeInTheDocument();
-    expect(screen.getByText(/Testing and AI evaluations/i)).toBeInTheDocument();
-    expect(screen.getByText(/CI\/CD and safe rollout/i)).toBeInTheDocument();
-  });
-
-  it('renders the service descriptions', () => {
-    render(<ServicesPage />);
-    expect(screen.getByText(/architecture review and test coverage mapping/i)).toBeInTheDocument();
-    expect(screen.getByText(/error budgets, tracing and incident drills/i)).toBeInTheDocument();
-    expect(screen.getByText(/Pay down technical debt step by step/i)).toBeInTheDocument();
-    expect(screen.getByText(/practical test pyramid, flaky test control/i)).toBeInTheDocument();
-    expect(screen.getByText(/Fast pipelines with quality gates/i)).toBeInTheDocument();
-  });
-
-  it('renders the process and closing headings without stray words', () => {
-    render(<ServicesPage />);
-    expect(screen.getByRole('heading', { level: 2, name: 'Our process' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Book a discovery call' })).toBeInTheDocument();
-  });
-
-  it('renders the process steps', () => {
-    render(<ServicesPage />);
-    expect(screen.getByText('Discover')).toBeInTheDocument();
-    expect(screen.getByText('Audit')).toBeInTheDocument();
-    expect(screen.getByText('Plan')).toBeInTheDocument();
-    expect(screen.getByText('Implement')).toBeInTheDocument();
-    expect(screen.getByText('Sustain')).toBeInTheDocument();
-  });
-
-  // Icons removed intentionally; accessibility now rests on clear headings and text.
-
-  it('checks accessibility and reports violations', async () => {
-    const { container } = render(<ServicesPage />);
-    const results = await axe(container);
-    // Log accessibility violations for review but don't fail the test
-    if (results.violations.length > 0) {
-      console.log('Accessibility violations found:', results.violations);
+  it('marks links to pages in the other language', () => {
+    const { container } = render(<ServicesPage lang={lang} />);
+    const text = visibleText(container);
+    if (lang === 'en') {
+      expect(screen.getByRole('link', { name: 'More about document checking (in Lithuanian)' })).toHaveAttribute(
+        'href',
+        '/lt/dokumentu-sutikrinimas'
+      );
+    } else {
+      // every link card to an English-only page says so
+      for (const card of hub.engineering.links.filter((item) => item.href && !item.href.startsWith('/lt/'))) {
+        expect(plainText(card.text)).toMatch(/\(anglų k\.\)\.$/);
+      }
+      expect(text).toContain('Kodo būklės testas (anglų k.)');
     }
-    // Note: This test passes regardless of violations to allow for gradual accessibility improvements
+  });
+
+  it('answers ten buyer questions, and the FAQPage structured data says exactly what the page shows', async () => {
+    const { container } = await renderPage(lang);
+    const faqSection = container.querySelector('#faq')!;
+    const items = Array.from(faqSection.querySelectorAll('.qa-item'));
+    expect(items).toHaveLength(10);
+    const visible = items.map((item) => ({
+      question: item.querySelector('h3')!.textContent,
+      answer: item.querySelector('p')!.textContent,
+    }));
+    const faqPage = jsonLd(container).find((node) => node['@type'] === 'FAQPage') as {
+      '@id': string;
+      inLanguage: string;
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    expect(faqPage['@id']).toBe(`${SITE}/services${lang === 'lt' ? '?lang=lt' : ''}#faq`);
+    expect(faqPage.inLanguage).toBe(lang);
+    expect(faqPage.mainEntity.map((q) => ({ question: q.name, answer: q.acceptedAnswer.text }))).toEqual(visible);
+  });
+
+  it('leaves out the pilot sentence of the cost answer until the owner decides what is free', () => {
+    const cost = hub.faq.items[0]!.answer;
+    expect(cost).not.toMatch(/pilot|bandomasis/i);
+    expect(cost).toMatch(/30/);
+  });
+
+  it('emits the breadcrumb, the page, the six services and the FAQ as structured data', async () => {
+    const { container } = await renderPage(lang);
+    const nodes = jsonLd(container);
+    const path = lang === 'lt' ? '/services?lang=lt' : '/services';
+    const breadcrumb = nodes.find((node) => node['@type'] === 'BreadcrumbList') as {
+      itemListElement: Array<{ name: string; item: string }>;
+    };
+    expect(breadcrumb.itemListElement.map((item) => [item.name, item.item])).toEqual(
+      lang === 'lt'
+        ? [
+            ['Pradžia', `${SITE}/?lang=lt`],
+            ['Paslaugos', `${SITE}/services?lang=lt`],
+          ]
+        : [
+            ['Home', `${SITE}/`],
+            ['Services', `${SITE}/services`],
+          ]
+    );
+    const webPage = nodes.find((node) => node['@type'] === 'WebPage') as Record<string, unknown>;
+    expect(webPage['@id']).toBe(`${SITE}${path}#webpage`);
+    expect(webPage.inLanguage).toBe(lang);
+    const services = nodes.filter((node) => node['@type'] === 'Service') as Array<{ url: string }>;
+    expect(services.map((service) => service.url)).toEqual(SERVICE_ANCHORS.map((anchor) => `${SITE}${path}#${anchor}`));
+    expect(nodes.some((node) => node['@type'] === 'OfferCatalog')).toBe(true);
+  });
+
+  it('carries no dashes, prices or currency amounts', async () => {
+    const { container } = await renderPage(lang);
+    const all = container.innerHTML;
+    expect(all).not.toMatch(/[–—]/);
+    const text = visibleText(container);
+    expect(text).not.toMatch(/[€$£]|\bEUR\b|\bUSD\b|\d+\s?(eur|usd)\b/i);
+  });
+
+  it('takes its title and description from the registry', async () => {
+    const metadata = await generateMetadata({ params: Promise.resolve({ lang }) });
+    const page = PAGES.services!;
+    expect(metadata.title).toBe(lang === 'lt' ? page.lt!.title : page.title);
+    expect(metadata.alternates?.canonical).toBe(`${SITE}/services${lang === 'lt' ? '?lang=lt' : ''}`);
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(<ServicesPage lang={lang} />);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

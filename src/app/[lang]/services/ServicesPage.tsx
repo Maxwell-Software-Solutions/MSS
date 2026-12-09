@@ -1,128 +1,142 @@
-'use client';
-import type { ReactElement } from 'react';
+import { Fragment, type ReactElement, type ReactNode } from 'react';
 import Link from 'next/link';
-import { aiServices, services, type ServiceItem } from './services-data';
-import { processSteps } from './process-data';
-import ServiceCard from '@/app/components/ui/ServiceCard';
-import ProcessTimeline from '@/app/components/ui/ProcessTimeline';
-import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
+import { ButtonLink } from '@/app/components/ui/ButtonLink';
+import { FaqSection } from '@/app/components/ui/FaqSection';
+import { ServiceCard } from '@/app/components/ui/ServiceCard';
+import { localizedHref } from '@/lib/localize';
+import { HUB_CONTENT, type HubLang, type RichText } from './hub-content';
 
-export default function ServicesPage(): ReactElement {
-  const ht = useHydratedTranslation();
+interface ServicesPageProps {
+  lang: HubLang;
+}
 
-  const cards = (list: ServiceItem[]): ReactElement[] =>
-    list.map((s) => (
-      <ServiceCard
-        key={s.key}
-        title={ht(`services.${s.key}.title`, s.title)}
-        summary={ht(`services.${s.key}.body`, s.body)}
-        imageAlt={s.alt}
-        meta={ht(`services.${s.key}.tagline`, s.tagline)}
-        tone={s.featured ? 'accent' : 'default'}
-      />
-    ));
-
-  const steps = processSteps.map((p) => ({
-    title: ht(`services.process.${p.title.toLowerCase()}.title`, p.title),
-    desc: ht(`services.process.${p.title.toLowerCase()}.body`, p.text),
-  }));
+/**
+ * The services hub: the six AI services first, each in its own section with its own call to action, then how we work,
+ * the software engineering services with links to their pages, the questions buyers ask, and the closing call.
+ *
+ * A server component: every word is in the server HTML of both language builds, and nothing here needs JavaScript.
+ * The copy lives in hub-content.ts; the page file builds the structured data from the same content.
+ */
+export default function ServicesPage({ lang }: ServicesPageProps): ReactElement {
+  const hub = HUB_CONTENT[lang];
+  // Links to pages with a Lithuanian version keep the Lithuanian page language; other links stay as written
+  const href = (path: string): string => localizedHref(path, lang);
+  const rich = (text: RichText): ReactNode =>
+    typeof text === 'string'
+      ? text
+      : text.map((part, index) => (
+          <Fragment key={index}>
+            {typeof part === 'string' ? (
+              part
+            ) : (
+              <Link href={href(part.href)} className="link">
+                {part.text}
+              </Link>
+            )}
+          </Fragment>
+        ));
 
   return (
     <>
       <header className="wrap page-head">
-        <div className="eyebrow" suppressHydrationWarning>
-          {ht('services.hero.eyebrow', 'Services')}
-        </div>
-        <h1 suppressHydrationWarning>{ht('services.hero.title', 'AI services, built on solid engineering')}</h1>
-        <p className="lead" suppressHydrationWarning>
-          {ht(
-            'services.hero.subtitle',
-            'We help companies adopt AI, build AI agents and launch AI products, with the testing, monitoring and safe rollout that production needs.'
-          )}
-        </p>
-        <p suppressHydrationWarning>
-          {ht(
-            'services.hero.description',
-            'Every engagement starts from a business problem, not a model. We find where AI pays off, prove it with a working prototype, and take it into production inside your systems.'
-          )}
-        </p>
-        <p suppressHydrationWarning>
-          {ht('services.hero.note', 'Start with one use case, prove its value, then expand.')}
-        </p>
+        <div className="eyebrow">{hub.hero.eyebrow}</div>
+        <h1>{hub.hero.title}</h1>
+        <p className="lead">{hub.hero.lead}</p>
+        <p>{hub.hero.description}</p>
+        <p>{hub.hero.note}</p>
+        <p className="measure mt-3 text-sm text-muted">{hub.hero.location}</p>
       </header>
 
-      <section aria-labelledby="ai-services-heading" className="section">
-        <div className="wrap">
-          <div className="section-head section-head-split">
-            <h2 id="ai-services-heading" suppressHydrationWarning>
-              {ht('services.ai.heading', 'AI services')}
-            </h2>
-            <p className="lead" suppressHydrationWarning>
-              {ht(
-                'services.ai.description',
-                'Four ways to put AI to work, from the first strategy session to agents and products in daily use.'
-              )}
-            </p>
+      {hub.sections.map((section) => (
+        <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="section">
+          <div className="wrap">
+            <div className="split split-sticky border-t border-border-strong pt-6">
+              <h2 id={`${section.id}-heading`}>{section.heading}</h2>
+              <div>
+                {section.paragraphs.map((paragraph, index) => (
+                  <p key={index} className={index === 0 ? 'lead' : 'measure mt-4 text-secondary'}>
+                    {rich(paragraph)}
+                  </p>
+                ))}
+                <div className="page-actions">
+                  <ButtonLink href={href(section.cta.href)} variant="accent">
+                    {section.cta.text}
+                  </ButtonLink>
+                  {section.more?.map((link) => (
+                    <Link key={link.href} href={href(link.href)} className="link">
+                      {link.text}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
+        </section>
+      ))}
 
-          <div className="columns columns-2" suppressHydrationWarning>
-            {cards(aiServices)}
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="services-heading" className="section">
-        <div className="wrap">
-          <div className="section-head section-head-split">
-            <h2 id="services-heading" suppressHydrationWarning>
-              {ht('services.heading', 'The engineering foundation')}
-            </h2>
-            <p className="lead" suppressHydrationWarning>
-              {ht(
-                'services.description',
-                'AI features are still software. These services make them production-grade with audits, tests and evaluations, monitoring and safe rollout, and they stand on their own for any codebase.'
-              )}
-            </p>
-          </div>
-
-          <div className="columns columns-3" suppressHydrationWarning>
-            {cards(services)}
-          </div>
-        </div>
-      </section>
-
+      {/* The four steps are the home page's, word for word; the footer links here (/services#process-heading) */}
       <section aria-labelledby="process-heading" className="section section-tone">
         <div className="wrap">
           <div className="section-head section-head-split">
-            <h2 id="process-heading" suppressHydrationWarning>
-              {ht('services.process.heading', 'Our process')}
-            </h2>
-            <p className="lead" suppressHydrationWarning>
-              {ht(
-                'services.process.description',
-                'A clear sequence from first question to a running system: find the value, prove it, build it properly and keep it working.'
-              )}
-            </p>
+            <h2 id="process-heading">{hub.process.heading}</h2>
+            <p className="lead">{hub.process.description}</p>
           </div>
-          <ProcessTimeline steps={steps} />
+          <ol className="steps steps-4">
+            {hub.process.steps.map((step, index) => (
+              <li key={step.title} className="step">
+                <div className="step-index" aria-hidden="true">
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="block-gap measure text-secondary">{hub.process.note}</p>
         </div>
       </section>
 
-      <section className="band" suppressHydrationWarning>
+      <section id="engineering" aria-labelledby="engineering-heading" className="section">
+        <div className="wrap">
+          <div className="section-head section-head-split">
+            <h2 id="engineering-heading">{hub.engineering.heading}</h2>
+            <p className="lead">{hub.engineering.intro}</p>
+          </div>
+          <div className="columns columns-3">
+            {hub.engineering.cards.map((card) => (
+              <ServiceCard key={card.title} title={card.title} summary={card.body} meta={card.tagline} />
+            ))}
+          </div>
+          <div className="columns columns-3 block-gap">
+            {hub.engineering.links.map((card) => (
+              <ServiceCard
+                key={card.title}
+                title={card.title}
+                href={card.href ? href(card.href) : undefined}
+                summary={rich(card.text)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* The FAQPage structured data is built in page.tsx from the same items */}
+      <div id="faq">
+        <FaqSection title={hub.faq.heading} items={[...hub.faq.items]} tone />
+      </div>
+
+      <section className="band" aria-labelledby="services-cta-heading">
         <div className="wrap band-split">
-          <h2 suppressHydrationWarning>{ht('services.cta.title', 'Book a discovery call')}</h2>
-          <p suppressHydrationWarning>
-            {ht(
-              'services.cta.body',
-              'Tell us about the process or product you have in mind. In one short call we look at fit, goals and the fastest path to a working result. No obligation.'
-            )}
-          </p>
+          <h2 id="services-cta-heading">{hub.cta.title}</h2>
+          <p>{hub.cta.body}</p>
           <div className="band-actions">
-            <Link href="/contact" className="btn btn-accent btn-lg">
-              {ht('services.cta.primary', 'Book a discovery call')}
+            <Link href={href(hub.cta.primary.href)} className="btn btn-accent btn-lg">
+              {hub.cta.primary.text}
             </Link>
-            <Link href="/case-studies" className="btn btn-lg">
-              {ht('services.cta.secondary', 'See case studies')}
+            <Link href={href(hub.cta.secondary.href)} className="btn btn-lg">
+              {hub.cta.secondary.text}
             </Link>
           </div>
         </div>

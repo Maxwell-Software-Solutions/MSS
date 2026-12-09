@@ -3,8 +3,9 @@ import Link from 'next/link';
 import type { ReactElement } from 'react';
 import StructuredData from '@/app/components/StructuredData';
 import ListCompareTool from './ListCompareTool';
-import { PAGES, SITE_CONFIG } from '@/lib/seo/data';
-import { generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { PAGES } from '@/lib/seo/data';
+import { generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo/structured-data';
+import { generateMetadata as genMeta } from '@/lib/seo/utils';
 
 /**
  * Free Lithuanian tool: paste two lists (say an invoice and a delivery note) and see what does not match.
@@ -14,54 +15,16 @@ import { generateBreadcrumbSchema } from '@/lib/seo/structured-data';
  * Lithuanian build, so it renders <html lang="lt">; no price, client name or statistic in the copy.
  */
 const PAGE = PAGES.listCompareLt!;
-const PAGE_URL = `${SITE_CONFIG.url}${PAGE.canonical}`;
 
-const image = { url: '/opengraph-image', width: 1200, height: 630, alt: SITE_CONFIG.name };
-
-export const metadata: Metadata = {
-  // The whole title, without the site's " | Maxwell Software Solutions" suffix, so it fits a search result
-  title: { absolute: PAGE.title },
-  description: PAGE.description,
-  keywords: PAGE.keywords,
-  alternates: {
-    canonical: PAGE.canonical,
-    // The page exists in Lithuanian only: it points at itself, for Lithuanian readers and for everyone else
-    languages: { lt: PAGE.canonical, 'x-default': PAGE.canonical },
-  },
-  // A page's own openGraph replaces the layout's, so it names the image and the Lithuanian locale itself
-  openGraph: {
-    title: PAGE.title,
-    description: PAGE.description,
-    type: 'website',
-    url: PAGE_URL,
-    siteName: SITE_CONFIG.name,
-    locale: 'lt_LT',
-    images: [image],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: SITE_CONFIG.social.twitter,
-    title: PAGE.title,
-    description: PAGE.description,
-    images: [image.url],
-  },
-};
+// Lithuanian only: whole title, Lithuanian locale, canonical and hreflang pointing at itself (from the registry)
+export const metadata: Metadata = genMeta('listCompareLt', 'lt');
 
 export default function ListComparePage(): ReactElement {
   const breadcrumb = generateBreadcrumbSchema([
-    { name: 'Pradžia', url: '/' },
+    { name: 'Pradžia', url: '/?lang=lt' },
     { name: 'Sąrašų palyginimas', url: PAGE.canonical },
   ]);
-  const webPage = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${PAGE_URL}#webpage`,
-    url: PAGE_URL,
-    name: PAGE.title,
-    description: PAGE.description,
-    inLanguage: 'lt',
-    isPartOf: { '@type': 'WebSite', url: SITE_CONFIG.url },
-  };
+  const webPage = generateWebPageSchema({ path: PAGE.canonical, name: PAGE.title, description: PAGE.description, lang: 'lt' });
 
   return (
     <>
@@ -89,8 +52,8 @@ export default function ListComparePage(): ReactElement {
         <div className="wrap band-split">
           <h2 id="more-heading">Reikia daugiau nei paprastų sąrašų?</h2>
           <p>
-            Sudėtingesniems dokumentams (PDF, skenuoti, užsienio kalbomis) – DI agentas su žmogaus patvirtinimu. Pirmą
-            rinkinį patikriname nemokamai.
+            Sudėtingesniems dokumentams (PDF, skenuoti, užsienio kalbomis) siūlome DI agentą su žmogaus patvirtinimu.
+            Pirmą rinkinį patikriname nemokamai.
           </p>
           <div className="band-actions">
             <Link href="/lt/dokumentu-sutikrinimas" className="btn btn-accent btn-lg">

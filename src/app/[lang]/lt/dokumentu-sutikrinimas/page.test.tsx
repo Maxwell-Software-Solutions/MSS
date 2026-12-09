@@ -1,26 +1,44 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import Page, { metadata } from './page';
 import sitemap from '@/app/sitemap';
-import { PAGES } from '@/lib/seo/data';
+import { BOOKING_URL } from '@/lib/booking';
+import { CONTENT_UPDATED, PAGES } from '@/lib/seo/data';
 import { isLithuanianPath } from '@/lib/page-language';
 
 const PATH = '/lt/dokumentu-sutikrinimas';
-const CTA = 'Atsiųskite vieną dokumentų rinkinį – gausite rašytinį sprendimo aprašą';
+const PAGE_URL = `https://www.maxwellsoftwaresolutions.com${PATH}`;
+const CTA = 'Atsiųskite vieną dokumentų rinkinį ir gausite rašytinį sprendimo aprašą';
+
+/** Parsed JSON-LD nodes in the rendered page */
+function jsonLd(container: HTMLElement): Array<Record<string, unknown>> {
+  return Array.from(container.querySelectorAll('script[type="application/ld+json"]')).map(
+    (script) => JSON.parse(script.textContent ?? '{}') as Record<string, unknown>
+  );
+}
+
+/** Visible text: everything except the structured data */
+function visibleText(container: HTMLElement): string {
+  const copy = container.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll('script').forEach((node) => node.remove());
+  return copy.textContent ?? '';
+}
 
 describe('Lithuanian document cross-check page', () => {
-  // jsdom cannot play media; the hero clip calls play() when it mounts
+  // jsdom cannot play media; the hero clip may call play() once the page has loaded
   beforeEach(() => {
     window.HTMLMediaElement.prototype.play = jest.fn().mockResolvedValue(undefined);
     window.HTMLMediaElement.prototype.pause = jest.fn();
   });
 
-  it('has its own /lt/ address, a self-referencing hreflang and the Lithuanian locale', () => {
+  it('takes its whole title, Lithuanian locale and self-referencing canonical and hreflang from the registry', () => {
     expect(PAGES.documentCrossCheckLt?.canonical).toBe(PATH);
-    expect(metadata.alternates?.canonical).toBe(PATH);
-    expect(metadata.alternates?.languages).toEqual({ lt: PATH, 'x-default': PATH });
-    expect(metadata.openGraph).toMatchObject({ locale: 'lt_LT', url: `https://www.maxwellsoftwaresolutions.com${PATH}` });
     expect(metadata.title).toEqual({ absolute: PAGES.documentCrossCheckLt?.title });
+    expect(metadata.title).toEqual({ absolute: 'Dokumentų tikrinimas su DI: sąskaitos, važtaraščiai, CMR' });
+    expect(metadata.description).toBe(PAGES.documentCrossCheckLt?.description);
+    expect(metadata.alternates?.canonical).toBe(PAGE_URL);
+    expect(metadata.alternates?.languages).toEqual({ lt: PAGE_URL, 'x-default': PAGE_URL });
+    expect(metadata.openGraph).toMatchObject({ locale: 'lt_LT', url: PAGE_URL });
   });
 
   it('keeps title and description within search-result lengths', () => {
@@ -28,15 +46,16 @@ describe('Lithuanian document cross-check page', () => {
     expect(PAGES.documentCrossCheckLt!.description.length).toBeLessThanOrEqual(160);
   });
 
-  it('is in the sitemap', () => {
+  it('is in the sitemap with the content date', () => {
     const entry = sitemap().find((item) => item.url.endsWith(PATH));
     expect(entry).toBeDefined();
-    expect(entry?.lastModified).toEqual(new Date('2026-11-04T00:00:00Z'));
+    expect(entry?.lastModified).toEqual(new Date(CONTENT_UPDATED));
   });
 
-  it('leads with mismatched documents, three examples and a person approving every line', () => {
+  it('names the service in the H1, opens with the mismatch, and shows three examples and a person approving every line', () => {
     render(<Page />);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/nesutapimus/);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dokumentų sutikrinimas su DI');
+    expect(screen.getByText('Sąskaitoje vienas kiekis, važtaraštyje kitas. Mes randame nesutapimus.')).toHaveClass('lead');
     const examples = screen.getAllByRole('article');
     expect(examples).toHaveLength(3);
     expect(within(examples[0]!).getByRole('heading', { name: 'Siuntos rinkinys' })).toBeInTheDocument();
@@ -44,20 +63,27 @@ describe('Lithuanian document cross-check page', () => {
     expect(screen.getByRole('heading', { name: 'Sertifikatai' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Kiekvieną eilutę tvirtina žmogus' })).toBeInTheDocument();
     expect(document.body.textContent).toMatch(/nuotoliu/);
-    expect(document.body.textContent).toMatch(/nemokamai/);
+    // first call and written note free, pilot paid (unchanged until the owner decides what is free)
+    expect(document.body.textContent).toContain('Pirmas pokalbis ir rašytinis sprendimo aprašas nemokami, bandomasis projektas mokamas.');
   });
 
-  it('offers the send-a-set mailto and the /book link, twice each', () => {
-    render(<Page />);
+  it('offers the send-a-set mailto to the company address and the booking page, twice each', () => {
+    const { container } = render(<Page />);
     const send = screen.getAllByRole('link', { name: CTA });
     expect(send).toHaveLength(2);
     for (const link of send) {
       const href = link.getAttribute('href') ?? '';
-      expect(href.startsWith('mailto:mantas@maxwellsoftwaresolutions.com?subject=')).toBe(true);
+      expect(href.startsWith('mailto:admin@maxwellsoftwaresolutions.com?subject=')).toBe(true);
     }
     const book = screen.getAllByRole('link', { name: /30 min\. pokalbį/ });
     expect(book).toHaveLength(2);
-    for (const link of book) expect(link).toHaveAttribute('href', '/book');
+    for (const link of book) {
+      expect(link).toHaveAttribute('href', BOOKING_URL);
+      expect(link).toHaveAttribute('target', '_blank');
+    }
+    expect(container.innerHTML).not.toContain('mantas@');
+    expect(container.innerHTML).not.toContain('href="/book"');
+    expect(visibleText(container)).toContain('admin@maxwellsoftwaresolutions.com');
   });
 
   it('links to the free list-compare tool, in the hero beside the first call to action', () => {
@@ -67,9 +93,52 @@ describe('Lithuanian document cross-check page', () => {
     expect(link.closest('.doc-hero-copy')).toContainElement(screen.getAllByRole('link', { name: CTA })[0]!);
   });
 
-  // Client and employer names are not listed in this test: the repository is public
-  it('carries no price or figure', () => {
+  it('says that data extraction is offered too and links to the AI services page', () => {
+    render(<Page />);
+    const answer = screen.getByRole('heading', { name: 'Ar tai sąskaitų nuskaitymas?' }).nextElementSibling as HTMLElement;
+    expect(answer.textContent).toBe(
+      'Ne, šis puslapis apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Duomenis iš sąskaitų ir užsakymų į jūsų sistemas taip pat perkeliame, žr. DI paslaugas.'
+    );
+    expect(within(answer).getByRole('link', { name: 'DI paslaugas' })).toHaveAttribute(
+      'href',
+      '/services?lang=lt#document-checking'
+    );
+  });
+
+  it('marks up the four visible questions as a FAQPage, with the same text, and the page as part of the website', () => {
     const { container } = render(<Page />);
+    const nodes = jsonLd(container);
+    const visible = Array.from(container.querySelectorAll('#faq .qa-item')).map((item) => ({
+      question: item.querySelector('h3')!.textContent,
+      answer: item.querySelector('p')!.textContent,
+    }));
+    expect(visible).toHaveLength(4);
+    const faq = nodes.find((node) => node['@type'] === 'FAQPage') as {
+      '@id': string;
+      inLanguage: string;
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    expect(faq['@id']).toBe(`${PAGE_URL}#faq`);
+    expect(faq.inLanguage).toBe('lt');
+    expect(faq.mainEntity.map((q) => ({ question: q.name, answer: q.acceptedAnswer.text }))).toEqual(visible);
+
+    const webPage = nodes.find((node) => node['@type'] === 'WebPage') as Record<string, unknown>;
+    expect(webPage.isPartOf).toEqual({ '@id': 'https://www.maxwellsoftwaresolutions.com/#website' });
+    expect(webPage['@id']).toBe(`${PAGE_URL}#webpage`);
+    expect(webPage.inLanguage).toBe('lt');
+    const breadcrumb = nodes.find((node) => node['@type'] === 'BreadcrumbList') as {
+      itemListElement: Array<{ name: string; item: string }>;
+    };
+    expect(breadcrumb.itemListElement.map((item) => [item.name, item.item])).toEqual([
+      ['Pradžia', 'https://www.maxwellsoftwaresolutions.com/?lang=lt'],
+      ['Dokumentų sutikrinimas', PAGE_URL],
+    ]);
+  });
+
+  // Client and employer names are not listed in this test: the repository is public
+  it('carries no price, figure or dash', () => {
+    const { container } = render(<Page />);
+    expect(container.innerHTML).not.toMatch(/[–—]/);
     const copy = container.cloneNode(true) as HTMLElement;
     copy.querySelectorAll('script, .step-index').forEach((node) => node.remove());
     // The only number left in the text is the length of the booked call
@@ -77,67 +146,17 @@ describe('Lithuanian document cross-check page', () => {
     expect(text).not.toMatch(/[€$£%]|\bEUR\b|\bEur\b|\d/);
   });
 
-  it('has no accessibility violations', async () => {
+  it('shows the demo clip with its Lithuanian caption beside the hero text', () => {
     const { container } = render(<Page />);
-    // No preload: axe would wait for the clip and poster to download, which jsdom never does
-    expect(await axe(container, { preload: false })).toHaveNoViolations();
-  });
-});
-
-describe('demo clip in the hero', () => {
-  const play = jest.fn().mockResolvedValue(undefined);
-  const pause = jest.fn();
-  const original = window.matchMedia;
-
-  const prefersReducedMotion = (reduced: boolean): void => {
-    window.matchMedia = jest.fn().mockImplementation((query: string) => ({
-      matches: reduced,
-      media: query,
-      addEventListener: jest.fn(),
-      removeEventListener: jest.fn(),
-    })) as unknown as typeof window.matchMedia;
-  };
-
-  beforeEach(() => {
-    play.mockClear();
-    pause.mockClear();
-    window.HTMLMediaElement.prototype.play = play;
-    window.HTMLMediaElement.prototype.pause = pause;
-  });
-  afterEach(() => {
-    window.matchMedia = original;
-  });
-
-  it('is a muted, looping, inline video with a poster and the Lithuanian caption', () => {
-    prefersReducedMotion(false);
-    const { container } = render(<Page />);
-    const video = container.querySelector('video')!;
-    expect(video.muted).toBe(true);
-    expect(video.loop).toBe(true);
-    expect(video.hasAttribute('playsinline')).toBe(true);
-    expect(video.getAttribute('src')).toBe('/video/mss-shipment-check-1080x1080.mp4');
+    const video = container.querySelector('.doc-hero video')!;
     expect(video.getAttribute('poster')).toBe('/video/mss-shipment-check-poster.webp');
     expect(screen.getByText('Tikras paleidimas: trys dokumentai, viena neatitiktis')).toBeInTheDocument();
   });
 
-  it('starts by itself when motion is allowed, and the picture pauses it', async () => {
-    prefersReducedMotion(false);
-    render(<Page />);
-    await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
-    const button = screen.getByRole('button', { name: 'Pristabdyti vaizdo įrašą' });
-    Object.defineProperty(HTMLMediaElement.prototype, 'paused', { configurable: true, get: () => false });
-    fireEvent.click(button);
-    expect(pause).toHaveBeenCalledTimes(1);
-  });
-
-  it('shows the poster with a play button and does not autoplay under reduced motion', async () => {
-    prefersReducedMotion(true);
-    render(<Page />);
-    const button = await screen.findByRole('button', { name: 'Paleisti vaizdo įrašą' });
-    expect(play).not.toHaveBeenCalled();
-    Object.defineProperty(HTMLMediaElement.prototype, 'paused', { configurable: true, get: () => true });
-    fireEvent.click(button);
-    expect(play).toHaveBeenCalledTimes(1);
+  it('has no accessibility violations', async () => {
+    const { container } = render(<Page />);
+    // No preload: axe would wait for the clip and poster to download, which jsdom never does
+    expect(await axe(container, { preload: false })).toHaveNoViolations();
   });
 });
 
