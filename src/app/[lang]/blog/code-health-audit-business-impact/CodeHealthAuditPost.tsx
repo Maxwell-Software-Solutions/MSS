@@ -1,8 +1,10 @@
-'use client';
-
 import Link from 'next/link';
 import type { ReactElement } from 'react';
 import { BlogPostLayout, TableOfContents, ArticleSection, Alert } from '@/app/components/ui';
+import RelatedArticles from '@/app/components/RelatedArticles';
+import { postByline } from '../post-byline';
+
+const SLUG = 'code-health-audit-business-impact';
 
 export default function CodeHealthAuditPost(): ReactElement {
   const tocItems = [
@@ -10,25 +12,25 @@ export default function CodeHealthAuditPost(): ReactElement {
     { href: '#the-symptoms', label: 'The symptoms nobody talks about' },
     { href: '#cost-of-debt', label: 'The real cost of technical debt' },
     { href: '#what-an-audit-surfaces', label: 'What a code health audit actually surfaces' },
-    { href: '#when-to-act', label: 'When to act — and when to wait' },
+    { href: '#when-to-act', label: 'When to act, and when to wait' },
     { href: '#conclusion', label: 'What to do next' },
   ];
 
   return (
     <BlogPostLayout
       title="How to Know When Your Codebase Is Slowing Down Your Business"
-      date="2026-03-28"
+      {...postByline(SLUG)}
       readTime="9 min read"
       category="Code Health"
-      heroImage="/images/blog/api-design-hero.svg"
-      heroAlt="Codebase architecture diagram showing interconnected modules"
+      heroImage="/images/blog/card-code-health.svg"
+      heroAlt="Abstract heartbeat pulse over circuit board pattern representing code health"
     >
       <TableOfContents items={tocItems} />
 
       <ArticleSection id="introduction" title="When velocity stops being about effort">
         <p>
-          Every engineering leader has had the conversation. The team is working hard — standups are full, PRs are
-          merging, sprint boards are busy — but somehow features are not shipping faster. Deadlines slip. Estimates
+          Every engineering leader has had the conversation. The team is working hard (standups are full, PRs are
+          merging, sprint boards are busy), but somehow features are not shipping faster. Deadlines slip. Estimates
           balloon. Engineers who were excited six months ago are now frustrated.
         </p>
         <p>
@@ -38,7 +40,7 @@ export default function CodeHealthAuditPost(): ReactElement {
         </p>
         <p>
           A codebase accumulates friction the way a city accumulates traffic. Each shortcut made under deadline pressure,
-          each abstraction that seemed clever at the time, each dependency left unupdated — these compound. What starts
+          each abstraction that seemed clever at the time, each dependency left unupdated: these compound. What starts
           as a small drag on velocity eventually becomes a structural constraint on the business.
         </p>
         <Alert variant="info">
@@ -50,13 +52,13 @@ export default function CodeHealthAuditPost(): ReactElement {
 
       <ArticleSection id="the-symptoms" title="The symptoms nobody talks about">
         <p>
-          Unlike a production incident, a deteriorating codebase does not announce itself. The signals are indirect —
+          Unlike a production incident, a deteriorating codebase does not announce itself. The signals are indirect,
           easy to attribute to other causes. Here is what to look for:
         </p>
         <ul className="space-y-3 my-4">
           <li>
             <strong>Estimates keep missing, and not by a little.</strong> When engineers consistently underestimate how
-            long things take, it is often because they cannot see the hidden complexity — the cascade of changes a
+            long things take, it is often because they cannot see the hidden complexity: the cascade of changes a
             single modification triggers.
           </li>
           <li>
@@ -94,31 +96,31 @@ export default function CodeHealthAuditPost(): ReactElement {
         </p>
         <p>
           Think about what that compounds to. If your team of five engineers each loses two hours per day to navigating
-          accumulated complexity — reading code to understand context, re-testing changes that should not need
-          re-testing, fixing regressions introduced by changes in unrelated areas — that is ten engineer-hours per day.
+          accumulated complexity (reading code to understand context, re-testing changes that should not need
+          re-testing, fixing regressions introduced by changes in unrelated areas), that is ten engineer-hours per day.
           Fifty hours per week. Over a quarter, that is more than one full engineer&apos;s capacity.
         </p>
         <div className="note my-6">
-          <h4 className="mb-3">Common cost sources in an unhealthy codebase:</h4>
+          <h3 className="subhead mb-3">Common cost sources in an unhealthy codebase:</h3>
           <ul className="space-y-2 text-sm">
             <li className="flex items-start gap-2">
-              <span className="text-accent font-semibold mt-1">—</span>
+              <span className="text-accent font-semibold" aria-hidden="true">•</span>
               <span><strong>Context-switching overhead:</strong> Engineers hold the whole system in memory because modularity is poor</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-accent font-semibold mt-1">—</span>
+              <span className="text-accent font-semibold" aria-hidden="true">•</span>
               <span><strong>Regression testing time:</strong> Manual verification because automated coverage is absent or broken</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-accent font-semibold mt-1">—</span>
+              <span className="text-accent font-semibold" aria-hidden="true">•</span>
               <span><strong>Incident investigation time:</strong> Debugging is slow without observability infrastructure</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-accent font-semibold mt-1">—</span>
+              <span className="text-accent font-semibold" aria-hidden="true">•</span>
               <span><strong>Security exposure:</strong> Outdated dependencies carry known CVEs that create liability</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-accent font-semibold mt-1">—</span>
+              <span className="text-accent font-semibold" aria-hidden="true">•</span>
               <span><strong>Hiring friction:</strong> Good engineers leave or decline offers when they see the codebase</span>
             </li>
           </ul>
@@ -137,7 +139,7 @@ export default function CodeHealthAuditPost(): ReactElement {
 
       <ArticleSection id="what-an-audit-surfaces" title="What a code health audit actually surfaces">
         <p>
-          A code health audit is not a code review. It is a structural assessment — an independent look at the system as
+          A code health audit is not a code review. It is a structural assessment: an independent look at the system as
           a whole rather than at individual pull requests.
         </p>
         <p>What a thorough audit produces:</p>
@@ -156,7 +158,7 @@ export default function CodeHealthAuditPost(): ReactElement {
           </li>
           <li>
             <strong>Performance bottleneck identification:</strong> Query patterns without indexes, N+1 problems,
-            synchronous operations that block, missing caching layers — these show up in a structural review before
+            synchronous operations that block, missing caching layers: these show up in a structural review before
             they show up in production.
           </li>
           <li>
@@ -169,12 +171,12 @@ export default function CodeHealthAuditPost(): ReactElement {
           </li>
         </ul>
         <p>
-          That last point matters. The output of a good audit is not a complaint letter — it is a plan. Something the
+          That last point matters. The output of a good audit is not a complaint letter. It is a plan. Something the
           team can act on in the next sprint without losing momentum on the product roadmap.
         </p>
       </ArticleSection>
 
-      <ArticleSection id="when-to-act" title="When to act — and when to wait">
+      <ArticleSection id="when-to-act" title="When to act, and when to wait">
         <p>
           Not every codebase with rough edges needs an audit right now. If your team is shipping consistently, estimates
           are roughly accurate, and onboarding is reasonable, you can probably run periodic internal reviews and address
@@ -202,7 +204,7 @@ export default function CodeHealthAuditPost(): ReactElement {
         <p>
           The first step is making the problem visible. Technical debt is abstract until someone maps it. Once you have
           a concrete picture of what is slowing your team down and where the real structural risk lives, you can make
-          decisions — about priorities, about investment, about what to refactor and what to rebuild.
+          decisions: about priorities, about investment, about what to refactor and what to rebuild.
         </p>
         <p>
           The word that fits a code health audit best is: clarifying. Not because the
@@ -223,6 +225,8 @@ export default function CodeHealthAuditPost(): ReactElement {
           </Link>
         </div>
       </ArticleSection>
+
+      <RelatedArticles currentSlug={SLUG} />
     </BlogPostLayout>
   );
 }

@@ -8,12 +8,10 @@ interface RelatedArticlesProps {
 }
 
 /**
- * Atomic component: auto-generates related article links
+ * Links to the closest other posts, last thing in a post (same look as the contents list at the top).
  *
- * Pulls related posts from central data registry based on:
- * - Category match (+10 points)
- * - Tag overlap (+5 points per tag)
- * - Keyword overlap (+2 points per keyword)
+ * Posts come from the central registry ranked by `getRelatedPosts`: same category, shared tags, shared keywords.
+ * Only titles are shown, so nothing here can disagree with what the linked post says about itself.
  *
  * @param currentSlug - The current blog post slug
  * @param limit - Maximum number of related posts to display (default: 3)
@@ -29,22 +27,15 @@ export default function RelatedArticles({ currentSlug, limit = 3 }: RelatedArtic
   if (relatedPosts.length === 0) return null;
 
   return (
-    <aside className="block-gap" aria-labelledby="related-articles-heading">
-      <h3 id="related-articles-heading" className="mb-4 text-xl">
-        Related Reading
-      </h3>
+    <section className="toc related-reading" aria-labelledby="related-articles-heading">
+      <h2 id="related-articles-heading">Related Reading</h2>
       <ul>
         {relatedPosts.map((post) => (
-          <li key={post.slug} className="qa-item">
-            <Link href={post.canonical} className="group flex flex-col gap-1 no-underline">
-              <span className="font-medium transition-colors group-hover:text-accent">{post.title}</span>
-              <span className="text-sm text-secondary">
-                {post.readTime} • {post.category}
-              </span>
-            </Link>
+          <li key={post.slug}>
+            <Link href={post.canonical}>• {post.title}</Link>
           </li>
         ))}
       </ul>
-    </aside>
+    </section>
   );
 }

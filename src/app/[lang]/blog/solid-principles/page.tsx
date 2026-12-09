@@ -1,53 +1,34 @@
-import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import ArticleStructuredData from '@/app/components/ArticleStructuredData';
+import RelatedArticles from '@/app/components/RelatedArticles';
 import StructuredData from '@/app/components/StructuredData';
-import { generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { generateBlogPostingSchema, generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { generateBlogMetadata } from '@/lib/seo/utils';
 import { ButtonLink } from '@/app/components/ui';
+import { ArticleHeader } from '@/app/components/ui/BlogPostLayout';
+import { postByline } from '../post-byline';
 
-export const metadata: Metadata = {
-  title: 'SOLID Principles: The Foundation of Clean Code',
-  description:
-    'Master the five SOLID principles that form the foundation of clean, maintainable, and scalable software architecture.',
-  alternates: {
-    canonical: '/blog/solid-principles',
-  },
-};
+const SLUG = 'solid-principles';
+
+export const metadata = generateBlogMetadata(SLUG);
 
 export default function SOLIDPrinciplesPost(): ReactElement {
   const breadcrumb = generateBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Blog', url: '/blog' },
-    { name: 'SOLID Principles', url: '/blog/solid-principles' },
+    { name: 'SOLID Principles', url: `/blog/${SLUG}` },
   ]);
   return (
     <>
-      <StructuredData schema={breadcrumb} />
-      <ArticleStructuredData
-        title="SOLID Principles: The Foundation of Clean Code"
-        description="Master the five SOLID principles that form the foundation of clean, maintainable, and scalable software architecture."
-        datePublished="2024-12-19"
-        imageUrl="https://www.maxwellsoftwaresolutions.com/images/blog/solid-principles-hero.svg"
-      />
+      <StructuredData schema={[breadcrumb, generateBlogPostingSchema(SLUG)]} />
       <article className="article prose-flow">
-        {/* Header */}
-        <header className="article-head">
-          <nav>
-            <Link href="/blog" className="article-back">
-              ← Back to Insights
-            </Link>
-          </nav>
-          <h1>SOLID Principles: The Foundation of Clean Code</h1>
-          <div className="article-meta">
-            <time dateTime="2024-12-19">December 19, 2024</time>
-            <span>•</span>
-            <span>8 min read</span>
-            <span>•</span>
-            <span>Software Architecture</span>
-          </div>
-        </header>
+        <ArticleHeader
+          title="SOLID Principles: The Foundation of Clean Code"
+          {...postByline(SLUG)}
+          readTime="8 min read"
+          category="Software Architecture"
+        />
 
         {/* Hero Image */}
         <div className="art article-art">
@@ -57,6 +38,7 @@ export default function SOLIDPrinciplesPost(): ReactElement {
             fill
             className="object-cover"
             priority
+            fetchPriority="high"
           />
         </div>
 
@@ -346,13 +328,13 @@ export default function SOLIDPrinciplesPost(): ReactElement {
         <section>
           <h2 className="mb-6">Conclusion</h2>
           <p className="mb-4">
-            SOLID principles are not just theoretical concepts—they&apos;re practical guidelines that help developers
+            SOLID principles are not just theoretical concepts. They&apos;re practical guidelines that help developers
             write better code. While it may take time to master these principles, the investment pays off in the long
             run with more maintainable, scalable, and robust software.
           </p>
           <p>
             Remember, these principles are meant to guide your design decisions, not to be followed rigidly. The goal is
-            to create code that&apos;s easy to understand, modify, and extend—code that your future self and your
+            to create code that&apos;s easy to understand, modify, and extend: code that your future self and your
             teammates will thank you for.
           </p>
         </section>
@@ -365,7 +347,7 @@ export default function SOLIDPrinciplesPost(): ReactElement {
             <Link href="/services" className="link font-medium">
               Code Quality Audit service
             </Link>{' '}
-            identifies SOLID violations, technical debt, and architectural issues — with actionable recommendations your
+            identifies SOLID violations, technical debt, and architectural issues, with actionable recommendations your
             team can implement immediately.
           </p>
           <div className="band-actions">
@@ -377,6 +359,8 @@ export default function SOLIDPrinciplesPost(): ReactElement {
             </ButtonLink>
           </div>
         </section>
+
+        <RelatedArticles currentSlug={SLUG} />
       </article>
     </>
   );

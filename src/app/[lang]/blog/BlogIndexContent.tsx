@@ -1,153 +1,163 @@
-'use client';
-
 import type { ReactElement } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useLanguage } from '@/lib/LanguageContext';
 import { LineIcon } from '@/app/components/ui';
+import { formatPostDate, isoDate } from '@/app/components/ui/BlogPostLayout';
+import { BLOG_POSTS } from '@/lib/seo/data';
 
-interface BlogPost {
-  href: string;
+type Lang = 'en' | 'lt';
+
+interface BlogCard {
+  /** Key of BLOG_POSTS: link, publication date */
+  slug: string;
+  /** Translation keys blog.<key>.duration, .category, .title, .excerpt */
+  key: string;
   imageSrc: string;
-  imageAlt: string;
-  dateTime: string;
-  dateKey: string;
-  durationKey: string;
-  categoryKey: string;
-  titleKey: string;
-  excerptKey: string;
+  imageAlt: Record<Lang, string>;
 }
 
-const posts: BlogPost[] = [
+/** The posts, newest first. The posts themselves are in English; on /blog?lang=lt the cards are in Lithuanian. */
+const cards: BlogCard[] = [
   {
-    href: '/blog/code-health-audit-business-impact',
+    slug: 'code-health-audit-business-impact',
+    key: 'codeHealth',
     imageSrc: '/images/blog/card-code-health.svg',
-    imageAlt: 'Abstract heartbeat pulse over circuit board pattern representing code health',
-    dateTime: '2026-03-28',
-    dateKey: 'blog.codeHealth.date',
-    durationKey: 'blog.codeHealth.duration',
-    categoryKey: 'blog.codeHealth.category',
-    titleKey: 'blog.codeHealth.title',
-    excerptKey: 'blog.codeHealth.excerpt',
+    imageAlt: {
+      en: 'Abstract heartbeat pulse over circuit board pattern representing code health',
+      lt: 'Abstrakti pulso kreivė virš spausdintinės plokštės rašto, simbolizuojanti kodo sveikatą',
+    },
   },
   {
-    href: '/blog/what-to-expect-2-week-sprint',
+    slug: 'what-to-expect-2-week-sprint',
+    key: 'sprint',
     imageSrc: '/images/blog/card-sprint.svg',
-    imageAlt: 'Abstract kanban board with growing velocity bars representing a sprint',
-    dateTime: '2026-03-28',
-    dateKey: 'blog.sprint.date',
-    durationKey: 'blog.sprint.duration',
-    categoryKey: 'blog.sprint.category',
-    titleKey: 'blog.sprint.title',
-    excerptKey: 'blog.sprint.excerpt',
+    imageAlt: {
+      en: 'Abstract kanban board with growing velocity bars representing a sprint',
+      lt: 'Abstrakti kanban lenta su augančiais spartos stulpeliais, simbolizuojanti sprintą',
+    },
   },
   {
-    href: '/blog/solid-principles',
+    slug: 'solid-principles',
+    key: 'solid',
     imageSrc: '/images/blog/card-solid.svg',
-    imageAlt: 'Abstract coloured vertical blocks representing the five SOLID principles',
-    dateTime: '2024-12-19',
-    dateKey: 'blog.solid.date',
-    durationKey: 'blog.solid.duration',
-    categoryKey: 'blog.solid.category',
-    titleKey: 'blog.solid.title',
-    excerptKey: 'blog.solid.excerpt',
+    imageAlt: {
+      en: 'Abstract coloured vertical blocks representing the five SOLID principles',
+      lt: 'Abstraktūs spalvoti vertikalūs blokai, simbolizuojantys penkis SOLID principus',
+    },
   },
   {
-    href: '/blog/test-driven-development',
+    slug: 'test-driven-development',
+    key: 'tdd',
     imageSrc: '/images/blog/card-tdd.svg',
-    imageAlt: 'Abstract red green and blue circles representing the TDD cycle',
-    dateTime: '2024-12-19',
-    dateKey: 'blog.tdd.date',
-    durationKey: 'blog.tdd.duration',
-    categoryKey: 'blog.tdd.category',
-    titleKey: 'blog.tdd.title',
-    excerptKey: 'blog.tdd.excerpt',
+    imageAlt: {
+      en: 'Abstract red green and blue circles representing the TDD cycle',
+      lt: 'Abstraktūs raudoni, žali ir mėlyni apskritimai, simbolizuojantys TDD ciklą',
+    },
   },
   {
-    href: '/blog/refactoring-legacy-code',
+    slug: 'refactoring-legacy-code',
+    key: 'refactoring',
     imageSrc: '/images/blog/card-refactoring.svg',
-    imageAlt: 'Abstract before and after code blocks showing transformation',
-    dateTime: '2024-12-19',
-    dateKey: 'blog.refactoring.date',
-    durationKey: 'blog.refactoring.duration',
-    categoryKey: 'blog.refactoring.category',
-    titleKey: 'blog.refactoring.title',
-    excerptKey: 'blog.refactoring.excerpt',
+    imageAlt: {
+      en: 'Abstract before and after code blocks showing transformation',
+      lt: 'Abstraktūs kodo blokai prieš pertvarkymą ir po jo',
+    },
   },
   {
-    href: '/blog/api-design-best-practices',
+    slug: 'api-design-best-practices',
+    key: 'api',
     imageSrc: '/images/blog/card-api-design.svg',
-    imageAlt: 'Abstract network of connected endpoint nodes representing API design',
-    dateTime: '2024-12-20',
-    dateKey: 'blog.api.date',
-    durationKey: 'blog.api.duration',
-    categoryKey: 'blog.api.category',
-    titleKey: 'blog.api.title',
-    excerptKey: 'blog.api.excerpt',
+    imageAlt: {
+      en: 'Abstract network of connected endpoint nodes representing API design',
+      lt: 'Abstraktus sujungtų API galinių taškų tinklas, simbolizuojantis API projektavimą',
+    },
   },
   {
-    href: '/blog/microservices-architecture',
+    slug: 'microservices-architecture',
+    key: 'microservices',
     imageSrc: '/images/blog/card-microservices.svg',
-    imageAlt: 'Abstract hexagonal honeycomb grid representing microservices',
-    dateTime: '2024-12-21',
-    dateKey: 'blog.microservices.date',
-    durationKey: 'blog.microservices.duration',
-    categoryKey: 'blog.microservices.category',
-    titleKey: 'blog.microservices.title',
-    excerptKey: 'blog.microservices.excerpt',
+    imageAlt: {
+      en: 'Abstract hexagonal honeycomb grid representing microservices',
+      lt: 'Abstraktus šešiakampių korio tinklelis, simbolizuojantis mikroservisus',
+    },
   },
   {
-    href: '/blog/ci-cd-pipelines',
+    slug: 'ci-cd-pipelines',
+    key: 'cicd',
     imageSrc: '/images/blog/card-cicd.svg',
-    imageAlt: 'Abstract pipeline flow with coloured stage nodes representing CI/CD',
-    dateTime: '2024-12-22',
-    dateKey: 'blog.cicd.date',
-    durationKey: 'blog.cicd.duration',
-    categoryKey: 'blog.cicd.category',
-    titleKey: 'blog.cicd.title',
-    excerptKey: 'blog.cicd.excerpt',
+    imageAlt: {
+      en: 'Abstract pipeline flow with coloured stage nodes representing CI/CD',
+      lt: 'Abstraktus vamzdyno srautas su spalvotais etapų mazgais, simbolizuojantis CI/CD',
+    },
   },
 ];
 
-export default function BlogIndexContent(): ReactElement {
-  const { t } = useLanguage();
+const eyebrow: Record<Lang, string> = { en: 'Engineering Insights', lt: 'Tinklaraštis' };
+
+interface BlogIndexContentProps {
+  lang: Lang;
+  /** The page language's dictionary (loadServerTranslations) */
+  translations: Record<string, string>;
+}
+
+/**
+ * The blog index, rendered on the server in the page language. Dates come from the registry (the sitemap and the posts
+ * show the same day). The first card's art is the largest thing in the first screen, so it loads first.
+ */
+export default function BlogIndexContent({ lang, translations }: BlogIndexContentProps): ReactElement {
+  const t = (key: string): string => translations[key] ?? key;
 
   return (
     <>
       <header className="wrap page-head">
-        <div className="eyebrow">Engineering Insights</div>
+        <div className="eyebrow">{eyebrow[lang]}</div>
         <h1>{t('blog.title')}</h1>
         <p className="lead">{t('blog.subtitle')}</p>
       </header>
 
       <div className="section">
         <div className="wrap post-list">
-          {posts.map((post) => (
-            <article key={post.href}>
-              <Link href={post.href} className="post">
-                <div className="post-text">
-                  <div className="work-meta">
-                    <time dateTime={post.dateTime}>{t(post.dateKey)}</time>
-                    <span>•</span>
-                    <span>
-                      {t(post.durationKey)} {t('blog.minRead')}
-                    </span>
-                    <span>•</span>
-                    <span>{t(post.categoryKey)}</span>
+          {cards.map((card, index) => {
+            const post = BLOG_POSTS[card.slug];
+            if (!post) return null;
+            return (
+              <article key={card.slug}>
+                <Link href={post.canonical} className="post" hrefLang={lang === 'lt' ? 'en' : undefined}>
+                  <div className="post-text">
+                    <div className="work-meta">
+                      <time dateTime={isoDate(post.publishedTime)}>{formatPostDate(post.publishedTime, lang)}</time>
+                      <span aria-hidden="true">•</span>
+                      <span>
+                        {t(`blog.${card.key}.duration`)} {t('blog.minRead')}
+                      </span>
+                      <span aria-hidden="true">•</span>
+                      <span>{t(`blog.${card.key}.category`)}</span>
+                    </div>
+                    <h2>{t(`blog.${card.key}.title`)}</h2>
+                    <p>{t(`blog.${card.key}.excerpt`)}</p>
+                    <div className="more">
+                      {t('blog.readMore')}
+                      <LineIcon name="arrow" />
+                    </div>
                   </div>
-                  <h2>{t(post.titleKey)}</h2>
-                  <p>{t(post.excerptKey)}</p>
-                  <div className="more">
-                    {t('blog.readMore')}
-                    <LineIcon name="arrow" />
+                  <div className="art">
+                    {index === 0 ? (
+                      <Image
+                        src={card.imageSrc}
+                        alt={card.imageAlt[lang]}
+                        fill
+                        className="object-cover"
+                        priority
+                        fetchPriority="high"
+                      />
+                    ) : (
+                      <Image src={card.imageSrc} alt={card.imageAlt[lang]} fill className="object-cover" />
+                    )}
                   </div>
-                </div>
-                <div className="art">
-                  <Image src={post.imageSrc} alt={post.imageAlt} fill className="object-cover" />
-                </div>
-              </Link>
-            </article>
-          ))}
+                </Link>
+              </article>
+            );
+          })}
         </div>
       </div>
     </>

@@ -1,8 +1,10 @@
-'use client';
-
 import Link from 'next/link';
 import type { ReactElement } from 'react';
 import { BlogPostLayout, TableOfContents, ArticleSection, Alert } from '@/app/components/ui';
+import RelatedArticles from '@/app/components/RelatedArticles';
+import { postByline } from '../post-byline';
+
+const SLUG = 'microservices-architecture';
 
 export default function MicroservicesPost(): ReactElement {
   const tocItems = [
@@ -21,7 +23,7 @@ export default function MicroservicesPost(): ReactElement {
   return (
     <BlogPostLayout
       title="Microservices Architecture: When to Use & How to Succeed"
-      date="December 21, 2024"
+      {...postByline(SLUG)}
       readTime="12 min read"
       category="Software Architecture"
       heroImage="/images/blog/microservices-hero.svg"
@@ -33,7 +35,7 @@ export default function MicroservicesPost(): ReactElement {
         <p>
           Microservices architecture has transformed how modern software systems are built and scaled. Companies like
           Netflix, Amazon, and Uber credit microservices with enabling rapid innovation and massive scale. But
-          microservices aren&apos;t a silver bullet—they introduce complexity that can cripple teams unprepared for the
+          microservices aren&apos;t a silver bullet. They introduce complexity that can cripple teams unprepared for the
           challenges.
         </p>
         <p>
@@ -79,34 +81,34 @@ export default function MicroservicesPost(): ReactElement {
         <p>Microservices make sense when you have:</p>
         <div className="space-y-4 my-6">
           <div className="note">
-            <h4 className="mb-2">✅ Large, Growing Teams</h4>
+            <h3 className="subhead mb-2">✅ Large, Growing Teams</h3>
             <p className="text-sm">
               Multiple teams need to work independently without constant coordination. Conway&apos;s Law suggests your
               architecture will mirror your organization structure.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">✅ Different Scaling Needs</h4>
+            <h3 className="subhead mb-2">✅ Different Scaling Needs</h3>
             <p className="text-sm">
               Some parts of your system need 10x more resources than others. Microservices let you scale only what
               needs scaling.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">✅ Varied Technology Requirements</h4>
+            <h3 className="subhead mb-2">✅ Varied Technology Requirements</h3>
             <p className="text-sm">
-              Different problems benefit from different tools—real-time processing in Go, ML pipelines in Python, web
+              Different problems benefit from different tools: real-time processing in Go, ML pipelines in Python, web
               APIs in Node.js.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">✅ High Deployment Frequency</h4>
+            <h3 className="subhead mb-2">✅ High Deployment Frequency</h3>
             <p className="text-sm">
               You need to deploy multiple times per day without coordinating releases across teams.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">✅ Isolation Requirements</h4>
+            <h3 className="subhead mb-2">✅ Isolation Requirements</h3>
             <p className="text-sm">
               Failure in one subsystem must not bring down the entire application (fault isolation).
             </p>
@@ -147,7 +149,7 @@ export default function MicroservicesPost(): ReactElement {
         <p>Essential patterns for successful microservices architecture:</p>
         <div className="space-y-6 my-6">
           <div>
-            <h4 className="mb-2">1. API Gateway Pattern</h4>
+            <h3 className="subhead mb-2">1. API Gateway Pattern</h3>
             <p className="text-sm mb-2">
               Single entry point for clients that routes requests to appropriate microservices. Handles authentication,
               rate limiting, and request aggregation.
@@ -157,31 +159,31 @@ export default function MicroservicesPost(): ReactElement {
             </div>
           </div>
           <div>
-            <h4 className="mb-2">2. Service Discovery</h4>
+            <h3 className="subhead mb-2">2. Service Discovery</h3>
             <p className="text-sm mb-2">
               Services register themselves and discover other services dynamically. Tools: Consul, Eureka,
               Kubernetes DNS.
             </p>
           </div>
           <div>
-            <h4 className="mb-2">3. Circuit Breaker</h4>
+            <h3 className="subhead mb-2">3. Circuit Breaker</h3>
             <p className="text-sm mb-2">
               Prevent cascade failures by detecting when a service is down and failing fast instead of waiting for
               timeouts.
             </p>
           </div>
           <div>
-            <h4 className="mb-2">4. Saga Pattern</h4>
+            <h3 className="subhead mb-2">4. Saga Pattern</h3>
             <p className="text-sm mb-2">
               Manage distributed transactions across services using choreography or orchestration.
             </p>
           </div>
           <div>
-            <h4 className="mb-2">5. CQRS (Command Query Responsibility Segregation)</h4>
+            <h3 className="subhead mb-2">5. CQRS (Command Query Responsibility Segregation)</h3>
             <p className="text-sm mb-2">Separate read and write operations for better performance and scalability.</p>
           </div>
           <div>
-            <h4 className="mb-2">6. Event Sourcing</h4>
+            <h3 className="subhead mb-2">6. Event Sourcing</h3>
             <p className="text-sm mb-2">
               Store state changes as a sequence of events instead of current state snapshots.
             </p>
@@ -193,7 +195,7 @@ export default function MicroservicesPost(): ReactElement {
         <p>Two primary communication patterns:</p>
         <div className="space-y-4 my-6">
           <div className="note">
-            <h4 className="mb-2">Synchronous (Request/Response)</h4>
+            <h3 className="subhead mb-2">Synchronous (Request/Response)</h3>
             <p className="text-sm mb-3">REST, gRPC, GraphQL</p>
             <p className="text-sm mb-2">
               <strong>Pros:</strong> Simple, familiar, immediate feedback
@@ -203,7 +205,7 @@ export default function MicroservicesPost(): ReactElement {
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Asynchronous (Event-Driven)</h4>
+            <h3 className="subhead mb-2">Asynchronous (Event-Driven)</h3>
             <p className="text-sm mb-3">Message queues (RabbitMQ, Kafka, SQS)</p>
             <p className="text-sm mb-2">
               <strong>Pros:</strong> Loose coupling, fault tolerance, better scalability
@@ -227,8 +229,8 @@ export default function MicroservicesPost(): ReactElement {
             <strong>Database per Service:</strong> Each service owns its database schema and data
           </li>
           <li>
-            <strong>Shared Database Anti-Pattern:</strong> Never share databases between services—it creates tight
-            coupling
+            <strong>Shared Database Anti-Pattern:</strong> Never share databases between services (it creates tight
+            coupling)
           </li>
           <li>
             <strong>Event-Driven Data Synchronization:</strong> Services publish events when data changes; other
@@ -251,26 +253,26 @@ export default function MicroservicesPost(): ReactElement {
         <p>Modern microservices rely on containerization and orchestration:</p>
         <div className="space-y-4 my-6">
           <div className="note">
-            <h4 className="mb-2">Containerization (Docker)</h4>
+            <h3 className="subhead mb-2">Containerization (Docker)</h3>
             <p className="text-sm">
               Package each service with its dependencies for consistent deployment across environments.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Orchestration (Kubernetes)</h4>
+            <h3 className="subhead mb-2">Orchestration (Kubernetes)</h3>
             <p className="text-sm">
               Automate deployment, scaling, and management of containerized services. Handles service discovery, load
               balancing, and self-healing.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">CI/CD Pipelines</h4>
+            <h3 className="subhead mb-2">CI/CD Pipelines</h3>
             <p className="text-sm">
               Automated testing and deployment for each service. Independent pipelines enable true autonomous teams.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Infrastructure as Code</h4>
+            <h3 className="subhead mb-2">Infrastructure as Code</h3>
             <p className="text-sm">Terraform, CloudFormation, or Pulumi to version control your infrastructure.</p>
           </div>
         </div>
@@ -356,7 +358,7 @@ export default function MicroservicesPost(): ReactElement {
             <Link href="/services" className="link font-medium">
               Reliability Engineering service
             </Link>{' '}
-            helps teams design observable, resilient distributed systems — with SLOs, distributed tracing, and incident
+            helps teams design observable, resilient distributed systems, with SLOs, distributed tracing, and incident
             response practices built in from the start.
           </p>
           <Link
@@ -367,6 +369,8 @@ export default function MicroservicesPost(): ReactElement {
           </Link>
         </div>
       </ArticleSection>
+
+      <RelatedArticles currentSlug={SLUG} />
     </BlogPostLayout>
   );
 }

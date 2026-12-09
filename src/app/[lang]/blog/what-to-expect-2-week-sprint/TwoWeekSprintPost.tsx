@@ -1,14 +1,16 @@
-'use client';
-
 import Link from 'next/link';
 import type { ReactElement } from 'react';
 import { BlogPostLayout, TableOfContents, ArticleSection, Alert } from '@/app/components/ui';
+import RelatedArticles from '@/app/components/RelatedArticles';
+import { postByline } from '../post-byline';
+
+const SLUG = 'what-to-expect-2-week-sprint';
 
 export default function TwoWeekSprintPost(): ReactElement {
   const tocItems = [
-    { href: '#introduction', label: 'The appeal — and the scepticism' },
+    { href: '#introduction', label: 'The appeal, and the scepticism' },
     { href: '#what-fits', label: 'What actually fits in 2 weeks' },
-    { href: '#what-doesnt-fit', label: 'What does not fit — and why that matters' },
+    { href: '#what-doesnt-fit', label: 'What does not fit, and why that matters' },
     { href: '#the-process', label: 'How a well-run sprint actually works' },
     { href: '#mss-approach', label: 'The Maxwell approach' },
     { href: '#conclusion', label: 'When to start one' },
@@ -17,15 +19,15 @@ export default function TwoWeekSprintPost(): ReactElement {
   return (
     <BlogPostLayout
       title="What to Expect From a 2-Week Software Sprint (And When It Makes Sense)"
-      date="2026-03-28"
+      {...postByline(SLUG)}
       readTime="8 min read"
       category="Rapid Development"
-      heroImage="/images/blog/tdd-hero.svg"
-      heroAlt="Sprint planning board showing a focused 2-week delivery cycle"
+      heroImage="/images/blog/card-sprint.svg"
+      heroAlt="Abstract kanban board with growing velocity bars representing a sprint"
     >
       <TableOfContents items={tocItems} />
 
-      <ArticleSection id="introduction" title="The appeal — and the scepticism">
+      <ArticleSection id="introduction" title="The appeal, and the scepticism">
         <p>
           &ldquo;We need an MVP in two weeks&rdquo; is one of those requests that makes most developers nervous. The
           instinct is to negotiate: two weeks is not enough time, the scope is too vague, things will break, technical
@@ -33,8 +35,8 @@ export default function TwoWeekSprintPost(): ReactElement {
         </p>
         <p>
           That scepticism is often correct. But it is correct about poorly scoped sprints, not about the format itself.
-          A two-week sprint done well — with a clear problem statement, a senior engineer who has done this before, and
-          a genuine commitment to staying in scope — can produce something real and useful. The failure mode is not the
+          A two-week sprint done well (with a clear problem statement, a senior engineer who has done this before, and
+          a genuine commitment to staying in scope) can produce something real and useful. The failure mode is not the
           timeline. It is ambiguity.
         </p>
         <p>
@@ -43,7 +45,7 @@ export default function TwoWeekSprintPost(): ReactElement {
         </p>
         <Alert variant="info">
           <strong>Context:</strong> This is based on running fixed-scope sprint engagements for founders, product
-          teams, and engineering leaders — not internal scrum sprints within a larger team. The dynamics are different.
+          teams, and engineering leaders, not internal scrum sprints within a larger team. The dynamics are different.
         </Alert>
       </ArticleSection>
 
@@ -56,7 +58,7 @@ export default function TwoWeekSprintPost(): ReactElement {
         <p>The categories of work that fit well in a focused 2-week sprint:</p>
         <div className="space-y-4 my-6">
           <div className="note">
-            <h4 className="mb-2">Authentication and onboarding flows</h4>
+            <h3 className="subhead mb-2">Authentication and onboarding flows</h3>
             <p className="text-sm">
               Registration, login, password reset, email verification, OAuth integrations. These are well-understood
               patterns with clear acceptance criteria. A senior engineer can implement them cleanly and thoroughly
@@ -64,7 +66,7 @@ export default function TwoWeekSprintPost(): ReactElement {
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">CRUD dashboards and admin interfaces</h4>
+            <h3 className="subhead mb-2">CRUD dashboards and admin interfaces</h3>
             <p className="text-sm">
               Internal tools, content management screens, reporting dashboards with filtering and export. The scope
               is easy to define (here are the entities, here are the operations) and the delivery is concrete
@@ -72,30 +74,30 @@ export default function TwoWeekSprintPost(): ReactElement {
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Third-party integrations</h4>
+            <h3 className="subhead mb-2">Third-party integrations</h3>
             <p className="text-sm">
               Stripe payments, Twilio notifications, HubSpot sync, Slack bots, webhook receivers, OpenAI wrappers.
               Integrations have clear contracts (the API docs) and clear done criteria (data flows end to end).
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Specific refactors and module rewrites</h4>
+            <h3 className="subhead mb-2">Specific refactors and module rewrites</h3>
             <p className="text-sm">
               &ldquo;Rewrite the billing module so it handles multiple currencies&rdquo; or &ldquo;break the monolith
-              authentication logic into a separate service&rdquo; — when the scope is a specific module and the
+              authentication logic into a separate service&rdquo;: when the scope is a specific module and the
               interface contract is clear, two weeks is achievable.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Adding test coverage to a critical path</h4>
+            <h3 className="subhead mb-2">Adding test coverage to a critical path</h3>
             <p className="text-sm">
               &ldquo;Our checkout flow has no automated tests and we are afraid to touch it.&rdquo; A two-week sprint
-              to instrument a specific high-risk area with meaningful test coverage — integration tests, not just unit
-              tests — can dramatically reduce engineering anxiety.
+              to instrument a specific high-risk area with meaningful test coverage (integration tests, not just unit
+              tests) can dramatically reduce engineering anxiety.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Data pipelines and ETL jobs</h4>
+            <h3 className="subhead mb-2">Data pipelines and ETL jobs</h3>
             <p className="text-sm">
               Moving data between systems, normalising datasets, building scheduled reports. Bounded, logic-heavy,
               and testable. Good fit.
@@ -108,7 +110,7 @@ export default function TwoWeekSprintPost(): ReactElement {
         </p>
       </ArticleSection>
 
-      <ArticleSection id="what-doesnt-fit" title="What does not fit — and why that matters">
+      <ArticleSection id="what-doesnt-fit" title="What does not fit, and why that matters">
         <p>
           Being direct about what does not work in a two-week sprint is as important as knowing what does. A sprint
           sold as the wrong solution creates resentment and bad outcomes.
@@ -138,7 +140,7 @@ export default function TwoWeekSprintPost(): ReactElement {
         </ul>
         <Alert variant="warning">
           <strong>The honest signal:</strong> If you cannot describe what &ldquo;done&rdquo; looks like in two
-          sentences, the scope is not ready. That is not a failure — it means the right first step is a scoping
+          sentences, the scope is not ready. That is not a failure. It means the right first step is a scoping
           session, not a sprint.
         </Alert>
       </ArticleSection>
@@ -167,13 +169,13 @@ export default function TwoWeekSprintPost(): ReactElement {
             codebase is unfamiliar. Work starts on day one, not day three.
           </li>
           <li>
-            <strong>Daily async updates:</strong> A written status note every day — what was built, what is blocked,
+            <strong>Daily async updates:</strong> A written status note every day: what was built, what is blocked,
             what is planned tomorrow. No surprises. You always know where things stand without needing to interrupt
             with &ldquo;where are we?&rdquo; messages.
           </li>
           <li>
-            <strong>Blocker protocol:</strong> If something blocks progress — an ambiguous requirement, a missing
-            credential, an unexpected dependency — it gets flagged immediately with a proposed resolution. Nothing
+            <strong>Blocker protocol:</strong> If something blocks progress (an ambiguous requirement, a missing
+            credential, an unexpected dependency), it gets flagged immediately with a proposed resolution. Nothing
             sits quietly broken.
           </li>
           <li>
@@ -182,7 +184,7 @@ export default function TwoWeekSprintPost(): ReactElement {
           </li>
         </ol>
         <p>
-          The communication structure is not bureaucracy — it is what makes a two-week sprint feel calm rather than
+          The communication structure is not bureaucracy. It is what makes a two-week sprint feel calm rather than
           chaotic. When both sides know what is happening, the sprint does not need constant check-ins to stay on track.
         </p>
       </ArticleSection>
@@ -247,6 +249,8 @@ export default function TwoWeekSprintPost(): ReactElement {
           </Link>
         </div>
       </ArticleSection>
+
+      <RelatedArticles currentSlug={SLUG} />
     </BlogPostLayout>
   );
 }

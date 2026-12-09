@@ -1,55 +1,34 @@
-import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import ArticleStructuredData from '@/app/components/ArticleStructuredData';
+import RelatedArticles from '@/app/components/RelatedArticles';
 import StructuredData from '@/app/components/StructuredData';
-import { generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { generateBlogPostingSchema, generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { generateBlogMetadata } from '@/lib/seo/utils';
 import { Alert, ButtonLink } from '@/app/components/ui';
+import { ArticleHeader } from '@/app/components/ui/BlogPostLayout';
+import { postByline } from '../post-byline';
 
-export const metadata: Metadata = {
-  title: 'Test-Driven Development: A Practical Guide',
-  description:
-    'Discover how TDD reduces costs, improves reliability, and delivers business value. Learn why leading companies invest in test-driven development.',
-  alternates: {
-    canonical: '/blog/test-driven-development',
-  },
-};
+const SLUG = 'test-driven-development';
+
+export const metadata = generateBlogMetadata(SLUG);
 
 export default function TDDPost(): ReactElement {
   const breadcrumb = generateBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Blog', url: '/blog' },
-    { name: 'Test-Driven Development', url: '/blog/test-driven-development' },
+    { name: 'Test-Driven Development', url: `/blog/${SLUG}` },
   ]);
   return (
     <>
-      <StructuredData schema={breadcrumb} />
-      <ArticleStructuredData
-        title="Test-Driven Development: Building Business Confidence Through Code Quality"
-        description="Discover how TDD reduces costs, improves reliability, and delivers business value. Learn why leading companies invest in test-driven development."
-        datePublished="2024-12-19"
-        imageUrl="https://www.maxwellsoftwaresolutions.com/images/blog/tdd-business-value.svg"
-      />
+      <StructuredData schema={[breadcrumb, generateBlogPostingSchema(SLUG)]} />
       <article className="article prose-flow">
-        {/* Header */}
-        <header className="article-head">
-          <nav>
-            <Link href="/blog" className="article-back">
-              ← Back to Insights
-            </Link>
-          </nav>
-          <h1>
-            Test-Driven Development: Building Business Confidence Through Code Quality
-          </h1>
-          <div className="article-meta">
-            <time dateTime="2024-12-19">December 19, 2024</time>
-            <span>•</span>
-            <span>10 min read</span>
-            <span>•</span>
-            <span>Business Value</span>
-          </div>
-        </header>
+        <ArticleHeader
+          title="Test-Driven Development: Building Business Confidence Through Code Quality"
+          {...postByline(SLUG)}
+          readTime="10 min read"
+          category="Business Value"
+        />
 
         {/* Hero Image */}
         <div className="art article-art">
@@ -59,6 +38,7 @@ export default function TDDPost(): ReactElement {
             fill
             className="object-cover"
             priority
+            fetchPriority="high"
           />
         </div>
 
@@ -77,11 +57,11 @@ export default function TDDPost(): ReactElement {
           <h2 className="mb-6">Why TDD Matters for Business</h2>
           <p className="lead mb-4">
             In today&apos;s competitive market, software quality directly impacts business outcomes. Every bug that
-            reaches production costs money—in customer support, lost revenue, and damaged reputation. Test-Driven
+            reaches production costs money: in customer support, lost revenue, and damaged reputation. Test-Driven
             Development turns this equation around by preventing problems before they happen.
           </p>
           <p>
-            TDD isn&apos;t about writing more code—it&apos;s about writing better code. By writing tests first,
+            TDD isn&apos;t about writing more code. It&apos;s about writing better code. By writing tests first,
             developers create software that&apos;s more reliable, maintainable, and aligned with business requirements.
             The result? Faster feature delivery, fewer production issues, and happier customers.
           </p>
@@ -325,7 +305,7 @@ export default function TDDPost(): ReactElement {
         <section>
           <h2 className="mb-6">The Bottom Line</h2>
           <p className="mb-4">
-            Test-Driven Development isn&apos;t just a technical practice—it&apos;s a business strategy that pays
+            Test-Driven Development isn&apos;t just a technical practice. It&apos;s a business strategy that pays
             dividends. While the initial investment may seem significant, the long-term benefits in cost reduction,
             faster delivery, and improved reliability make TDD one of the smartest investments a development team can
             make.
@@ -333,7 +313,7 @@ export default function TDDPost(): ReactElement {
           <p>
             The companies that embrace TDD today will be the ones leading their markets tomorrow. They&apos;ll ship
             faster, with fewer bugs, and maintain the agility needed to respond to changing market conditions. In the
-            world of software development, quality isn&apos;t just nice to have—it&apos;s a competitive advantage.
+            world of software development, quality isn&apos;t just nice to have. It&apos;s a competitive advantage.
           </p>
         </section>
 
@@ -357,6 +337,8 @@ export default function TDDPost(): ReactElement {
             </ButtonLink>
           </div>
         </section>
+
+        <RelatedArticles currentSlug={SLUG} />
       </article>
     </>
   );

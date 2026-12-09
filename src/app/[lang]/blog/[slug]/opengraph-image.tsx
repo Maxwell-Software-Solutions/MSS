@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { OG_COLORS, OG_SIZE, OgFrame, ogFonts } from '@/lib/brand/og';
-import { SITE_CONFIG, BLOG_POSTS, isValidBlogSlug } from '@/lib/seo/data';
+import { BLOG_POSTS, isValidBlogSlug } from '@/lib/seo/data';
 
 /**
  * Dynamic blog post Open Graph images: the brand frame with the category, title, excerpt and read time.
@@ -57,13 +57,13 @@ export default async function Image({ params }: { params: { slug: string } }): P
 
 /**
  * Generate alt text for OG image
- * Uses blog post title from central data
+ * Uses blog post title from central data (the same alt the post's og:image carries)
  */
 export async function generateImageMetadata({
   params,
 }: {
   params: { slug: string };
 }): Promise<Array<{ id: string; alt: string; size: typeof OG_SIZE; contentType: string }>> {
-  const alt = isValidBlogSlug(params.slug) ? `${BLOG_POSTS[params.slug]!.title} — ${SITE_CONFIG.name}` : 'Blog Post';
+  const alt = isValidBlogSlug(params.slug) ? BLOG_POSTS[params.slug]!.title : 'Blog Post';
   return [{ id: 'og', alt, size, contentType }];
 }

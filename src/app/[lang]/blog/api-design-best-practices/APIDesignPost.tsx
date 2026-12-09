@@ -1,8 +1,10 @@
-'use client';
-
 import Link from 'next/link';
 import type { ReactElement } from 'react';
 import { BlogPostLayout, TableOfContents, ArticleSection, Alert } from '@/app/components/ui';
+import RelatedArticles from '@/app/components/RelatedArticles';
+import { postByline } from '../post-byline';
+
+const SLUG = 'api-design-best-practices';
 
 export default function APIDesignPost(): ReactElement {
   const tocItems = [
@@ -20,7 +22,7 @@ export default function APIDesignPost(): ReactElement {
   return (
     <BlogPostLayout
       title="API Design Best Practices: Building RESTful APIs That Scale"
-      date="December 20, 2024"
+      {...postByline(SLUG)}
       readTime="10 min read"
       category="API Development"
       heroImage="/images/blog/api-design-hero.svg"
@@ -74,7 +76,7 @@ export default function APIDesignPost(): ReactElement {
       <ArticleSection id="resource-naming" title="Resource Naming Conventions">
         <p>Consistent naming conventions make your API intuitive and predictable:</p>
         <div className="note my-6">
-          <h4 className="mb-3">✅ Good Examples:</h4>
+          <h3 className="subhead mb-3">✅ Good Examples:</h3>
           <ul className="font-mono text-sm space-y-1">
             <li>GET /users</li>
             <li>GET /users/123</li>
@@ -84,7 +86,7 @@ export default function APIDesignPost(): ReactElement {
           </ul>
         </div>
         <div className="note my-6">
-          <h4 className="mb-3">❌ Avoid:</h4>
+          <h3 className="subhead mb-3">❌ Avoid:</h3>
           <ul className="font-mono text-sm space-y-1">
             <li>GET /getUsers</li>
             <li>POST /user/create</li>
@@ -171,7 +173,7 @@ export default function APIDesignPost(): ReactElement {
         <p>Planning for change is essential. Three common versioning approaches:</p>
         <div className="space-y-4 my-6">
           <div className="note">
-            <h4 className="mb-2">1. URL Path Versioning</h4>
+            <h3 className="subhead mb-2">1. URL Path Versioning</h3>
             <code className="block font-mono text-sm">https://api.example.com/v1/users</code>
             <p className="mt-2 text-sm">
               ✅ Most explicit and discoverable
@@ -179,7 +181,7 @@ export default function APIDesignPost(): ReactElement {
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">2. Header Versioning</h4>
+            <h3 className="subhead mb-2">2. Header Versioning</h3>
             <code className="block font-mono text-sm">Accept: application/vnd.example.v1+json</code>
             <p className="mt-2 text-sm">
               ✅ Clean URLs, follows HTTP standards
@@ -187,7 +189,7 @@ export default function APIDesignPost(): ReactElement {
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">3. Query Parameter Versioning</h4>
+            <h3 className="subhead mb-2">3. Query Parameter Versioning</h3>
             <code className="block font-mono text-sm">https://api.example.com/users?version=1</code>
             <p className="mt-2 text-sm">
               ✅ Simple to implement
@@ -335,7 +337,7 @@ GET /users?limit=20&cursor=abc123
         </p>
         <Alert variant="success">
           <strong>Next Steps:</strong> Review your existing APIs against these principles. Identify one improvement to
-          implement this week—whether it&apos;s better documentation, consistent error handling, or implementing
+          implement this week, whether it&apos;s better documentation, consistent error handling, or implementing
           versioning.
         </Alert>
         <div className="callout block-gap">
@@ -345,7 +347,7 @@ GET /users?limit=20&cursor=abc123
             <Link href="/services" className="link font-medium">
               Code Quality Audit service
             </Link>{' '}
-            includes API surface reviews — identifying inconsistencies, breaking changes, and missing standards across
+            includes API surface reviews, identifying inconsistencies, breaking changes, and missing standards across
             your services before they reach production.
           </p>
           <Link
@@ -356,6 +358,8 @@ GET /users?limit=20&cursor=abc123
           </Link>
         </div>
       </ArticleSection>
+
+      <RelatedArticles currentSlug={SLUG} />
     </BlogPostLayout>
   );
 }

@@ -1,8 +1,13 @@
-'use client';
-
 import Link from 'next/link';
 import type { ReactElement } from 'react';
 import { BlogPostLayout, TableOfContents, ArticleSection, Alert } from '@/app/components/ui';
+import RelatedArticles from '@/app/components/RelatedArticles';
+import { postByline } from '../post-byline';
+
+const SLUG = 'ci-cd-pipelines';
+
+/** The report the introduction quotes, on the site of its authors (DORA ran the 2016 study with Puppet) */
+const STATE_OF_DEVOPS_2016 = 'https://dora.dev/research/2016/';
 
 export default function CICDPost(): ReactElement {
   const tocItems = [
@@ -21,7 +26,7 @@ export default function CICDPost(): ReactElement {
   return (
     <BlogPostLayout
       title="Modern CI/CD Pipelines: Automating Your Software Delivery"
-      date="December 22, 2024"
+      {...postByline(SLUG)}
       readTime="11 min read"
       category="DevOps & Automation"
       heroImage="/images/blog/cicd-hero.svg"
@@ -33,8 +38,8 @@ export default function CICDPost(): ReactElement {
         <p>
           Continuous Integration and Continuous Delivery (CI/CD) has become the backbone of modern software
           development. Organizations with mature CI/CD practices deploy code 200x more frequently, recover from
-          incidents 24x faster, and have 3x lower change failure rates according to the 2016 State of DevOps
-          Report (Puppet and DORA).
+          incidents 24x faster, and have 3x lower change failure rates according to the{' '}
+          <a href={STATE_OF_DEVOPS_2016}>2016 State of DevOps Report</a> (Puppet and DORA).
         </p>
         <p>
           This guide covers building production-ready CI/CD pipelines that enable fast, reliable, and safe software
@@ -50,7 +55,7 @@ export default function CICDPost(): ReactElement {
         <p>Understanding the core concepts:</p>
         <div className="space-y-4 my-6">
           <div className="note">
-            <h4 className="mb-2">Continuous Integration (CI)</h4>
+            <h3 className="subhead mb-2">Continuous Integration (CI)</h3>
             <p className="text-sm">
               Developers integrate code into a shared repository multiple times per day. Each integration triggers
               automated builds and tests to detect problems early.
@@ -63,16 +68,16 @@ export default function CICDPost(): ReactElement {
             </ul>
           </div>
           <div className="note">
-            <h4 className="mb-2">Continuous Delivery (CD)</h4>
+            <h3 className="subhead mb-2">Continuous Delivery (CD)</h3>
             <p className="text-sm">
               Every code change that passes automated tests is automatically prepared for release to production. Manual
               approval gate before production deployment.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Continuous Deployment</h4>
+            <h3 className="subhead mb-2">Continuous Deployment</h3>
             <p className="text-sm">
-              Takes CD one step further—every change that passes all stages automatically deploys to production without
+              Takes CD one step further: every change that passes all stages automatically deploys to production without
               human intervention.
             </p>
           </div>
@@ -183,7 +188,7 @@ export default function CICDPost(): ReactElement {
         <p>Choose the right deployment strategy for your risk tolerance:</p>
         <div className="space-y-4 my-6">
           <div className="note">
-            <h4 className="mb-2">1. Blue-Green Deployment</h4>
+            <h3 className="subhead mb-2">1. Blue-Green Deployment</h3>
             <p className="text-sm mb-2">
               Maintain two identical production environments. Deploy to inactive environment, test, then switch traffic
               instantly.
@@ -196,7 +201,7 @@ export default function CICDPost(): ReactElement {
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">2. Canary Deployment</h4>
+            <h3 className="subhead mb-2">2. Canary Deployment</h3>
             <p className="text-sm mb-2">
               Route small percentage of traffic to new version. Gradually increase if metrics look good.
             </p>
@@ -208,7 +213,7 @@ export default function CICDPost(): ReactElement {
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">3. Rolling Deployment</h4>
+            <h3 className="subhead mb-2">3. Rolling Deployment</h3>
             <p className="text-sm mb-2">
               Update instances one at a time or in small batches. Common in Kubernetes environments.
             </p>
@@ -219,7 +224,7 @@ export default function CICDPost(): ReactElement {
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">4. Feature Flags</h4>
+            <h3 className="subhead mb-2">4. Feature Flags</h3>
             <p className="text-sm mb-2">Deploy code to production but keep features disabled until ready to release.</p>
             <p className="text-sm">
               ✅ Decouple deployment from release
@@ -308,7 +313,7 @@ terraform apply`}
         </ul>
         <Alert variant="error">
           <strong>Security Gates:</strong> Block deployments if critical vulnerabilities are detected. Make security
-          failures as visible as test failures. Shift left—find issues early in development, not production.
+          failures as visible as test failures. Shift left: find issues early in development, not production.
         </Alert>
       </ArticleSection>
 
@@ -316,28 +321,28 @@ terraform apply`}
         <p>CI/CD doesn&apos;t end at deployment. Monitor what you deploy:</p>
         <div className="space-y-4 my-6">
           <div className="note">
-            <h4 className="mb-2">Metrics</h4>
+            <h3 className="subhead mb-2">Metrics</h3>
             <p className="text-sm">
               Track deployment frequency, lead time, MTTR (Mean Time To Recovery), change failure rate. Use
               Prometheus, CloudWatch, Datadog.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Logging</h4>
+            <h3 className="subhead mb-2">Logging</h3>
             <p className="text-sm">
               Centralized logging with ELK Stack (Elasticsearch, Logstash, Kibana), Splunk, or CloudWatch Logs.
               Structured logging for easier parsing.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Tracing</h4>
+            <h3 className="subhead mb-2">Tracing</h3>
             <p className="text-sm">
               Distributed tracing for microservices with Jaeger, Zipkin, or AWS X-Ray. Understand request flows across
               services.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Alerting</h4>
+            <h3 className="subhead mb-2">Alerting</h3>
             <p className="text-sm">
               PagerDuty, Opsgenie for on-call rotations. Alert on actionable issues, not noise. Define SLOs (Service
               Level Objectives) and SLIs (Service Level Indicators).
@@ -435,6 +440,8 @@ terraform apply`}
           </Link>
         </div>
       </ArticleSection>
+
+      <RelatedArticles currentSlug={SLUG} />
     </BlogPostLayout>
   );
 }
