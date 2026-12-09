@@ -1,0 +1,127 @@
+/** @jest-environment node */
+import type { Metadata } from 'next';
+import { BLOG_POSTS, CONTENT_UPDATED, PAGES } from './data';
+import { generateBlogMetadata, generateMetadata } from './utils';
+
+/** The root layout's title template ('%s | Maxwell' in src/app/[lang]/layout.tsx) */
+const TEMPLATE_SUFFIX = ' | Maxwell';
+const DASHES = /[\u2013\u2014]/;
+
+interface Rendered {
+  page: string;
+  title: string;
+  description: string;
+  ogTitle: string;
+}
+
+/**
+ * The <title> a page renders. Home shares the root layout's segment, so the template does not apply to it; /lt/
+ * pages use an absolute title; every other page and post gets " | Maxwell".
+ */
+function renderedTitle(meta: Metadata, templated: boolean): string {
+  const { title } = meta;
+  if (typeof title === 'string') return templated ? `${title}${TEMPLATE_SUFFIX}` : title;
+  if (title && typeof title === 'object' && 'absolute' in title) return title.absolute;
+  throw new Error(`unexpected title ${JSON.stringify(title)}`);
+}
+
+function render(page: string, meta: Metadata, templated: boolean): Rendered {
+  return {
+    page,
+    title: renderedTitle(meta, templated),
+    description: String(meta.description),
+    ogTitle: String((meta.openGraph as { title?: unknown }).title),
+  };
+}
+
+const rendered: Rendered[] = [
+  ...Object.entries(PAGES).flatMap(([key, page]) => {
+    const templated = key !== 'home';
+    const versions = [render(key, generateMetadata(key), templated)];
+    if (page.lt) versions.push(render(`${key} (lt)`, generateMetadata(key, 'lt'), templated));
+    return versions;
+  }),
+  ...Object.keys(BLOG_POSTS).map((slug) => render(`blog/${slug}`, generateBlogMetadata(slug), true)),
+];
+
+describe('rendered titles and descriptions', () => {
+  it('cover all 36 indexable URLs', () => {
+    expect(rendered).toHaveLength(36);
+  });
+
+  it.each(rendered.map((r) => [r.page, r] as const))('%s: title 30 to 60 characters', (_, r) => {
+    expect(r.title.length).toBeGreaterThanOrEqual(30);
+    expect(r.title.length).toBeLessThanOrEqual(60);
+  });
+
+  it.each(rendered.map((r) => [r.page, r] as const))('%s: description 70 to 160 characters', (_, r) => {
+    expect(r.description.length).toBeGreaterThanOrEqual(70);
+    expect(r.description.length).toBeLessThanOrEqual(160);
+  });
+
+  it('are unique across pages, languages and posts', () => {
+    const titles = rendered.map((r) => r.title);
+    const descriptions = rendered.map((r) => r.description);
+    expect(titles.filter((t, i) => titles.indexOf(t) !== i)).toEqual([]);
+    expect(descriptions.filter((d, i) => descriptions.indexOf(d) !== i)).toEqual([]);
+  });
+
+  it('contain no en or em dash (titles, descriptions, share titles)', () => {
+    const withDash = rendered.filter((r) => DASHES.test(`${r.title} ${r.description} ${r.ogTitle}`));
+    expect(withDash.map((r) => r.page)).toEqual([]);
+  });
+
+  it('home renders the section 7 titles whole', () => {
+    expect(renderedTitle(generateMetadata('home'), false)).toBe('Custom AI Solutions and Automation in Vilnius, Lithuania');
+    expect(renderedTitle(generateMetadata('home', 'lt'), false)).toBe('DI sprendimai verslui Lietuvoje ir ES | Maxwell');
+  });
+});
+
+describe('registry', () => {
+  it('has no en or em dash anywhere in page and post entries', () => {
+    expect(JSON.stringify(PAGES)).not.toMatch(DASHES);
+    expect(JSON.stringify(BLOG_POSTS)).not.toMatch(DASHES);
+  });
+
+  it('gives every page and post a valid YYYY-MM-DD modified date', () => {
+    expect(CONTENT_UPDATED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    const entries = [...Object.values(PAGES), ...Object.values(BLOG_POSTS)];
+    for (const entry of entries) {
+      expect(entry.modifiedTime).toMatch(/^\d{4}-\d{2}-\d{2}/);
+      expect(Number.isNaN(Date.parse(entry.modifiedTime))).toBe(false);
+    }
+  });
+
+  it('dates posts as they are shown and never modified before published', () => {
+    const shown: Record<string, string> = {
+      'solid-principles': '2024-12-19',
+      'test-driven-development': '2024-12-19',
+      'refactoring-legacy-code': '2024-12-19',
+      'microservices-architecture': '2024-12-21',
+      'ci-cd-pipelines': '2024-12-22',
+      'api-design-best-practices': '2024-12-20',
+      'code-health-audit-business-impact': '2026-03-28',
+      'what-to-expect-2-week-sprint': '2026-03-28',
+    };
+    expect(Object.keys(BLOG_POSTS).sort()).toEqual(Object.keys(shown).sort());
+    for (const [slug, post] of Object.entries(BLOG_POSTS)) {
+      expect(post.publishedTime.slice(0, 10)).toBe(shown[slug]);
+      expect(Date.parse(post.modifiedTime)).toBeGreaterThanOrEqual(Date.parse(post.publishedTime));
+      expect(post.slug).toBe(slug);
+      expect(post.canonical).toBe(`/blog/${slug}`);
+    }
+  });
+
+  it('keeps "Maxwell Software Solutions" as the author of the existing posts', () => {
+    for (const post of Object.values(BLOG_POSTS)) expect(post.author).toBe('Maxwell Software Solutions');
+  });
+
+  it('gives Lithuanian versions to the pages that render full Lithuanian text', () => {
+    const bilingual = Object.entries(PAGES)
+      .filter(([, page]) => page.lt)
+      .map(([key]) => key);
+    expect(bilingual.sort()).toEqual(
+      ['about', 'blog', 'caseStudies', 'contact', 'home', 'privacy', 'security', 'services', 'terms'].sort()
+    );
+  });
+});

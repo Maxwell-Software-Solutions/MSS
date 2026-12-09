@@ -1,0 +1,375 @@
+/** @jest-environment node */
+import { founders } from '@/app/[lang]/about/founders-data';
+import { CONTACT_EMAIL, CONTACT_PHONE } from '@/app/[lang]/contact/contact.constants';
+import { COMPANY } from '@/lib/legal/company';
+import { BLOG_POSTS, CONTENT_UPDATED, PAGES, SERVICE_ANCHORS } from '../data';
+import {
+  founderAnchor,
+  generateBlogPostingSchema,
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateLocalBusinessSchema,
+  generateOrganizationSchema,
+  generatePersonSchemas,
+  generateServiceCatalogSchema,
+  generateWebPageSchema,
+  generateWebSiteSchema,
+  type JsonLdNode,
+} from './index';
+
+const SITE = 'https://www.maxwellsoftwaresolutions.com';
+const ORG = { '@id': `${SITE}/#organization` };
+const WEBSITE = { '@id': `${SITE}/#website` };
+
+/** Every node a page could carry, in both languages */
+const allNodes = (): JsonLdNode[] => [
+  generateOrganizationSchema(),
+  generateWebSiteSchema(),
+  generateLocalBusinessSchema(),
+  ...generateServiceCatalogSchema('en'),
+  ...generateServiceCatalogSchema('lt'),
+  ...generatePersonSchemas(),
+  ...Object.keys(BLOG_POSTS).map(generateBlogPostingSchema),
+  generateWebPageSchema({ path: '/about', name: 'About', description: 'About us', lang: 'en', type: 'AboutPage' }),
+  generateBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'About', url: '/about' },
+  ]),
+  generateFAQSchema([{ question: 'Q?', answer: 'A.' }]),
+];
+
+/** Every object nested anywhere in a node */
+function walk(value: unknown, visit: (node: Record<string, unknown>) => void): void {
+  if (Array.isArray(value)) value.forEach((item) => walk(item, visit));
+  else if (value && typeof value === 'object') {
+    visit(value as Record<string, unknown>);
+    Object.values(value).forEach((item) => walk(item, visit));
+  }
+}
+
+describe('every node', () => {
+  it('carries @context, since each is rendered as its own script element', () => {
+    for (const node of allNodes()) expect(node['@context']).toBe('https://schema.org');
+  });
+
+  it('serialises to JSON with no en or em dash', () => {
+    expect(JSON.stringify(allNodes())).not.toMatch(/[\u2013\u2014]/);
+  });
+
+  it('has a single Organization: no other or anonymous Organization node anywhere', () => {
+    const organizations: Array<Record<string, unknown>> = [];
+    walk(allNodes(), (node) => {
+      if (node['@type'] === 'Organization') organizations.push(node);
+    });
+    expect(organizations).toHaveLength(1);
+    expect(organizations[0]!['@id']).toBe(ORG['@id']);
+  });
+
+  it('uses only absolute https://www. URLs in url, item and image fields', () => {
+    walk(allNodes(), (node) => {
+      for (const key of ['url', 'item', 'image', 'contentUrl']) {
+        const value = node[key];
+        if (typeof value === 'string') expect(value.startsWith(`${SITE}/`)).toBe(true);
+      }
+    });
+  });
+});
+
+describe('Organization', () => {
+  const org = generateOrganizationSchema();
+
+  it('has the company facts', () => {
+    expect(org).toMatchObject({
+      '@type': 'Organization',
+      '@id': ORG['@id'],
+      name: 'Maxwell Software Solutions',
+      legalName: 'Maxwell software solutions, MB',
+      url: `${SITE}/`,
+      logo: { '@type': 'ImageObject', '@id': `${SITE}/#logo`, url: `${SITE}/icon3.png` },
+      foundingDate: '2025-10-03',
+      identifier: { '@type': 'PropertyValue', value: COMPANY.code },
+      iso6523Code: `0200:${COMPANY.code}`,
+      address: {
+        streetAddress: COMPANY.street,
+        postalCode: 'LT-10240',
+        addressLocality: 'Vilnius',
+        addressCountry: 'LT',
+      },
+      telephone: CONTACT_PHONE,
+    });
+  });
+
+  it('gives admin@ as the email everywhere, never support@', () => {
+    expect(CONTACT_EMAIL).toBe('admin@maxwellsoftwaresolutions.com');
+    expect(org.email).toBe(CONTACT_EMAIL);
+    expect(org.contactPoint).toEqual([expect.objectContaining({ contactType: 'sales', email: CONTACT_EMAIL })]);
+    expect(generateLocalBusinessSchema().email).toBe(CONTACT_EMAIL);
+    expect(JSON.stringify(allNodes())).not.toMatch(/support@/);
+  });
+
+  it('names the three founders by their Person ids', () => {
+    expect(org.founder).toEqual([
+      { '@type': 'Person', '@id': `${SITE}/about#mantas-maxwell-brasiunas`, name: 'Mantas Maxwell Brasiunas' },
+      { '@type': 'Person', '@id': `${SITE}/about#petras-rolinskij`, name: 'Petras Rolinskij' },
+      { '@type': 'Person', '@id': `${SITE}/about#marek-wolosewicz`, name: 'Marek Wolosewicz' },
+    ]);
+  });
+
+  it('lists the eleven live profiles in sameAs', () => {
+    const sameAs = org.sameAs as string[];
+    expect(sameAs).toHaveLength(11);
+    expect(new Set(sameAs).size).toBe(11);
+    for (const host of ['linkedin.com', 'github.com', 'rekvizitai.vz.lt', 'x.com', 'youtube.com', 'crunchbase.com',
+      'f6s.com', 'wellfound.com', 'clutch.co', 'goodfirms.co', 'eu-startups.com']) {
+      expect(sameAs.some((url) => new URL(url).host.endsWith(host))).toBe(true);
+    }
+  });
+});
+
+describe('WebSite and ProfessionalService', () => {
+  it('WebSite has @id, name, url, both languages and the Organization as publisher', () => {
+    expect(generateWebSiteSchema()).toMatchObject({
+      '@type': 'WebSite',
+      '@id': WEBSITE['@id'],
+      name: 'Maxwell Software Solutions',
+      url: `${SITE}/`,
+      inLanguage: ['en', 'lt'],
+      publisher: ORG,
+    });
+  });
+
+  it('ProfessionalService has address, geo, phone, hours, url and the Organization as parent, and no prices', () => {
+    const business = generateLocalBusinessSchema();
+    expect(business).toMatchObject({
+      '@type': 'ProfessionalService',
+      '@id': `${SITE}/#localbusiness`,
+      url: `${SITE}/`,
+      telephone: CONTACT_PHONE,
+      address: { streetAddress: COMPANY.street },
+      geo: { '@type': 'GeoCoordinates', latitude: 54.6872, longitude: 25.2797 },
+      parentOrganization: ORG,
+      image: `${SITE}/opengraph-image`,
+    });
+    expect(business.openingHoursSpecification).toEqual([
+      expect.objectContaining({ opens: '09:00', closes: '17:00' }),
+    ]);
+    expect(business).not.toHaveProperty('priceRange');
+    expect(business).not.toHaveProperty('hasOfferCatalog');
+  });
+});
+
+describe('Service catalog', () => {
+  it.each(['en', 'lt'] as const)('%s: an OfferCatalog of six complete Service nodes', (lang) => {
+    const [catalog, ...services] = generateServiceCatalogSchema(lang);
+    expect(catalog).toMatchObject({ '@type': 'OfferCatalog', '@id': `${SITE}/#services`, numberOfItems: 6 });
+    expect(catalog!.itemListElement).toEqual(SERVICE_ANCHORS.map((a) => ({ '@id': `${SITE}/#service-${a}` })));
+    expect(services).toHaveLength(6);
+    services.forEach((service, i) => {
+      const anchor = SERVICE_ANCHORS[i]!;
+      expect(service).toMatchObject({
+        '@type': 'Service',
+        '@id': `${SITE}/#service-${anchor}`,
+        url: `${SITE}/services${lang === 'lt' ? '?lang=lt' : ''}#${anchor}`,
+        provider: ORG,
+        areaServed: [
+          { '@type': 'Country', name: 'Lithuania' },
+          { '@type': 'Place', name: 'European Union' },
+        ],
+      });
+      for (const key of ['name', 'description', 'serviceType']) expect(service[key]).toEqual(expect.any(String));
+    });
+  });
+
+  it('names the six core services of the wide AI offer', () => {
+    const names = generateServiceCatalogSchema('en')
+      .slice(1)
+      .map((s) => s.name as string)
+      .join(' | ');
+    for (const phrase of [
+      'Custom AI solutions',
+      'AI agents and automation',
+      'Business process automation',
+      'document checking and data extraction',
+      'AI adoption and strategy',
+      'AI product development',
+    ]) {
+      expect(names).toContain(phrase);
+    }
+  });
+
+  it('writes the Lithuanian catalog in Lithuanian', () => {
+    const [catalog, first] = generateServiceCatalogSchema('lt');
+    expect(catalog!.name).toBe('DI paslaugos');
+    expect(first!.name).toBe('Individualūs DI sprendimai verslui');
+    expect(first!.alternateName).toBe('Custom AI solutions for business');
+  });
+});
+
+describe('Person', () => {
+  it('turns names into card anchors', () => {
+    expect(founderAnchor('Mantas Maxwell Brasiunas')).toBe('mantas-maxwell-brasiunas');
+    expect(founderAnchor('Petras Rolinskij')).toBe('petras-rolinskij');
+    expect(founderAnchor('Marek Wolosewicz')).toBe('marek-wolosewicz');
+    expect(founderAnchor('  Ąžuolas   Šimkus-Žvirblis ')).toBe('azuolas-simkus-zvirblis');
+  });
+
+  it('gives every founder a Person node at their About card, working for the Organization', () => {
+    const people = generatePersonSchemas();
+    expect(people).toHaveLength(founders.length);
+    people.forEach((person, i) => {
+      const founder = founders[i]!;
+      const id = `${SITE}/about#${founderAnchor(founder.name)}`;
+      expect(person).toMatchObject({
+        '@type': 'Person',
+        '@id': id,
+        url: id,
+        name: founder.name,
+        jobTitle: founder.role,
+        worksFor: ORG,
+      });
+      if (founder.photo) expect(person.image).toBe(`${SITE}${founder.photo}`);
+    });
+  });
+});
+
+describe('BlogPosting', () => {
+  it.each(Object.keys(BLOG_POSTS))('%s: headline, dates, author, publisher, image', (slug) => {
+    const post = BLOG_POSTS[slug]!;
+    const url = `${SITE}/blog/${slug}`;
+    const node = generateBlogPostingSchema(slug);
+    expect(node).toMatchObject({
+      '@type': 'BlogPosting',
+      '@id': `${url}#article`,
+      url,
+      mainEntityOfPage: { '@id': url },
+      isPartOf: WEBSITE,
+      inLanguage: 'en',
+      headline: post.title,
+      description: post.description,
+      datePublished: post.publishedTime,
+      dateModified: post.modifiedTime,
+      publisher: ORG,
+      image: { '@type': 'ImageObject', url: `${url}/opengraph-image/og`, width: 1200, height: 630 },
+    });
+    expect((node.headline as string).length).toBeLessThanOrEqual(110);
+    // Owner decision: the existing posts keep the company as author
+    expect(node.author).toEqual(ORG);
+    expect(Date.parse(String(node.dateModified))).toBeGreaterThanOrEqual(Date.parse(String(node.datePublished)));
+  });
+
+  it('names a founder as a Person with name and url when a post is theirs', () => {
+    const slug = 'solid-principles';
+    const original = BLOG_POSTS[slug]!.author;
+    BLOG_POSTS[slug]!.author = 'Mantas Maxwell Brasiunas';
+    try {
+      const id = `${SITE}/about#mantas-maxwell-brasiunas`;
+      expect(generateBlogPostingSchema(slug).author).toEqual({
+        '@type': 'Person',
+        '@id': id,
+        name: 'Mantas Maxwell Brasiunas',
+        url: id,
+      });
+    } finally {
+      BLOG_POSTS[slug]!.author = original;
+    }
+  });
+
+  it('throws for a slug that is not in the registry', () => {
+    expect(() => generateBlogPostingSchema('no-such-post')).toThrow();
+  });
+});
+
+describe('BreadcrumbList', () => {
+  it('writes absolute item URLs, keeps ?lang=lt and takes its @id from the last item', () => {
+    const node = generateBreadcrumbSchema([
+      { name: 'Pradžia', url: '/?lang=lt' },
+      { name: 'Paslaugos', url: '/services?lang=lt' },
+    ]);
+    expect(node).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      '@id': `${SITE}/services?lang=lt#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Pradžia', item: `${SITE}/?lang=lt` },
+        { '@type': 'ListItem', position: 2, name: 'Paslaugos', item: `${SITE}/services?lang=lt` },
+      ],
+    });
+  });
+
+  it('gives the home item the slash URL', () => {
+    const node = generateBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Privacy Policy', url: '/privacy' },
+    ]);
+    expect((node.itemListElement as Array<{ item: string }>)[0]!.item).toBe(`${SITE}/`);
+  });
+});
+
+describe('WebPage', () => {
+  it('links a Lithuanian page to the WebSite, the Organization, its breadcrumb and its English version', () => {
+    const node = generateWebPageSchema({
+      path: '/services?lang=lt',
+      name: 'Individualūs DI sprendimai ir diegimas įmonėms | Maxwell',
+      description: PAGES.services!.lt!.description,
+      lang: 'lt',
+    });
+    expect(node).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${SITE}/services?lang=lt#webpage`,
+      url: `${SITE}/services?lang=lt`,
+      name: 'Individualūs DI sprendimai ir diegimas įmonėms | Maxwell',
+      description: PAGES.services!.lt!.description,
+      inLanguage: 'lt',
+      isPartOf: WEBSITE,
+      about: ORG,
+      publisher: ORG,
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/opengraph-image`, width: 1200, height: 630 },
+      breadcrumb: { '@id': `${SITE}/services?lang=lt#breadcrumb` },
+      dateModified: CONTENT_UPDATED,
+      translationOfWork: { '@id': `${SITE}/services#webpage` },
+    });
+  });
+
+  it('gives the home page no breadcrumb and points English pages at their Lithuanian version', () => {
+    const node = generateWebPageSchema({ path: '/', name: 'Home', description: 'Home page', lang: 'en' });
+    expect(node['@id']).toBe(`${SITE}/#webpage`);
+    expect(node).not.toHaveProperty('breadcrumb');
+    expect(node.workTranslation).toEqual({ '@id': `${SITE}/?lang=lt#webpage` });
+  });
+
+  it('takes the page type and date when given; /lt/ pages have no translation', () => {
+    const node = generateWebPageSchema({
+      path: '/lt/dokumentu-sutikrinimas',
+      name: 'x',
+      description: 'y',
+      lang: 'lt',
+      type: 'CollectionPage',
+      dateModified: '2026-01-01',
+    });
+    expect(node['@type']).toBe('CollectionPage');
+    expect(node.dateModified).toBe('2026-01-01');
+    expect(node).not.toHaveProperty('workTranslation');
+    expect(node).not.toHaveProperty('translationOfWork');
+  });
+});
+
+describe('FAQPage', () => {
+  it('keeps the plain-text questions and answers and takes an optional id and language', () => {
+    const items = [{ question: 'Kiek kainuoja?', answer: 'Priklauso nuo apimties.' }];
+    expect(generateFAQSchema(items, { id: `${SITE}/services?lang=lt#faq`, lang: 'lt' })).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${SITE}/services?lang=lt#faq`,
+      inLanguage: 'lt',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Kiek kainuoja?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Priklauso nuo apimties.' },
+        },
+      ],
+    });
+    expect(generateFAQSchema(items)).not.toHaveProperty('@id');
+  });
+});

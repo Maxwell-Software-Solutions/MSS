@@ -1,8 +1,19 @@
-import { SITE_CONFIG, SERVICES } from '../data';
+import { SITE_CONFIG } from '../data';
 import { COMPANY } from '@/lib/legal/company';
-import type { Organization } from './types';
+import { founderReferences } from './person';
+import {
+  AREA_SERVED,
+  LOCAL_BUSINESS_ID,
+  LOGO_ID,
+  OPENING_HOURS,
+  ORG_ID,
+  SITE,
+  SITE_IMAGE_URL,
+  ref,
+} from './ids';
+import type { JsonLdNode } from './types';
 
-/** The company's own profiles elsewhere, listed as sameAs in both schemas below */
+/** The company's own profiles elsewhere (each checked live on 9 Dec 2026) */
 const PROFILES = [
   SITE_CONFIG.social.linkedin,
   SITE_CONFIG.social.github,
@@ -12,129 +23,108 @@ const PROFILES = [
   'https://www.crunchbase.com/organization/maxwell-software-solutions',
   'https://www.f6s.com/maxwell-software-solutions',
   'https://wellfound.com/company/maxwell-software-solutions',
+  'https://clutch.co/profile/maxwell-software-solutions',
+  'https://www.goodfirms.co/company/maxwell-software-solutions',
+  'https://www.eu-startups.com/directory/maxwell-software-solutions/',
 ];
 
-/** Who the company is, in the words assistants and search engines match on: legal name, register code, where it works */
-const IDENTITY = {
-  legalName: COMPANY.registerName,
-  alternateName: ['Maxwell Software Solutions MB', 'Maxwell'],
-  identifier: {
-    '@type': 'PropertyValue',
-    propertyID: 'Juridinių asmenų registro kodas (Lithuanian company code)',
-    value: COMPANY.code,
-  },
-  telephone: COMPANY.phone,
-  areaServed: [
-    { '@type': 'Country', name: 'Lithuania' },
-    { '@type': 'Place', name: 'European Union' },
-  ],
-  knowsAbout: [
-    'Custom AI solutions for business',
-    'AI agents',
-    'Business process automation',
-    'AI document checking',
-    'Generative AI and LLM integration',
-    'AI adoption and strategy',
-    'Dirbtinio intelekto sprendimai verslui',
-    'Verslo procesų automatizavimas',
-  ],
-  founder: ['Mantas Maxwell Brasiunas', 'Petras Rolinskij', 'Marek Wolosewicz'].map((name) => ({
-    '@type': 'Person',
-    name,
-  })),
+/** The registered office, as the footer and the Register of Legal Entities write it */
+const ADDRESS = {
+  '@type': 'PostalAddress',
+  streetAddress: COMPANY.street,
+  postalCode: SITE_CONFIG.address.postalCode,
+  addressLocality: SITE_CONFIG.address.locality,
+  addressRegion: SITE_CONFIG.address.region,
+  addressCountry: SITE_CONFIG.address.country,
 };
 
 /**
- * Enhanced Organization schema from central data
+ * The company: the one Organization node of the site (`/#organization`). Every other node points at it by id.
  *
- * Includes contact point, social links, and full Vilnius address information.
- * Used as the primary organization identifier across all pages.
- *
- * @returns Organization schema object for JSON-LD
+ * @returns Organization node for JSON-LD
  */
-export function generateOrganizationSchema(): Organization {
+export function generateOrganizationSchema(): JsonLdNode {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    '@id': `${SITE_CONFIG.url}/#organization`,
+    '@id': ORG_ID,
     name: SITE_CONFIG.name,
-    url: SITE_CONFIG.url,
-    logo: `${SITE_CONFIG.url}/icon3.png`,
+    legalName: COMPANY.registerName,
+    alternateName: ['Maxwell Software Solutions MB', 'Maxwell'],
+    url: `${SITE}/`,
+    logo: {
+      '@type': 'ImageObject',
+      '@id': LOGO_ID,
+      url: `${SITE}/icon3.png`,
+      contentUrl: `${SITE}/icon3.png`,
+      width: 512,
+      height: 512,
+      caption: SITE_CONFIG.name,
+    },
+    image: ref(LOGO_ID),
     description: SITE_CONFIG.description,
     foundingDate: SITE_CONFIG.foundingDate,
-    email: SITE_CONFIG.email,
-    ...IDENTITY,
-    address: {
-      '@type': 'PostalAddress' as const,
-      ...(SITE_CONFIG.address.streetAddress ? { streetAddress: SITE_CONFIG.address.streetAddress } : {}),
-      ...(SITE_CONFIG.address.locality ? { addressLocality: SITE_CONFIG.address.locality } : {}),
-      ...(SITE_CONFIG.address.region ? { addressRegion: SITE_CONFIG.address.region } : {}),
-      ...(SITE_CONFIG.address.postalCode ? { postalCode: SITE_CONFIG.address.postalCode } : {}),
-      addressCountry: SITE_CONFIG.address.country,
+    foundingLocation: { '@type': 'Place', name: 'Vilnius, Lithuania' },
+    founder: founderReferences(),
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'Lithuanian legal entity code (juridinio asmens kodas)',
+      value: COMPANY.code,
     },
-    sameAs: PROFILES,
+    iso6523Code: `0200:${COMPANY.code}`,
+    address: ADDRESS,
+    email: SITE_CONFIG.email,
+    telephone: COMPANY.phone,
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        contactType: 'customer support',
+        contactType: 'sales',
         email: SITE_CONFIG.email,
+        telephone: COMPANY.phone,
         availableLanguage: ['English', 'Lithuanian'],
+        areaServed: AREA_SERVED,
+        hoursAvailable: OPENING_HOURS,
       },
     ],
+    areaServed: AREA_SERVED,
+    knowsLanguage: ['en', 'lt'],
+    knowsAbout: [
+      'Custom AI solutions for business',
+      'AI agents',
+      'Business process automation',
+      'AI document checking and data extraction',
+      'AI adoption and strategy',
+      'AI product development',
+      'Dirbtinio intelekto sprendimai verslui',
+      'Verslo procesų automatizavimas',
+    ],
+    sameAs: PROFILES,
   };
 }
 
 /**
- * LocalBusiness schema for Vilnius address and local SEO
+ * The office as a local business (`/#localbusiness`): address, map point and opening hours, linked to the
+ * Organization. The services themselves are Service nodes on the home and services pages.
  *
- * Improves eligibility for Google's local pack and Maps results.
- * Signals geographic relevance to Lithuanian and EU search audiences.
- *
- * @returns LocalBusiness schema object for JSON-LD
+ * @returns ProfessionalService node for JSON-LD
  */
-export function generateLocalBusinessSchema(): object {
+export function generateLocalBusinessSchema(): JsonLdNode {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    '@id': `${SITE_CONFIG.url}/#localbusiness`,
-    legalName: IDENTITY.legalName,
-    identifier: IDENTITY.identifier,
-    telephone: IDENTITY.telephone,
-    parentOrganization: { '@id': `${SITE_CONFIG.url}/#organization` },
+    '@id': LOCAL_BUSINESS_ID,
     name: SITE_CONFIG.name,
-    url: SITE_CONFIG.url,
-    logo: `${SITE_CONFIG.url}/icon3.png`,
-    image: `${SITE_CONFIG.url}/opengraph-image`,
-    description: SITE_CONFIG.description,
+    legalName: COMPANY.registerName,
+    parentOrganization: ref(ORG_ID),
+    url: `${SITE}/`,
+    logo: ref(LOGO_ID),
+    image: SITE_IMAGE_URL,
+    telephone: COMPANY.phone,
     email: SITE_CONFIG.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: SITE_CONFIG.address.streetAddress,
-      addressLocality: SITE_CONFIG.address.locality,
-      addressRegion: SITE_CONFIG.address.region,
-      postalCode: SITE_CONFIG.address.postalCode,
-      addressCountry: SITE_CONFIG.address.country,
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 54.6872,
-      longitude: 25.2797,
-    },
-    areaServed: [{ '@type': 'City', name: 'Vilnius' }, ...IDENTITY.areaServed],
-    knowsAbout: IDENTITY.knowsAbout,
-    priceRange: '$$$',
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Custom AI Solutions and Automation Services',
-      itemListElement: SERVICES.map((service) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: service.name,
-          description: service.description,
-        },
-      })),
-    },
-    sameAs: PROFILES,
+    address: ADDRESS,
+    // Vilnius centre point, kept by owner decision (fits a service-area business profile)
+    geo: { '@type': 'GeoCoordinates', latitude: 54.6872, longitude: 25.2797 },
+    openingHoursSpecification: OPENING_HOURS,
+    areaServed: [{ '@type': 'City', name: 'Vilnius' }, ...AREA_SERVED],
   };
 }

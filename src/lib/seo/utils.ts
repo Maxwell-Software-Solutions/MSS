@@ -28,25 +28,42 @@ export class SEODataNotFoundError extends Error {
 // Metadata Generation Functions
 // ============================================================================
 
-/** The site's share image. A page's own openGraph replaces the layout's, so every page that sets one names this too. */
+/** Absolute URL of a site path: "/" gives "https://www.maxwellsoftwaresolutions.com/" */
+const absolute = (path: string): string => `${SITE_CONFIG.url}${path}`;
+
+/** The site's share image, absolute. A page's own openGraph replaces the layout's, so every page names it. */
 export const SITE_OG_IMAGE = {
-  url: '/opengraph-image',
+  url: absolute('/opengraph-image'),
   width: 1200,
   height: 630,
   alt: `${SITE_CONFIG.name}: ${SITE_CONFIG.title}`,
+  type: 'image/png',
 };
+
+/** English and Lithuanian URLs of a page with a Lithuanian version (the same path with ?lang=lt) */
+export function languageAlternates(canonical: string): { en: string; lt: string; 'x-default': string } {
+  const en = absolute(canonical);
+  return { en, lt: absolute(`${canonical}?lang=lt`), 'x-default': en };
+}
 
 /**
  * Generate Next.js Metadata object from page key
  *
+ * Every URL is absolute and `metadataBase` is null: Next writes a URL resolved against metadataBase as the bare origin
+ * when its path is "/", which would drop "?lang=lt" from the Lithuanian home
+ * (next/dist/lib/metadata/resolvers/resolve-url.js). Without a base, absolute URLs are written exactly as given.
+ *
  * @param pageKey - Key from PAGES registry
+ * @param lang - Page language; 'lt' gives the Lithuanian version of a page that has one, else the English metadata
  * @returns Next.js Metadata object
  * @throws {SEODataNotFoundError} If page key doesn't exist
  *
  * @example
  * ```ts
  * // In page.tsx
- * export const metadata = generateMetadata('about');
+ * export async function generateMetadata({ params }) {
+ *   return genMeta('about', (await params).lang);
+ * }
  * ```
  */
 export function generateMetadata(pageKey: string, lang?: string): Metadata {
@@ -55,38 +72,47 @@ export function generateMetadata(pageKey: string, lang?: string): Metadata {
   }
 
   const page = PAGES[pageKey]!;
-  const image = SITE_OG_IMAGE;
-  // A page with Lithuanian metadata has two indexable versions: the clean path (English) and ?lang=lt (Lithuanian)
-  const ltPath = `${page.canonical}?lang=lt`;
-  const isLt = lang === 'lt' && !!page.lt;
-  const { title, description } = isLt ? page.lt! : page;
-  const canonical = isLt ? ltPath : page.canonical;
+  // Pages under /lt/ exist in Lithuanian only: whole title, Lithuanian locale, hreflang to themselves
+  const ltOnly = page.canonical.startsWith('/lt/');
+  const bilingual = !!page.lt;
+  const isLt = (lang === 'lt' && bilingual) || ltOnly;
+  const { title, description } = lang === 'lt' && page.lt ? page.lt : page;
+  const languages = bilingual
+    ? languageAlternates(page.canonical)
+    : ltOnly
+      ? { lt: absolute(page.canonical), 'x-default': absolute(page.canonical) }
+      : undefined;
+  const url = lang === 'lt' && bilingual ? languageAlternates(page.canonical).lt : absolute(page.canonical);
+  const locale = isLt ? SITE_CONFIG.alternateLocale : SITE_CONFIG.locale;
 
   return {
-    title,
+    metadataBase: null,
+    title: ltOnly ? { absolute: title } : title,
     description,
     keywords: page.keywords,
     alternates: {
-      canonical,
-      ...(page.lt ? { languages: { en: page.canonical, lt: ltPath, 'x-default': page.canonical } } : {}),
+      canonical: url,
+      ...(languages ? { languages } : {}),
     },
     openGraph: {
       title,
       description,
-      type: page.ogType || 'website',
-      url: `${SITE_CONFIG.url}${canonical}`,
+      type: page.ogType ?? 'website',
+      url,
       siteName: SITE_CONFIG.name,
-      locale: isLt ? SITE_CONFIG.alternateLocale : SITE_CONFIG.locale,
-      images: [image],
+      locale,
+      // Only pages that exist in both languages name the other locale
+      ...(bilingual ? { alternateLocale: [isLt ? SITE_CONFIG.locale : SITE_CONFIG.alternateLocale] } : {}),
+      images: [SITE_OG_IMAGE],
       ...(page.publishedTime ? { publishedTime: page.publishedTime } : {}),
-      ...(page.modifiedTime ? { modifiedTime: page.modifiedTime } : {}),
+      modifiedTime: page.modifiedTime,
     },
     twitter: {
       card: 'summary_large_image',
       site: SITE_CONFIG.social.twitter,
       title,
       description,
-      images: [image.url],
+      images: [SITE_OG_IMAGE.url],
     },
   };
 }
@@ -94,16 +120,17 @@ export function generateMetadata(pageKey: string, lang?: string): Metadata {
 /**
  * Generate blog post metadata with article-specific fields
  *
+ * `<title>` is the short `seoTitle` (the root template adds " | Maxwell"); og:title is the visible H1. The share image
+ * is the post's own (`/blog/<slug>/opengraph-image/og`). Absolute URLs and no metadataBase, as in generateMetadata.
+ *
  * @param slug - Blog post slug
- * @returns Next.js Metadata object with article schema
+ * @returns Next.js Metadata object
  * @throws {SEODataNotFoundError} If blog post doesn't exist
  *
  * @example
  * ```ts
- * // In blog/[slug]/page.tsx
- * export async function generateMetadata({ params }: { params: { slug: string } }) {
- *   return generateBlogMetadata(params.slug);
- * }
+ * // In blog/solid-principles/page.tsx
+ * export const metadata = generateBlogMetadata('solid-principles');
  * ```
  */
 export function generateBlogMetadata(slug: string): Metadata {
@@ -112,32 +139,44 @@ export function generateBlogMetadata(slug: string): Metadata {
   }
 
   const post = BLOG_POSTS[slug]!;
+  const url = absolute(post.canonical);
+  const image = {
+    url: absolute(`/blog/${slug}/opengraph-image/og`),
+    width: 1200,
+    height: 630,
+    alt: post.title,
+    type: 'image/png',
+  };
 
   return {
-    title: `${post.title} — ${SITE_CONFIG.name}`,
+    metadataBase: null,
+    title: post.seoTitle ?? post.title,
     description: post.description,
     keywords: post.keywords,
-    authors: [{ name: post.author, url: SITE_CONFIG.url }],
+    authors: [{ name: post.author, url: absolute('/about') }],
     alternates: {
-      canonical: post.canonical,
+      canonical: url,
     },
     openGraph: {
       title: post.title,
       description: post.description,
       type: 'article',
-      publishedTime: post.publishedTime,
-      modifiedTime: post.modifiedTime || post.publishedTime,
-      authors: [post.author],
-      section: post.section,
-      tags: post.tags,
-      url: `${SITE_CONFIG.url}${post.canonical}`,
+      url,
       siteName: SITE_CONFIG.name,
       locale: SITE_CONFIG.locale,
+      publishedTime: post.publishedTime,
+      modifiedTime: post.modifiedTime,
+      authors: [post.author],
+      ...(post.section ? { section: post.section } : {}),
+      ...(post.tags ? { tags: post.tags } : {}),
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
+      site: SITE_CONFIG.social.twitter,
       title: post.title,
       description: post.description,
+      images: [image.url],
     },
   };
 }
@@ -150,14 +189,6 @@ export function generateBlogMetadata(slug: string): Metadata {
  * Get all blog post slugs for sitemap/static path generation
  *
  * @returns Array of all blog post slugs
- *
- * @example
- * ```ts
- * // For generateStaticParams
- * export function generateStaticParams() {
- *   return getAllBlogSlugs().map(slug => ({ slug }));
- * }
- * ```
  */
 export function getAllBlogSlugs(): string[] {
   return Object.keys(BLOG_POSTS);
@@ -246,11 +277,6 @@ function calculatePostRelevance(current: BlogPostMeta, candidate: BlogPostMeta):
  * @param currentSlug - Current blog post slug
  * @param limit - Maximum number of related posts to return (default: 3)
  * @returns Array of related blog posts sorted by relevance
- *
- * @example
- * ```ts
- * const relatedPosts = getRelatedPosts('solid-principles', 3);
- * ```
  */
 export function getRelatedPosts(currentSlug: string, limit = 3): BlogPostMeta[] {
   if (!isValidBlogSlug(currentSlug)) {
@@ -272,46 +298,4 @@ export function getRelatedPosts(currentSlug: string, limit = 3): BlogPostMeta[] 
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map((item) => item.item);
-}
-
-// ============================================================================
-// Validation Functions
-// ============================================================================
-
-/**
- * Validate all SEO data for consistency
- * Useful for build-time validation
- *
- * @returns Validation result with any errors found
- */
-export function validateSEOData(): { valid: boolean; errors: string[] } {
-  const errors: string[] = [];
-
-  // Validate blog posts
-  Object.entries(BLOG_POSTS).forEach(([key, post]) => {
-    if (post.slug !== key) {
-      errors.push(`Blog post key mismatch: "${key}" !== "${post.slug}"`);
-    }
-    if (post.description.length > 160) {
-      errors.push(`Blog post "${key}" description too long: ${post.description.length} chars`);
-    }
-    if (!post.publishedTime) {
-      errors.push(`Blog post "${key}" missing publishedTime`);
-    }
-  });
-
-  // Validate pages
-  Object.entries(PAGES).forEach(([key, page]) => {
-    if (page.description.length > 160) {
-      errors.push(`Page "${key}" description too long: ${page.description.length} chars`);
-    }
-    if (!page.canonical.startsWith('/')) {
-      errors.push(`Page "${key}" canonical must start with /: "${page.canonical}"`);
-    }
-  });
-
-  return {
-    valid: errors.length === 0,
-    errors,
-  };
 }

@@ -3,16 +3,16 @@ import { OG_SIZE, OgFrame, ogFonts } from '@/lib/brand/og';
 import { SITE_CONFIG } from '@/lib/seo/data';
 
 /**
- * Root Open Graph image: the brand frame and the site title.
- * Data pulled from central SITE_CONFIG to ensure consistency with metadata.
+ * The site's share image at /opengraph-image: the brand frame and the site title (1200 x 630 PNG).
+ *
+ * A route handler, not an `opengraph-image.tsx` file: a metadata image file here would belong to the root segment
+ * above the [lang] root layout, which has no metadataBase, and every non-Vercel build would warn about it. Pages name
+ * this image themselves with an absolute URL (SITE_OG_IMAGE in @/lib/seo/utils).
  */
 
 export const runtime = 'edge';
-export const alt = `${SITE_CONFIG.name}: ${SITE_CONFIG.title}`;
-export const size = OG_SIZE;
-export const contentType = 'image/png';
 
-export default async function Image(): Promise<ImageResponse> {
+export async function GET(): Promise<ImageResponse> {
   return new ImageResponse(
     (
       <OgFrame>
@@ -27,10 +27,10 @@ export default async function Image(): Promise<ImageResponse> {
           }}
         >
           {/* A non-breaking space keeps the ampersand with the word it joins */}
-          {SITE_CONFIG.title.replace('& ', '& ')}
+          {SITE_CONFIG.title.replace('& ', '&\u00a0')}
         </div>
       </OgFrame>
     ),
-    { ...size, fonts: await ogFonts() }
+    { ...OG_SIZE, fonts: await ogFonts() }
   );
 }

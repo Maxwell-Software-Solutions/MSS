@@ -8,6 +8,19 @@
  * @module seo/data
  */
 import { CANONICAL_BASE_URL } from './url';
+import { CONTACT_EMAIL } from '@/app/[lang]/contact/contact.constants';
+import { LEGAL_UPDATED } from '@/lib/legal/company';
+
+// ============================================================================
+// Dates
+// ============================================================================
+
+/**
+ * Day the site's content last changed (YYYY-MM-DD, Vilnius). Feeds the sitemap lastmod, og modified time and schema
+ * dateModified of every page and post except the legal pages (those follow LEGAL_UPDATED). Set it to the real day of
+ * the change; never compute it at build time (every deploy would then look like an edit).
+ */
+export const CONTENT_UPDATED = '2026-12-10';
 
 // ============================================================================
 // Type Definitions
@@ -17,9 +30,9 @@ import { CANONICAL_BASE_URL } from './url';
  * Base metadata structure for all pages
  */
 export interface PageMetadata {
-  /** Page title (without site name suffix) */
+  /** Page title. Child pages get " | Maxwell" from the root title template; home and /lt/ pages use it whole. */
   title: string;
-  /** Meta description (150-160 characters recommended) */
+  /** Meta description (70 to 160 characters) */
   description: string;
   /** SEO keywords array */
   keywords: string[];
@@ -29,8 +42,8 @@ export interface PageMetadata {
   ogType?: 'website' | 'article' | 'profile';
   /** ISO 8601 publication date */
   publishedTime?: string;
-  /** ISO 8601 last modified date */
-  modifiedTime?: string;
+  /** ISO 8601 date of the last content change (sitemap lastmod, og modified time, schema dateModified) */
+  modifiedTime: string;
   /** Content section/category */
   section?: string;
   /** Content tags */
@@ -45,12 +58,12 @@ export interface PageMetadata {
 export interface BlogPostMeta extends PageMetadata {
   /** URL-friendly slug */
   slug: string;
+  /** The <title> text when the visible H1 (`title`) is too long for a search result; " | Maxwell" is added */
+  seoTitle?: string;
   /** Author name */
   author: string;
   /** ISO 8601 publication date (required for articles) */
   publishedTime: string;
-  /** ISO 8601 last modified date */
-  modifiedTime?: string;
   /** Estimated reading time */
   readTime: string;
   /** Primary category */
@@ -59,14 +72,26 @@ export interface BlogPostMeta extends PageMetadata {
   excerpt: string;
 }
 
+/** Section ids of the six core AI services on /services (also the Service node ids, `/#service-<anchor>`). */
+export const SERVICE_ANCHORS = [
+  'custom-ai-solutions',
+  'ai-agents',
+  'process-automation',
+  'document-checking',
+  'ai-strategy',
+  'ai-products',
+] as const;
+
+export type ServiceAnchor = (typeof SERVICE_ANCHORS)[number];
+
 /**
- * Service offering structure
+ * One core service, in both languages
  */
 export interface ServiceOffering {
-  /** Service name */
-  name: string;
-  /** Detailed description */
-  description: string;
+  /** schema.org serviceType (English, the same in both languages) */
+  serviceType: string;
+  en: { name: string; description: string };
+  lt: { name: string; description: string };
 }
 
 /**
@@ -160,7 +185,8 @@ export const SITE_CONFIG: Readonly<SiteConfig> = {
   url: CANONICAL_BASE_URL,
   locale: 'en_US',
   alternateLocale: 'lt_LT',
-  email: 'support@maxwellsoftwaresolutions.com',
+  // The public address shown in the footer, on the contact page and in llms.txt
+  email: CONTACT_EMAIL,
   foundingDate: '2025-10-03',
   address: {
     country: 'LT',
@@ -214,12 +240,15 @@ export const KEYWORD_SETS = {
 // ============================================================================
 
 /**
- * Central registry of all page metadata
+ * Central registry of all page metadata.
+ *
+ * Rendered title lengths (30 to 60) and descriptions (70 to 160) are checked by metadata.test.ts.
  * @constant
  */
 export const PAGES: Record<string, PageMetadata> = {
+  // Same segment as the root layout, so no " | Maxwell" template: the title is used whole
   home: {
-    title: 'Custom AI Solutions and Automation in Vilnius, Lithuania | Maxwell',
+    title: 'Custom AI Solutions and Automation in Vilnius, Lithuania',
     description: SITE_CONFIG.description,
     keywords: [
       ...KEYWORD_SETS.ai,
@@ -231,35 +260,38 @@ export const PAGES: Record<string, PageMetadata> = {
     ],
     canonical: '/',
     ogType: 'website',
+    modifiedTime: CONTENT_UPDATED,
     lt: {
-      title: 'DI sprendimai ir automatizavimas verslui Vilniuje | Maxwell',
+      title: 'DI sprendimai verslui Lietuvoje ir ES | Maxwell',
       description:
-        'DI sprendimai verslui Lietuvoje: DI agentai, verslo procesų automatizavimas, dokumentų tikrinimas ir DI produktai. Maxwell software solutions, MB, Vilnius.',
+        'Dirbtinio intelekto (AI) sprendimai verslui Lietuvoje ir ES: DI agentai, verslo procesų automatizavimas, dokumentų tikrinimas. Įmonė Vilniuje.',
     },
   },
   // Child pages get " | Maxwell" from the root title template
   about: {
-    title: 'About Us: AI Engineers in Vilnius, Lithuania',
+    title: 'About Us: AI Company in Vilnius, Lithuania',
     description:
-      'Maxwell Software Solutions is an AI software development company in Vilnius, Lithuania. Our AI software engineers are grounded in architecture, testing and reliability. Meet the team.',
+      'Maxwell software solutions, MB is an AI software company in Vilnius, Lithuania, founded in 2025. Meet the founders and see our company facts.',
     keywords: [...KEYWORD_SETS.ai, 'AI engineers Vilnius', 'AI development team Lithuania', 'software consultancy Vilnius'],
     canonical: '/about',
+    modifiedTime: CONTENT_UPDATED,
     lt: {
-      title: 'Apie mus: DI inžinieriai Vilniuje',
+      title: 'Dirbtinio intelekto įmonė Vilniuje: apie mus',
       description:
-        'Maxwell software solutions, MB yra DI programinės įrangos kūrimo įmonė Vilniuje. Kuriame individualius DI sprendimus ir automatizavimą Lietuvos ir ES įmonėms.',
+        'Maxwell software solutions, MB yra dirbtinio intelekto įmonė Vilniuje, įkurta 2025 m. Susipažinkite su steigėjais ir pagrindiniais įmonės duomenimis.',
     },
   },
   services: {
-    title: 'AI Services in Vilnius: Agents, Adoption, Products',
+    title: 'AI Development and Consulting Services in Vilnius',
     description:
-      'AI services from Vilnius, Lithuania: AI adoption and strategy, AI agents and automation, AI product development and prototyping, on a foundation of audits, testing and CI/CD.',
+      'AI services for companies in Lithuania and the EU: custom AI solutions, AI agents, process automation, document checking, AI strategy and AI products.',
     keywords: [...KEYWORD_SETS.ai, 'AI agents Vilnius', 'AI services Lithuania', ...KEYWORD_SETS.core, 'code quality audit Vilnius'],
     canonical: '/services',
+    modifiedTime: CONTENT_UPDATED,
     lt: {
-      title: 'DI paslaugos verslui: agentai, automatizavimas, diegimas',
+      title: 'Individualūs DI sprendimai ir diegimas įmonėms',
       description:
-        'Dirbtinio intelekto paslaugos įmonėms Lietuvoje ir ES: DI diegimas ir strategija, DI agentai ir verslo procesų automatizavimas, DI produktai ir prototipai.',
+        'DI paslaugos įmonėms Lietuvoje ir ES: individualūs DI sprendimai, DI agentai, verslo procesų automatizavimas, dokumentų tikrinimas ir DI diegimas.',
     },
   },
   contact: {
@@ -268,6 +300,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Talk to our team in Vilnius, Lithuania about AI adoption, AI agents or a new AI product, or about the quality and reliability of your software.',
     keywords: ['AI project inquiry', 'AI consulting contact', 'software consultancy Vilnius', ...KEYWORD_SETS.core],
     canonical: '/contact',
+    modifiedTime: CONTENT_UPDATED,
     lt: {
       title: 'Kontaktai: Vilnius, Lietuva',
       description:
@@ -275,29 +308,56 @@ export const PAGES: Record<string, PageMetadata> = {
     },
   },
   blog: {
-    title: 'Engineering Insights — Blog',
+    title: 'Software Engineering Insights and Guides',
     description:
-      'Expert insights on software engineering, testing, architecture, and DevOps best practices from the Maxwell Software Solutions team.',
+      'Practical guides on building reliable software: testing, refactoring, CI/CD, API design, architecture and code health, from our team in Vilnius.',
     keywords: [...KEYWORD_SETS.architecture, ...KEYWORD_SETS.testing, 'software engineering blog'],
     canonical: '/blog',
+    modifiedTime: CONTENT_UPDATED,
+    lt: {
+      title: 'Straipsniai apie programinės įrangos kūrimą',
+      description:
+        'Praktiniai straipsniai apie patikimą programinę įrangą: testavimas, refaktoringas, CI/CD, API projektavimas, architektūra ir kodo kokybė.',
+    },
   },
   privacy: {
-    title: 'Privacy Policy',
-    description: 'Our privacy policy and data protection practices.',
-    keywords: ['privacy policy', 'data protection'],
+    title: 'Privacy Policy and GDPR Information',
+    description:
+      'How Maxwell software solutions, MB handles personal data under the GDPR and Lithuanian law: purposes, legal bases, recipients, retention and your rights.',
+    keywords: ['privacy policy', 'data protection', 'GDPR'],
     canonical: '/privacy',
+    modifiedTime: LEGAL_UPDATED.iso,
+    lt: {
+      title: 'Privatumo politika ir BDAR informacija',
+      description:
+        'Kaip Maxwell software solutions, MB tvarko asmens duomenis pagal BDAR ir Lietuvos teisę: tikslai, teisiniai pagrindai, gavėjai, saugojimas ir jūsų teisės.',
+    },
   },
   security: {
-    title: 'Security',
-    description: 'Our security practices and commitment to protecting your information.',
-    keywords: ['security practices', 'data security'],
+    title: 'Security and Vulnerability Reporting',
+    description:
+      'How to report a vulnerability to Maxwell software solutions, MB, what to expect, safe harbour for good-faith research, and how we protect data.',
+    keywords: ['security practices', 'data security', 'vulnerability disclosure'],
     canonical: '/security',
+    modifiedTime: LEGAL_UPDATED.iso,
+    lt: {
+      title: 'Saugumas ir pranešimai apie saugumo spragas',
+      description:
+        'Kaip pranešti Maxwell software solutions, MB apie spragą, ko tikėtis, apsauga sąžiningiems tyrėjams ir kaip saugome duomenis.',
+    },
   },
   terms: {
-    title: 'Terms of Service',
-    description: 'Terms and conditions for using Maxwell Software Solutions services.',
-    keywords: ['terms of service', 'legal'],
+    title: 'Website Terms of Use and Provider Details',
+    description:
+      'Who operates the Maxwell Software Solutions website and the terms for using it: intellectual property, limitation of liability, Lithuanian law and courts.',
+    keywords: ['terms of use', 'legal'],
     canonical: '/terms',
+    modifiedTime: LEGAL_UPDATED.iso,
+    lt: {
+      title: 'Svetainės naudojimo sąlygos',
+      description:
+        'Kas valdo Maxwell Software Solutions svetainę ir jos naudojimo sąlygos: intelektinė nuosavybė, atsakomybės apribojimas, Lietuvos teisė ir teismai.',
+    },
   },
   caseStudies: {
     title: 'Real AI Work: Case Studies',
@@ -311,6 +371,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'AI development company Vilnius',
     ],
     canonical: '/case-studies',
+    modifiedTime: CONTENT_UPDATED,
     lt: {
       title: 'Tikras DI darbas: atvejų studijos',
       description:
@@ -318,56 +379,72 @@ export const PAGES: Record<string, PageMetadata> = {
     },
   },
   startASprint: {
-    title: 'Start a Sprint — Sprint-in-a-Box Service',
-    description: 'Kick off a focused engineering sprint with Maxwell Software Solutions. Fixed-scope, fixed-price delivery with measurable outcomes in two to four weeks.',
+    title: 'Sprint-in-a-Box: Build Your MVP in 2 Weeks',
+    description:
+      'A focused 2-week development sprint for founders and product teams: discovery call, written scope, tested code and full handoff, at a fixed price.',
     keywords: ['sprint delivery', 'fixed price sprint', 'engineering sprint', ...KEYWORD_SETS.core],
     canonical: '/start-a-sprint',
+    modifiedTime: CONTENT_UPDATED,
   },
   servicesPackages: {
-    title: 'Service Packages — Code Audit, Sprint, Retainer & More',
-    description: 'Compare all five Maxwell Software Solutions service packages: Code Health Audit, Sprint-in-a-Box, Engineering Partner Retainer, CI/CD Accelerator, and Fractional CTO.',
+    title: 'Service Packages: Audit, Sprint, Retainer, CTO',
+    description:
+      'Compare our five engineering packages: Code Health Audit, Sprint-in-a-Box, Engineering Partner Retainer, CI/CD Accelerator and Fractional CTO.',
     keywords: ['engineering service packages', 'code audit package', 'software retainer', ...KEYWORD_SETS.core],
     canonical: '/services/packages',
+    modifiedTime: CONTENT_UPDATED,
   },
   advisory: {
-    title: 'CTO-in-a-Box — Async Advisory for Startup Founders',
-    description: 'Technical leadership without the full-time salary. Async Loom video reviews, monthly strategy call, and Slack access on a monthly subscription. Cancel anytime.',
+    title: 'CTO-in-a-Box: Async Advice for Startup Founders',
+    description:
+      'Senior technical advice on a monthly subscription: async video reviews, a monthly strategy call and quick answers on Slack or e-mail. Cancel anytime.',
     keywords: ['fractional CTO', 'startup CTO advisory', 'async technical advisory', 'CTO as a service', ...KEYWORD_SETS.core],
     canonical: '/advisory',
+    modifiedTime: CONTENT_UPDATED,
   },
   codeHealthScore: {
-    title: 'Code Health Score — Free Self-Assessment Quiz',
-    description: 'Rate your codebase health in 2 minutes. Answer 15 questions about testing, deployment, security, and engineering practices. Get an instant score with actionable insights.',
+    title: 'Code Health Score: Free Self-Assessment Quiz',
+    description:
+      'Rate your codebase in 2 minutes: 15 questions on testing, deployment, security and engineering practice, with an instant score and next steps.',
     keywords: ['code health score', 'codebase assessment', 'engineering practices quiz', 'technical debt assessment', ...KEYWORD_SETS.core],
     canonical: '/code-health-score',
+    modifiedTime: CONTENT_UPDATED,
   },
   codeAudit: {
-    title: 'Code Audit Services — Technical Debt Assessment',
-    description: 'Professional code audit services: architecture review, security scan, performance analysis, and technical debt assessment. Prioritised remediation roadmap in 5 business days.',
+    title: 'Code Audit and Technical Debt Assessment',
+    description:
+      'An independent code audit of architecture, testing, CI/CD, security, performance and maintainability, with a prioritised roadmap in 5 business days.',
     keywords: ['code audit services', 'code review service', 'technical debt assessment', 'code quality review', ...KEYWORD_SETS.core],
     canonical: '/services/code-audit',
+    modifiedTime: CONTENT_UPDATED,
   },
   fractionalCTO: {
-    title: 'Fractional CTO Services — Part-Time Technical Leadership',
-    description: 'Fractional CTO services in Europe and Lithuania. Architecture decisions, team hiring, vendor selection, and investor due diligence. Monthly retainer, month-to-month.',
+    title: 'Fractional CTO: Part-Time Technical Leadership',
+    description:
+      'Part-time CTO for startups and scale-ups in Lithuania and the EU: architecture, hiring, vendor choices and investor due diligence, month to month.',
     keywords: ['fractional cto europe', 'fractional cto lithuania', 'part-time cto startup', 'fractional cto services', ...KEYWORD_SETS.core],
     canonical: '/services/fractional-cto',
+    modifiedTime: CONTENT_UPDATED,
   },
   hireDeveloper: {
-    title: 'Hire a Senior Developer — React, Next.js, Node.js',
-    description: 'Hire senior React, Next.js, and Node.js developers in Lithuania and Europe. No recruitment fees, start in 1-2 weeks. Sprint or retainer models available.',
+    title: 'Hire Senior React and Node.js Developers',
+    description:
+      'Add senior React, Next.js and Node.js engineers from Lithuania to your team without recruitment fees. Start in 1 to 2 weeks, on a sprint or retainer.',
     keywords: ['hire react developer lithuania', 'hire next.js developer', 'outsource development europe', 'hire senior developer', ...KEYWORD_SETS.core],
     canonical: '/services/hire-developer',
+    modifiedTime: CONTENT_UPDATED,
   },
   websiteScanner: {
-    title: 'Free Website Health Scanner — Performance, Security & SEO',
-    description: 'Scan any website for free. Get instant scores for performance (Core Web Vitals), security headers, SEO, and accessibility. Powered by Google PageSpeed Insights.',
+    title: 'Free Website Scanner: Performance, Security, SEO',
+    description:
+      'Scan any website for free. Get instant scores for performance (Core Web Vitals), security headers, SEO, and accessibility. Powered by Google PageSpeed Insights.',
     keywords: ['website scanner', 'website health check', 'site speed test', 'security headers check', 'SEO audit tool', 'web performance', ...KEYWORD_SETS.core],
     canonical: '/website-scanner',
+    modifiedTime: CONTENT_UPDATED,
   },
   // Lithuanian-only page on its own /lt/ address; the title is used whole (no brand suffix), see the page file
   documentCrossCheckLt: {
-    title: 'Dokumentų nesutapimai: sąskaita, važtaraštis, CMR | Maxwell',
+    title: 'Dokumentų tikrinimas su DI: sąskaitos, važtaraščiai, CMR',
     description:
       'DI palygina sąskaitas, važtaraščius, CMR, brėžinius ir sertifikatus ir pažymi, kas nesutampa. Kiekvieną eilutę tvirtina žmogus. Dirbame nuotoliu.',
     keywords: [
@@ -379,7 +456,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinis intelektas verslui',
     ],
     canonical: '/lt/dokumentu-sutikrinimas',
-    modifiedTime: '2026-11-04T00:00:00Z',
+    modifiedTime: CONTENT_UPDATED,
   },
   // Free in-browser tool, Lithuanian only, same /lt/ rules as the page above
   listCompareLt: {
@@ -394,7 +471,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'nemokamas įrankis',
     ],
     canonical: '/lt/sarasu-palyginimas',
-    modifiedTime: '2026-11-06T00:00:00Z',
+    modifiedTime: CONTENT_UPDATED,
   },
 };
 
@@ -403,14 +480,15 @@ export const PAGES: Record<string, PageMetadata> = {
 // ============================================================================
 
 /**
- * Central registry of all blog posts
- * Single source of truth for blog metadata
+ * Central registry of all blog posts. `title` is the visible H1 (headline, og:title); `seoTitle` is the shorter
+ * <title> where the H1 is too long. `publishedTime` is the date shown on the post.
  * @constant
  */
 export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   'solid-principles': {
     slug: 'solid-principles',
     title: 'SOLID Principles: The Foundation of Clean Code',
+    seoTitle: 'SOLID Principles: The Foundation of Clean Code',
     description:
       'Master the five SOLID principles that form the foundation of clean, maintainable, and scalable software architecture.',
     excerpt:
@@ -420,7 +498,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     ogType: 'article' as const,
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-19T00:00:00.000Z',
-    modifiedTime: '2024-12-19T00:00:00.000Z',
+    modifiedTime: CONTENT_UPDATED,
     readTime: '8 min read',
     category: 'Software Architecture',
     section: 'Software Engineering',
@@ -428,17 +506,18 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   },
   'test-driven-development': {
     slug: 'test-driven-development',
-    title: 'Test-Driven Development: A Practical Guide',
+    title: 'Test-Driven Development: Building Business Confidence Through Code Quality',
+    seoTitle: 'Test-Driven Development: A Practical Guide',
     description:
-      'Learn how to implement TDD effectively with real-world examples, best practices, and common pitfalls to avoid.',
+      'Discover how TDD reduces costs, improves reliability, and delivers business value. Learn why leading companies invest in test-driven development.',
     excerpt:
       'Discover the Red-Green-Refactor cycle and how TDD improves code quality, reduces bugs, and accelerates development.',
     keywords: [...KEYWORD_SETS.testing, 'TDD tutorial', 'red green refactor', 'unit testing'],
     canonical: '/blog/test-driven-development',
     ogType: 'article',
     author: 'Maxwell Software Solutions',
-    publishedTime: '2024-12-20T00:00:00.000Z',
-    modifiedTime: '2024-12-20T00:00:00.000Z',
+    publishedTime: '2024-12-19T00:00:00.000Z',
+    modifiedTime: CONTENT_UPDATED,
     readTime: '10 min read',
     category: 'Testing',
     section: 'Software Engineering',
@@ -446,16 +525,17 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   },
   'refactoring-legacy-code': {
     slug: 'refactoring-legacy-code',
-    title: 'Refactoring Legacy Code: Where to Start',
+    title: 'Refactoring Legacy Code: Complete Guide to Modernizing Your Software Architecture',
+    seoTitle: 'Refactoring Legacy Code: Where to Start',
     description:
-      'Strategic approaches to refactoring legacy codebases safely and effectively, with proven techniques and risk mitigation strategies.',
+      'Learn proven strategies for refactoring legacy code, reducing technical debt, and improving software maintainability. Expert tips for modernizing old codebases.',
     excerpt: 'Transform unmaintainable legacy code into clean, testable systems without breaking production.',
     keywords: [...KEYWORD_SETS.core, 'legacy code refactoring', 'code modernization', 'technical debt'],
     canonical: '/blog/refactoring-legacy-code',
     ogType: 'article',
     author: 'Maxwell Software Solutions',
-    publishedTime: '2024-12-21T00:00:00.000Z',
-    modifiedTime: '2024-12-21T00:00:00.000Z',
+    publishedTime: '2024-12-19T00:00:00.000Z',
+    modifiedTime: CONTENT_UPDATED,
     readTime: '12 min read',
     category: 'Refactoring',
     section: 'Software Engineering',
@@ -463,17 +543,18 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   },
   'microservices-architecture': {
     slug: 'microservices-architecture',
-    title: 'Microservices Architecture: Benefits, Challenges & Best Practices',
+    title: 'Microservices Architecture: When to Use & How to Succeed',
+    seoTitle: 'Microservices Architecture: When and How to Use It',
     description:
-      'Comprehensive guide to microservices architecture, including when to use it, common pitfalls, and proven patterns for success.',
+      'Learn when microservices make sense, common patterns, pitfalls to avoid, and proven strategies for building distributed systems that scale.',
     excerpt:
       'Navigate the complexity of microservices with practical guidance on service boundaries, communication patterns, and operational excellence.',
     keywords: [...KEYWORD_SETS.architecture, 'microservices', 'distributed systems', 'API design'],
     canonical: '/blog/microservices-architecture',
     ogType: 'article',
     author: 'Maxwell Software Solutions',
-    publishedTime: '2024-12-22T00:00:00.000Z',
-    modifiedTime: '2024-12-22T00:00:00.000Z',
+    publishedTime: '2024-12-21T00:00:00.000Z',
+    modifiedTime: CONTENT_UPDATED,
     readTime: '15 min read',
     category: 'Architecture',
     section: 'Software Engineering',
@@ -482,6 +563,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   'ci-cd-pipelines': {
     slug: 'ci-cd-pipelines',
     title: 'Modern CI/CD Pipelines: Automating Your Software Delivery',
+    seoTitle: 'Modern CI/CD Pipelines: Automating Delivery',
     description:
       'Learn how to build modern CI/CD pipelines with automated testing, deployment strategies, and DevOps best practices for faster, safer releases.',
     excerpt:
@@ -491,7 +573,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     ogType: 'article',
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-22T00:00:00.000Z',
-    modifiedTime: '2024-12-22T00:00:00.000Z',
+    modifiedTime: CONTENT_UPDATED,
     readTime: '11 min read',
     category: 'DevOps',
     section: 'Software Engineering',
@@ -499,17 +581,18 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   },
   'api-design-best-practices': {
     slug: 'api-design-best-practices',
-    title: 'API Design Best Practices: Building Developer-Friendly Interfaces',
+    title: 'API Design Best Practices: Building RESTful APIs That Scale',
+    seoTitle: 'API Design Best Practices for RESTful APIs',
     description:
-      'Essential principles for designing RESTful APIs that are intuitive, scalable, and maintainable, with real-world examples.',
+      'Learn essential API design principles, RESTful best practices, versioning strategies, and documentation standards for building scalable, maintainable APIs.',
     excerpt:
       'Create APIs that developers love with clear naming conventions, proper versioning, comprehensive documentation, and robust error handling.',
     keywords: [...KEYWORD_SETS.architecture, 'API design', 'REST API', 'API best practices', 'web services'],
     canonical: '/blog/api-design-best-practices',
     ogType: 'article',
     author: 'Maxwell Software Solutions',
-    publishedTime: '2024-12-23T00:00:00.000Z',
-    modifiedTime: '2024-12-23T00:00:00.000Z',
+    publishedTime: '2024-12-20T00:00:00.000Z',
+    modifiedTime: CONTENT_UPDATED,
     readTime: '9 min read',
     category: 'API Design',
     section: 'Software Engineering',
@@ -518,8 +601,9 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   'code-health-audit-business-impact': {
     slug: 'code-health-audit-business-impact',
     title: 'How to Know When Your Codebase Is Slowing Down Your Business',
+    seoTitle: 'Is Your Codebase Slowing Down Your Business?',
     description:
-      'Technical debt has a real business cost: missed estimates, slow onboarding and compounding maintenance. The symptoms, and what a code health audit surfaces.',
+      'Technical debt has a real business cost: missed estimates, slow onboarding and growing maintenance. The symptoms, and what a code health audit shows.',
     excerpt:
       'Technical debt and code health audit guide for CTOs and engineering leaders: the real symptoms and business costs of an unhealthy codebase.',
     keywords: [...KEYWORD_SETS.core, 'code health audit', 'technical debt cost'],
@@ -527,7 +611,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     ogType: 'article',
     author: 'Maxwell Software Solutions',
     publishedTime: '2026-03-28T00:00:00.000Z',
-    modifiedTime: '2026-03-28T00:00:00.000Z',
+    modifiedTime: CONTENT_UPDATED,
     readTime: '9 min read',
     category: 'Code Health',
     section: 'Software Engineering',
@@ -536,8 +620,9 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   'what-to-expect-2-week-sprint': {
     slug: 'what-to-expect-2-week-sprint',
     title: 'What to Expect From a 2-Week Software Sprint (And When It Makes Sense)',
+    seoTitle: 'What to Expect From a 2-Week Software Sprint',
     description:
-      'A practical guide to rapid software development sprints: what fits in 2 weeks, what does not, how a well-run sprint works and when an MVP sprint makes sense.',
+      'What fits in a 2-week software sprint, what does not, how a well-run sprint works and when an MVP sprint makes sense for your team.',
     excerpt:
       'Rapid software development guide: what fits in a 2-week sprint, how the Maxwell Sprint-in-a-Box works, and when it makes sense for your team.',
     keywords: ['2-week sprint', 'MVP sprint', 'rapid software development', 'sprint delivery'],
@@ -545,7 +630,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     ogType: 'article',
     author: 'Maxwell Software Solutions',
     publishedTime: '2026-03-28T00:00:00.000Z',
-    modifiedTime: '2026-03-28T00:00:00.000Z',
+    modifiedTime: CONTENT_UPDATED,
     readTime: '8 min read',
     category: 'Rapid Development',
     section: 'Software Engineering',
@@ -558,81 +643,97 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
 // ============================================================================
 
 /**
- * Service offerings for structured data
+ * The six core AI services, keyed by their section id on /services. Feeds the Service nodes of the structured data.
  * @constant
  */
-export const SERVICES: ReadonlyArray<ServiceOffering> = [
-  {
-    name: 'Custom AI Solutions for Business',
-    description:
-      'AI built around one business problem for companies in Lithuania and the EU: from the first use case to a system the team uses every day.',
+export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
+  'custom-ai-solutions': {
+    serviceType: 'Custom AI development',
+    en: {
+      name: 'Custom AI solutions for business',
+      description:
+        'AI built around one business problem, from the first use case to a system the team uses every day.',
+    },
+    lt: {
+      name: 'Individualūs DI sprendimai verslui',
+      description:
+        'DI sprendimas, sukurtas vienai konkrečiai verslo problemai: nuo pirmojo taikymo atvejo iki sistemos, kuria komanda naudojasi kasdien.',
+    },
   },
-  {
-    name: 'Business Process Automation with AI',
-    description:
-      'Repetitive office work such as handling e-mails, orders, invoices and requests done by AI, with people approving the steps that matter.',
+  'ai-agents': {
+    serviceType: 'AI agent development',
+    en: {
+      name: 'AI agents and automation',
+      description:
+        'Agents that do real work in your CRM, ERP, documents and ticketing, with people approving the steps that matter.',
+    },
+    lt: {
+      name: 'DI agentai ir automatizavimas',
+      description:
+        'Agentai, kurie atlieka konkrečias užduotis jūsų CRM, ERP, dokumentų ir užklausų valdymo sistemose, o svarbius veiksmus tvirtina žmonės.',
+    },
   },
-  {
-    name: 'AI Document Checking and Data Extraction',
-    description:
-      'AI that reads contracts, invoices and forms, checks them against lists and rules, and fills the results into spreadsheets or business systems.',
+  'process-automation': {
+    serviceType: 'Business process automation',
+    en: {
+      name: 'Business process automation with AI',
+      description:
+        'Repetitive office work such as e-mails, orders, invoices and requests handled by AI, with people approving the steps that matter.',
+    },
+    lt: {
+      name: 'Verslo procesų automatizavimas su DI',
+      description:
+        'Pasikartojantį biuro darbą, pavyzdžiui, el. laiškų, užsakymų, sąskaitų ir užklausų tvarkymą, atlieka DI, o svarbius veiksmus tvirtina žmonės.',
+    },
   },
-  {
-    name: 'AI Adoption and Strategy',
-    description:
-      "Finding the AI use cases worth doing, a readiness assessment of data and systems, a roadmap, governance, and training for the client's team.",
+  'document-checking': {
+    serviceType: 'Document processing and data extraction',
+    en: {
+      name: 'AI document checking and data extraction',
+      description:
+        'AI that reads contracts, invoices and forms, checks them against lists and rules, and fills the results into spreadsheets or business systems.',
+    },
+    lt: {
+      name: 'Dokumentų tikrinimas ir duomenų išgavimas su DI',
+      description:
+        'DI perskaito sutartis, sąskaitas ir formas, sutikrina jas su sąrašais ir taisyklėmis, o rezultatus perkelia į skaičiuokles ar verslo sistemas.',
+    },
   },
-  {
-    name: 'AI Agents and Automation',
-    description:
-      'Agentic workflows connected to business systems such as CRM, ERP, documents and ticketing, with people approving the steps that matter.',
+  'ai-strategy': {
+    serviceType: 'AI consulting',
+    en: {
+      name: 'AI adoption and strategy',
+      description:
+        'Find the use cases worth doing, check that your data and systems are ready, plan the roadmap and governance, and train your team.',
+    },
+    lt: {
+      name: 'DI diegimas ir strategija',
+      description:
+        'Atrenkame vertingas DI taikymo galimybes, įvertiname duomenų ir sistemų pasirengimą, parengiame veiksmų planą bei valdymo taisykles ir apmokome jūsų komandą.',
+    },
   },
-  {
-    name: 'AI Product Development',
-    description:
-      'LLM features, knowledge assistants, and integration with the major model providers and with open or local models.',
+  'ai-products': {
+    serviceType: 'AI product development',
+    en: {
+      name: 'AI product development',
+      description:
+        'LLM features, knowledge assistants and integrations with the major model providers, or with open and local models.',
+    },
+    lt: {
+      name: 'DI produktų kūrimas',
+      description:
+        'LLM pagrįstos funkcijos, žinių asistentai ir integracijos su pagrindiniais modelių tiekėjais arba su atviraisiais ir vietoje veikiančiais modeliais.',
+    },
   },
-  {
-    name: 'AI Innovation and Prototyping',
-    description: 'Working proofs of concept for new AI ideas, built in weeks and tested with real users.',
-  },
-  {
-    name: 'Code and AI Readiness Audit',
-    description:
-      'Static analysis, architecture review and test coverage mapping, with a prioritised plan of what to fix before adding AI.',
-  },
-  {
-    name: 'Testing and AI Evaluations',
-    description:
-      'Test strategy plus evaluation sets for AI features, so model and prompt changes are checked like any other code.',
-  },
-  {
-    name: 'Refactoring and Modernisation',
-    description:
-      'Step-by-step technical debt reduction that gives AI features clean interfaces and reliable data to work with.',
-  },
-  {
-    name: 'Reliability and Monitoring',
-    description:
-      'SLOs, tracing and incident response, extended to tracking AI quality, latency and cost in production.',
-  },
-  {
-    name: 'CI/CD and Safe Rollout',
-    description: 'Fast pipelines with quality gates, preview environments and staged releases for safer deployments.',
-  },
-  {
-    name: 'Software Architecture Consulting',
-    description:
-      'Expert guidance on architecture decisions, design patterns, and system scalability for long-term success.',
-  },
-] as const;
+};
 
 // ============================================================================
 // FAQ Data
 // ============================================================================
 
 /**
- * Frequently asked questions organized by category
+ * Frequently asked questions organized by category (old developer-only answers; unused, removed at integration once
+ * nothing imports them)
  * @constant
  */
 export const FAQS: Record<string, ReadonlyArray<FAQItem>> = {

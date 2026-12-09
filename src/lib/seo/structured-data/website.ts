@@ -1,17 +1,23 @@
 import { SITE_CONFIG } from '../data';
-import type { WebSite } from './types';
+import { ORG_ID, SITE, WEBSITE_ID, ref } from './ids';
+import type { JsonLdNode } from './types';
 
 /**
- * WebSite schema: the site's name and address. No SearchAction: the site has no search, so one would point
- * search engines at a results page that does not exist.
+ * WebSite node (`/#website`): the site's name, address and languages, published by the Organization. No SearchAction:
+ * the site has no search, so one would point search engines at a results page that does not exist.
  *
- * @returns WebSite schema object for JSON-LD
+ * @returns WebSite node for JSON-LD
  */
-export function generateWebSiteSchema(): WebSite {
+export function generateWebSiteSchema(): JsonLdNode {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: `${SITE}/`,
     name: SITE_CONFIG.name,
-    url: SITE_CONFIG.url,
+    alternateName: ['Maxwell', 'maxwellsoftwaresolutions.com'],
+    description: 'Custom AI solutions and automation for businesses in Lithuania and the EU.',
+    inLanguage: ['en', 'lt'],
+    publisher: ref(ORG_ID),
   };
 }
