@@ -1,8 +1,15 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
 import { PageContainer, PageHeader } from '@/app/components/ui';
 
-/** Shown inside the site's header and footer for any address that has no page. */
+// Its own title instead of the home page's, and noindex like the 404 status (the layout's robots say index)
+export const metadata: Metadata = { title: 'Page not found', robots: { index: false, follow: true } };
+
+/**
+ * Shown inside the site's header and footer when a page calls notFound(). Addresses that match no page at all get
+ * src/app/global-not-found.tsx instead.
+ */
 export default function NotFound(): ReactElement {
   return (
     <PageContainer>

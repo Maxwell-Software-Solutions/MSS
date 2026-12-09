@@ -42,18 +42,34 @@ test.describe('Accessibility - Keyboard Navigation', () => {
   test('language toggle is keyboard accessible', async ({ page }) => {
     await page.goto('/');
 
-    // Find language toggle button
-    const langButton = page.locator('button:has-text("LT"), button:has-text("EN")').first();
-    await langButton.focus();
-    await expect(langButton).toBeFocused();
+    // On a page with a Lithuanian version the switch is a link to it, named in Lithuanian
+    const langLink = page.locator('.nav-links a.lang-toggle');
+    await expect(langLink).toHaveAttribute('href', '/?lang=lt');
+    await expect(langLink).toHaveAccessibleName('Lietuvių kalba (LT)');
+    await langLink.focus();
+    await expect(langLink).toBeFocused();
 
-    // Press Enter to toggle
+    // Enter opens the Lithuanian page; its switch leads back to the English address
     await page.keyboard.press('Enter');
-    await page.waitForTimeout(500);
+    await page.waitForURL(/\?lang=lt$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'lt');
+    const backLink = page.locator('.nav-links a.lang-toggle');
+    await expect(backLink).toHaveText('EN');
+    await expect(backLink).toHaveAttribute('href', '/');
 
-    // Text should change
-    const newText = await langButton.textContent();
-    expect(['LT', 'EN']).toContain(newText);
+    await backLink.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL((url) => url.pathname === '/' && !url.search);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+
+  test('language toggle keeps the visitor on the same page', async ({ page }) => {
+    await page.goto('/about');
+    await page.locator('.nav-links a.lang-toggle').click();
+    await page.waitForURL(/\/about\?lang=lt$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'lt');
+    // Menu links stay Lithuanian
+    await expect(page.locator('.nav-links a[href="/services?lang=lt"]')).toBeVisible();
   });
 
   test('all interactive elements have visible focus indicators', async ({ page }) => {

@@ -70,11 +70,11 @@ export const metadata: Metadata = {
 
   // Open Graph defaults for pages that set none of their own. No title, description or url here: those would give
   // every such page the home page's, and sharing sites fall back to the page's own title and description instead.
+  // No alternateLocale either: only pages with a Lithuanian version name it, through generateMetadata in seo/utils.
   openGraph: {
     type: 'website',
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
-    alternateLocale: [SITE_CONFIG.alternateLocale],
 
     // OG Image (generated dynamically)
     images: [
@@ -116,8 +116,8 @@ export const metadata: Metadata = {
     // bing: process.env.NEXT_PUBLIC_BING_VERIFICATION,
   },
 
-  // App manifest. The icons come from favicon.ico, icon.svg, icon1-4.png and apple-icon.png in this folder.
-  manifest: '/manifest.json',
+  // No manifest entry: src/app/manifest.ts serves /manifest.webmanifest and Next links it on every page. The icons come
+  // from favicon.ico, icon.svg, icon1-4.png and apple-icon.png in src/app.
 
   // Additional metadata for categorization
   category: 'technology',

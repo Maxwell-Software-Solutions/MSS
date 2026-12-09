@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/founders',
   },
-  // Noindex: page contains placeholder content (photos pending) — re-enable once content is complete
+  // Noindex: page contains placeholder content (photos pending); re-enable once content is complete
   robots: {
     index: false,
     follow: true,
@@ -55,7 +55,7 @@ export default function FoundersPage(): React.ReactElement {
               </div>
               <div
                 role="img"
-                aria-label={`${founder.name} — ${founder.title}`}
+                aria-label={`${founder.name}, ${founder.title}`}
                 className="person-pending"
               >
                 Photo Pending

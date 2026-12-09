@@ -1,6 +1,6 @@
 'use client';
 import type { ReactElement } from 'react';
-import Link from 'next/link';
+import LocalLink from './LocalLink';
 
 import BrandLogo from './BrandLogo';
 import { CONTACT_EMAIL, CONTACT_EMAIL_MAILTO, CONTACT_PHONE, CONTACT_PHONE_TEL } from '@/app/[lang]/contact/contact.constants';
@@ -80,9 +80,9 @@ export default function SiteFooter(): ReactElement {
             <ul className="mt-2 lg:mt-4 lg:space-y-3">
               {primaryLinks.map((link) => (
                 <li key={link.href}>
-                  <Link className={linkClass} href={link.href}>
+                  <LocalLink className={linkClass} href={link.href}>
                     {t(link.labelKey)}
-                  </Link>
+                  </LocalLink>
                 </li>
               ))}
             </ul>
@@ -93,9 +93,9 @@ export default function SiteFooter(): ReactElement {
             <ul className="mt-2 lg:mt-4 lg:space-y-3">
               {resourceLinks.map((link) => (
                 <li key={link.href}>
-                  <Link className={linkClass} href={link.href}>
+                  <LocalLink className={linkClass} href={link.href}>
                     {t(link.labelKey)}
-                  </Link>
+                  </LocalLink>
                 </li>
               ))}
             </ul>
@@ -169,13 +169,13 @@ export default function SiteFooter(): ReactElement {
             <p suppressHydrationWarning>© {currentYear} Maxwell Software Solutions. {t('footer.rights')}</p>
             <div className="flex flex-wrap gap-x-5">
               {resourceLinks.map((link) => (
-                <Link
+                <LocalLink
                   key={link.href}
                   className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-foreground lg:min-h-0 lg:min-w-0"
                   href={link.href}
                 >
                   {t(link.labelKey)}
-                </Link>
+                </LocalLink>
               ))}
             </div>
           </div>

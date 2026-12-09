@@ -135,6 +135,34 @@ describe('AppFooter provider details', () => {
     expect(screen.getAllByRole('link', { name: 'Saugumas' }).length).toBeGreaterThan(0);
   });
 
+  it('keeps Lithuanian visitors on the Lithuanian versions of the pages it links', () => {
+    const { container } = renderPlain(
+      <LanguageProvider initialLanguage="lt">
+        <SiteFooter />
+      </LanguageProvider>,
+    );
+    const internal = Array.from(container.querySelectorAll('a[href^="/"]'), (link) => link.getAttribute('href'));
+    expect(internal).toEqual([
+      '/services?lang=lt',
+      '/case-studies?lang=lt',
+      '/services?lang=lt#process-heading',
+      '/blog?lang=lt',
+      '/privacy?lang=lt',
+      '/terms?lang=lt',
+      '/security?lang=lt',
+      '/privacy?lang=lt',
+      '/terms?lang=lt',
+      '/security?lang=lt',
+    ]);
+  });
+
+  it('links the English pages by their plain addresses', () => {
+    const { container } = render(<SiteFooter />);
+    const internal = Array.from(container.querySelectorAll('a[href^="/"]'), (link) => link.getAttribute('href'));
+    expect(internal).toContain('/services#process-heading');
+    expect(internal.filter((href) => href?.includes('lang='))).toEqual([]);
+  });
+
   it('sends every footer text with the server-rendered page, in both languages', () => {
     for (const dictionary of [en, lt] as Array<Record<string, string>>) {
       const keys = Object.keys(dictionary).filter((key) => /^footer\.(legal\.|privacy|terms|security)/.test(key));

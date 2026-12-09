@@ -1,14 +1,24 @@
 'use client';
-import Link from 'next/link';
 import { useState, useCallback, useEffect, type ReactElement } from 'react';
 import { useSelectedLayoutSegments } from 'next/navigation';
 import MobileMenu from './navigation/MobileMenu';
+import LocalLink from './LocalLink';
 import { useLanguageToggle } from '@/lib/useLanguageToggle';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import ThemeToggle from './ThemeToggle';
 import BrandLogo from './BrandLogo';
 import ScheduleCallButton from './ScheduleCallButton';
 import { BOOKING_URL } from '@/lib/booking';
+
+/** Header labels that have no translation key, in the page language */
+const LABELS = {
+  en: { header: 'Site header', home: 'Homepage', primary: 'Primary navigation' },
+  lt: { header: 'Svetainės antraštė', home: 'Pagrindinis puslapis', primary: 'Pagrindinė navigacija' },
+} as const;
+
+// A link inside .nav-links takes the nav link padding and type; these utilities keep the switch looking as the button
+// does on English-only pages
+const LANG_TOGGLE_CLASS = 'lang-toggle px-2.5 py-0 text-[0.8125rem] font-semibold transition-colors duration-[180ms] ease-[ease]';
 
 // Concise header + mobile menu toggle (<=60 lines)
 export default function HeaderNav(): ReactElement {
@@ -17,8 +27,9 @@ export default function HeaderNav(): ReactElement {
   const close = useCallback(() => setOpen(false), []);
   // The path below the hidden language segment, the same in the prebuilt page and in the browser
   const pathname = `/${useSelectedLayoutSegments().join('/')}`;
-  const { language, toggleLanguage } = useLanguageToggle();
+  const { language, next, href: switchHref, label: switchLabel, toggleLanguage } = useLanguageToggle();
   const ht = useHydratedTranslation();
+  const labels = LABELS[language];
 
   useEffect(() => {
     function onResize(): void {
@@ -39,12 +50,12 @@ export default function HeaderNav(): ReactElement {
     pathname === href ? 'page' : pathname?.startsWith(`${href}/`) ? 'true' : undefined;
 
   return (
-    <nav className="max-w-6xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between relative" aria-label="Site header">
+    <nav className="max-w-6xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between relative" aria-label={labels.header}>
       {/* Mark navigation as "in-flight" on pointer down/touch so heavy background work can pause */}
-      <Link
+      <LocalLink
         href="/"
         className="flex min-h-11 items-center"
-        aria-label="Homepage"
+        aria-label={labels.home}
         onMouseDown={() => {
           try {
             document.body.setAttribute('data-nav-in-flight', '1');
@@ -60,31 +71,47 @@ export default function HeaderNav(): ReactElement {
         }}
       >
         <BrandLogo className="site-logo" />
-      </Link>
-      <div className="nav-links" aria-label="Primary navigation">
-        <Link href="/services" aria-current={current('/services')} suppressHydrationWarning>
+      </LocalLink>
+      <div className="nav-links" aria-label={labels.primary}>
+        <LocalLink href="/services" aria-current={current('/services')} suppressHydrationWarning>
           {ht('nav.services', 'Services')}
-        </Link>
-        <Link href="/case-studies" aria-current={current('/case-studies')} suppressHydrationWarning>
+        </LocalLink>
+        <LocalLink href="/case-studies" aria-current={current('/case-studies')} suppressHydrationWarning>
           {ht('nav.caseStudies', 'Case studies')}
-        </Link>
-        <Link href="/about" aria-current={current('/about')} suppressHydrationWarning>
+        </LocalLink>
+        <LocalLink href="/about" aria-current={current('/about')} suppressHydrationWarning>
           {ht('nav.about', 'About')}
-        </Link>
-        <Link href="/blog" aria-current={current('/blog')} suppressHydrationWarning>
+        </LocalLink>
+        <LocalLink href="/blog" aria-current={current('/blog')} suppressHydrationWarning>
           {ht('nav.blog', 'Blog')}
-        </Link>
+        </LocalLink>
         <span className="mx-2 h-5 w-px bg-border" aria-hidden="true" />
         <ThemeToggle />
-        <button
-          type="button"
-          onClick={toggleLanguage}
-          className="lang-toggle"
-          aria-label={`Switch to ${language === 'en' ? 'Lithuanian' : 'English'}`}
-          suppressHydrationWarning
-        >
-          {language === 'en' ? 'LT' : 'EN'}
-        </button>
+        {/* The same page in the other language is a real link that crawlers follow; English-only pages switch in place */}
+        {switchHref ? (
+          <a
+            href={switchHref}
+            hrefLang={next}
+            lang={next}
+            className={LANG_TOGGLE_CLASS}
+            aria-label={switchLabel}
+            onClick={toggleLanguage}
+            suppressHydrationWarning
+          >
+            {next.toUpperCase()}
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            lang={next}
+            className={LANG_TOGGLE_CLASS}
+            aria-label={switchLabel}
+            suppressHydrationWarning
+          >
+            {next.toUpperCase()}
+          </button>
+        )}
         <ScheduleCallButton className="nav-cta" />
       </div>
       {/* Phones and tablets: booking stays one tap away on every page, beside the menu button */}

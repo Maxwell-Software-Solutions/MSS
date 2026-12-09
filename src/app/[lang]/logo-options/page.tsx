@@ -1,21 +1,22 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import type { ReactElement } from 'react';
 
 export const metadata: Metadata = { title: 'Logo options', robots: { index: false, follow: false } };
 
 const options = [
-  { id: 'A', file: '/logo-options/option-a.svg', label: 'Signal Bars', desc: 'Three ascending bars — growth, momentum, signal strength' },
-  { id: 'B', file: '/logo-options/option-b.svg', label: 'Cornerstone', desc: 'Bold L-bracket — engineering precision, structural' },
-  { id: 'C', file: '/logo-options/option-c.svg', label: 'Gradient Diamond', desc: 'Evolution of the current mark — gradient upgrade, center anchor' },
-  { id: 'D', file: '/logo-options/option-d.svg', label: 'Double Slash', desc: '// code comment — forward motion, engineering heritage' },
-  { id: 'E', file: '/logo-options/option-e.svg', label: 'Geometric M', desc: 'Geometric M letterform — "Maxwell" as primary wordmark' },
+  { id: 'A', file: '/logo-options/option-a.svg', label: 'Signal Bars', desc: 'Three ascending bars: growth, momentum, signal strength' },
+  { id: 'B', file: '/logo-options/option-b.svg', label: 'Cornerstone', desc: 'Bold L-bracket: engineering precision, structural' },
+  { id: 'C', file: '/logo-options/option-c.svg', label: 'Gradient Diamond', desc: 'Evolution of the current mark: gradient upgrade, center anchor' },
+  { id: 'D', file: '/logo-options/option-d.svg', label: 'Double Slash', desc: '// code comment: forward motion, engineering heritage' },
+  { id: 'E', file: '/logo-options/option-e.svg', label: 'Geometric M', desc: 'Geometric M letterform: "Maxwell" as primary wordmark' },
 ];
 
-export default function LogoOptionsPage() {
+export default function LogoOptionsPage(): ReactElement {
   return (
     <div style={{ background: '#0a0a0a', minHeight: '100vh', padding: '48px 40px', fontFamily: 'Inter, sans-serif' }}>
       <p style={{ color: '#777777', fontSize: 12, letterSpacing: 3, marginBottom: 40, textTransform: 'uppercase' }}>
-        Logo Options — Maxwell Software Solutions
+        Logo Options, Maxwell Software Solutions
       </p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
@@ -39,7 +40,7 @@ export default function LogoOptionsPage() {
       </div>
 
       <p style={{ color: '#444444', fontSize: 12, marginTop: 48 }}>
-        /logo-options — internal preview only
+        /logo-options: internal preview only
       </p>
     </div>
   );

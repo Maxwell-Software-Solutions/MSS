@@ -1,8 +1,9 @@
 'use client';
-import Link from 'next/link';
 import { useRef, useEffect, useCallback, type ReactElement } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useLanguageToggle } from '@/lib/useLanguageToggle';
+import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
+import LocalLink from '@/app/components/LocalLink';
 import ThemeToggle from '@/app/components/ThemeToggle';
 import ScheduleCallButton from '@/app/components/ScheduleCallButton';
 import BrandLogo from '@/app/components/BrandLogo';
@@ -12,9 +13,14 @@ export interface MobileMenuProps {
   onClose: () => void;
 }
 
+/** The other language, named in that language */
+const LANGUAGE_NAME = { lt: 'Lietuvių kalba', en: 'English' } as const;
+const FLAG = { lt: '🇱🇹', en: '🇬🇧' } as const;
+
 export function MobileMenu({ open, onClose }: MobileMenuProps): ReactElement {
   const { t } = useLanguage();
-  const { language, toggleLanguage } = useLanguageToggle();
+  const ht = useHydratedTranslation();
+  const { next, href: switchHref, label: switchLabel, toggleLanguage } = useLanguageToggle();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
   const prevFocus = useRef<HTMLElement | null>(null);
@@ -135,7 +141,14 @@ export function MobileMenu({ open, onClose }: MobileMenuProps): ReactElement {
       >
         <div className="flex justify-between items-center mb-2">
           <BrandLogo className="h-8 w-auto text-foreground" label="Maxwell Software Solutions" />
-          <button type="button" className="menu-close" aria-label="Close menu" onClick={onClose} data-test="menu-close">
+          <button
+            type="button"
+            className="menu-close"
+            aria-label={ht('nav.menuClose', 'Close menu')}
+            onClick={onClose}
+            data-test="menu-close"
+            suppressHydrationWarning
+          >
             <svg
               width="24"
               height="24"
@@ -153,24 +166,24 @@ export function MobileMenu({ open, onClose }: MobileMenuProps): ReactElement {
         </div>
         <ul className="flex flex-col">
           <li>
-            <Link ref={firstLinkRef} href="/services" onClick={handleLink} suppressHydrationWarning>
-              {t('nav.services') === 'nav.services' ? 'Services' : t('nav.services')}
-            </Link>
+            <LocalLink ref={firstLinkRef} href="/services" onClick={handleLink} suppressHydrationWarning>
+              {ht('nav.services', 'Services')}
+            </LocalLink>
           </li>
           <li>
-            <Link href="/case-studies" onClick={handleLink} suppressHydrationWarning>
-              {t('nav.caseStudies') === 'nav.caseStudies' ? 'Case studies' : t('nav.caseStudies')}
-            </Link>
+            <LocalLink href="/case-studies" onClick={handleLink} suppressHydrationWarning>
+              {ht('nav.caseStudies', 'Case studies')}
+            </LocalLink>
           </li>
           <li>
-            <Link href="/about" onClick={handleLink} suppressHydrationWarning>
-              {t('nav.about') === 'nav.about' ? 'About' : t('nav.about')}
-            </Link>
+            <LocalLink href="/about" onClick={handleLink} suppressHydrationWarning>
+              {ht('nav.about', 'About')}
+            </LocalLink>
           </li>
           <li>
-            <Link href="/blog" onClick={handleLink} suppressHydrationWarning>
-              {t('nav.blog') === 'nav.blog' ? 'Blog' : t('nav.blog')}
-            </Link>
+            <LocalLink href="/blog" onClick={handleLink} suppressHydrationWarning>
+              {ht('nav.blog', 'Blog')}
+            </LocalLink>
           </li>
         </ul>
 
@@ -183,15 +196,31 @@ export function MobileMenu({ open, onClose }: MobileMenuProps): ReactElement {
               <ThemeToggle />
             </div>
 
-            <button
-              type="button"
-              onClick={toggleLanguage}
-              className="mobile-nav-lang-btn"
-              aria-label={`Switch to ${language === 'en' ? 'Lithuanian' : 'English'}`}
-              suppressHydrationWarning
-            >
-              {language === 'en' ? '🇱🇹 Switch to Lithuanian' : '🇬🇧 Switch to English'}
-            </button>
+            {/* The same page in the other language is a real link; English-only pages switch in place */}
+            {switchHref ? (
+              <a
+                href={switchHref}
+                hrefLang={next}
+                lang={next}
+                className="mobile-nav-lang-btn block"
+                aria-label={switchLabel}
+                onClick={toggleLanguage}
+                suppressHydrationWarning
+              >
+                <span aria-hidden="true">{FLAG[next]}</span> {LANGUAGE_NAME[next]}
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={toggleLanguage}
+                lang={next}
+                className="mobile-nav-lang-btn"
+                aria-label={switchLabel}
+                suppressHydrationWarning
+              >
+                <span aria-hidden="true">{FLAG[next]}</span> {LANGUAGE_NAME[next]}
+              </button>
+            )}
           </div>
         </div>
       </div>
