@@ -58,18 +58,21 @@ interface PageSpeedResult {
   };
 }
 
+/** A score of null means PageSpeed Insights gave no result (quota, error, timeout): shown as unavailable, never as 0 */
 interface ScanResults {
   url: string;
   overallScore: number;
+  /** true when at least one PageSpeed score is missing, so the overall score uses only the checks that ran */
+  partial: boolean;
   performance: {
-    score: number;
+    score: number | null;
     lcp: number | null;
     tbt: number | null;
     cls: number | null;
     fcp: number | null;
   };
-  accessibility: { score: number };
-  seo: { score: number };
+  accessibility: { score: number | null };
+  seo: { score: number | null };
   security: {
     ssl: boolean;
     headers: SecurityHeaders;
@@ -80,6 +83,14 @@ interface ScanResults {
 }
 
 type ScanPhase = 'idle' | 'security' | 'performance' | 'done';
+
+/** A scan failure whose message the API wrote for visitors; anything else shows the generic text */
+class ScanError extends Error {}
+
+/** Weights of the overall score; a category without a score is left out and the others share its weight */
+const SCORE_WEIGHTS = { performance: 0.3, seo: 0.25, accessibility: 0.25, security: 0.2 } as const;
+
+type WeightedScores = Record<keyof typeof SCORE_WEIGHTS, number | null>;
 
 // ============================================================================
 // Helpers
@@ -118,15 +129,46 @@ function calcSecurityScore(ssl: boolean, headers: SecurityHeaders): number {
   return Math.round(sslPoints + headerPoints);
 }
 
-function formatMs(ms: number | null): string {
-  if (ms === null) return '—';
+function formatMs(ms: number | null, none: string): string {
+  if (ms === null) return none;
   if (ms < 1000) return `${Math.round(ms)} ms`;
   return `${(ms / 1000).toFixed(1)} s`;
 }
 
-function formatCls(cls: number | null): string {
-  if (cls === null) return '—';
+function formatCls(cls: number | null, none: string): string {
+  if (cls === null) return none;
   return cls.toFixed(3);
+}
+
+/** A Lighthouse category score (0 to 1) as 0 to 100, or null when the category has no score */
+function categoryScore(category: LighthouseCategory | undefined): number | null {
+  const score = category?.score;
+  return typeof score === 'number' && Number.isFinite(score) ? Math.round(score * 100) : null;
+}
+
+/** Weighted mean of the scores that exist; security always exists, so there is always a result */
+function overallScore(scores: WeightedScores): number {
+  let total = 0;
+  let weight = 0;
+  for (const key of Object.keys(SCORE_WEIGHTS) as (keyof typeof SCORE_WEIGHTS)[]) {
+    const score = scores[key];
+    if (score === null) continue;
+    total += score * SCORE_WEIGHTS[key];
+    weight += SCORE_WEIGHTS[key];
+  }
+  return weight > 0 ? Math.round(total / weight) : 0;
+}
+
+function isServerScanResult(data: unknown): data is ServerScanResult {
+  const value = data as Partial<ServerScanResult> | null;
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof value.ssl === 'boolean' &&
+    typeof value.headers === 'object' &&
+    value.headers !== null &&
+    Array.isArray(value.tech)
+  );
 }
 
 // ============================================================================
@@ -194,7 +236,20 @@ function HeaderRow({ name, present, ht }: { name: string; present: boolean; ht: 
   );
 }
 
-function SectionCard({ title, description, score, children }: { title: string; description: string; score?: number; children: React.ReactNode }): ReactElement {
+function SectionCard({
+  title,
+  description,
+  score,
+  unavailable,
+  children,
+}: {
+  title: string;
+  description: string;
+  /** null: no result from PageSpeed Insights, shown as the unavailable label */
+  score?: number | null;
+  unavailable?: string;
+  children: React.ReactNode;
+}): ReactElement {
   return (
     <div className="card p-6">
       <div className="flex items-start justify-between mb-4">
@@ -202,9 +257,10 @@ function SectionCard({ title, description, score, children }: { title: string; d
           <h3 className="text-lg">{title}</h3>
           <p className="text-sm text-muted mt-1">{description}</p>
         </div>
-        {score !== undefined && (
+        {typeof score === 'number' && (
           <span className={`text-2xl font-semibold ${scoreColor(score)}`}>{score}</span>
         )}
+        {score === null && unavailable && <span className="text-sm font-medium text-muted">{unavailable}</span>}
       </div>
       {children}
     </div>
@@ -255,6 +311,7 @@ export default function WebsiteScannerPage(): ReactElement {
   const [url, setUrl] = useState('');
   const [phase, setPhase] = useState<ScanPhase>('idle');
   const [results, setResults] = useState<ScanResults | null>(null);
+  // null: no error; '': the generic message; otherwise the scan API's own message for visitors
   const [error, setError] = useState<string | null>(null);
 
   const runScan = useCallback(async () => {
@@ -270,21 +327,24 @@ export default function WebsiteScannerPage(): ReactElement {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: normalizedUrl }),
       });
+      // An error page that is not JSON (a proxy or platform error) must not surface as a parser message
+      const data: unknown = await scanRes.json().catch(() => null);
 
-      if (!scanRes.ok) {
-        const data = await scanRes.json();
-        throw new Error(data.error || 'Scan failed');
+      if (!scanRes.ok || !isServerScanResult(data)) {
+        const message = (data as { error?: unknown } | null)?.error;
+        throw new ScanError(typeof message === 'string' ? message : '');
       }
 
-      const serverResult: ServerScanResult = await scanRes.json();
+      const serverResult = data;
       const securityScore = calcSecurityScore(serverResult.ssl, serverResult.headers);
 
       setPhase('performance');
 
-      // Phase 2: PageSpeed Insights API
-      let perfScore = 0;
-      let accessibilityScore = 0;
-      let seoScore = 0;
+      // Phase 2: PageSpeed Insights API. Any category without a result stays null: shown as unavailable and left
+      // out of the overall score, never counted as 0.
+      let perfScore: number | null = null;
+      let accessibilityScore: number | null = null;
+      let seoScore: number | null = null;
       let lcp: number | null = null;
       let tbt: number | null = null;
       let cls: number | null = null;
@@ -295,30 +355,34 @@ export default function WebsiteScannerPage(): ReactElement {
         const psiRes = await fetch(psiUrl);
 
         if (psiRes.ok) {
-          const psiData: PageSpeedResult = await psiRes.json();
-          const cats = psiData.lighthouseResult?.categories;
-          const audits = psiData.lighthouseResult?.audits;
+          const psiData = (await psiRes.json().catch(() => null)) as PageSpeedResult | null;
+          const cats = psiData?.lighthouseResult?.categories;
+          const audits = psiData?.lighthouseResult?.audits;
 
-          perfScore = Math.round((cats?.performance?.score ?? 0) * 100);
-          accessibilityScore = Math.round((cats?.accessibility?.score ?? 0) * 100);
-          seoScore = Math.round((cats?.seo?.score ?? 0) * 100);
+          perfScore = categoryScore(cats?.performance);
+          accessibilityScore = categoryScore(cats?.accessibility);
+          seoScore = categoryScore(cats?.seo);
 
-          lcp = audits?.['largest-contentful-paint']?.numericValue ?? null;
-          tbt = audits?.['total-blocking-time']?.numericValue ?? null;
-          cls = audits?.['cumulative-layout-shift']?.numericValue ?? null;
-          fcp = audits?.['first-contentful-paint']?.numericValue ?? null;
+          if (perfScore !== null) {
+            lcp = audits?.['largest-contentful-paint']?.numericValue ?? null;
+            tbt = audits?.['total-blocking-time']?.numericValue ?? null;
+            cls = audits?.['cumulative-layout-shift']?.numericValue ?? null;
+            fcp = audits?.['first-contentful-paint']?.numericValue ?? null;
+          }
         }
       } catch {
-        // PageSpeed API failure is non-fatal — we still show security results
+        // A PageSpeed failure is not fatal: the security results still show
       }
-
-      const overallScore = Math.round(
-        perfScore * 0.3 + seoScore * 0.25 + accessibilityScore * 0.25 + securityScore * 0.2
-      );
 
       setResults({
         url: normalizedUrl,
-        overallScore,
+        overallScore: overallScore({
+          performance: perfScore,
+          seo: seoScore,
+          accessibility: accessibilityScore,
+          security: securityScore,
+        }),
+        partial: perfScore === null || seoScore === null || accessibilityScore === null,
         performance: { score: perfScore, lcp, tbt, cls, fcp },
         accessibility: { score: accessibilityScore },
         seo: { score: seoScore },
@@ -329,17 +393,24 @@ export default function WebsiteScannerPage(): ReactElement {
 
       setPhase('done');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An unexpected error occurred');
+      // Only the scan API's own messages reach the page; browser, network and parser errors get the generic text
+      setError(err instanceof ScanError ? err.message : '');
       setPhase('idle');
     }
   }, [url]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent): void => {
     e.preventDefault();
-    if (url.trim()) runScan();
+    if (url.trim()) void runScan();
   };
 
   const isScanning = phase !== 'idle' && phase !== 'done';
+  const unavailable = ht('scanner.unavailable', 'Unavailable');
+  const unavailableNote = ht(
+    'scanner.unavailable.note',
+    'Google PageSpeed Insights returned no result for this check. Please try again later.'
+  );
+  const noValue = ht('scanner.metric.none', 'n/a');
 
   return (
     <>
@@ -380,9 +451,9 @@ export default function WebsiteScannerPage(): ReactElement {
           </button>
         </form>
 
-        {error && (
-          <div className="alert alert-error max-w-3xl text-sm text-error">
-            {error}
+        {error !== null && (
+          <div role="alert" className="alert alert-error max-w-3xl text-sm text-error">
+            {error || ht('scanner.error.generic', 'The scan could not be completed. Please check the address and try again.')}
           </div>
         )}
       </section>
@@ -411,21 +482,36 @@ export default function WebsiteScannerPage(): ReactElement {
             <p className="text-sm text-muted mt-1">
               {results.url}
             </p>
+            {results.partial && (
+              <p className="form-note mt-2">
+                {ht(
+                  'scanner.unavailable.overall',
+                  'Some checks returned no result from Google PageSpeed Insights, so the overall score uses only the checks that ran.'
+                )}
+              </p>
+            )}
           </div>
 
           {/* Score Summary Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             {[
-              { label: ht('scanner.category.performance', 'Performance'), score: results.performance.score },
-              { label: ht('scanner.category.seo', 'SEO'), score: results.seo.score },
-              { label: ht('scanner.category.accessibility', 'Accessibility'), score: results.accessibility.score },
-              { label: ht('scanner.category.security', 'Security'), score: results.security.score },
-            ].map((cat) => (
-              <div key={cat.label} className={`rounded-lg border p-4 ${scoreBg(cat.score)}`}>
-                <p className="text-sm text-muted mb-1">{cat.label}</p>
-                <p className={`text-2xl font-semibold ${scoreColor(cat.score)}`}>{cat.score}</p>
-              </div>
-            ))}
+              { key: 'performance', label: ht('scanner.category.performance', 'Performance'), score: results.performance.score },
+              { key: 'seo', label: ht('scanner.category.seo', 'SEO'), score: results.seo.score },
+              { key: 'accessibility', label: ht('scanner.category.accessibility', 'Accessibility'), score: results.accessibility.score },
+              { key: 'security', label: ht('scanner.category.security', 'Security'), score: results.security.score },
+            ].map((cat) =>
+              cat.score === null ? (
+                <div key={cat.key} className="rounded-lg border border-border p-4">
+                  <p className="text-sm text-muted mb-1">{cat.label}</p>
+                  <p className="text-lg font-semibold text-muted">{unavailable}</p>
+                </div>
+              ) : (
+                <div key={cat.key} className={`rounded-lg border p-4 ${scoreBg(cat.score)}`}>
+                  <p className="text-sm text-muted mb-1">{cat.label}</p>
+                  <p className={`text-2xl font-semibold ${scoreColor(cat.score)}`}>{cat.score}</p>
+                </div>
+              )
+            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -434,29 +520,34 @@ export default function WebsiteScannerPage(): ReactElement {
               title={ht('scanner.perf.title', 'Performance')}
               description={ht('scanner.perf.desc', 'Core Web Vitals measure real-world user experience. Google uses these as ranking signals.')}
               score={results.performance.score}
+              unavailable={unavailable}
             >
-              <div className="grid grid-cols-2 gap-3">
-                <MetricCard
-                  label="LCP (Largest Contentful Paint)"
-                  value={formatMs(results.performance.lcp)}
-                  status={results.performance.lcp === null ? 'warn' : results.performance.lcp <= 2500 ? 'good' : results.performance.lcp <= 4000 ? 'warn' : 'poor'}
-                />
-                <MetricCard
-                  label="TBT (Total Blocking Time)"
-                  value={formatMs(results.performance.tbt)}
-                  status={results.performance.tbt === null ? 'warn' : results.performance.tbt <= 200 ? 'good' : results.performance.tbt <= 600 ? 'warn' : 'poor'}
-                />
-                <MetricCard
-                  label="CLS (Cumulative Layout Shift)"
-                  value={formatCls(results.performance.cls)}
-                  status={results.performance.cls === null ? 'warn' : results.performance.cls <= 0.1 ? 'good' : results.performance.cls <= 0.25 ? 'warn' : 'poor'}
-                />
-                <MetricCard
-                  label="FCP (First Contentful Paint)"
-                  value={formatMs(results.performance.fcp)}
-                  status={results.performance.fcp === null ? 'warn' : results.performance.fcp <= 1800 ? 'good' : results.performance.fcp <= 3000 ? 'warn' : 'poor'}
-                />
-              </div>
+              {results.performance.score === null ? (
+                <p className="text-sm text-muted">{unavailableNote}</p>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  <MetricCard
+                    label="LCP (Largest Contentful Paint)"
+                    value={formatMs(results.performance.lcp, noValue)}
+                    status={results.performance.lcp === null ? 'warn' : results.performance.lcp <= 2500 ? 'good' : results.performance.lcp <= 4000 ? 'warn' : 'poor'}
+                  />
+                  <MetricCard
+                    label="TBT (Total Blocking Time)"
+                    value={formatMs(results.performance.tbt, noValue)}
+                    status={results.performance.tbt === null ? 'warn' : results.performance.tbt <= 200 ? 'good' : results.performance.tbt <= 600 ? 'warn' : 'poor'}
+                  />
+                  <MetricCard
+                    label="CLS (Cumulative Layout Shift)"
+                    value={formatCls(results.performance.cls, noValue)}
+                    status={results.performance.cls === null ? 'warn' : results.performance.cls <= 0.1 ? 'good' : results.performance.cls <= 0.25 ? 'warn' : 'poor'}
+                  />
+                  <MetricCard
+                    label="FCP (First Contentful Paint)"
+                    value={formatMs(results.performance.fcp, noValue)}
+                    status={results.performance.fcp === null ? 'warn' : results.performance.fcp <= 1800 ? 'good' : results.performance.fcp <= 3000 ? 'warn' : 'poor'}
+                  />
+                </div>
+              )}
             </SectionCard>
 
             {/* Security */}
@@ -484,16 +575,21 @@ export default function WebsiteScannerPage(): ReactElement {
               title={ht('scanner.seo.title', 'SEO')}
               description={ht('scanner.seo.desc', 'SEO score reflects how well the page follows search engine optimization best practices.')}
               score={results.seo.score}
+              unavailable={unavailable}
             >
-              <div className={`rounded-lg border p-4 ${scoreBg(results.seo.score)}`}>
-                <p className={`text-lg font-semibold ${scoreColor(results.seo.score)}`} suppressHydrationWarning>
-                  {results.seo.score >= 90
-                    ? ht('scanner.seo.good', 'Strong SEO foundation. Well optimized for search engines.')
-                    : results.seo.score >= 50
-                    ? ht('scanner.seo.ok', 'Decent SEO but there is room for improvement.')
-                    : ht('scanner.seo.poor', 'Significant SEO issues found. This site may struggle to rank.')}
-                </p>
-              </div>
+              {results.seo.score === null ? (
+                <p className="text-sm text-muted">{unavailableNote}</p>
+              ) : (
+                <div className={`rounded-lg border p-4 ${scoreBg(results.seo.score)}`}>
+                  <p className={`text-lg font-semibold ${scoreColor(results.seo.score)}`} suppressHydrationWarning>
+                    {results.seo.score >= 90
+                      ? ht('scanner.seo.good', 'Strong SEO foundation. Well optimized for search engines.')
+                      : results.seo.score >= 50
+                      ? ht('scanner.seo.ok', 'Decent SEO but there is room for improvement.')
+                      : ht('scanner.seo.poor', 'Significant SEO issues found. This site may struggle to rank.')}
+                  </p>
+                </div>
+              )}
             </SectionCard>
 
             {/* Accessibility */}
@@ -501,16 +597,21 @@ export default function WebsiteScannerPage(): ReactElement {
               title={ht('scanner.a11y.title', 'Accessibility')}
               description={ht('scanner.a11y.desc', 'Accessibility ensures your website is usable by everyone, including people with disabilities.')}
               score={results.accessibility.score}
+              unavailable={unavailable}
             >
-              <div className={`rounded-lg border p-4 ${scoreBg(results.accessibility.score)}`}>
-                <p className={`text-lg font-semibold ${scoreColor(results.accessibility.score)}`} suppressHydrationWarning>
-                  {results.accessibility.score >= 90
-                    ? ht('scanner.a11y.good', 'Good accessibility. Most users should have a smooth experience.')
-                    : results.accessibility.score >= 50
-                    ? ht('scanner.a11y.ok', 'Some accessibility issues found that should be addressed.')
-                    : ht('scanner.a11y.poor', 'Serious accessibility barriers detected. Many users may be excluded.')}
-                </p>
-              </div>
+              {results.accessibility.score === null ? (
+                <p className="text-sm text-muted">{unavailableNote}</p>
+              ) : (
+                <div className={`rounded-lg border p-4 ${scoreBg(results.accessibility.score)}`}>
+                  <p className={`text-lg font-semibold ${scoreColor(results.accessibility.score)}`} suppressHydrationWarning>
+                    {results.accessibility.score >= 90
+                      ? ht('scanner.a11y.good', 'Good accessibility. Most users should have a smooth experience.')
+                      : results.accessibility.score >= 50
+                      ? ht('scanner.a11y.ok', 'Some accessibility issues found that should be addressed.')
+                      : ht('scanner.a11y.poor', 'Serious accessibility barriers detected. Many users may be excluded.')}
+                  </p>
+                </div>
+              )}
             </SectionCard>
           </div>
 
@@ -579,7 +680,7 @@ export default function WebsiteScannerPage(): ReactElement {
               {
                 icon: 'bolt' as const,
                 title: ht('scanner.how.perf.title', 'Performance'),
-                desc: ht('scanner.how.perf.desc', 'Core Web Vitals — LCP, TBT, CLS, and FCP. Powered by Google PageSpeed Insights.'),
+                desc: ht('scanner.how.perf.desc', 'Core Web Vitals: LCP, TBT, CLS, and FCP. Powered by Google PageSpeed Insights.'),
               },
               {
                 icon: 'lock' as const,
