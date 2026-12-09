@@ -10,7 +10,7 @@ export default function StartASprintPage(): ReactElement {
   const ht = useHydratedTranslation();
 
   const deliverables = [
-    ht('sprint.deliverable1', 'A scoped, working feature or MVP — tested, deployed to staging, ready for review'),
+    ht('sprint.deliverable1', 'A scoped, working feature or MVP: tested, deployed to staging, ready for review'),
     ht('sprint.deliverable2', 'Clean, documented code with test coverage on critical paths'),
     ht('sprint.deliverable3', 'Daily async updates so you always know where things stand'),
     ht('sprint.deliverable4', 'End-of-sprint demo call and full code handoff'),
@@ -36,12 +36,12 @@ export default function StartASprintPage(): ReactElement {
     {
       step: '04',
       title: ht('sprint.process.step4.title', 'Demo and handoff'),
-      body: ht('sprint.process.step4.body', 'We demo the work on a live call, walk through the code, and hand over everything — repo access, environment config, runbook. You own it completely.'),
+      body: ht('sprint.process.step4.body', 'We demo the work on a live call, walk through the code, and hand over everything: repo access, environment config, runbook. You own it completely.'),
     },
   ];
 
   const requirements = [
-    ht('sprint.req1', 'A clear problem statement — you know what you want to exist at the end of the 2 weeks'),
+    ht('sprint.req1', 'A clear problem statement: you know what you want to exist at the end of the 2 weeks'),
     ht('sprint.req2', 'A named decision-maker who can answer questions within the same business day'),
     ht('sprint.req3', 'Access to any existing code, design files, or infrastructure we will be building on'),
     ht('sprint.req4', 'Availability for the 30-minute discovery call and the end-of-sprint demo'),
@@ -76,10 +76,7 @@ export default function StartASprintPage(): ReactElement {
         <div className="eyebrow" suppressHydrationWarning>
           {ht('sprint.eyebrow', 'Sprint-in-a-Box')}
         </div>
-        <h1 suppressHydrationWarning>
-          {ht('sprint.headline.pre', 'Ship Your MVP in')} {ht('sprint.headline.gradient', '2 Weeks.')}{' '}
-          {ht('sprint.headline.post', 'Fixed Price.')}
-        </h1>
+        <h1 suppressHydrationWarning>{ht('sprint.headline', 'Ship your MVP in 2 weeks. Fixed price.')}</h1>
         <p className="lead" suppressHydrationWarning>
           {ht(
             'sprint.subheadline',
@@ -105,7 +102,7 @@ export default function StartASprintPage(): ReactElement {
 
         <div className="assurances">
           {[
-            ht('sprint.trust.fixed', 'Fixed price — no surprises'),
+            ht('sprint.trust.fixed', 'Fixed price, no surprises'),
             ht('sprint.trust.nda', 'NDA on day one'),
             ht('sprint.trust.handoff', 'Full code ownership at handoff'),
           ].map((item, i) => (
@@ -199,7 +196,7 @@ export default function StartASprintPage(): ReactElement {
         </div>
       </div>
 
-      <FaqSection title={ht('sprint.faq.heading', 'Frequently asked questions')} items={faqs} />
+      <FaqSection title={ht('sprint.faq.heading', 'Frequently asked questions')} items={faqs} schema />
 
       <section className="band">
         <div className="wrap band-split">

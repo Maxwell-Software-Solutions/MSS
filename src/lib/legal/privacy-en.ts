@@ -250,7 +250,7 @@ export const privacyEn: LegalDoc = {
       blocks: [
         {
           kind: 'p',
-          text: 'Some providers are in the United States or process data there. Under [Implementing Decision (EU) 2023/1795](https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj) the European Commission has found that the United States ensures an adequate level of protection for companies certified under the EU–US Data Privacy Framework (GDPR Art. 45).',
+          text: 'Some providers are in the United States or process data there. Under [Implementing Decision (EU) 2023/1795](https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj) the European Commission has found that the United States ensures an adequate level of protection for companies certified under the EU-US Data Privacy Framework (GDPR Art. 45).',
         },
         {
           kind: 'ul',

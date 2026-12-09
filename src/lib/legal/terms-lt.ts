@@ -51,7 +51,7 @@ export const termsLt: LegalDoc = {
       blocks: [
         {
           kind: 'p',
-          text: 'Šios sąlygos taikomos jūsų naudojimuisi www.maxwellsoftwaresolutions.com ir jos puslapiais (toliau – svetainė). Naudodamiesi svetaine sutinkate su šiomis sąlygomis. Jei nesutinkate, svetaine nesinaudokite.',
+          text: 'Šios sąlygos taikomos jūsų naudojimuisi www.maxwellsoftwaresolutions.com ir jos puslapiais (toliau vadinama svetaine). Naudodamiesi svetaine sutinkate su šiomis sąlygomis. Jei nesutinkate, svetaine nesinaudokite.',
         },
         {
           kind: 'p',

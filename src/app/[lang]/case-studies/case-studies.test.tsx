@@ -1,7 +1,10 @@
-import { screen } from '@testing-library/react';
+import { render as renderBare, screen } from '@testing-library/react';
 import { renderWithProviders as render } from '@/test/test-utils';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import CaseStudiesPage from './CaseStudiesPage';
+import { LanguageProvider } from '@/lib/LanguageContext';
+
+jest.mock('@/lib/LanguageContext');
 
 expect.extend(toHaveNoViolations);
 
@@ -35,6 +38,16 @@ describe('Case studies page', () => {
     render(<CaseStudiesPage />);
     expect(screen.getByRole('link', { name: /discuss your ai project/i })).toHaveAttribute('href', '/contact');
     expect(screen.getByRole('link', { name: /see ai services/i })).toHaveAttribute('href', '/services');
+  });
+
+  it('keeps Lithuanian visitors on the Lithuanian pages', () => {
+    renderBare(
+      <LanguageProvider initialLanguage="lt">
+        <CaseStudiesPage />
+      </LanguageProvider>
+    );
+    expect(screen.getByRole('link', { name: /aptarti di projektą/i })).toHaveAttribute('href', '/contact?lang=lt');
+    expect(screen.getByRole('link', { name: /peržiūrėti di paslaugas/i })).toHaveAttribute('href', '/services?lang=lt');
   });
 
   it('has no accessibility violations', async () => {

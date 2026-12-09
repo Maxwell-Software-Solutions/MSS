@@ -33,10 +33,10 @@ export default function FractionalCTOPage(): ReactElement {
   ];
 
   const scenarios = [
-    ht('fractionalCTO.scenario1', 'Between CTOs — you need strategic continuity while searching for a full-time hire'),
-    ht('fractionalCTO.scenario2', 'Pre-CTO hire — you need someone to define the role, set technical direction, and help you hire well'),
-    ht('fractionalCTO.scenario3', 'Scaling past MVP — your product works but the architecture will not survive 10x growth'),
-    ht('fractionalCTO.scenario4', 'Preparing for a fundraise — investors will ask hard technical questions and you need clear answers'),
+    ht('fractionalCTO.scenario1', 'Between CTOs: you need strategic continuity while searching for a full-time hire'),
+    ht('fractionalCTO.scenario2', 'Pre-CTO hire: you need someone to define the role, set technical direction, and help you hire well'),
+    ht('fractionalCTO.scenario3', 'Scaling past MVP: your product works but the architecture will not survive 10x growth'),
+    ht('fractionalCTO.scenario4', 'Preparing for a fundraise: investors will ask hard technical questions and you need clear answers'),
   ];
 
   const comparison = [
@@ -52,15 +52,15 @@ export default function FractionalCTOPage(): ReactElement {
     },
     {
       label: ht('fractionalCTO.compare.ramp', 'Ramp-up time'),
-      fullTime: ht('fractionalCTO.compare.ramp.full', '2–3 months'),
-      fractional: ht('fractionalCTO.compare.ramp.frac', '1–2 weeks'),
+      fullTime: ht('fractionalCTO.compare.ramp.full', '2 to 3 months'),
+      fractional: ht('fractionalCTO.compare.ramp.frac', '1 to 2 weeks'),
     },
   ];
 
   const faqs = [
     {
       question: ht('fractionalCTO.faq.q1', 'How many hours per week do I get?'),
-      answer: ht('fractionalCTO.faq.a1', 'The base engagement includes 4 hours per week of dedicated availability — enough for a weekly strategy session, async Slack access, and ad-hoc architectural decisions. Higher-intensity engagements are available.'),
+      answer: ht('fractionalCTO.faq.a1', 'The base engagement includes 4 hours per week of dedicated availability, enough for a weekly strategy session, async Slack access, and ad-hoc architectural decisions. Higher-intensity engagements are available.'),
     },
     {
       question: ht('fractionalCTO.faq.q2', 'Can you work alongside our existing CTO?'),
@@ -78,11 +78,13 @@ export default function FractionalCTOPage(): ReactElement {
         <div className="eyebrow" suppressHydrationWarning>
           {ht('fractionalCTO.eyebrow', 'Fractional CTO')}
         </div>
-        <h1 suppressHydrationWarning>Technical Leadership Without the Full-Time Salary</h1>
+        <h1 suppressHydrationWarning>
+          {ht('fractionalCTO.headline', 'Fractional CTO: technical leadership without a full-time hire')}
+        </h1>
         <p className="lead" suppressHydrationWarning>
           {ht(
             'fractionalCTO.subheadline',
-            'Senior technical leadership on a flexible, part-time basis. Get architecture decisions, team guidance, and investor-ready strategy — without a full-time C-suite cost.'
+            'Senior technical leadership on a flexible, part-time basis. Get architecture decisions, team guidance, and investor-ready strategy, without a full-time C-suite cost.'
           )}
         </p>
 
@@ -105,7 +107,7 @@ export default function FractionalCTOPage(): ReactElement {
         <div className="assurances">
           {[
             ht('fractionalCTO.trust.price', 'Monthly retainer'),
-            ht('fractionalCTO.trust.flex', 'Month-to-month — cancel any time'),
+            ht('fractionalCTO.trust.flex', 'Month-to-month, cancel any time'),
             ht('fractionalCTO.trust.exp', 'Cross-industry experience'),
           ].map((item, i) => (
             <span key={i} suppressHydrationWarning>
@@ -205,11 +207,11 @@ export default function FractionalCTOPage(): ReactElement {
         </div>
       </div>
 
-      <FaqSection title={ht('fractionalCTO.faq.heading', 'Frequently asked questions')} items={faqs} />
+      <FaqSection title={ht('fractionalCTO.faq.heading', 'Frequently asked questions')} items={faqs} schema />
 
       <section className="band">
         <div className="wrap band-split">
-          <h2 suppressHydrationWarning>Technical leadership — on your terms.</h2>
+          <h2 suppressHydrationWarning>{ht('fractionalCTO.bottomcta.title', 'Technical leadership on your terms.')}</h2>
           <p suppressHydrationWarning>
             {ht(
               'fractionalCTO.bottomcta.body',

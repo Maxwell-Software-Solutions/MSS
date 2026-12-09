@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { localizedHref } from '@/lib/localize';
 
 const TOKEN = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g;
 const LINK = /^\[([^\]]+)\]\(([^)\s]+)\)$/;
 
-function renderLink(label: string, href: string, key: number): ReactNode {
+function renderLink(label: string, href: string, key: number, lang: string): ReactNode {
   if (href.startsWith('/')) {
     // A file such as /.well-known/security.txt is not a page of the app, so it gets a plain link
     if (/\.[a-z0-9]+$/i.test(href)) {
@@ -14,8 +15,9 @@ function renderLink(label: string, href: string, key: number): ReactNode {
         </a>
       );
     }
+    // A page with a Lithuanian version keeps a Lithuanian reader in Lithuanian (/privacy?lang=lt)
     return (
-      <Link key={key} className="link" href={href}>
+      <Link key={key} className="link" href={localizedHref(href, lang)}>
         {label}
       </Link>
     );
@@ -38,8 +40,11 @@ function renderLink(label: string, href: string, key: number): ReactNode {
   return label;
 }
 
-/** Turns the small inline markup of the legal texts into React nodes. Plain text stays plain text. */
-export function renderInline(text: string): ReactNode[] {
+/**
+ * Turns the small inline markup of the legal texts into React nodes. Plain text stays plain text.
+ * `lang` is the page language: on Lithuanian pages, links to pages with a Lithuanian version get `?lang=lt`.
+ */
+export function renderInline(text: string, lang = 'en'): ReactNode[] {
   return text
     .split(TOKEN)
     .filter((part) => part !== '')
@@ -52,7 +57,7 @@ export function renderInline(text: string): ReactNode[] {
       }
       const link = LINK.exec(part);
       if (link?.[1] && link[2]) {
-        return renderLink(link[1], link[2], index);
+        return renderLink(link[1], link[2], index, lang);
       }
       return part;
     });

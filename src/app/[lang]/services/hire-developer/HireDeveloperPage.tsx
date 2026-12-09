@@ -55,11 +55,11 @@ export default function HireDeveloperPage(): ReactElement {
         <div className="eyebrow" suppressHydrationWarning>
           {ht('hireDev.eyebrow', 'Hire a Developer')}
         </div>
-        <h1 suppressHydrationWarning>Hire a Senior Developer — Without the 3-Month Wait</h1>
+        <h1 suppressHydrationWarning>{ht('hireDev.headline', 'Hire a senior developer without the 3-month wait')}</h1>
         <p className="lead" suppressHydrationWarning>
           {ht(
             'hireDev.subheadline',
-            'Outsource development to senior engineers in Lithuania and Europe. Start shipping production-ready code in days — not months.'
+            'Outsource development to senior engineers in Lithuania and Europe. Start shipping production-ready code in days, not months.'
           )}
         </p>
 

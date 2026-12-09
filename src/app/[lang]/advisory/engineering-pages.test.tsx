@@ -1,0 +1,99 @@
+/** @jest-environment node */
+import type { ReactElement } from 'react';
+import { renderToString } from 'react-dom/server';
+import { LanguageProvider } from '@/lib/LanguageContext';
+import { getCriticalTranslations } from '@/lib/server-translations';
+import en from '@/lib/translations/en.json';
+import lt from '@/lib/translations/lt.json';
+import AdvisoryPage from './AdvisoryPage';
+import CodeHealthScorePage from '../code-health-score/CodeHealthScorePage';
+import StartASprintPage from '../start-a-sprint/StartASprintPage';
+import CodeAuditPage from '../services/code-audit/CodeAuditPage';
+import FractionalCTOPage from '../services/fractional-cto/FractionalCTOPage';
+import HireDeveloperPage from '../services/hire-developer/HireDeveloperPage';
+import ServicesPackagesPage from '../services/packages/ServicesPackagesPage';
+
+/**
+ * The kept software engineering pages (English only). Their server HTML shows the fallbacks written in the components;
+ * after hydration the browser loads the dictionary and shows its values. The two must be the same text.
+ */
+
+type Dictionary = Record<string, string>;
+const EN = en as Dictionary;
+const LT = lt as Dictionary;
+
+const PAGES: Array<[string, () => ReactElement, string, boolean]> = [
+  ['/advisory', () => <AdvisoryPage />, 'Async technical advice for startup founders', true],
+  ['/code-health-score', () => <CodeHealthScorePage />, 'Code Health Score', false],
+  ['/start-a-sprint', () => <StartASprintPage />, 'Ship your MVP in 2 weeks. Fixed price.', true],
+  ['/services/code-audit', () => <CodeAuditPage />, 'Find out why your dev team is slow', true],
+  ['/services/fractional-cto', () => <FractionalCTOPage />, 'Fractional CTO: technical leadership without a full-time hire', true],
+  ['/services/hire-developer', () => <HireDeveloperPage />, 'Hire a senior developer without the 3-month wait', false],
+  ['/services/packages', () => <ServicesPackagesPage />, 'Choose the right engagement', false],
+];
+
+function html(page: () => ReactElement, language: 'en' | 'lt', translations: Dictionary): string {
+  return renderToString(
+    <LanguageProvider initialLanguage={language} criticalTranslations={translations}>
+      {page()}
+    </LanguageProvider>
+  );
+}
+
+/** Text of an HTML fragment: tags dropped, React's entity escapes undone. */
+function text(fragment: string): string {
+  return fragment
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const h1Of = (page: string): string[] => [...page.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => text(m[1] ?? ''));
+
+describe.each(PAGES)('%s', (_path, page, h1, hasFaq) => {
+  const server = html(page, 'en', getCriticalTranslations(EN));
+
+  it('shows the same text in the server HTML as after the dictionary loads', () => {
+    expect(html(page, 'en', EN)).toBe(server);
+  });
+
+  it(`has one h1: "${h1}"`, () => {
+    expect(h1Of(server)).toEqual([h1]);
+  });
+
+  it('has no en or em dash in its text', () => {
+    const scripts = [...server.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? '');
+    expect(`${text(server)} ${scripts.join(' ')}`).not.toMatch(/[\u2013\u2014]/);
+  });
+
+  it(hasFaq ? 'marks up its visible FAQ as FAQPage' : 'has no FAQPage', () => {
+    const faqs = [...server.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((m) => JSON.parse(m[1] ?? '{}') as { '@type'?: string; mainEntity?: Array<{ name: string; acceptedAnswer: { text: string } }> })
+      .filter((node) => node['@type'] === 'FAQPage');
+    if (!hasFaq) {
+      expect(faqs).toEqual([]);
+      return;
+    }
+    expect(faqs).toHaveLength(1);
+    const visible = [...server.matchAll(/<div class="qa-item"><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div>/g)].map((m) => [
+      text(m[1] ?? ''),
+      text(m[2] ?? ''),
+    ]);
+    expect(visible.length).toBeGreaterThanOrEqual(3);
+    expect(faqs[0]?.mainEntity?.map((q) => [q.name, q.acceptedAnswer.text])).toEqual(visible);
+  });
+
+  it('shows a Lithuanian h1 to visitors whose language is Lithuanian', () => {
+    const [heading] = h1Of(html(page, 'lt', LT));
+    expect(heading).not.toBe(h1);
+  });
+});
+
+it('gives CTO-in-a-Box and Fractional CTO different h1s', () => {
+  expect(PAGES[0]?.[2]).not.toBe(PAGES[4]?.[2]);
+});

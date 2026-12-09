@@ -1,11 +1,12 @@
 'use client';
 import type { ReactElement } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
+import { localizedHref } from '@/lib/localize';
 import CTA from '@/app/components/ui/CTA';
 import RealAiWork from '@/app/components/RealAiWork';
 
 export default function CaseStudiesPage(): ReactElement {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <>
@@ -23,8 +24,8 @@ export default function CaseStudiesPage(): ReactElement {
       <CTA
         title={t('finalCta.heading')}
         body={t('finalCta.body')}
-        primary={{ href: '/contact', label: t('finalCta.primary') }}
-        secondary={{ href: '/services', label: t('finalCta.secondary') }}
+        primary={{ href: localizedHref('/contact', language), label: t('finalCta.primary') }}
+        secondary={{ href: localizedHref('/services', language), label: t('finalCta.secondary') }}
       />
     </>
   );

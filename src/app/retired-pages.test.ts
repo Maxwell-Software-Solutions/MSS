@@ -37,8 +37,8 @@ describe('structured data address', () => {
 
 describe('support hours', () => {
   it('say Vilnius time in both languages, with no round-the-clock or US Central claim', () => {
-    expect(en['footer.hours']).toBe('Mon–Fri, 9:00–17:00 (Vilnius time)');
-    expect(lt['footer.hours']).toBe('I–V, 9:00–17:00 (Vilniaus laiku)');
+    expect(en['footer.hours']).toBe('Mon to Fri, 9:00 to 17:00 (Vilnius time)');
+    expect(lt['footer.hours']).toBe('I-V, 9:00-17:00 (Vilniaus laiku)');
     expect(en['contactPage.hours']).toBe(en['footer.hours']);
     expect(lt['contactPage.hours']).toBe(lt['footer.hours']);
     for (const text of [...Object.values(en), ...Object.values(lt)]) {

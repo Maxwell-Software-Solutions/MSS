@@ -20,8 +20,8 @@ function getQuestions(ht: (key: string, fallback: string) => string): Question[]
       options: [
         { label: ht('codeHealth.q1.o1', 'No tests'), fallback: 'No tests', score: 0 },
         { label: ht('codeHealth.q1.o2', 'Under 20%'), fallback: 'Under 20%', score: 1 },
-        { label: ht('codeHealth.q1.o3', '20\u201360%'), fallback: '20\u201360%', score: 2 },
-        { label: ht('codeHealth.q1.o4', '60\u201380%'), fallback: '60\u201380%', score: 3 },
+        { label: ht('codeHealth.q1.o3', '20 to 60%'), fallback: '20 to 60%', score: 2 },
+        { label: ht('codeHealth.q1.o4', '60 to 80%'), fallback: '60 to 80%', score: 3 },
         { label: ht('codeHealth.q1.o5', 'Above 80%'), fallback: 'Above 80%', score: 4 },
       ],
     },
@@ -63,8 +63,8 @@ function getQuestions(ht: (key: string, fallback: string) => string): Question[]
       fallback: 'How many production incidents per month?',
       options: [
         { label: ht('codeHealth.q5.o1', 'More than 5'), fallback: 'More than 5', score: 0 },
-        { label: ht('codeHealth.q5.o2', '3\u20135'), fallback: '3\u20135', score: 1 },
-        { label: ht('codeHealth.q5.o3', '1\u20132'), fallback: '1\u20132', score: 2 },
+        { label: ht('codeHealth.q5.o2', '3 to 5'), fallback: '3 to 5', score: 1 },
+        { label: ht('codeHealth.q5.o3', '1 to 2'), fallback: '1 to 2', score: 2 },
         { label: ht('codeHealth.q5.o4', 'Less than 1'), fallback: 'Less than 1', score: 3 },
         { label: ht('codeHealth.q5.o5', 'Near zero'), fallback: 'Near zero', score: 4 },
       ],
@@ -85,18 +85,18 @@ function getQuestions(ht: (key: string, fallback: string) => string): Question[]
       fallback: 'How many people understand the auth system?',
       options: [
         { label: ht('codeHealth.q7.o1', '1 person (bus factor)'), fallback: '1 person (bus factor)', score: 0 },
-        { label: ht('codeHealth.q7.o2', '2\u20133 people'), fallback: '2\u20133 people', score: 1 },
+        { label: ht('codeHealth.q7.o2', '2 to 3 people'), fallback: '2 to 3 people', score: 1 },
         { label: ht('codeHealth.q7.o3', 'About half the team'), fallback: 'About half the team', score: 2 },
         { label: ht('codeHealth.q7.o4', 'Most of the team'), fallback: 'Most of the team', score: 3 },
-        { label: ht('codeHealth.q7.o5', 'Everyone \u2014 it\u2019s well-documented'), fallback: 'Everyone \u2014 it\u2019s well-documented', score: 4 },
+        { label: ht('codeHealth.q7.o5', 'Everyone (it\u2019s well-documented)'), fallback: 'Everyone (it\u2019s well-documented)', score: 4 },
       ],
     },
     {
       key: 'codeHealth.q8',
       fallback: 'Do you have a CI/CD pipeline?',
       options: [
-        { label: ht('codeHealth.q8.o1', 'No \u2014 we deploy manually'), fallback: 'No \u2014 we deploy manually', score: 0 },
-        { label: ht('codeHealth.q8.o2', 'Partial \u2014 CI only'), fallback: 'Partial \u2014 CI only', score: 1 },
+        { label: ht('codeHealth.q8.o1', 'No, we deploy manually'), fallback: 'No, we deploy manually', score: 0 },
+        { label: ht('codeHealth.q8.o2', 'Partial (CI only)'), fallback: 'Partial (CI only)', score: 1 },
         { label: ht('codeHealth.q8.o3', 'Full CI/CD, manual prod deploy'), fallback: 'Full CI/CD, manual prod deploy', score: 2 },
         { label: ht('codeHealth.q8.o4', 'Full CI/CD with staging'), fallback: 'Full CI/CD with staging', score: 3 },
         { label: ht('codeHealth.q8.o5', 'Full CI/CD with staging + canary/blue-green'), fallback: 'Full CI/CD with staging + canary/blue-green', score: 4 },
@@ -109,7 +109,7 @@ function getQuestions(ht: (key: string, fallback: string) => string): Question[]
         { label: ht('codeHealth.q9.o1', 'None'), fallback: 'None', score: 0 },
         { label: ht('codeHealth.q9.o2', 'Basic uptime checks'), fallback: 'Basic uptime checks', score: 1 },
         { label: ht('codeHealth.q9.o3', 'Logs + basic alerts'), fallback: 'Logs + basic alerts', score: 2 },
-        { label: ht('codeHealth.q9.o4', 'Comprehensive \u2014 metrics, logs, traces'), fallback: 'Comprehensive \u2014 metrics, logs, traces', score: 3 },
+        { label: ht('codeHealth.q9.o4', 'Comprehensive: metrics, logs, traces'), fallback: 'Comprehensive: metrics, logs, traces', score: 3 },
         { label: ht('codeHealth.q9.o5', 'Full observability with SLOs'), fallback: 'Full observability with SLOs', score: 4 },
       ],
     },
@@ -130,7 +130,7 @@ function getQuestions(ht: (key: string, fallback: string) => string): Question[]
       options: [
         { label: ht('codeHealth.q11.o1', 'None'), fallback: 'None', score: 0 },
         { label: ht('codeHealth.q11.o2', 'Outdated or incomplete'), fallback: 'Outdated or incomplete', score: 1 },
-        { label: ht('codeHealth.q11.o3', 'Partial \u2014 covers main endpoints'), fallback: 'Partial \u2014 covers main endpoints', score: 2 },
+        { label: ht('codeHealth.q11.o3', 'Partial (covers main endpoints)'), fallback: 'Partial (covers main endpoints)', score: 2 },
         { label: ht('codeHealth.q11.o4', 'Complete and maintained'), fallback: 'Complete and maintained', score: 3 },
         { label: ht('codeHealth.q11.o5', 'Auto-generated from code + examples'), fallback: 'Auto-generated from code + examples', score: 4 },
       ],
@@ -139,7 +139,7 @@ function getQuestions(ht: (key: string, fallback: string) => string): Question[]
       key: 'codeHealth.q12',
       fallback: 'How consistent is your error handling?',
       options: [
-        { label: ht('codeHealth.q12.o1', 'Ad-hoc \u2014 no pattern'), fallback: 'Ad-hoc \u2014 no pattern', score: 0 },
+        { label: ht('codeHealth.q12.o1', 'Ad-hoc, no pattern'), fallback: 'Ad-hoc, no pattern', score: 0 },
         { label: ht('codeHealth.q12.o2', 'Inconsistent across codebase'), fallback: 'Inconsistent across codebase', score: 1 },
         { label: ht('codeHealth.q12.o3', 'Partially standardised'), fallback: 'Partially standardised', score: 2 },
         { label: ht('codeHealth.q12.o4', 'Standardised across most services'), fallback: 'Standardised across most services', score: 3 },
@@ -154,7 +154,7 @@ function getQuestions(ht: (key: string, fallback: string) => string): Question[]
         { label: ht('codeHealth.q13.o2', 'Once, a while ago'), fallback: 'Once, a while ago', score: 1 },
         { label: ht('codeHealth.q13.o3', 'Over a year ago'), fallback: 'Over a year ago', score: 2 },
         { label: ht('codeHealth.q13.o4', 'Annually'), fallback: 'Annually', score: 3 },
-        { label: ht('codeHealth.q13.o5', 'Continuous \u2014 automated scanning + periodic reviews'), fallback: 'Continuous \u2014 automated scanning + periodic reviews', score: 4 },
+        { label: ht('codeHealth.q13.o5', 'Continuous: automated scanning + periodic reviews'), fallback: 'Continuous: automated scanning + periodic reviews', score: 4 },
       ],
     },
     {
@@ -162,7 +162,7 @@ function getQuestions(ht: (key: string, fallback: string) => string): Question[]
       fallback: 'How do you track technical debt?',
       options: [
         { label: ht('codeHealth.q14.o1', 'We don\u2019t'), fallback: 'We don\u2019t', score: 0 },
-        { label: ht('codeHealth.q14.o2', 'Informal \u2014 people just know'), fallback: 'Informal \u2014 people just know', score: 1 },
+        { label: ht('codeHealth.q14.o2', 'Informal, people just know'), fallback: 'Informal, people just know', score: 1 },
         { label: ht('codeHealth.q14.o3', 'A backlog exists but is rarely prioritised'), fallback: 'A backlog exists but is rarely prioritised', score: 2 },
         { label: ht('codeHealth.q14.o4', 'Tracked in backlog with periodic cleanup'), fallback: 'Tracked in backlog with periodic cleanup', score: 3 },
         { label: ht('codeHealth.q14.o5', 'Scheduled debt sprints with measurable targets'), fallback: 'Scheduled debt sprints with measurable targets', score: 4 },
@@ -176,7 +176,7 @@ function getQuestions(ht: (key: string, fallback: string) => string): Question[]
         { label: ht('codeHealth.q15.o2', 'Optional / informal'), fallback: 'Optional / informal', score: 1 },
         { label: ht('codeHealth.q15.o3', 'Required but rubber-stamped'), fallback: 'Required but rubber-stamped', score: 2 },
         { label: ht('codeHealth.q15.o4', 'Required with meaningful feedback'), fallback: 'Required with meaningful feedback', score: 3 },
-        { label: ht('codeHealth.q15.o5', 'Thorough \u2014 checklist, context, async-friendly'), fallback: 'Thorough \u2014 checklist, context, async-friendly', score: 4 },
+        { label: ht('codeHealth.q15.o5', 'Thorough: checklist, context, async-friendly'), fallback: 'Thorough: checklist, context, async-friendly', score: 4 },
       ],
     },
   ];
@@ -356,7 +356,7 @@ export default function CodeHealthScorePage(): ReactElement | null {
             <p className="measure mb-6 mt-4 text-secondary" suppressHydrationWarning>
               {ht(
                 'codeHealth.cta.body',
-                'Book a free 15-minute architecture review. We will look at your actual codebase and give you a prioritised action plan \u2014 no obligation.'
+                'Book a free 15-minute architecture review. We will look at your actual codebase and give you a prioritised action plan. No obligation.'
               )}
             </p>
             <div className="page-actions">

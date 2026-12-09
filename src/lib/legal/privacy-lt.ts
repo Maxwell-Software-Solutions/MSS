@@ -63,7 +63,7 @@ export const privacyLt: LegalDoc = {
       blocks: [
         {
           kind: 'p',
-          text: 'Svetainė ir mūsų paslaugos skirtos verslui. Sąmoningai nerenkame vaikų duomenų. Slapukai aprašyti [atskirame skyriuje](#cookies), o rinkodaros laiškai įmonėms – skyriuje [Jei rašome jūsų įmonei](#b2b).',
+          text: 'Svetainė ir mūsų paslaugos skirtos verslui. Sąmoningai nerenkame vaikų duomenų. Slapukai aprašyti [atskirame skyriuje](#cookies), o rinkodaros laiškai įmonėms aprašyti skyriuje [Jei rašome jūsų įmonei](#b2b).',
         },
         { kind: 'h3', id: 'website', text: 'Apsilankymas svetainėje' },
         {
@@ -81,7 +81,7 @@ export const privacyLt: LegalDoc = {
           rows: [
             { term: 'Duomenys', def: 'Jūsų vardas ir pavardė, el. pašto adresas ir žinutė bei viskas, ką nuspręsite mums pranešti. Rezervuodami skambutį: vardas, pavardė, el. pašto adresas ir pasirinktas laikas. Mūsų susirašinėjimas su jumis el. paštu.' },
             { term: 'Šaltinis', def: 'Jūs.' },
-            { term: 'Kodėl ir teisinis pagrindas', def: 'Kad atsakytume į jūsų užklausą, suderintume skambutį ir, jei prašysite, parengtume pasiūlymą: veiksmai jūsų prašymu prieš sudarant sutartį (6 straipsnio 1 dalies b punktas). Jei rašote įmonės vardu – mūsų teisėtas interesas nagrinėti verslo užklausas (6 straipsnio 1 dalies f punktas).' },
+            { term: 'Kodėl ir teisinis pagrindas', def: 'Kad atsakytume į jūsų užklausą, suderintume skambutį ir, jei prašysite, parengtume pasiūlymą: veiksmai jūsų prašymu prieš sudarant sutartį (6 straipsnio 1 dalies b punktas). Jei rašote įmonės vardu, pagrindas yra mūsų teisėtas interesas nagrinėti verslo užklausas (6 straipsnio 1 dalies f punktas).' },
             { term: 'Kas gauna', def: 'Google, kuri teikia mūsų el. paštą, kalendorių, skaičiuokles ir kontaktų formą priimantį scenarijų (Google Workspace). Forma iš jūsų naršyklės siunčiama į Google Apps Script žiniatinklio programą, kuri persiunčia ją mums el. paštu ir įrašo į Google Sheets lentelę. Rezervavimo puslapis yra Google puslapis: jame lankantis taikoma [pačios Google privatumo politika](https://policies.google.com/privacy?hl=lt).' },
             { term: 'Ar privaloma pateikti', def: 'Ne, tai savanoriška. Be vardo, el. pašto adreso ir žinutės negalėtume atsakyti.' },
           ],
@@ -92,7 +92,7 @@ export const privacyLt: LegalDoc = {
           rows: [
             { term: 'Duomenys', def: 'Jūsų vardas ir pavardė, darbo el. paštas, įmonė, pagrindinis technologijų rinkinys ir, jei norite, jūsų rūpesčio aprašymas.' },
             { term: 'Šaltinis', def: 'Jūs.' },
-            { term: 'Kodėl ir teisinis pagrindas', def: 'Kad įvertintume jūsų prašymą ir, jei jį patenkintume, atliktume auditą: veiksmai jūsų prašymu prieš sudarant sutartį (6 straipsnio 1 dalies b punktas). Jei kreipiatės įmonės vardu – mūsų teisėtas interesas nagrinėti įmonės prašymą (6 straipsnio 1 dalies f punktas).' },
+            { term: 'Kodėl ir teisinis pagrindas', def: 'Kad įvertintume jūsų prašymą ir, jei jį patenkintume, atliktume auditą: veiksmai jūsų prašymu prieš sudarant sutartį (6 straipsnio 1 dalies b punktas). Jei kreipiatės įmonės vardu, pagrindas yra mūsų teisėtas interesas nagrinėti įmonės prašymą (6 straipsnio 1 dalies f punktas).' },
             { term: 'Kas gauna', def: 'Formspree, Inc. (Jungtinės Amerikos Valstijos), kuri priima formą mūsų vardu ir persiunčia mums el. paštu.' },
             { term: 'Ar privaloma pateikti', def: 'Ne, kreiptis savanoriška. Prašymui įvertinti mums reikia jūsų vardo, pavardės, darbo el. pašto, įmonės ir technologijų rinkinio; rūpesčio aprašymas neprivalomas.' },
           ],
@@ -103,7 +103,7 @@ export const privacyLt: LegalDoc = {
           rows: [
             { term: 'Duomenys', def: 'Jūsų įvestas svetainės adresas ir jūsų IP adresas.' },
             { term: 'Kaip tai veikia', def: 'Mūsų serveris (talpinamas Vercel) pateikia užklausą tuo adresu esančiam puslapiui, kad patikrintų jo saugumo antraštes ir naudojamas technologijas. Jūsų naršyklė taip pat prašo Google paslaugos PageSpeed Insights patikrinti adresą, todėl Google gauna adresą ir jūsų IP adresą ir taiko [savo privatumo politiką](https://policies.google.com/privacy?hl=lt). Adresų ir rezultatų nesaugome.' },
-            { term: 'Kodėl ir teisinis pagrindas', def: 'Kad atliktume jūsų prašomą patikrą (6 straipsnio 1 dalies b punktas); jei ja naudojatės įmonės vardu – mūsų teisėtas interesas valdyti lankytojų naudojamą įrankį (6 straipsnio 1 dalies f punktas). Įveskite tik viešus svetainių adresus ir jokių asmens duomenų.' },
+            { term: 'Kodėl ir teisinis pagrindas', def: 'Kad atliktume jūsų prašomą patikrą (6 straipsnio 1 dalies b punktas); jei ja naudojatės įmonės vardu, pagrindas yra mūsų teisėtas interesas valdyti lankytojų naudojamą įrankį (6 straipsnio 1 dalies f punktas). Įveskite tik viešus svetainių adresus ir jokių asmens duomenų.' },
           ],
         },
         { kind: 'h3', id: 'clients', text: 'Klientai ir projektai' },
@@ -112,7 +112,7 @@ export const privacyLt: LegalDoc = {
           rows: [
             { term: 'Duomenys', def: 'Klientų kontaktinių asmenų vardai ir pavardės, darbo el. paštas, telefonas ir pareigos; pasiūlymai, sutartys, sąskaitos faktūros ir mokėjimai; susirašinėjimas projektų klausimais.' },
             { term: 'Šaltinis', def: 'Jūs arba jūsų įmonė.' },
-            { term: 'Kodėl ir teisinis pagrindas', def: 'Kad parengtume ir vykdytume sutartis (6 straipsnio 1 dalies b punktas; kliento įmonės darbuotojų atveju – mūsų teisėtas interesas valdyti sutartį su ta įmone, 6 straipsnio 1 dalies f punktas) ir vykdytume teisines prievoles, pavyzdžiui, pagal apskaitos ir mokesčių teisės aktus (6 straipsnio 1 dalies c punktas).' },
+            { term: 'Kodėl ir teisinis pagrindas', def: 'Kad parengtume ir vykdytume sutartis (6 straipsnio 1 dalies b punktas; kliento įmonės darbuotojų atveju pagrindas yra mūsų teisėtas interesas valdyti sutartį su ta įmone, 6 straipsnio 1 dalies f punktas) ir vykdytume teisines prievoles, pavyzdžiui, pagal apskaitos ir mokesčių teisės aktus (6 straipsnio 1 dalies c punktas).' },
             { term: 'Kas gauna', def: 'Google (Google Workspace); profesionalūs konsultantai, kuriems taikoma konfidencialumo pareiga, pavyzdžiui, buhalteris ar teisininkas, jei jais naudojamės; valdžios institucijos, kai to reikalauja teisės aktai.' },
           ],
         },
@@ -130,7 +130,7 @@ export const privacyLt: LegalDoc = {
           kind: 'dl',
           rows: [
             { term: 'Kam rašome', def: 'Tik įmonėms (juridiniams asmenims). Pirmiausia Juridinių asmenų registre patikriname teisinę formą. Nerašome fiziniams asmenims ir individualią veiklą ar veiklą pagal verslo liudijimą vykdantiems asmenims.' },
-            { term: 'Kur radome jūsų duomenis', def: 'Jūsų įmonės svetainėje, kurioje adresas skelbiamas; viešuose registruose – Juridinių asmenų registre (Registrų centras) ir rekvizitai.lt – iš jų gavome įmonės pavadinimą, kodą, teisinę formą ir vadovo vardą bei pavardę; taip pat kitoje viešoje medžiagoje, pavyzdžiui, naujienų straipsnyje ar interviu, kuriuo remiamės savo laiške. Kontaktų sąrašų nepirkame.' },
+            { term: 'Kur radome jūsų duomenis', def: 'Jūsų įmonės svetainėje, kurioje adresas skelbiamas; viešuose registruose, t. y. Juridinių asmenų registre (Registrų centras) ir rekvizitai.lt, iš kurių gavome įmonės pavadinimą, kodą, teisinę formą ir vadovo vardą bei pavardę; taip pat kitoje viešoje medžiagoje, pavyzdžiui, naujienų straipsnyje ar interviu, kuriuo remiamės savo laiške. Kontaktų sąrašų nepirkame.' },
             { term: 'Kokius duomenis turime', def: 'Verslo el. pašto adresas (jame gali būti asmens vardas ir pavardė); asmens, kuriam rašome, pavyzdžiui, vadovo, vardas, pavardė ir pareigos; įmonės pavadinimas ir kodas; puslapis, kuriame radome adresą; viešas pareiškimas, kuriuo remiamės; mūsų laiškų data ir tekstas; jūsų atsakymas, jei jį atsiunčiate; ir jūsų nesutikimas, jei jį pareiškiate.' },
             { term: 'Ką darome', def: 'Patys parašome vieną laišką ir ne daugiau kaip vieną priminimą. Nenaudojame sekimo pikselių ar nuorodų sekimo, pirktų sąrašų ir neprofiliuojame.' },
             { term: 'Teisinis pagrindas', def: 'Mūsų teisėtas interesas siūlyti paslaugas įmonėms (BDAR 6 straipsnio 1 dalies f punktas; 47 konstatuojamoji dalis pripažįsta, kad tiesioginė rinkodara gali būti teisėtas interesas). Pagal Lietuvos [Elektroninių ryšių įstatymo](https://www.e-tar.lt/portal/lt/legalAct/TAR.82D8168D3049/asr) 81 straipsnį elektroninį laišką juridiniam asmeniui galima siųsti be išankstinio sutikimo, jei kiekviename pranešime sudaroma aiški, nemokama ir lengvai įgyvendinama galimybė atsisakyti. Mūsų laiškuose tokia galimybė yra.' },
@@ -148,7 +148,7 @@ export const privacyLt: LegalDoc = {
                 '**Mūsų interesas:** rasti klientų programinės įrangos paslaugoms, kaip ir bet kuris verslas.',
                 '**Ar tai būtina?** Trumpas asmeniškas laiškas adresu, kurį įmonė skelbia verslo užklausoms, yra mažiausiai įkyrus būdas pradėti verslo pokalbį.',
                 '**Jūsų interesai:** žinutės neprašėte. Tačiau įmonė, skelbianti verslo adresą, gali tikėtis verslo pasiūlymų. Rašome verslo klausimu ir, kai galime, apie tai, ką jūsų įmonė pati viešai pasakė. Naudojame nedaug duomenų, saugome trumpai, neperduodame kitiems, o jūs galite tai sustabdyti iš karto.',
-                '**Mūsų išvada:** poveikis jums nedidelis, o apsaugos priemonės stiprios, todėl jūsų interesai nėra viršesni už mūsų. Jei manote kitaip, nesutikite – ir mes tuoj pat nustosime rašyti.',
+                '**Mūsų išvada:** poveikis jums nedidelis, o apsaugos priemonės stiprios, todėl jūsų interesai nėra viršesni už mūsų. Jei manote kitaip, nesutikite, ir mes tuoj pat nustosime rašyti.',
               ],
             },
           ],
@@ -172,7 +172,7 @@ export const privacyLt: LegalDoc = {
           items: [
             '**Kaip:** atsakykite į bet kurį mūsų laišką (pakanka žodžio „ne“) arba rašykite adresu ' + privacy + '.',
             '**Kas gali nesutikti:** jūs, kaip asmuo, kurio duomenis turime, taip pat įmonės vadovas arba bet kuris darbuotojas, kuris naudojasi tuo adresu, nepriklausomai nuo to, ar adrese yra vardas ir pavardė.',
-            '**Ką darome:** nepagrįstai nedelsdami nustojame rašyti. Adresą, įmonę, datą ir jūsų žinutę laikome nesutikimų sąraše – tik kaip įrodymą, kad nesutikimą įvykdėme, ir tam, kad daugiau nerašytume (mūsų teisėtas interesas gerbti jūsų nesutikimą ir sugebėti parodyti, kad tai padarėme, 6 straipsnio 1 dalies f punktas). Kitiems tikslams sąrašo nenaudojame.',
+            '**Ką darome:** nepagrįstai nedelsdami nustojame rašyti. Adresą, įmonę, datą ir jūsų žinutę laikome nesutikimų sąraše tik kaip įrodymą, kad nesutikimą įvykdėme, ir tam, kad daugiau nerašytume (mūsų teisėtas interesas gerbti jūsų nesutikimą ir sugebėti parodyti, kad tai padarėme, 6 straipsnio 1 dalies f punktas). Kitiems tikslams sąrašo nenaudojame.',
           ],
         },
         {
@@ -215,7 +215,7 @@ export const privacyLt: LegalDoc = {
       blocks: [
         {
           kind: 'p',
-          text: 'Vykdydami klientų projektus galime turėti prieigą prie asmens duomenų, kuriuos valdo klientas, pavyzdžiui, naudotojų duomenų kuriamoje ar peržiūrimoje sistemoje. Tuomet klientas yra duomenų valdytojas, o mes – jo duomenų tvarkytojas (BDAR 28 straipsnis). Tuos duomenis tvarkome tik pagal dokumentuotus kliento nurodymus, remdamiesi rašytine duomenų tvarkymo sutartimi; užtikriname jų konfidencialumą ir saugumą; kitą duomenų tvarkytoją pasitelkiame tik gavę kliento leidimą; padedame klientui atsakyti į asmenų prašymus; nepagrįstai nedelsdami pranešame klientui, sužinoję apie asmens duomenų saugumo pažeidimą; o projektui pasibaigus, kliento pasirinkimu, duomenis ištriname arba grąžiname, nebent teisės aktai reikalautų juos saugoti.',
+          text: 'Vykdydami klientų projektus galime turėti prieigą prie asmens duomenų, kuriuos valdo klientas, pavyzdžiui, naudotojų duomenų kuriamoje ar peržiūrimoje sistemoje. Tuomet klientas yra duomenų valdytojas, o mes esame jo duomenų tvarkytojas (BDAR 28 straipsnis). Tuos duomenis tvarkome tik pagal dokumentuotus kliento nurodymus, remdamiesi rašytine duomenų tvarkymo sutartimi; užtikriname jų konfidencialumą ir saugumą; kitą duomenų tvarkytoją pasitelkiame tik gavę kliento leidimą; padedame klientui atsakyti į asmenų prašymus; nepagrįstai nedelsdami pranešame klientui, sužinoję apie asmens duomenų saugumo pažeidimą; o projektui pasibaigus, kliento pasirinkimu, duomenis ištriname arba grąžiname, nebent teisės aktai reikalautų juos saugoti.',
         },
         {
           kind: 'p',
@@ -235,7 +235,7 @@ export const privacyLt: LegalDoc = {
             ['Vercel Inc.', 'Šios svetainės talpinimas ir pateikimas.', 'Duomenų tvarkytojas', 'Jungtinės Amerikos Valstijos; pateikiama per pasaulinį tinklą. Mūsų puslapiai šiuo metu generuojami serveriuose Vašingtone (D. C.).'],
             ['Google Cloud EMEA Limited (Airija) ir Google LLC (Jungtinės Amerikos Valstijos)', 'Google Workspace: el. paštas, kalendorius ir rezervavimo puslapis, dokumentai ir skaičiuoklės bei kontaktų formą priimantis scenarijus.', 'Duomenų tvarkytojas', 'ES ir kitos šalys, įskaitant Jungtines Amerikos Valstijas'],
             ['Formspree, Inc.', 'Nemokamo audito prašymo forma.', 'Duomenų tvarkytojas', 'Jungtinės Amerikos Valstijos'],
-            ['Google', 'PageSpeed Insights – tik jei naudojate svetainės skenerį. Taikoma pačios Google privatumo politika.', 'Atskiras duomenų valdytojas', 'ES ir Jungtinės Amerikos Valstijos'],
+            ['Google', 'PageSpeed Insights, tik jei naudojate svetainės skenerį. Taikoma pačios Google privatumo politika.', 'Atskiras duomenų valdytojas', 'ES ir Jungtinės Amerikos Valstijos'],
           ],
         },
         {
@@ -256,7 +256,7 @@ export const privacyLt: LegalDoc = {
           kind: 'ul',
           items: [
             '**Google LLC** ir **Vercel Inc.** yra sertifikuotos pagal duomenų privatumo sistemą. Jų duomenų tvarkymo sąlygose taip pat yra ES standartinės duomenų apsaugos sąlygos (46 straipsnis): [Google](https://cloud.google.com/terms/data-processing-addendum), [Vercel](https://vercel.com/legal/dpa).',
-            '**Formspree, Inc.** nėra sertifikuota pagal duomenų privatumo sistemą. Ji nurodo, kad remiasi standartinėmis duomenų apsaugos sąlygomis: [formspree.io/security](https://formspree.io/security/).',
+            '**Formspree, Inc.** nėra sertifikuota pagal duomenų privatumo sistemą. Ji nurodo, kad remiasi standartinėmis duomenų apsaugos sąlygomis, žr. [Formspree saugumo puslapį](https://formspree.io/security/).',
           ],
         },
         {
@@ -276,12 +276,12 @@ export const privacyLt: LegalDoc = {
           rows: [
             ['Svetainės serverio žurnalai (Vercel)', 'Trumpą laiką: Vercel juos saugo nuo maždaug vienos valandos iki kelių parų, priklausomai nuo talpinimo plano.'],
             ['Kontaktų formos žinutės, rezervacijos ir susirašinėjimas el. paštu su užklausas pateikusiais asmenimis', 'Iki 12 mėnesių nuo paskutinio mūsų kontakto su jumis.'],
-            ['Prašymai dėl nemokamo audito', 'Iki 12 mėnesių nuo paskutinio mūsų kontakto su jumis. Formspree savo kopiją saugo pagal savo plano numatytą laikotarpį (nemokamame plane – 30 dienų, mokamuose – ilgiau).'],
+            ['Prašymai dėl nemokamo audito', 'Iki 12 mėnesių nuo paskutinio mūsų kontakto su jumis. Formspree savo kopiją saugo pagal savo plano numatytą laikotarpį (nemokamame plane 30 dienų, mokamuose ilgiau).'],
             ['Svetainės skeneris', 'Nesaugoma.'],
             ['Verslo laiškai įmonėms', 'Iki 12 mėnesių nuo paskutinio mūsų kontakto.'],
             ['Nesutikimų sąrašas', 'Tik tiek laiko, kiek reikia nesutikimui įvykdyti, t. y. kad daugiau niekada nerašytume tuo adresu. Kitiems tikslams nenaudojamas.'],
             ['Klientai: apskaitos dokumentai (sąskaitos faktūros, mokėjimai)', '10 metų, kaip reikalauja Lietuvos teisės aktai.'],
-            ['Klientai: sutartys', 'Sutarties galiojimo laikotarpiu, o vėliau paprastai 5–10 metų nuo jos pabaigos, priklausomai nuo rūšies, kaip reikalauja Lietuvos archyvų taisyklės.'],
+            ['Klientai: sutartys', 'Sutarties galiojimo laikotarpiu, o vėliau paprastai 5-10 metų nuo jos pabaigos, priklausomai nuo rūšies, kaip reikalauja Lietuvos archyvų taisyklės.'],
             ['Klientai: susirašinėjimas projektų klausimais', 'Projekto laikotarpiu, o vėliau paprastai 3 metus, kaip reikalauja Lietuvos archyvų taisyklės.'],
             ['Viskas, ko reikia teisiniam reikalavimui', 'Kol reikalavimas bus išspręstas ir pasibaigs reikalavimų pareiškimo terminas (mūsų teisėtas interesas pareikšti, vykdyti ar apginti teisinius reikalavimus).'],
           ],
@@ -304,7 +304,7 @@ export const privacyLt: LegalDoc = {
             '**Teisė reikalauti ištrinti duomenis** (17 straipsnis): ištrynimas, kai įstatymai jums suteikia tokią teisę. Jei nesutikote su rinkodara, paliekame tik įrašą nesutikimų sąraše, kad galėtume nesutikimą įvykdyti.',
             '**Teisė apriboti duomenų tvarkymą** (18 straipsnis): riboti, kaip naudojame jūsų duomenis, įstatymų nurodytais atvejais.',
             '**Teisė į duomenų perkeliamumą** (20 straipsnis): gauti jūsų mums pateiktus duomenis, kuriuos automatizuotomis priemonėmis tvarkome sutikimo ar sutarties pagrindu, susistemintu, įprastai naudojamu ir kompiuterio skaitomu formatu ir persiųsti juos kitam duomenų valdytojui, kai tai techniškai įmanoma.',
-            '**Teisė nesutikti** (21 straipsnis): su rinkodara – bet kada, ir su tvarkymu, grindžiamu teisėtais interesais; žr. [teisę nesutikti](#object).',
+            '**Teisė nesutikti** (21 straipsnis): su rinkodara bet kada, ir su tvarkymu, grindžiamu teisėtais interesais; žr. [teisę nesutikti](#object).',
             '**Teisė atšaukti sutikimą** (7 straipsnio 3 dalis): bet kada, kai tvarkymas grindžiamas jūsų sutikimu.',
             '**Teisė pateikti skundą** (77 straipsnis): priežiūros institucijai; žr. skyrių [Skundai](#complaints).',
           ],

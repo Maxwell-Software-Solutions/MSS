@@ -17,18 +17,18 @@ interface LegalDocumentProps {
   requestedLanguage?: LegalLanguage | undefined;
 }
 
-function Blocks({ blocks }: { blocks: LegalBlock[] }): ReactElement {
+function Blocks({ blocks, lang }: { blocks: LegalBlock[]; lang: LegalLanguage }): ReactElement {
   return (
     <>
       {blocks.map((block, index) => {
         switch (block.kind) {
           case 'p':
-            return <p key={index}>{renderInline(block.text)}</p>;
+            return <p key={index}>{renderInline(block.text, lang)}</p>;
           case 'ul':
             return (
               <ul key={index}>
                 {block.items.map((item, i) => (
-                  <li key={i}>{renderInline(item)}</li>
+                  <li key={i}>{renderInline(item, lang)}</li>
                 ))}
               </ul>
             );
@@ -36,7 +36,7 @@ function Blocks({ blocks }: { blocks: LegalBlock[] }): ReactElement {
             return (
               <ol key={index}>
                 {block.items.map((item, i) => (
-                  <li key={i}>{renderInline(item)}</li>
+                  <li key={i}>{renderInline(item, lang)}</li>
                 ))}
               </ol>
             );
@@ -52,7 +52,7 @@ function Blocks({ blocks }: { blocks: LegalBlock[] }): ReactElement {
                 {block.rows.map((row, i) => (
                   <div key={i}>
                     <dt>{row.term}</dt>
-                    <dd>{renderInline(row.def)}</dd>
+                    <dd>{renderInline(row.def, lang)}</dd>
                   </div>
                 ))}
               </dl>
@@ -76,11 +76,11 @@ function Blocks({ blocks }: { blocks: LegalBlock[] }): ReactElement {
                       {row.map((cell, c) =>
                         c === 0 ? (
                           <th key={c} scope="row" role="rowheader">
-                            {renderInline(cell)}
+                            {renderInline(cell, lang)}
                           </th>
                         ) : (
                           <td key={c} role="cell" data-label={block.head[c]}>
-                            {renderInline(cell)}
+                            {renderInline(cell, lang)}
                           </td>
                         ),
                       )}
@@ -93,7 +93,7 @@ function Blocks({ blocks }: { blocks: LegalBlock[] }): ReactElement {
             return (
               <div key={index} className="note legal-note" role="note">
                 {block.title && <p className="legal-note-title">{block.title}</p>}
-                <Blocks blocks={block.blocks} />
+                <Blocks blocks={block.blocks} lang={lang} />
               </div>
             );
         }
@@ -142,7 +142,7 @@ export default function LegalDocument({ kind, requestedLanguage }: LegalDocument
           />
           {doc.sections.map((section) => (
             <ArticleSection key={section.id} id={section.id} title={section.title}>
-              <Blocks blocks={section.blocks} />
+              <Blocks blocks={section.blocks} lang={lang} />
             </ArticleSection>
           ))}
         </div>

@@ -56,7 +56,7 @@ export default function AdvisoryPage(): ReactElement {
   const faqs = [
     {
       question: ht('advisory.faq.q1', 'What kind of questions can I ask?'),
-      answer: ht('advisory.faq.a1', 'Anything technical: architecture decisions, hiring advice, vendor selection, security concerns, scaling strategy, code reviews, build vs buy — whatever you are wrestling with.'),
+      answer: ht('advisory.faq.a1', 'Anything technical: architecture decisions, hiring advice, vendor selection, security concerns, scaling strategy, code reviews, build vs buy, whatever you are wrestling with.'),
     },
     {
       question: ht('advisory.faq.q2', 'How do the async reviews work?'),
@@ -78,7 +78,7 @@ export default function AdvisoryPage(): ReactElement {
         <div className="eyebrow" suppressHydrationWarning>
           {ht('advisory.eyebrow', 'CTO-in-a-Box')}
         </div>
-        <h1 suppressHydrationWarning>Technical Leadership Without the Full-Time Salary</h1>
+        <h1 suppressHydrationWarning>{ht('advisory.headline', 'Async technical advice for startup founders')}</h1>
         <p className="lead" suppressHydrationWarning>
           {ht(
             'advisory.subheadline',
@@ -204,7 +204,7 @@ export default function AdvisoryPage(): ReactElement {
         </div>
       </section>
 
-      <FaqSection title={ht('advisory.faq.heading', 'Frequently asked questions')} items={faqs} />
+      <FaqSection title={ht('advisory.faq.heading', 'Frequently asked questions')} items={faqs} schema />
 
       <section className="band">
         <div className="wrap band-split">

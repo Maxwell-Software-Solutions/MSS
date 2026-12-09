@@ -68,7 +68,7 @@ export default function CodeAuditPage(): ReactElement {
         <div className="eyebrow" suppressHydrationWarning>
           {ht('codeAudit.eyebrow', 'Code Audit Service')}
         </div>
-        <h1 suppressHydrationWarning>Find Out Why Your Dev Team Is Slow</h1>
+        <h1 suppressHydrationWarning>{ht('codeAudit.headline', 'Find out why your dev team is slow')}</h1>
         <p className="lead" suppressHydrationWarning>
           {ht(
             'codeAudit.subheadline',
@@ -172,15 +172,15 @@ export default function CodeAuditPage(): ReactElement {
         </div>
       </section>
 
-      <FaqSection title={ht('codeAudit.faq.heading', 'Frequently asked questions')} items={faqs} />
+      <FaqSection title={ht('codeAudit.faq.heading', 'Frequently asked questions')} items={faqs} schema />
 
       <section className="band">
         <div className="wrap band-split">
-          <h2 suppressHydrationWarning>{ht('codeAudit.bottomcta.title', 'Stop guessing. Start with')} data.</h2>
+          <h2 suppressHydrationWarning>{ht('codeAudit.bottomcta.title', 'Stop guessing. Start with data.')}</h2>
           <p suppressHydrationWarning>
             {ht(
               'codeAudit.bottomcta.body',
-              'A code audit gives you an objective, prioritised view of what is actually slowing your team down — and exactly what to fix first.'
+              'A code audit gives you an objective, prioritised view of what is actually slowing your team down, and exactly what to fix first.'
             )}
           </p>
           <Link

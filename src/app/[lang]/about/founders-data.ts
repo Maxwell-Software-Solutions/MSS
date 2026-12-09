@@ -12,7 +12,7 @@ export const founders: FounderInfo[] = [
   {
     name: 'Mantas Maxwell Brasiunas',
     role: 'Software Engineer & SEO',
-    bio: 'Sculpts sustainable velocity: clarity, automation, measurable quality signals—and removing drag.',
+    bio: 'Sculpts sustainable velocity: clarity, automation, measurable quality signals, and removing drag.',
     alt: 'Professional photo of Mantas Maxwell Brasiunas',
     gradient: 'from-neutral-800 via-neutral-600 to-neutral-400',
     photo: '/images/founders/maxwell.jpg',
@@ -28,7 +28,7 @@ export const founders: FounderInfo[] = [
   {
     name: 'Marek Wolosewicz',
     role: 'Managing Director',
-    bio: 'Turns reliability & speed into strategic leverage—aligning engineering bets with growth.',
+    bio: 'Turns reliability & speed into strategic leverage, aligning engineering bets with growth.',
     alt: 'Professional photo of Marek Wolosewicz',
     gradient: 'from-neutral-800 via-neutral-600 to-neutral-400',
     photo: '/images/founders/marek.jpg',

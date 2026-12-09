@@ -39,7 +39,7 @@ export default function ContactDetailsCard(): ReactElement {
 
         <div>
           <span className="text-sm text-muted">{ht('footer.hoursLabel', 'Hours')}</span>
-          <p className="mt-1 text-foreground">{ht('contactPage.hours', 'Mon–Fri, 9:00–17:00 (Vilnius time)')}</p>
+          <p className="mt-1 text-foreground">{ht('contactPage.hours', 'Mon to Fri, 9:00 to 17:00 (Vilnius time)')}</p>
         </div>
       </div>
     </aside>

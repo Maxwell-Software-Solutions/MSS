@@ -96,7 +96,7 @@ export default function ServicesPackagesPage(): ReactElement {
       period: ht('packages.retainer.period', 'per month'),
       idealFor: ht('packages.retainer.idealFor', 'Ideal for: growing companies that need ongoing senior engineering capacity without the overhead of a full-time hire.'),
       includes: [
-        ht('packages.retainer.include1', 'Dedicated senior engineer, 3–5 days/week'),
+        ht('packages.retainer.include1', 'Dedicated senior engineer, 3 to 5 days/week'),
         ht('packages.retainer.include2', 'Code review and architecture guidance'),
         ht('packages.retainer.include3', 'CI/CD pipeline improvements'),
         ht('packages.retainer.include4', 'Testing strategy and implementation'),
@@ -148,11 +148,11 @@ export default function ServicesPackagesPage(): ReactElement {
         <div className="eyebrow" suppressHydrationWarning>
           {ht('packages.eyebrow', 'Service Packages')}
         </div>
-        <h1 suppressHydrationWarning>Choose the Right Engagement</h1>
+        <h1 suppressHydrationWarning>{ht('packages.title', 'Choose the right engagement')}</h1>
         <p className="lead" suppressHydrationWarning>
           {ht(
             'packages.subtitle',
-            'Five focused service packages — from a one-off audit to ongoing strategic leadership. All are fixed in scope and priced transparently.'
+            'Five focused service packages, from a one-off audit to ongoing strategic leadership. All are fixed in scope, and we confirm the price in writing before work starts.'
           )}
         </p>
       </header>
@@ -160,7 +160,7 @@ export default function ServicesPackagesPage(): ReactElement {
       <section aria-labelledby="packages-heading" className="section">
         <div className="wrap">
           <h2 id="packages-heading" className="sr-only" suppressHydrationWarning>
-            {ht('packages.title', 'Service Packages')}
+            {ht('packages.eyebrow', 'Service Packages')}
           </h2>
           <div className="tiers tiers-3" suppressHydrationWarning>
             {packages.map((pkg) => (
@@ -224,7 +224,7 @@ export default function ServicesPackagesPage(): ReactElement {
                 <tr>
                   <td>{ht('packages.cicd.name', 'CI/CD Accelerator')}</td>
                   <td>{ht('packages.cicd.price', 'Price on request')}</td>
-                  <td>{ht('packages.compare.cicd.duration', '3–4 weeks')}</td>
+                  <td>{ht('packages.compare.cicd.duration', '3 to 4 weeks')}</td>
                   <td>{ht('packages.compare.cicd.for', 'Slow deploys, broken pipelines, manual releases')}</td>
                 </tr>
                 <tr>
@@ -248,7 +248,7 @@ export default function ServicesPackagesPage(): ReactElement {
           <p suppressHydrationWarning>
             {ht(
               'packages.ai.body',
-              'We help AI startups and product teams ship models into production — from RAG pipelines and LLM-powered features to embedding search and AI-assisted workflows. If you are building with AI and need engineering support, talk to us.'
+              'We also take AI into production for companies of any size, from RAG pipelines and LLM-powered features to embedding search and AI-assisted workflows. If you are building with AI and need engineering support, talk to us.'
             )}
           </p>
           <Link href="/contact" className="btn btn-lg" suppressHydrationWarning>

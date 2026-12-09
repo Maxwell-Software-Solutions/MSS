@@ -18,7 +18,7 @@ const TeamCard: React.FC<TeamCardProps> = ({ name, title, bio, className = '' })
       <div className="flex-shrink-0">
         <div
           role="img"
-          aria-label={`${name} — ${title}`}
+          aria-label={`${name}, ${title}`}
           className="w-24 h-24 rounded-2xl bg-foreground/5 flex items-center justify-center text-xs font-medium text-foreground/70"
         >
           Pending

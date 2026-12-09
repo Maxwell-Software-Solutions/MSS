@@ -1,25 +1,13 @@
 import type { Metadata } from 'next';
-import { SITE_OG_IMAGE } from '@/lib/seo/utils';
 import type { ReactElement } from 'react';
 import FractionalCTOPage from './FractionalCTOPage';
 import StructuredData from '@/app/components/StructuredData';
 import { generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { generateMetadata as genMeta } from '@/lib/seo/utils';
 
-export const metadata: Metadata = {
-  title: 'Fractional CTO: Part-Time Technical Leadership',
-  description:
-    'Fractional CTO services in Europe and Lithuania. Senior technical leadership: architecture decisions, team hiring, vendor selection, and investor due diligence, on a monthly retainer. No long-term contract.',
-  openGraph: {
-    images: [SITE_OG_IMAGE],
-    title: 'Fractional CTO: Technical Leadership Without the Full-Time Salary',
-    description:
-      'Part-time CTO for startups and scale-ups. Architecture, hiring, strategy, and investor-ready technical communication. Monthly retainer, no long-term contract.',
-    type: 'website',
-  },
-  alternates: {
-    canonical: '/services/fractional-cto',
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  return genMeta('fractionalCTO', (await params).lang);
+}
 
 export default function Page(): ReactElement {
   const breadcrumb = generateBreadcrumbSchema([
