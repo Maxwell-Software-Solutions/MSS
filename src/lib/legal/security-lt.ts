@@ -16,7 +16,7 @@ export const securityLt: LegalDoc = {
   meta: {
     title: 'Saugumas',
     description:
-      'Kaip pranešti Maxwell software solutions, MB apie spragą, ko tikėtis, apsauga sąžiningiems tyrėjams ir kaip saugome duomenis.',
+      'Kaip pranešti Maxwell software solutions, MB apie spragą, ko tikėtis, kokią apsaugą suteikiame sąžiningiems tyrėjams ir kaip saugome duomenis.',
   },
   sections: [
     {

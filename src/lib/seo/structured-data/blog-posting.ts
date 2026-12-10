@@ -48,7 +48,7 @@ export function generateBlogPostingSchema(slug: string): JsonLdNode {
     author,
     publisher: ref(ORG_ID),
     image: { '@type': 'ImageObject', url: blogImageUrl(slug), width: 1200, height: 630 },
-    ...(post.section ? { articleSection: post.section } : {}),
+    articleSection: post.category,
     ...(post.tags ? { keywords: post.tags } : {}),
   };
 }

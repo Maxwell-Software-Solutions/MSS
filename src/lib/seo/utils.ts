@@ -167,7 +167,7 @@ export function generateBlogMetadata(slug: string): Metadata {
       publishedTime: post.publishedTime,
       modifiedTime: post.modifiedTime,
       authors: [post.author],
-      ...(post.section ? { section: post.section } : {}),
+      section: post.category,
       ...(post.tags ? { tags: post.tags } : {}),
       images: [image],
     },

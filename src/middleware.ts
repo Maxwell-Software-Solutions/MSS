@@ -26,11 +26,11 @@ const isLocalLikeHost = (host: string): boolean =>
 /**
  * Remembers the visitor's language, unless the cookie already holds it. Only on a page load: the router's background
  * fetches (link prefetches, Sec-Fetch-Dest "empty") leave it alone, so a visitor who only looks at a Lithuanian page
- * whose menu prefetches ?lang=lt links keeps English. Clients that send no Fetch Metadata count as page loads.
+ * whose menu prefetches ?lang=lt links keeps English. Clients that send no Fetch Metadata (crawlers, HTTP tools) get
+ * no cookie either, so a client with a cookie jar never sees English addresses answered in Lithuanian.
  */
 function rememberLanguage(response: NextResponse, request: NextRequest, language: 'en' | 'lt'): NextResponse {
-  const destination = request.headers.get('sec-fetch-dest');
-  const pageLoad = destination === null || destination === 'document';
+  const pageLoad = request.headers.get('sec-fetch-dest') === 'document';
   if (pageLoad && request.cookies.get(LANGUAGE_COOKIE)?.value !== language) {
     response.cookies.set(LANGUAGE_COOKIE, language, LANGUAGE_COOKIE_OPTIONS);
   }

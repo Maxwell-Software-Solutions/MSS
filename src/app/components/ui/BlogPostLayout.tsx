@@ -85,10 +85,14 @@ interface BlogPostLayoutProps extends ArticleHeaderProps {
   children: ReactNode;
 }
 
-/** Article page: header with byline and dates, the hero art (loaded first), then the reading column. */
+/**
+ * Article page: header with byline and dates, the hero art (loaded first), then the reading column.
+ * The posts are English only; lang="en" keeps them English for screen readers and translators when a visitor with the
+ * Lithuanian cookie gets them inside the Lithuanian menu and footer (<html lang="lt">).
+ */
 export function BlogPostLayout({ heroImage, heroAlt, children, ...header }: BlogPostLayoutProps): ReactElement {
   return (
-    <article className="article">
+    <article className="article" lang="en">
       <ArticleHeader {...header} />
 
       <div className="art article-art">

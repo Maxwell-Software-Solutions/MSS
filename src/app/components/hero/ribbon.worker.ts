@@ -34,9 +34,8 @@ const host: RibbonHost = {
 function canDraw(): boolean {
   try {
     const gl = new OffscreenCanvas(1, 1).getContext('webgl2', RIBBON_CONTEXT);
-    if (!gl || typeof gl.createShader !== 'function') return false;
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return true;
+    // The 1 x 1 test context is left to garbage collection: losing it on purpose makes Firefox warn on every load
+    return !!gl && typeof gl.createShader === 'function';
   } catch {
     return false;
   }

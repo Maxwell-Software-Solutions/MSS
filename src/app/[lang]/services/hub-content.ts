@@ -121,8 +121,8 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         id: 'document-checking',
         heading: 'AI document checking and data extraction',
         paragraphs: [
-          'AI reads contracts, invoices, delivery notes, CMR, packing lists, drawings and certificates, checks them against each other or against your lists and rules, and flags every line that does not match.',
-          'For example, the invoice shows a larger quantity than the delivery note, the drawing names one material and the order another, or a certificate belongs to a different batch. Documents can be in different languages, as PDF files or scans. The AI approves nothing on its own: a named person approves or rejects every flagged line, and you get back the checked set with every difference listed, showing in which documents and which values differ. This helps wherever documents from different sources must agree, for example in purchasing, logistics, warehousing or quality control.',
+          'AI reads contracts, invoices, delivery notes, CMR, packing lists, drawings and certificates, checks them against each other or against your lists and rules, and flags the lines that do not match.',
+          'For example, the invoice shows a larger quantity than the delivery note, the drawing names one material and the order another, or a certificate belongs to a different batch. Documents can be in different languages, as PDF files or scans. The AI approves nothing on its own: a named person approves or rejects every flagged line, and you get back the checked set with the differences found, showing in which documents and which values differ. This helps wherever documents from different sources must agree, for example in purchasing, logistics, warehousing or quality control.',
           [
             'The same reading step can also pull the data out of orders, invoices and other PDF documents and put it into your accounting software, ERP or spreadsheets. To start, send us one set of documents and we describe in writing how AI would check it and what a person would approve. For simple lists there is also a ',
             { text: 'free list comparison tool', href: '/lt/sarasu-palyginimas' },
@@ -299,7 +299,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         {
           question: 'Can the AI make mistakes? Who stays in control?',
           answer:
-            'It can, so it does not approve anything important on its own. Agents work within clear limits, people approve the steps that matter, and every action is logged. Before release we test AI features with evaluation sets, like any other code, so regressions are caught before your users see them.',
+            'It can, so it does not approve anything important on its own. Agents work within clear limits, people approve the steps that matter, and every action is logged. Before release we test AI features with evaluation sets, like any other code, so model and prompt changes are checked before they reach your users.',
         },
         {
           question: 'Where are you based? Do we need to meet in person?',
@@ -321,11 +321,11 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
     hero: {
       eyebrow: 'Paslaugos',
       title: 'DI paslaugos įmonėms Lietuvoje ir ES',
-      lead: 'Padedame įmonėms pritaikyti DI, kurti DI agentus ir paleisti DI produktus. Pasirūpiname testavimu, stebėsena ir saugiu diegimu, kurių reikia kasdien naudojamoms sistemoms.',
+      lead: 'Padedame įmonėms pritaikyti dirbtinį intelektą (DI), kurti DI agentus ir paleisti DI produktus. Pasirūpiname testavimu, stebėsena ir saugiu diegimu, kurių reikia kasdien naudojamoms sistemoms.',
       description:
         'Kiekvienas projektas prasideda nuo verslo problemos, o ne nuo modelio. Randame, kur DI atsiperka, įrodome tai veikiančiu prototipu ir įdiegiame sprendimą jūsų sistemose.',
       note: 'Pradėkite nuo vieno DI pritaikymo, įsitikinkite jo verte, tada plėskite DI naudojimą.',
-      location: 'Esame Vilniuje ir dirbame su įmonėmis visoje Lietuvoje ir ES lietuvių ir anglų kalbomis.',
+      location: 'Esame Vilniuje. Su įmonėmis visoje Lietuvoje ir ES dirbame lietuvių bei anglų kalbomis.',
     },
     sections: [
       {
@@ -333,7 +333,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         heading: 'Individualūs DI sprendimai įmonėms',
         paragraphs: [
           'Kiekvienas projektas prasideda nuo verslo problemos, o ne nuo modelio.',
-          'Išsirenkame procesą, kuris jūsų komandai atima daug laiko, arba produkto idėją, kurią norite išbandyti, ir aplink ją kuriame DI sprendimą: parenkame modelį, susiejame jį su jūsų sistemomis, numatome patikras ir patvirtinimo etapus. Dirbame su pagrindinių tiekėjų modeliais, o kai duomenys turi likti jūsų įmonėje, su atviraisiais modeliais, veikiančiais jūsų infrastruktūroje. Veikiantį prototipą su jūsų duomenimis paprastai parengiame per kelias savaites. Jį išbandome su žmonėmis, kurie juo naudosis, ir tik tada nusprendžiate, ar kurti visą sistemą.',
+          'Išsirenkame procesą, kuris jūsų komandai atima daug laiko, arba produkto idėją, kurią norite išbandyti, ir sukuriame tam pritaikytą DI sprendimą: parenkame modelį, susiejame jį su jūsų sistemomis, numatome patikras ir patvirtinimo etapus. Dirbame su pagrindinių tiekėjų modeliais, o kai duomenys turi likti jūsų įmonėje, su atviraisiais modeliais, veikiančiais jūsų infrastruktūroje. Veikiantį prototipą su jūsų duomenimis paprastai parengiame per kelias savaites. Jį išbandome su žmonėmis, kurie juo naudosis, ir tik tada nusprendžiate, ar kurti visą sistemą.',
           'Nuo pirmojo diegimo sprendimą vertiname, stebime jo kokybę ir sąnaudas, todėl matote, ką DI padarė ir kodėl. Nuo ko galima pradėti: gaunami el. laiškai ir užklausos, užsakymai ir sąskaitos, dokumentai, kurie turi sutapti, žinių asistentas komandai arba nauja DI funkcija jūsų klientams. Prieš pradėdami mokamus darbus, raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o projekto pabaigoje perduodame dokumentaciją ir apmokome jūsų komandą. Kiekvieno etapo rezultatus aptariame kartu, todėl žinote, kas jau padaryta ir kas bus daroma toliau.',
         ],
         cta: { text: 'Aptarti DI projektą', href: CONTACT },
@@ -362,8 +362,8 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         id: 'document-checking',
         heading: 'Dokumentų tikrinimas ir duomenų išgavimas su DI',
         paragraphs: [
-          'DI perskaito sutartis, sąskaitas, važtaraščius, CMR, pakavimo lapus, brėžinius ir sertifikatus, sutikrina juos tarpusavyje arba su jūsų sąrašais bei taisyklėmis ir pažymi kiekvieną nesutampančią eilutę.',
-          'Pavyzdžiui, sąskaitoje nurodytas didesnis kiekis nei važtaraštyje, brėžinyje nurodyta viena medžiaga, o užsakyme kita, arba sertifikatas išduotas kitai partijai. Dokumentai gali būti įvairiomis kalbomis, PDF formato arba skenuoti. DI pats nieko netvirtina: kiekvieną pažymėtą eilutę patvirtina arba atmeta vardu nurodytas žmogus. Jums grąžiname patikrintą rinkinį, kuriame nurodytas kiekvienas nesutapimas: kuriuose dokumentuose ir kokios reikšmės skiriasi. Tai naudinga visur, kur skirtingų šaltinių dokumentai turi sutapti, pavyzdžiui, pirkimuose, logistikoje, sandėlyje ar kokybės kontrolėje.',
+          'DI perskaito sutartis, sąskaitas, važtaraščius, CMR, pakavimo lapus, brėžinius ir sertifikatus, sutikrina juos tarpusavyje arba su jūsų sąrašais bei taisyklėmis ir pažymi nesutampančias eilutes.',
+          'Pavyzdžiui, sąskaitoje nurodytas didesnis kiekis nei važtaraštyje, brėžinyje nurodyta viena medžiaga, o užsakyme kita, arba sertifikatas išduotas kitai partijai. Dokumentai gali būti įvairiomis kalbomis, PDF formato arba skenuoti. DI pats nieko netvirtina: kiekvieną pažymėtą eilutę patvirtina arba atmeta vardu nurodytas žmogus. Jums grąžiname patikrintą rinkinį, kuriame nurodyti rasti nesutapimai: kuriuose dokumentuose ir kokios reikšmės skiriasi. Tai naudinga visur, kur skirtingų šaltinių dokumentai turi sutapti, pavyzdžiui, pirkimuose, logistikoje, sandėlyje ar kokybės kontrolėje.',
           [
             'Viskas vyksta nuotoliu, vizitų nereikia. DI taip pat gali ištraukti duomenis iš užsakymų, sąskaitų ir kitų PDF dokumentų ir perkelti juos į jūsų apskaitos programą, ERP ar lenteles. Norėdami pradėti, atsiųskite vieną dokumentų rinkinį: raštu aprašysime, kaip DI jį tikrintų ir ką tvirtintų žmogus. Paprastus sąrašus galite palyginti ir patys, naudodami mūsų ',
             { text: 'nemokamą sąrašų palyginimo įrankį', href: '/lt/sarasu-palyginimas' },
@@ -386,8 +386,8 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         id: 'ai-products',
         heading: 'DI produktų kūrimas ir prototipai',
         paragraphs: [
-          'Naujiems produktams kuriame LLM pagrįstas funkcijas, žinių asistentus ir DI integracijas.',
-          'Naudojame pagrindinių tiekėjų modelius, o kai duomenys turi likti jūsų įmonėje, atviruosius ir vietoje veikiančius modelius. Patys dirbame su keliais modeliais, todėl kiekvienam žingsniui modelį parenkame pagal tai, kaip jis iš tiesų veikia, o ne pagal populiarumą. Pirmiausia per kelias savaites parengiame veikiantį prototipą, kad idėją išbandytumėte su tikrais naudotojais ir realiais duomenimis prieš pradėdami kurti visą sprendimą. Kai idėja pasiteisina, ją paruošiame realiam darbui: pasirūpiname testais ir vertinimo rinkiniais, stebėsena, diegimu etapais ir žmogaus patvirtinimu ten, kur jo reikia. Sprendimą perduodame su dokumentacija ir komandos mokymais.',
+          'Naujiems produktams kuriame didžiaisiais kalbos modeliais (LLM) pagrįstas funkcijas, žinių asistentus ir DI integracijas.',
+          'Naudojame pagrindinių tiekėjų modelius, o kai duomenys turi likti jūsų įmonėje, atviruosius ir vietoje veikiančius modelius. Patys dirbame su keliais modeliais, todėl kiekvienam žingsniui modelį parenkame pagal tai, kaip jis iš tiesų veikia, o ne pagal populiarumą. Pirmiausia per kelias savaites parengiame veikiantį prototipą, kad idėją išbandytumėte su tikrais naudotojais ir realiais duomenimis prieš pradėdami kurti visą sprendimą. Kai idėja pasiteisina, sprendimą paruošiame realiam darbui: pasirūpiname testais ir vertinimo rinkiniais, stebėsena, diegimu etapais ir žmogaus patvirtinimu ten, kur jo reikia. Sprendimą perduodame su dokumentacija ir komandos mokymais.',
           'Pavyzdžiui, tai gali būti asistentas, kuris atsako į klausimus remdamasis jūsų dokumentais, DI funkcija jūsų internetinėje programoje arba įrankis, kuris paruošia ir patikrina turinį, o žmogus jį patvirtina. Sprendimas gali būti skirtas ir jūsų komandai, ir jūsų klientams. Prototipą taip pat galima sukurti per fiksuotą dviejų savaičių sprintą, o po paleidimo produktą galime toliau prižiūrėti ir tobulinti.',
         ],
         cta: { text: 'Aptarti produkto idėją', href: CONTACT },
@@ -445,14 +445,14 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         {
           title: 'CI/CD ir saugus diegimas',
           body: 'Greiti automatizuoti kūrimo ir diegimo procesai su kokybės patikromis, peržiūros aplinkomis ir diegimu etapais leidžia kontroliuoti, kaip diegiami DI elgsenos pakeitimai.',
-          tagline: 'Pristatykite greičiau, saugiau',
+          tagline: 'Greitesnis ir saugesnis diegimas',
         },
       ],
       links: [
         {
           title: 'Kodo auditas',
           href: '/services/code-audit',
-          text: 'Nepriklausoma architektūros, testavimo, CI/CD, saugumo, našumo ir priežiūros peržiūra su prioritetiniu planu per 5 darbo dienas (anglų k.).',
+          text: 'Nepriklausoma architektūros, testavimo, CI/CD, saugumo, našumo ir prižiūrimumo peržiūra bei pagal prioritetus sudarytas veiksmų planas per 5 darbo dienas (anglų k.).',
         },
         {
           title: 'Paslauga „Sprint-in-a-Box“',
@@ -462,17 +462,17 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         {
           title: 'Patyrę programuotojai',
           href: '/services/hire-developer',
-          text: 'Patyrę React, Next.js ir Node.js programuotojai jūsų komandai sprintui arba mėnesiniam darbui (anglų k.).',
+          text: 'Patyrę React, Next.js ir Node.js programuotojai jūsų komandai: vienam sprintui arba nuolatiniam darbui su mėnesiniu abonementu (anglų k.).',
         },
         {
-          title: 'Dalinio darbo laiko technologijų vadovas',
+          title: 'Technologijų vadovas (CTO) ne visu etatu',
           href: '/services/fractional-cto',
           text: 'Architektūra, komandos samdymas, tiekėjų pasirinkimas ir pasirengimas investuotojų patikrai (anglų k.).',
         },
         {
           title: 'Paslauga „CTO-in-a-Box“',
           href: '/advisory',
-          text: 'Techniniai patarimai įkūrėjams nuotoliu, mėnesine prenumerata (anglų k.).',
+          text: 'Techniniai patarimai startuolių steigėjams nuotoliu, pagal mėnesinį abonementą (anglų k.).',
         },
         {
           title: 'Visi paketai',
@@ -499,7 +499,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           question: 'Kiek kainuoja DI projektas?',
           // Without the drafted last sentence until the owner decides what is free (plan 10.1)
           answer:
-            'Kaina priklauso nuo darbų apimties: kiek sistemų reikės susieti, kiek ir kokių duomenų sprendimas apdoros ir kiek reikia sukurti naujai. Todėl kainoraščio neskelbiame. Pirmasis 30 minučių pokalbis nemokamas. Po jo raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o mokamus darbus pradedame tik jums sutikus.',
+            'Kaina priklauso nuo darbų apimties: kiek sistemų reikės susieti, kiek ir kokių duomenų sprendimas apdoros ir kiek naujo reikės sukurti. Todėl kainoraščio neskelbiame. Pirmasis 30 minučių pokalbis nemokamas. Po jo raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o mokamus darbus pradedame tik jums sutikus.',
         },
         {
           question: 'Kiek laiko užtrunka?',
@@ -512,14 +512,14 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
             'Rezervuokite nemokamą 30 minučių pokalbį arba parašykite adresu admin@maxwellsoftwaresolutions.com. Papasakokite apie vieną procesą ar produkto idėją. Per pokalbį aptarsime jūsų tikslus, bendradarbiavimo galimybes ir greičiausią kelią iki veikiančio sprendimo. Jei norite patikrinti dokumentus, galite atsiųsti vieną dokumentų rinkinį ir gauti rašytinį sprendimo aprašą.',
         },
         {
-          question: 'Su kokiomis įmonėmis ir sritimis dirbate?',
+          question: 'Su kokiomis įmonėmis ir kokiose srityse dirbate?',
           answer:
             'Su įvairių sričių įmonėmis Lietuvoje ir ES, tiek mažomis bei vidutinėmis, tiek didesnėmis. Svarbiausia, kad būtų aiškus procesas ar produkto idėja. Mūsų puslapiuose ir atvejų studijose rasite, pavyzdžiui, teisinių dokumentų apdorojimą, sąskaitų sutikrinimą su važtaraščiais ir CMR, brėžinių bei sertifikatų tikrinimą ir DI agentą, kuris pataiso veikiančią svetainę, o pakeitimą prieš paskelbiant patvirtina žmogus.',
         },
         {
           question: 'Kaip saugote mūsų duomenis? Ar laikotės BDAR?',
           answer:
-            'Taip. Prieš gaudami kodą ar duomenis pasirašome konfidencialumo sutartį. Dirbame tik su ta prieiga, kurią suteikiate projektui, o kai darbas leidžia, prašome prieigos tik skaityti arba išvalytų duomenų eksporto. Slaptažodžių, raktų ir prieigos žetonų nelaikome šaltinio kode ir nesiunčiame el. paštu. Kai tvarkome asmens duomenis jūsų vardu, veikiame kaip duomenų tvarkytojas pagal duomenų tvarkymo sutartį (BDAR 28 straipsnis). Projektui pasibaigus jūsų medžiagą ištriname arba grąžiname, kaip pasirenkate, išskyrus tai, ką privalome saugoti pagal teisės aktus.',
+            'Taip. Prieš gaudami kodą ar duomenis pasirašome konfidencialumo sutartį. Dirbame tik su ta prieiga, kurią suteikiate projektui, o kai darbas leidžia, prašome tik skaitymo prieigos arba išvalytų duomenų eksporto. Slaptažodžių, raktų ir prieigos žetonų nelaikome šaltinio kode ir nesiunčiame el. paštu. Kai tvarkome asmens duomenis jūsų vardu, veikiame kaip duomenų tvarkytojas pagal duomenų tvarkymo sutartį (BDAR 28 straipsnis). Projektui pasibaigus jūsų medžiagą ištriname arba grąžiname, kaip pasirinksite, išskyrus tai, ką privalome saugoti pagal teisės aktus.',
         },
         {
           question: 'Kur apdorojami mūsų duomenys?',

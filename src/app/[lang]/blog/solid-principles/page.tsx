@@ -22,7 +22,7 @@ export default function SOLIDPrinciplesPost(): ReactElement {
   return (
     <>
       <StructuredData schema={[breadcrumb, generateBlogPostingSchema(SLUG)]} />
-      <article className="article prose-flow">
+      <article className="article prose-flow" lang="en">
         <ArticleHeader
           title="SOLID Principles: The Foundation of Clean Code"
           {...postByline(SLUG)}

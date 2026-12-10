@@ -50,7 +50,7 @@ export const privacyEn: LegalDoc = {
             { term: 'Controller', def: COMPANY.registerName + ' (mažoji bendrija, a small partnership under Lithuanian law)' },
             { term: 'Company code', def: COMPANY.code + ', registered in the Register of Legal Entities (Juridinių asmenų registras)' },
             { term: 'Registered office', def: office },
-            { term: 'Privacy contact', def: privacy + '. Contact person: Mantas Brasiunas, founder.' },
+            { term: 'Privacy contact', def: privacy + '. Contact person: Mantas Maxwell Brasiunas, founder.' },
             { term: 'General e-mail', def: general },
             { term: 'Data protection officer', def: 'We have not appointed one. Write to ' + privacy + '.' },
           ],

@@ -22,7 +22,7 @@ export default function RefactoringLegacyCodePost(): ReactElement {
   return (
     <>
       <StructuredData schema={[breadcrumb, generateBlogPostingSchema(SLUG)]} />
-      <article className="article prose-flow">
+      <article className="article prose-flow" lang="en">
         <ArticleHeader
           title="Refactoring Legacy Code: Complete Guide to Modernizing Your Software Architecture"
           {...postByline(SLUG)}

@@ -69,7 +69,7 @@ const questions: Array<{ question: string; answer: AnswerPart[] }> = [
   {
     question: 'Ar tai sąskaitų nuskaitymas?',
     answer: [
-      'Ne, šis puslapis apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Duomenis iš sąskaitų ir užsakymų į jūsų sistemas taip pat perkeliame, žr. ',
+      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Duomenis iš sąskaitų ir užsakymų į jūsų sistemas taip pat perkeliame, žr. ',
       { text: 'DI paslaugas', href: '/services?lang=lt#document-checking' },
       '.',
     ],
@@ -125,8 +125,9 @@ export default function DocumentCrossCheckPage(): ReactElement {
             <h1>Dokumentų sutikrinimas su DI</h1>
             <p className="lead">Sąskaitoje vienas kiekis, važtaraštyje kitas. Mes randame nesutapimus.</p>
             <p className="lead">
-              DI palygina jūsų dokumentus tarpusavyje (sąskaitą su važtaraščiu, CMR su pakavimo lapu, brėžinį su detalių
-              sąrašu, sertifikatus su užsakymu) ir pažymi, kas nesutampa. Kiekvieną eilutę tvirtina žmogus.
+              Dirbtinis intelektas (DI) palygina jūsų dokumentus tarpusavyje (sąskaitą su važtaraščiu, CMR su pakavimo
+              lapu, brėžinį su detalių sąrašu, sertifikatus su užsakymu) ir pažymi, kas nesutampa. Kiekvieną eilutę
+              tvirtina žmogus.
             </p>
             <p>
               Tai ne sąskaitų nuskaitymas. Mes lyginame skirtingų tipų dokumentus, taip pat užsienio kalbomis, ir parodome,

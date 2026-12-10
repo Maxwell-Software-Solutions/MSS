@@ -23,9 +23,9 @@ describe('Contact page', () => {
     jest.restoreAllMocks();
   });
 
-  it('asks about the visitor’s AI project', () => {
+  it('asks about the visitor’s AI or software project', () => {
     const { container } = renderContact('en');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Talk to us about your AI project');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Talk to us about your AI or software project');
     expect(screen.getByRole('region', { name: 'Contact form' })).toBeInTheDocument();
     expect(screen.getByText('Mon to Fri, 9:00 to 17:00 (Vilnius time)')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy');
@@ -34,7 +34,7 @@ describe('Contact page', () => {
 
   it('is Lithuanian on the Lithuanian page, links included', () => {
     const { container } = renderContact('lt');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Aptarkime jūsų DI projektą');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Aptarkime jūsų DI ar programinės įrangos projektą');
     expect(screen.getByText('Parašykite mums')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Kontaktinė forma' })).toBeInTheDocument();
     expect(screen.getByText(/^Gerbiame jūsų privatumą ir jūsų informaciją laikome konfidencialia\./)).toBeInTheDocument();

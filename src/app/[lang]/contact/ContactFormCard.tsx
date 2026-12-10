@@ -18,7 +18,8 @@ export default function ContactFormCard({ status, error, onSubmit }: ContactForm
 
   return (
     <div>
-      <form onSubmit={onSubmit}>
+      {/* POST: a send before the page is interactive must not put the visitor's details in the address */}
+      <form method="post" onSubmit={onSubmit}>
         <div className="form-stack">
           <label className="block">
             <span className="form-label">{t('contactForm.name.label')}</span>

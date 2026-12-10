@@ -2,7 +2,7 @@
 
 > Maxwell Software Solutions (legal name Maxwell software solutions, MB; Lithuanian company code 307462076) is an AI software development company in Vilnius, Lithuania, registered on 3 October 2025. It builds custom AI solutions and automation for businesses in Lithuania and the EU: AI agents that work inside a company's own systems, business process automation, AI document checking and data extraction, AI adoption and strategy, and AI products. Works in Lithuanian and English.
 
-Lietuviškai: Maxwell software solutions, MB (įmonės kodas 307462076) yra dirbtinio intelekto (DI) programinės įrangos kūrimo įmonė Vilniuje, įregistruota 2025 m. spalio 3 d. Kuriame individualius DI sprendimus verslui: DI agentus, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą bei DI produktus, taip pat padedame parengti DI diegimo strategiją. Dirbame su įmonėmis Lietuvoje ir ES lietuvių ir anglų kalbomis.
+Lietuviškai: Maxwell software solutions, MB (įmonės kodas 307462076) yra dirbtinio intelekto (DI) programinės įrangos kūrimo įmonė Vilniuje, įregistruota 2025 m. spalio 3 d. Kuriame individualius DI sprendimus verslui: DI agentus, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą bei DI produktus, taip pat padedame parengti DI diegimo strategiją. Su įmonėmis Lietuvoje ir ES dirbame lietuvių bei anglų kalbomis.
 
 ## Services
 

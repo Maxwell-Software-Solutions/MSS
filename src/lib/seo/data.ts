@@ -226,7 +226,7 @@ export const PAGES: Record<string, PageMetadata> = {
     lt: {
       title: 'DI sprendimai verslui Lietuvoje ir ES | Maxwell',
       description:
-        'Dirbtinio intelekto (AI) sprendimai verslui Lietuvoje ir ES: DI agentai, verslo procesų automatizavimas, dokumentų tikrinimas. Įmonė Vilniuje.',
+        'Dirbtinio intelekto (DI, angl. AI) sprendimai verslui Lietuvoje ir ES: DI agentai, verslo procesų automatizavimas, dokumentų tikrinimas. Įmonė Vilniuje.',
     },
   },
   // Child pages get " | Maxwell" from the root title template
@@ -305,7 +305,7 @@ export const PAGES: Record<string, PageMetadata> = {
     lt: {
       title: 'Saugumas ir pranešimai apie saugumo spragas',
       description:
-        'Kaip pranešti Maxwell software solutions, MB apie spragą, ko tikėtis, apsauga sąžiningiems tyrėjams ir kaip saugome duomenis.',
+        'Kaip pranešti Maxwell software solutions, MB apie spragą, ko tikėtis, kokią apsaugą suteikiame sąžiningiems tyrėjams ir kaip saugome duomenis.',
     },
   },
   terms: {
@@ -318,7 +318,7 @@ export const PAGES: Record<string, PageMetadata> = {
     lt: {
       title: 'Svetainės naudojimo sąlygos',
       description:
-        'Kas valdo Maxwell Software Solutions svetainę ir jos naudojimo sąlygos: intelektinė nuosavybė, atsakomybės apribojimas, Lietuvos teisė ir teismai.',
+        'Kas valdo Maxwell Software Solutions svetainę ir kokios jos naudojimo sąlygos: intelektinė nuosavybė, atsakomybės apribojimas, Lietuvos teisė ir teismai.',
     },
   },
   caseStudies: {
@@ -463,7 +463,6 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     modifiedTime: CONTENT_UPDATED,
     readTime: '8 min read',
     category: 'Software Architecture',
-    section: 'Software Engineering',
     tags: ['SOLID', 'Clean Code', 'Architecture', 'Design Patterns'],
   },
   'test-driven-development': {
@@ -482,7 +481,6 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     modifiedTime: CONTENT_UPDATED,
     readTime: '10 min read',
     category: 'Business Value',
-    section: 'Software Engineering',
     tags: ['TDD', 'Testing', 'Quality Assurance', 'Best Practices'],
   },
   'refactoring-legacy-code': {
@@ -500,7 +498,6 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     modifiedTime: CONTENT_UPDATED,
     readTime: '12 min read',
     category: 'Software Modernization',
-    section: 'Software Engineering',
     tags: ['Refactoring', 'Legacy Code', 'Technical Debt', 'Code Quality'],
   },
   'microservices-architecture': {
@@ -519,7 +516,6 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     modifiedTime: CONTENT_UPDATED,
     readTime: '12 min read',
     category: 'Software Architecture',
-    section: 'Software Engineering',
     tags: ['Microservices', 'Architecture', 'Distributed Systems', 'Scalability'],
   },
   'ci-cd-pipelines': {
@@ -538,7 +534,6 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     modifiedTime: CONTENT_UPDATED,
     readTime: '11 min read',
     category: 'DevOps & Automation',
-    section: 'Software Engineering',
     tags: ['CI/CD', 'DevOps', 'Automation', 'Deployment'],
   },
   'api-design-best-practices': {
@@ -557,7 +552,6 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     modifiedTime: CONTENT_UPDATED,
     readTime: '10 min read',
     category: 'API Development',
-    section: 'Software Engineering',
     tags: ['API Design', 'REST', 'Web Services', 'Best Practices'],
   },
   'code-health-audit-business-impact': {
@@ -576,7 +570,6 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     modifiedTime: CONTENT_UPDATED,
     readTime: '9 min read',
     category: 'Code Health',
-    section: 'Software Engineering',
     tags: ['Code Health', 'Technical Debt', 'Code Quality'],
   },
   'what-to-expect-2-week-sprint': {
@@ -595,7 +588,6 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     modifiedTime: CONTENT_UPDATED,
     readTime: '8 min read',
     category: 'Rapid Development',
-    section: 'Software Engineering',
     tags: ['Sprint', 'MVP', 'Rapid Development'],
   },
 };
@@ -619,7 +611,7 @@ export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
     lt: {
       name: 'Individualūs DI sprendimai verslui',
       description:
-        'DI sprendimas, sukurtas vienai konkrečiai verslo problemai: nuo pirmojo taikymo atvejo iki sistemos, kuria komanda naudojasi kasdien.',
+        'DI sprendimas, sukurtas vienai konkrečiai verslo problemai spręsti: nuo pirmojo taikymo atvejo iki sistemos, kuria komanda naudojasi kasdien.',
     },
   },
   'ai-agents': {

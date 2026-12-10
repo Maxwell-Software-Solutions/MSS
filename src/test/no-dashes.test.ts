@@ -5,8 +5,9 @@ import * as ts from 'typescript';
 
 /**
  * Owner rule: no en dash (U+2013) and no em dash (U+2014) in anything a visitor sees, in English or Lithuanian.
- * Checked: the translations, the legal texts, the SEO registry, llms.txt and every string and JSX text in src/app.
- * Comments and tests are not visitor text; the retired pages that are never served are left out.
+ * Checked: the translations, the legal texts, the SEO registry, llms.txt, every string and JSX text in src/app, and the
+ * text drawn inside the SVG images in public/. Comments and tests are not visitor text; the retired pages that are never
+ * served are left out.
  */
 
 const ROOT = process.cwd();
@@ -72,6 +73,19 @@ describe('no en or em dashes in visitor text', () => {
   it('pages, components, legal texts and the SEO registry', () => {
     expect(sourceFiles.length).toBeGreaterThan(50);
     expect(sourceFiles.flatMap(dashesInSource)).toEqual([]);
+  });
+
+  it('text drawn inside the SVG images (text, tspan, title and desc elements; comments left out)', () => {
+    const images = filesUnder(join(ROOT, 'public'), /\.svg$/i);
+    expect(images.length).toBeGreaterThan(30);
+    const found = images.flatMap((path) => {
+      const svg = readFileSync(path, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+      return [...svg.matchAll(/<(text|tspan|title|desc)\b[^>]*>([\s\S]*?)<\/\1>/g)]
+        .map((match) => match[2]!.replace(/<[^>]+>/g, ''))
+        .filter((text) => DASH.test(text))
+        .map((text) => `${posix(path)}: ${text.trim().slice(0, 120)}`);
+    });
+    expect(found).toEqual([]);
   });
 
   it('finds dashes in strings, escapes and JSX text but not in comments', () => {

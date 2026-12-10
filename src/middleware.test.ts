@@ -20,8 +20,13 @@ const redirectedTo = (response: Response | void): string | null => {
 
 const setCookie = (response: Response | void): string | null => (response ? response.headers.get('set-cookie') : null);
 
+// A crawler or HTTP tool: no Fetch Metadata headers
 const request = (path: string, cookie?: string): NextRequest =>
   new NextRequest(`http://localhost${path}`, cookie ? { headers: { cookie } } : undefined);
+
+// A browser opening the address (navigation)
+const pageLoad = (path: string, cookie?: string): NextRequest =>
+  new NextRequest(`http://localhost${path}`, { headers: { 'sec-fetch-dest': 'document', ...(cookie ? { cookie } : {}) } });
 
 describe('middleware page language', () => {
   it('serves pages from the English build by default', () => {
@@ -57,16 +62,24 @@ describe('middleware page language', () => {
   });
 
   it('remembers Lithuanian when a visitor arrives by ?lang=lt', () => {
-    const cookie = setCookie(middleware(request('/?lang=lt')));
+    const cookie = setCookie(middleware(pageLoad('/?lang=lt')));
     expect(cookie).toMatch(/^language=lt;/);
     expect(cookie).toMatch(/Path=\/(;|$)/);
     expect(cookie).toMatch(/Max-Age=31536000(;|$)/);
     expect(cookie).toMatch(/SameSite=lax(;|$)/i);
     expect(cookie).toMatch(/Secure(;|$)/);
     // Nothing to write when the cookie already says so, nor for a plain address or a /lt/ page
-    expect(setCookie(middleware(request('/about?lang=lt', 'language=lt')))).toBeNull();
-    expect(setCookie(middleware(request('/about')))).toBeNull();
-    expect(setCookie(middleware(request('/lt/sarasu-palyginimas')))).toBeNull();
+    expect(setCookie(middleware(pageLoad('/about?lang=lt', 'language=lt')))).toBeNull();
+    expect(setCookie(middleware(pageLoad('/about')))).toBeNull();
+    expect(setCookie(middleware(pageLoad('/lt/sarasu-palyginimas')))).toBeNull();
+  });
+
+  it('gives crawlers and HTTP tools (no Fetch Metadata) the Lithuanian page but no cookie', () => {
+    const crawled = middleware(request('/about?lang=lt'));
+    expect(rewrittenTo(crawled)).toBe('/lt/about');
+    expect(setCookie(crawled)).toBeNull();
+    expect(setCookie(middleware(request('/?lang=lt')))).toBeNull();
+    expect(setCookie(middleware(request('/about?lang=en', 'language=lt')))).toBeNull();
   });
 
   it('remembers the language on page loads only, not on the router prefetching a link', () => {
@@ -82,7 +95,7 @@ describe('middleware page language', () => {
     expect(redirectedTo(middleware(request('/blog/solid-principles?lang=lt')))).toBe('/blog/solid-principles');
     expect(redirectedTo(middleware(request('/services/code-audit?lang=lt')))).toBe('/services/code-audit');
     expect(redirectedTo(middleware(request('/start-a-sprint?ref=mail&lang=lt')))).toBe('/start-a-sprint?ref=mail');
-    expect(setCookie(middleware(request('/services/code-audit?lang=lt')))).toBeNull();
+    expect(setCookie(middleware(pageLoad('/services/code-audit?lang=lt')))).toBeNull();
     // Every English-only page of the registry
     for (const page of [...Object.values(PAGES), ...Object.values(BLOG_POSTS)]) {
       if (page.lt || page.canonical.startsWith('/lt/')) continue;
@@ -92,7 +105,7 @@ describe('middleware page language', () => {
 
   it('lets an address with no page answer 404 itself, ?lang=lt or not', () => {
     for (const path of ['/no-such-page?lang=lt', '/services/no-such-page?lang=lt', '/blog/no-such-post?lang=lt']) {
-      const response = middleware(request(path));
+      const response = middleware(pageLoad(path));
       expect(redirectedTo(response)).toBeNull();
       expect(setCookie(response)).toBeNull();
     }
@@ -100,7 +113,7 @@ describe('middleware page language', () => {
   });
 
   it('answers ?lang=en with the clean address and remembers English', () => {
-    const response = middleware(request('/about?lang=en&ref=x', 'language=lt'));
+    const response = middleware(pageLoad('/about?lang=en&ref=x', 'language=lt'));
     expect(redirectedTo(response)).toBe('/about?ref=x');
     expect(setCookie(response)).toMatch(/^language=en;.*Max-Age=31536000/);
     expect(redirectedTo(middleware(request('/?lang=en')))).toBe('/');

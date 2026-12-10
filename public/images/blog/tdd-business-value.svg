@@ -86,14 +86,14 @@
     <!-- Metric: Bug Rate -->
     <text x="76" y="86" font-family="sans-serif" font-size="11" fill="#a6a6a6" text-anchor="end">Bug Rate</text>
     <rect x="80" y="68" width="400" height="22" rx="4" fill="#aeaeae" fill-opacity="0.25"/>
-    <text x="490" y="84" font-family="monospace" font-size="11" fill="#aeaeae">High — without TDD</text>
+    <text x="490" y="84" font-family="monospace" font-size="11" fill="#aeaeae">High without TDD</text>
     <rect x="80" y="94" width="120" height="22" rx="4" fill="url(#barGreen)"/>
     <text x="210" y="110" font-family="monospace" font-size="11" fill="#d7b030">−70% with TDD</text>
 
     <!-- Metric: Debug Time -->
     <text x="76" y="136" font-family="sans-serif" font-size="11" fill="#a6a6a6" text-anchor="end">Debug Time</text>
     <rect x="80" y="118" width="500" height="22" rx="4" fill="#aeaeae" fill-opacity="0.25"/>
-    <text x="590" y="134" font-family="monospace" font-size="11" fill="#aeaeae">High — without TDD</text>
+    <text x="590" y="134" font-family="monospace" font-size="11" fill="#aeaeae">High without TDD</text>
     <rect x="80" y="144" width="175" height="22" rx="4" fill="url(#barGreen)"/>
     <text x="265" y="160" font-family="monospace" font-size="11" fill="#d7b030">−65% with TDD</text>
 
@@ -130,11 +130,11 @@
   <!-- Stat pills on left -->
   <g transform="translate(60, 195)">
     <rect x="0" y="0" width="340" height="70" rx="12" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.06"/>
-    <text x="24" y="30" font-family="sans-serif" font-size="26" font-weight="800" fill="#d7b030">40–80%</text>
+    <text x="24" y="30" font-family="sans-serif" font-size="26" font-weight="800" fill="#d7b030">40 to 80%</text>
     <text x="24" y="52" font-family="sans-serif" font-size="12" fill="#a6a6a6">Fewer defects in production</text>
 
     <rect x="0" y="90" width="340" height="70" rx="12" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.06"/>
-    <text x="24" y="120" font-family="sans-serif" font-size="26" font-weight="800" fill="#ababab">15–35%</text>
+    <text x="24" y="120" font-family="sans-serif" font-size="26" font-weight="800" fill="#ababab">15 to 35%</text>
     <text x="24" y="142" font-family="sans-serif" font-size="12" fill="#a6a6a6">Increase in development speed</text>
 
     <rect x="0" y="180" width="340" height="70" rx="12" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.06"/>

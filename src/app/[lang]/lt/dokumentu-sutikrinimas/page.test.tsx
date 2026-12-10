@@ -97,7 +97,7 @@ describe('Lithuanian document cross-check page', () => {
     render(<Page />);
     const answer = screen.getByRole('heading', { name: 'Ar tai sąskaitų nuskaitymas?' }).nextElementSibling as HTMLElement;
     expect(answer.textContent).toBe(
-      'Ne, šis puslapis apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Duomenis iš sąskaitų ir užsakymų į jūsų sistemas taip pat perkeliame, žr. DI paslaugas.'
+      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Duomenis iš sąskaitų ir užsakymų į jūsų sistemas taip pat perkeliame, žr. DI paslaugas.'
     );
     expect(within(answer).getByRole('link', { name: 'DI paslaugas' })).toHaveAttribute(
       'href',

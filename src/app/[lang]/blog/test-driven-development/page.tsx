@@ -22,7 +22,7 @@ export default function TDDPost(): ReactElement {
   return (
     <>
       <StructuredData schema={[breadcrumb, generateBlogPostingSchema(SLUG)]} />
-      <article className="article prose-flow">
+      <article className="article prose-flow" lang="en">
         <ArticleHeader
           title="Test-Driven Development: Building Business Confidence Through Code Quality"
           {...postByline(SLUG)}

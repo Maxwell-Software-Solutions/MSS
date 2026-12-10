@@ -16,7 +16,7 @@ export const termsLt: LegalDoc = {
   meta: {
     title: 'Svetainės naudojimo sąlygos',
     description:
-      'Kas valdo Maxwell Software Solutions svetainę ir jos naudojimo sąlygos: intelektinė nuosavybė, atsakomybės apribojimas, Lietuvos teisė ir teismai.',
+      'Kas valdo Maxwell Software Solutions svetainę ir kokios jos naudojimo sąlygos: intelektinė nuosavybė, atsakomybės apribojimas, Lietuvos teisė ir teismai.',
   },
   sections: [
     {
@@ -51,7 +51,7 @@ export const termsLt: LegalDoc = {
       blocks: [
         {
           kind: 'p',
-          text: 'Šios sąlygos taikomos jūsų naudojimuisi www.maxwellsoftwaresolutions.com ir jos puslapiais (toliau vadinama svetaine). Naudodamiesi svetaine sutinkate su šiomis sąlygomis. Jei nesutinkate, svetaine nesinaudokite.',
+          text: 'Šios sąlygos taikomos, kai naudojatės svetaine www.maxwellsoftwaresolutions.com ir jos puslapiais. Naudodamiesi svetaine sutinkate su šiomis sąlygomis. Jei nesutinkate, svetaine nesinaudokite.',
         },
         {
           kind: 'p',
