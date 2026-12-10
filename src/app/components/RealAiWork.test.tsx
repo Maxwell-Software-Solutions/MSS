@@ -20,18 +20,22 @@ describe('RealAiWork', () => {
     expect(screen.getByText(/design your own sign and watch it glow as you type/i)).toBeInTheDocument();
   });
 
-  // Owner, 10 Dec 2026: the cattery is a client project, so no card carries the "founder's own project" label
-  it('labels no card as the founder’s own project, in either language, and keeps the cattery a client', () => {
+  // The cattery is a client project (owner, 10 Dec 2026); the law-firm work is the founder's own, and its card says so
+  it('labels the law-firm card, and only that card, as the founder’s own project, in either language', () => {
+    const cardOf = (container: HTMLElement, title: RegExp): HTMLElement =>
+      within(container).getByText(title).closest('.proof') as HTMLElement;
     const { container, unmount } = render(<RealAiWork />);
-    expect(screen.getByText(/^a law firm$/i)).toBeInTheDocument();
-    expect(container.textContent).not.toMatch(/own project/i);
+    expect(cardOf(container, /^a law firm$/i)).toHaveTextContent("Our founder's own project");
+    expect(cardOf(container, /^miausairovi cattery$/i)).not.toHaveTextContent(/own project/i);
+    expect(container.textContent?.match(/own project/gi)).toHaveLength(1);
     unmount();
     const lt = renderBare(
       <LanguageProvider initialLanguage="lt">
         <RealAiWork />
       </LanguageProvider>
     );
-    expect(lt.container.textContent).not.toMatch(/įkūrėjo projekt/i);
+    expect(cardOf(lt.container, /^advokatų kontora$/i)).toHaveTextContent('Paties mūsų įkūrėjo projektas');
+    expect(cardOf(lt.container, /^miausairovi cattery$/i)).not.toHaveTextContent(/įkūrėjo projekt/i);
     expect(lt.container.textContent).toContain('Svetainę sukūrėme ir prižiūrime. Klientas komentuoja peržiūros versiją');
   });
 

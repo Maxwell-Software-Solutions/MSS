@@ -64,6 +64,7 @@
   "realWork.lawfirm.meta": "AI document processing",
   "realWork.lawfirm.title": "A law firm",
   "realWork.lawfirm.body": "AI that processes legal documents accurately enough to take on demanding work. With people approving each result, hours of work come down to minutes.",
+  "realWork.lawfirm.note": "Our founder's own project",
   "realWork.cattery.meta": "AI review loop on a live website",
   "realWork.cattery.title": "Miausairovi Cattery",
   "realWork.cattery.body": "We built and maintain the site. The client comments on a preview, an AI agent makes the fix, a person approves it, and it goes live.",
