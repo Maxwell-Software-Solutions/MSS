@@ -1,0 +1,338 @@
+import { existsSync, readFileSync } from 'fs';
+import { join } from 'path';
+import { render, within } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import type { Metadata } from 'next';
+import type { ImgHTMLAttributes, ReactElement } from 'react';
+import { LanguageProvider } from '@/lib/LanguageContext';
+import { AI_BLOG_POSTS, AI_POST_SLUGS, type AiPostSlug } from '@/lib/seo/blog-ai-posts';
+import { localizedHref } from '@/lib/localize';
+import { AI_POST_ART, AI_POST_CONTENT } from '.';
+import type { Inline, PostLang } from './types';
+import AgentsPage, { generateMetadata as agentsMetadata } from '../ai-agents-for-business/page';
+import AutomationPage, { generateMetadata as automationMetadata } from '../ai-business-process-automation/page';
+import ContextPage, { generateMetadata as contextMetadata } from '../ai-context-engineering/page';
+import SoftwarePage, { generateMetadata as softwareMetadata } from '../ai-in-software-development/page';
+import SecurityPage, { generateMetadata as securityMetadata } from '../ai-security-risks/page';
+import DataPage, { generateMetadata as dataMetadata } from '../data-security-for-ai/page';
+import DatadogPage, { generateMetadata as datadogMetadata } from '../datadog-ai-security-monitoring/page';
+import WorkingPage, { generateMetadata as workingMetadata } from '../working-with-ai/page';
+
+expect.extend(toHaveNoViolations);
+
+jest.mock('@/lib/LanguageContext');
+
+// Keeps priority and fetchPriority visible, so the test can see that the hero art loads first
+jest.mock('next/image', () => ({
+  __esModule: true,
+  default: function MockImage({
+    priority,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    fill: _fill,
+    ...rest
+  }: ImgHTMLAttributes<HTMLImageElement> & { priority?: boolean; fill?: boolean }): ReactElement {
+    // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+    return <img {...rest} data-priority={priority ? 'true' : undefined} />;
+  },
+}));
+
+// BlogPosting comes from the registry (BLOG_POSTS), into which data.ts spreads AI_BLOG_POSTS. Should the registry not
+// hold the AI posts yet, the test adds them the same way; once it does, this changes nothing.
+jest.mock('@/lib/seo/data', () => {
+  const actual = jest.requireActual('@/lib/seo/data');
+  const { AI_BLOG_POSTS: aiPosts } = jest.requireActual('@/lib/seo/blog-ai-posts');
+  return { ...actual, BLOG_POSTS: { ...aiPosts, ...actual.BLOG_POSTS } };
+});
+
+type PageProps = { params: Promise<{ lang: string }> };
+
+const pages: Record<AiPostSlug, [(props: PageProps) => Promise<ReactElement>, (props: PageProps) => Promise<Metadata>]> = {
+  'ai-agents-for-business': [AgentsPage, agentsMetadata],
+  'ai-business-process-automation': [AutomationPage, automationMetadata],
+  'ai-context-engineering': [ContextPage, contextMetadata],
+  'ai-in-software-development': [SoftwarePage, softwareMetadata],
+  'ai-security-risks': [SecurityPage, securityMetadata],
+  'data-security-for-ai': [DataPage, dataMetadata],
+  'datadog-ai-security-monitoring': [DatadogPage, datadogMetadata],
+  'working-with-ai': [WorkingPage, workingMetadata],
+};
+
+const SITE = 'https://www.maxwellsoftwaresolutions.com';
+const AUTHOR = 'Mantas Maxwell Brasiunas';
+const PERSON_ID = `${SITE}/about#mantas-maxwell-brasiunas`;
+const DASHES = /[–—]/;
+
+/** The service page each post's "/services" link leads to */
+const SERVICE_PAGE: Record<AiPostSlug, string> = {
+  'ai-agents-for-business': '/services/ai-agents',
+  'ai-business-process-automation': '/services/process-automation',
+  'data-security-for-ai': '/services/ai-strategy',
+  'ai-security-risks': '/services/ai-strategy',
+  'ai-context-engineering': '/services/custom-ai-solutions',
+  'ai-in-software-development': '/services',
+  'working-with-ai': '/services',
+  'datadog-ai-security-monitoring': '/services',
+};
+
+async function renderPost(slug: AiPostSlug, lang: PostLang): Promise<ReturnType<typeof render>> {
+  const [Page] = pages[slug];
+  const element = await Page({ params: Promise.resolve({ lang }) });
+  return render(<LanguageProvider initialLanguage={lang}>{element}</LanguageProvider>);
+}
+
+function jsonLd(container: HTMLElement): Array<Record<string, unknown>> {
+  return Array.from(container.querySelectorAll('script[type="application/ld+json"]')).map(
+    (script) => JSON.parse(script.textContent ?? '{}') as Record<string, unknown>
+  );
+}
+
+/** Internal link targets of a list of inline runs */
+const internalHrefs = (runs: readonly Inline[]): string[] =>
+  runs.flatMap((run) => (typeof run !== 'string' && 'href' in run && run.href.startsWith('/') ? [run.href] : []));
+
+const versions = AI_POST_SLUGS.flatMap((slug) => (['en', 'lt'] as const).map((lang) => [slug, lang] as const));
+
+describe('AI post registry entries', () => {
+  it('has content, art and a page for every AI post', () => {
+    expect(Object.keys(AI_BLOG_POSTS).sort()).toEqual([...AI_POST_SLUGS].sort());
+    expect(Object.keys(AI_POST_CONTENT).sort()).toEqual([...AI_POST_SLUGS].sort());
+    expect(Object.keys(pages).sort()).toEqual([...AI_POST_SLUGS].sort());
+    for (const slug of AI_POST_SLUGS) {
+      expect(existsSync(join(process.cwd(), 'public', AI_POST_ART[slug].src))).toBe(true);
+    }
+  });
+
+  it.each(AI_POST_SLUGS)('%s: author, address and dates', (slug) => {
+    const post = AI_BLOG_POSTS[slug];
+    expect(post.slug).toBe(slug);
+    expect(post.canonical).toBe(`/blog/${slug}`);
+    expect(post.author).toBe(AUTHOR);
+    expect(post.publishedTime).toBe('2026-12-10');
+    expect(post.modifiedTime).toBe(post.publishedTime);
+    expect(post.ogType).toBe('article');
+  });
+
+  it.each(versions)('%s (%s): rendered title 30 to 60, description 70 to 160, H1 equals the text', (slug, lang) => {
+    const post = AI_BLOG_POSTS[slug];
+    const version = lang === 'lt' ? post.lt : post;
+    expect(`${version.seoTitle} | Maxwell`.length).toBeGreaterThanOrEqual(30);
+    expect(`${version.seoTitle} | Maxwell`.length).toBeLessThanOrEqual(60);
+    expect(version.description.length).toBeGreaterThanOrEqual(70);
+    expect(version.description.length).toBeLessThanOrEqual(160);
+    expect(AI_POST_CONTENT[slug][lang].title).toBe(version.title);
+    expect(AI_POST_CONTENT[slug][lang].lang).toBe(lang);
+  });
+
+  it('gives every version its own title and description', () => {
+    const all = AI_POST_SLUGS.flatMap((slug) => [AI_BLOG_POSTS[slug], AI_BLOG_POSTS[slug].lt]);
+    const seoTitles = all.map((v) => v.seoTitle);
+    const descriptions = all.map((v) => v.description);
+    expect(new Set(seoTitles).size).toBe(seoTitles.length);
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+  });
+
+  it('has no en or em dash in the registry entries, the text or the art', () => {
+    expect(JSON.stringify(AI_BLOG_POSTS)).not.toMatch(DASHES);
+    expect(JSON.stringify(AI_POST_CONTENT)).not.toMatch(DASHES);
+    expect(JSON.stringify(AI_POST_ART)).not.toMatch(DASHES);
+    for (const slug of AI_POST_SLUGS) {
+      const svg = readFileSync(join(process.cwd(), 'public', AI_POST_ART[slug].src), 'utf8');
+      expect(svg).not.toMatch(DASHES);
+      expect(svg).not.toMatch(/<(text|tspan)\b/);
+    }
+  });
+});
+
+describe.each(versions)('%s (%s)', (slug, lang) => {
+  const post = AI_BLOG_POSTS[slug];
+  const version = lang === 'lt' ? post.lt : post;
+  const content = AI_POST_CONTENT[slug][lang];
+  const url = lang === 'lt' ? `${SITE}/blog/${slug}?lang=lt` : `${SITE}/blog/${slug}`;
+  const image = `${SITE}/blog/${slug}/opengraph-image/${lang === 'lt' ? 'og-lt' : 'og'}`;
+
+  it('has one h1, the registry title, in an article marked with its language', async () => {
+    const { container } = await renderPost(slug, lang);
+    const h1s = container.querySelectorAll('h1');
+    expect(h1s).toHaveLength(1);
+    expect(h1s[0]?.textContent).toBe(version.title);
+    expect(container.querySelector('article.article')).toHaveAttribute('lang', lang);
+  });
+
+  it('never skips a heading level and has no duplicate ids', async () => {
+    const { container } = await renderPost(slug, lang);
+    const levels = Array.from(container.querySelectorAll('h1, h2, h3, h4, h5, h6')).map((h) => Number(h.tagName.slice(1)));
+    expect(levels[0]).toBe(1);
+    expect(levels.filter((level, i) => i > 0 && level > levels[i - 1]! + 1)).toEqual([]);
+    expect(levels).not.toContain(4);
+    const ids = Array.from(container.querySelectorAll('[id]')).map((element) => element.id);
+    expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
+  });
+
+  it('shows the byline linked to the author on the About page, and the publication date', async () => {
+    const { container } = await renderPost(slug, lang);
+    const meta = container.querySelector('.article-meta') as HTMLElement;
+    expect(meta.textContent).toContain(lang === 'lt' ? `Autorius: ${AUTHOR}` : `By ${AUTHOR}`);
+    expect(within(meta).getByRole('link', { name: AUTHOR })).toHaveAttribute(
+      'href',
+      localizedHref('/about#mantas-maxwell-brasiunas', lang)
+    );
+    const times = Array.from(meta.querySelectorAll('time'));
+    expect(times.map((time) => time.getAttribute('datetime'))).toEqual(['2026-12-10']);
+    expect(meta.textContent).toContain(lang === 'lt' ? 'Paskelbta 2026 m. gruodžio 10 d.' : 'Published December 10, 2026');
+    expect(meta.textContent).toContain(version.readTime);
+    expect(meta.textContent).toContain(version.category);
+  });
+
+  it('shows the opening, the summary, the body, the FAQ and the sources in full', async () => {
+    const { container } = await renderPost(slug, lang);
+    const text = container.querySelector('.prose-flow')?.textContent ?? '';
+    const plain = (runs: readonly Inline[]): string =>
+      runs.map((run) => (typeof run === 'string' ? run : 'strong' in run ? run.strong : 'em' in run ? run.em : run.link)).join('');
+    for (const paragraph of content.intro) expect(text).toContain(plain(paragraph));
+    expect(text).toContain(content.summary.label);
+    for (const item of content.summary.items) expect(text).toContain(plain(item));
+    for (const block of content.body) {
+      if (block.type === 'h2' || block.type === 'h3') expect(text).toContain(block.text);
+      if (block.type === 'p') expect(text).toContain(plain(block.content));
+      if (block.type === 'ul' || block.type === 'ol') block.items.forEach((item) => expect(text).toContain(plain(item)));
+      if (block.type === 'table') [...block.head, ...block.rows.flat()].forEach((cell) => expect(text).toContain(cell));
+    }
+    for (const source of content.sources.items) expect(text).toContain(source.title);
+    expect(container.querySelector('.article-art img')).toHaveAttribute('src', AI_POST_ART[slug].src);
+    expect(container.querySelector('.article-art img')).toHaveAttribute('alt', AI_POST_ART[slug].alt[lang]);
+    expect(container.querySelector('.article-art img')).toHaveAttribute('fetchpriority', 'high');
+  });
+
+  it('shows the FAQ, and its FAQPage JSON-LD says exactly what the page shows', async () => {
+    const { container } = await renderPost(slug, lang);
+    const items = Array.from(container.querySelectorAll('.qa-item')).map((item) => ({
+      question: item.querySelector('h3')?.textContent,
+      answer: item.querySelector('p')?.textContent,
+    }));
+    expect(items).toEqual(content.faq.items);
+    const faq = jsonLd(container).find((node) => node['@type'] === 'FAQPage');
+    expect(faq).toMatchObject({ '@id': `${url}#faq`, inLanguage: lang });
+    expect(faq?.['mainEntity']).toEqual(
+      items.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } }))
+    );
+    expect(container.querySelector('h2#faq')?.textContent).toBe(content.faq.heading);
+  });
+
+  it('carries BlogPosting with the Person author, its language and its own share image', async () => {
+    const { container } = await renderPost(slug, lang);
+    const nodes = jsonLd(container);
+    expect(nodes.map((node) => node['@type'])).toEqual(['BreadcrumbList', 'BlogPosting', 'FAQPage']);
+    expect(nodes[1]).toMatchObject({
+      '@id': `${url}#article`,
+      url,
+      mainEntityOfPage: { '@id': url },
+      isPartOf: { '@id': `${SITE}/#website` },
+      inLanguage: lang,
+      headline: version.title,
+      description: version.description,
+      datePublished: '2026-12-10',
+      dateModified: '2026-12-10',
+      author: { '@type': 'Person', '@id': PERSON_ID, name: AUTHOR, url: PERSON_ID },
+      publisher: { '@id': `${SITE}/#organization` },
+      image: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+      articleSection: version.category,
+      keywords: version.tags,
+    });
+    expect(nodes[0]?.['itemListElement']).toEqual(
+      lang === 'lt'
+        ? [
+            { '@type': 'ListItem', position: 1, name: 'Pradžia', item: `${SITE}/?lang=lt` },
+            { '@type': 'ListItem', position: 2, name: 'Tinklaraštis', item: `${SITE}/blog?lang=lt` },
+            { '@type': 'ListItem', position: 3, name: version.title, item: url },
+          ]
+        : [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` },
+            { '@type': 'ListItem', position: 3, name: version.title, item: url },
+          ]
+    );
+  });
+
+  it('links pages of the site in its own language and the matching service page', async () => {
+    const { container } = await renderPost(slug, lang);
+    const expected = [
+      ...content.intro.flatMap(internalHrefs),
+      ...content.summary.items.flatMap(internalHrefs),
+      ...content.body.flatMap((block) =>
+        block.type === 'p' ? internalHrefs(block.content) : block.type === 'ul' || block.type === 'ol' ? block.items.flatMap(internalHrefs) : []
+      ),
+    ];
+    expect(expected).toContain(SERVICE_PAGE[slug]);
+    const rendered = Array.from(container.querySelectorAll('.prose-flow a[href^="/"]'))
+      .filter((link) => !link.closest('.toc'))
+      .map((link) => link.getAttribute('href'));
+    expect(rendered).toEqual(expected.map((href) => localizedHref(href, lang)));
+    expect(container.querySelector('.article-back')).toHaveAttribute('href', localizedHref('/blog', lang));
+  });
+
+  it('lists its sources as outside links that open in a new tab', async () => {
+    const { container } = await renderPost(slug, lang);
+    const sources = Array.from(container.querySelectorAll('h2#sources ~ ul a'));
+    expect(sources.map((link) => link.getAttribute('href'))).toEqual(content.sources.items.map((s) => s.url));
+    sources.forEach((link) => {
+      expect(link.getAttribute('href')).toMatch(/^https:\/\//);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link.getAttribute('rel')).toContain('noopener');
+      expect(link.textContent).toContain(lang === 'lt' ? '(atsidaro naujame skirtuke)' : '(opens in a new tab)');
+    });
+  });
+
+  it('ends with related AI posts in the same language', async () => {
+    const { container } = await renderPost(slug, lang);
+    const related = container.querySelector('.related-reading') as HTMLElement;
+    expect(within(related).getByRole('heading', { level: 2 }).textContent).toBe(lang === 'lt' ? 'Susiję straipsniai' : 'Related Reading');
+    const links = within(related).getAllByRole('link');
+    expect(links).toHaveLength(3);
+    const others = AI_POST_SLUGS.filter((other) => other !== slug);
+    links.forEach((link) => {
+      const target = others.find((other) => link.getAttribute('href') === localizedHref(`/blog/${other}`, lang));
+      expect(target).toBeDefined();
+      const other = AI_BLOG_POSTS[target!];
+      expect(link.textContent).toBe(`• ${lang === 'lt' ? other.lt.title : other.title}`);
+    });
+  });
+
+  it('takes metadata from the registry: own canonical, both languages, locale, Person author, share image', async () => {
+    const [, generateMetadata] = pages[slug];
+    const metadata = await generateMetadata({ params: Promise.resolve({ lang }) });
+    expect(metadata.title).toBe(version.seoTitle);
+    expect(metadata.description).toBe(version.description);
+    expect(metadata.metadataBase).toBeNull();
+    expect(metadata.alternates?.canonical).toBe(url);
+    expect(metadata.alternates?.languages).toEqual({
+      en: `${SITE}/blog/${slug}`,
+      lt: `${SITE}/blog/${slug}?lang=lt`,
+      'x-default': `${SITE}/blog/${slug}`,
+    });
+    expect(metadata.authors).toEqual([{ name: AUTHOR, url: PERSON_ID }]);
+    expect(metadata.openGraph).toMatchObject({
+      type: 'article',
+      url,
+      title: version.title,
+      description: version.description,
+      locale: lang === 'lt' ? 'lt_LT' : 'en_US',
+      alternateLocale: [lang === 'lt' ? 'en_US' : 'lt_LT'],
+      publishedTime: '2026-12-10',
+      modifiedTime: '2026-12-10',
+      section: version.category,
+      tags: version.tags,
+      images: [{ url: image, width: 1200, height: 630, alt: version.title, type: 'image/png' }],
+    });
+    expect(metadata.twitter).toMatchObject({ card: 'summary_large_image', title: version.title, images: [image] });
+  });
+
+  it('shows no en or em dash', async () => {
+    const { container } = await renderPost(slug, lang);
+    expect(container.innerHTML).not.toMatch(DASHES);
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = await renderPost(slug, lang);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

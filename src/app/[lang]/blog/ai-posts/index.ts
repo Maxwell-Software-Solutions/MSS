@@ -1,0 +1,101 @@
+import type { AiPostSlug } from '@/lib/seo/blog-ai-posts';
+import type { AiPostContent, PostLang } from './types';
+import agentsEn from './content/en/ai-agents-for-business';
+import agentsLt from './content/lt/ai-agents-for-business';
+import automationEn from './content/en/ai-business-process-automation';
+import automationLt from './content/lt/ai-business-process-automation';
+import contextEn from './content/en/ai-context-engineering';
+import contextLt from './content/lt/ai-context-engineering';
+import softwareEn from './content/en/ai-in-software-development';
+import softwareLt from './content/lt/ai-in-software-development';
+import securityEn from './content/en/ai-security-risks';
+import securityLt from './content/lt/ai-security-risks';
+import dataEn from './content/en/data-security-for-ai';
+import dataLt from './content/lt/data-security-for-ai';
+import datadogEn from './content/en/datadog-ai-security-monitoring';
+import datadogLt from './content/lt/datadog-ai-security-monitoring';
+import workingEn from './content/en/working-with-ai';
+import workingLt from './content/lt/working-with-ai';
+
+/** The text of every AI post, both languages */
+export const AI_POST_CONTENT: Readonly<Record<AiPostSlug, Readonly<Record<PostLang, AiPostContent>>>> = {
+  'ai-context-engineering': { en: contextEn, lt: contextLt },
+  'working-with-ai': { en: workingEn, lt: workingLt },
+  'ai-security-risks': { en: securityEn, lt: securityLt },
+  'data-security-for-ai': { en: dataEn, lt: dataLt },
+  'datadog-ai-security-monitoring': { en: datadogEn, lt: datadogLt },
+  'ai-business-process-automation': { en: automationEn, lt: automationLt },
+  'ai-agents-for-business': { en: agentsEn, lt: agentsLt },
+  'ai-in-software-development': { en: softwareEn, lt: softwareLt },
+};
+
+export interface PostArt {
+  /** SVG under /public/images/blog/ai/, 1200 x 630, no text in the image */
+  src: string;
+  alt: Record<PostLang, string>;
+}
+
+/** Hero and card art of the AI posts */
+export const AI_POST_ART: Readonly<Record<AiPostSlug, PostArt>> = {
+  'ai-context-engineering': {
+    src: '/images/blog/ai/ai-context-engineering.svg',
+    alt: {
+      en: 'Abstract documents and data blocks flowing into one focused frame, representing the context an AI model sees',
+      lt: 'Abstraktūs dokumentai ir duomenų blokai, sutelkti į vieną rėmelį, simbolizuojantys DI modeliui pateikiamą kontekstą',
+    },
+  },
+  'working-with-ai': {
+    src: '/images/blog/ai/working-with-ai.svg',
+    alt: {
+      en: 'Abstract person and AI nodes passing work along a shared line with a checkpoint, representing people working with AI',
+      lt: 'Abstraktūs žmogaus ir DI mazgai, perduodantys darbą bendra linija su patikros tašku, simbolizuojantys darbą su DI',
+    },
+  },
+  'ai-security-risks': {
+    src: '/images/blog/ai/ai-security-risks.svg',
+    alt: {
+      en: 'Abstract shield over a grid of ten cells, representing the OWASP Top 10 risks for LLM applications',
+      lt: 'Abstraktus skydas virš dešimties langelių tinklelio, simbolizuojantis OWASP Top 10 LLM programų rizikas',
+    },
+  },
+  'data-security-for-ai': {
+    src: '/images/blog/ai/data-security-for-ai.svg',
+    alt: {
+      en: 'Abstract padlock over stacked data layers inside a boundary, representing company data kept safe when using AI',
+      lt: 'Abstrakti spyna virš duomenų sluoksnių apibrėžtoje erdvėje, simbolizuojanti saugius įmonės duomenis naudojant DI',
+    },
+  },
+  'datadog-ai-security-monitoring': {
+    src: '/images/blog/ai/datadog-ai-security-monitoring.svg',
+    alt: {
+      en: 'Abstract monitoring charts with a trace timeline and an alert marker, representing AI systems watched in production',
+      lt: 'Abstraktūs stebėsenos grafikai su sekimo laiko juosta ir įspėjimo žyma, simbolizuojantys veikiančių DI sistemų stebėseną',
+    },
+  },
+  'ai-business-process-automation': {
+    src: '/images/blog/ai/ai-business-process-automation.svg',
+    alt: {
+      en: 'Abstract process flow of connected steps with one approval point, representing business processes automated with AI',
+      lt: 'Abstraktus sujungtų žingsnių procesas su vienu tvirtinimo tašku, simbolizuojantis verslo procesų automatizavimą su DI',
+    },
+  },
+  'ai-agents-for-business': {
+    src: '/images/blog/ai/ai-agents-for-business.svg',
+    alt: {
+      en: 'Abstract central agent node connected to business systems and tools, representing an AI agent at work',
+      lt: 'Abstraktus centrinis agento mazgas, sujungtas su verslo sistemomis ir įrankiais, simbolizuojantis dirbantį DI agentą',
+    },
+  },
+  'ai-in-software-development': {
+    src: '/images/blog/ai/ai-in-software-development.svg',
+    alt: {
+      en: 'Abstract code lines beside a test check mark and a review marker, representing AI coding assistants used with care',
+      lt: 'Abstrakčios kodo eilutės šalia testo varnelės ir peržiūros žymos, simbolizuojančios atsakingai naudojamus DI programavimo asistentus',
+    },
+  },
+};
+
+/** The page language from the [lang] route parameter */
+export function postLang(value: string): PostLang {
+  return value === 'lt' ? 'lt' : 'en';
+}

@@ -3,11 +3,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { LineIcon } from '@/app/components/ui';
 import { formatPostDate, isoDate } from '@/app/components/ui/BlogPostLayout';
+import { AI_BLOG_POSTS, AI_POST_SLUGS } from '@/lib/seo/blog-ai-posts';
 import { BLOG_POSTS } from '@/lib/seo/data';
+import { localizedHref } from '@/lib/localize';
+import { AI_POST_ART } from './ai-posts';
 
 type Lang = 'en' | 'lt';
 
-interface BlogCard {
+interface OlderCard {
   /** Key of BLOG_POSTS: link, publication date */
   slug: string;
   /** Translation keys blog.<key>.duration, .category, .title, .excerpt */
@@ -16,8 +19,8 @@ interface BlogCard {
   imageAlt: Record<Lang, string>;
 }
 
-/** The posts, newest first. The posts themselves are in English; on /blog?lang=lt the cards are in Lithuanian. */
-const cards: BlogCard[] = [
+/** The older posts (English only), newest first. On /blog?lang=lt their cards are in Lithuanian. */
+const olderCards: OlderCard[] = [
   {
     slug: 'code-health-audit-business-impact',
     key: 'codeHealth',
@@ -92,7 +95,67 @@ const cards: BlogCard[] = [
   },
 ];
 
-const eyebrow: Record<Lang, string> = { en: 'Engineering Insights', lt: 'Tinklaraštis' };
+/** One card as shown, in the page language */
+interface Card {
+  slug: string;
+  href: string;
+  /** Set on a Lithuanian page when the card opens an English-only post */
+  hrefLang?: 'en';
+  published: string;
+  readTime: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
+/**
+ * Every card, newest first: the AI posts (both languages; on /blog?lang=lt their Lithuanian text, linking their
+ * Lithuanian versions), then the older English-only posts (Lithuanian card text from the dictionary on /blog?lang=lt).
+ */
+function cardsFor(lang: Lang, t: (key: string) => string): Card[] {
+  const aiCards = AI_POST_SLUGS.map((slug): Card => {
+    const post = AI_BLOG_POSTS[slug];
+    const version = lang === 'lt' ? post.lt : post;
+    const href = localizedHref(post.canonical, lang);
+    return {
+      slug,
+      href,
+      // Until the post's Lithuanian version is routed, a Lithuanian card would open the English one: say so
+      ...(lang === 'lt' && !href.includes('lang=lt') ? { hrefLang: 'en' as const } : {}),
+      published: post.publishedTime,
+      readTime: version.readTime,
+      category: version.category,
+      title: version.title,
+      excerpt: version.excerpt,
+      imageSrc: AI_POST_ART[slug].src,
+      imageAlt: AI_POST_ART[slug].alt[lang],
+    };
+  });
+  const older = olderCards.flatMap((card): Card[] => {
+    const post = BLOG_POSTS[card.slug];
+    if (!post) return [];
+    return [
+      {
+        slug: card.slug,
+        href: post.canonical,
+        ...(lang === 'lt' ? { hrefLang: 'en' as const } : {}),
+        published: post.publishedTime,
+        readTime: `${t(`blog.${card.key}.duration`)} ${t('blog.minRead')}`,
+        category: t(`blog.${card.key}.category`),
+        title: t(`blog.${card.key}.title`),
+        excerpt: t(`blog.${card.key}.excerpt`),
+        imageSrc: card.imageSrc,
+        imageAlt: card.imageAlt[lang],
+      },
+    ];
+  });
+  // Stable sort: the AI posts share a day and keep their order; ties keep the AI posts first
+  return [...aiCards, ...older].sort((a, b) => Date.parse(isoDate(b.published)) - Date.parse(isoDate(a.published)));
+}
+
+const eyebrow: Record<Lang, string> = { en: 'Blog', lt: 'Tinklaraštis' };
 
 interface BlogIndexContentProps {
   lang: Lang;
@@ -117,47 +180,34 @@ export default function BlogIndexContent({ lang, translations }: BlogIndexConten
 
       <div className="section">
         <div className="wrap post-list">
-          {cards.map((card, index) => {
-            const post = BLOG_POSTS[card.slug];
-            if (!post) return null;
-            return (
-              <article key={card.slug}>
-                <Link href={post.canonical} className="post" hrefLang={lang === 'lt' ? 'en' : undefined}>
-                  <div className="post-text">
-                    <div className="work-meta">
-                      <time dateTime={isoDate(post.publishedTime)}>{formatPostDate(post.publishedTime, lang)}</time>
-                      <span aria-hidden="true">•</span>
-                      <span>
-                        {t(`blog.${card.key}.duration`)} {t('blog.minRead')}
-                      </span>
-                      <span aria-hidden="true">•</span>
-                      <span>{t(`blog.${card.key}.category`)}</span>
-                    </div>
-                    <h2>{t(`blog.${card.key}.title`)}</h2>
-                    <p>{t(`blog.${card.key}.excerpt`)}</p>
-                    <div className="more">
-                      {t('blog.readMore')}
-                      <LineIcon name="arrow" />
-                    </div>
+          {cardsFor(lang, t).map((card, index) => (
+            <article key={card.slug}>
+              <Link href={card.href} className="post" hrefLang={card.hrefLang}>
+                <div className="post-text">
+                  <div className="work-meta">
+                    <time dateTime={isoDate(card.published)}>{formatPostDate(card.published, lang)}</time>
+                    <span aria-hidden="true">•</span>
+                    <span>{card.readTime}</span>
+                    <span aria-hidden="true">•</span>
+                    <span>{card.category}</span>
                   </div>
-                  <div className="art">
-                    {index === 0 ? (
-                      <Image
-                        src={card.imageSrc}
-                        alt={card.imageAlt[lang]}
-                        fill
-                        className="object-cover"
-                        priority
-                        fetchPriority="high"
-                      />
-                    ) : (
-                      <Image src={card.imageSrc} alt={card.imageAlt[lang]} fill className="object-cover" />
-                    )}
+                  <h2>{card.title}</h2>
+                  <p>{card.excerpt}</p>
+                  <div className="more">
+                    {t('blog.readMore')}
+                    <LineIcon name="arrow" />
                   </div>
-                </Link>
-              </article>
-            );
-          })}
+                </div>
+                <div className="art">
+                  {index === 0 ? (
+                    <Image src={card.imageSrc} alt={card.imageAlt} fill className="object-cover" priority fetchPriority="high" />
+                  ) : (
+                    <Image src={card.imageSrc} alt={card.imageAlt} fill className="object-cover" />
+                  )}
+                </div>
+              </Link>
+            </article>
+          ))}
         </div>
       </div>
     </>

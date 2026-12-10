@@ -2,11 +2,18 @@ import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import type { ImgHTMLAttributes, ReactElement } from 'react';
 import BlogIndexPage, { generateMetadata } from './page';
-import { BLOG_POSTS } from '@/lib/seo/data';
+import { AI_POST_ART } from './ai-posts';
+import { AI_BLOG_POSTS, AI_POST_SLUGS, isAiPostSlug } from '@/lib/seo/blog-ai-posts';
+import { BLOG_POSTS, PAGES } from '@/lib/seo/data';
+import { localizedHref } from '@/lib/localize';
 import en from '@/lib/translations/en.json';
 import lt from '@/lib/translations/lt.json';
 
 expect.extend(toHaveNoViolations);
+
+/** The older, English-only posts (the registry also holds the AI posts once data.ts spreads them in) */
+const OLDER_SLUGS = Object.keys(BLOG_POSTS).filter((slug) => !isAiPostSlug(slug));
+const CARD_COUNT = AI_POST_SLUGS.length + OLDER_SLUGS.length;
 
 // Keeps priority and fetchPriority visible, so the test can see which card image loads first
 jest.mock('next/image', () => ({
@@ -44,24 +51,48 @@ describe('Blog page (English)', () => {
     await renderBlog('en');
     expect(screen.getByRole('heading', { level: 1, name: en['blog.title'] })).toBeInTheDocument();
     expect(screen.getByText(en['blog.subtitle'])).toBeInTheDocument();
-    expect(screen.getByText('Engineering Insights')).toBeInTheDocument();
+    expect(screen.getByText('Blog')).toBeInTheDocument();
   });
 
   it('has a card for every post, linking to the post and dated as the registry dates it', async () => {
     const { container } = await renderBlog('en');
     const cards = container.querySelectorAll('article a.post');
-    expect(cards).toHaveLength(Object.keys(BLOG_POSTS).length);
-    for (const post of Object.values(BLOG_POSTS)) {
+    expect(cards).toHaveLength(CARD_COUNT);
+    for (const post of [...Object.values(AI_BLOG_POSTS), ...Object.values(BLOG_POSTS)]) {
       const card = container.querySelector(`a.post[href="${post.canonical}"]`) as HTMLElement;
       expect(card).not.toBeNull();
       const time = card.querySelector('time') as HTMLTimeElement;
       expect(time.getAttribute('datetime')).toBe(post.publishedTime.slice(0, 10));
     }
+    expect(screen.getAllByText('December 10, 2026')).toHaveLength(AI_POST_SLUGS.length);
     expect(screen.getAllByText('December 19, 2024')).toHaveLength(3);
     expect(screen.getAllByText('March 28, 2026')).toHaveLength(2);
     expect(screen.getByText('December 20, 2024')).toBeInTheDocument();
     expect(screen.getByText('December 21, 2024')).toBeInTheDocument();
     expect(screen.getByText('December 22, 2024')).toBeInTheDocument();
+  });
+
+  it('lists the AI posts first, then every post newest first', async () => {
+    const { container } = await renderBlog('en');
+    const hrefs = Array.from(container.querySelectorAll('article a.post')).map((card) => card.getAttribute('href'));
+    expect(hrefs.slice(0, AI_POST_SLUGS.length)).toEqual(AI_POST_SLUGS.map((slug) => `/blog/${slug}`));
+    const days = Array.from(container.querySelectorAll('article a.post time')).map((time) => time.getAttribute('datetime')!);
+    expect(days).toEqual([...days].sort().reverse());
+  });
+
+  it('shows each AI post card with the registry text and its own art', async () => {
+    const { container } = await renderBlog('en');
+    for (const slug of AI_POST_SLUGS) {
+      const post = AI_BLOG_POSTS[slug];
+      const card = container.querySelector(`a.post[href="/blog/${slug}"]`) as HTMLElement;
+      expect(within(card).getByRole('heading', { level: 2 }).textContent).toBe(post.title);
+      expect(within(card).getByText(post.excerpt)).toBeInTheDocument();
+      expect(within(card).getByText(post.readTime)).toBeInTheDocument();
+      expect(within(card).getByText(post.category)).toBeInTheDocument();
+      expect(card.querySelector('img')).toHaveAttribute('src', AI_POST_ART[slug].src);
+      expect(card.querySelector('img')).toHaveAttribute('alt', AI_POST_ART[slug].alt.en);
+      expect(card).not.toHaveAttribute('hreflang');
+    }
   });
 
   it('renders the SOLID Principles card', async () => {
@@ -85,7 +116,7 @@ describe('Blog page (English)', () => {
     expect(screen.getByAltText('Abstract coloured vertical blocks representing the five SOLID principles')).toBeInTheDocument();
     expect(screen.getByAltText('Abstract red green and blue circles representing the TDD cycle')).toBeInTheDocument();
     const images = Array.from(container.querySelectorAll('img'));
-    expect(images).toHaveLength(8);
+    expect(images).toHaveLength(CARD_COUNT);
     expect(images[0]).toHaveAttribute('fetchpriority', 'high');
     expect(images[0]).toHaveAttribute('data-priority', 'true');
     images.slice(1).forEach((image) => {
@@ -96,12 +127,12 @@ describe('Blog page (English)', () => {
 
   it('renders "Read more" for each post', async () => {
     await renderBlog('en');
-    expect(screen.getAllByText(en['blog.readMore'])).toHaveLength(8);
+    expect(screen.getAllByText(en['blog.readMore'])).toHaveLength(CARD_COUNT);
   });
 
   it('has an h1, then one h2 per card, and no skipped heading level', async () => {
     const { container } = await renderBlog('en');
-    expect(headingLevels(container)).toEqual([1, 2, 2, 2, 2, 2, 2, 2, 2]);
+    expect(headingLevels(container)).toEqual([1, ...Array<number>(CARD_COUNT).fill(2)]);
   });
 
   it('describes itself as a collection page under Home, in English', async () => {
@@ -120,7 +151,7 @@ describe('Blog page (English)', () => {
 
   it('takes its title, description and links from the registry', async () => {
     const metadata = await generateMetadata({ params: Promise.resolve({ lang: 'en' }) });
-    expect(metadata.title).toBe('Software Engineering Insights and Guides');
+    expect(metadata.title).toBe(PAGES.blog!.title);
     expect(metadata.alternates?.canonical).toBe(`${SITE}/blog`);
     expect(metadata.alternates?.languages).toEqual({
       en: `${SITE}/blog`,
@@ -153,7 +184,8 @@ describe('Blog page (Lithuanian)', () => {
       'href',
       '/blog/solid-principles'
     );
-    expect(screen.getAllByText(lt['blog.readMore'])).toHaveLength(8);
+    expect(screen.getAllByText(lt['blog.readMore'])).toHaveLength(CARD_COUNT);
+    expect(screen.getAllByText('2026 m. gruodžio 10 d.')).toHaveLength(AI_POST_SLUGS.length);
     expect(screen.getAllByText('2024 m. gruodžio 19 d.')).toHaveLength(3);
     expect(screen.getAllByText('2026 m. kovo 28 d.')).toHaveLength(2);
     expect(screen.queryByText(/December|March/)).not.toBeInTheDocument();
@@ -161,12 +193,34 @@ describe('Blog page (Lithuanian)', () => {
       screen.getByAltText('Abstraktūs spalvoti vertikalūs blokai, simbolizuojantys penkis SOLID principus')
     ).toBeInTheDocument();
     expect(screen.queryByAltText(/^Abstract /)).not.toBeInTheDocument();
-    container.querySelectorAll('img').forEach((image) => expect(image.getAttribute('alt')).toMatch(/^Abstrakt/));
+    container.querySelectorAll('img').forEach((image) => expect(image.getAttribute('alt')).toMatch(/^Abstrak[tč]/));
   });
 
-  it('marks the card links as leading to English posts', async () => {
+  it('shows the AI post cards in Lithuanian, linking their Lithuanian versions', async () => {
     const { container } = await renderBlog('lt');
-    container.querySelectorAll('a.post').forEach((link) => expect(link).toHaveAttribute('hreflang', 'en'));
+    const cards = Array.from(container.querySelectorAll('article a.post')).slice(0, AI_POST_SLUGS.length) as HTMLElement[];
+    cards.forEach((card, index) => {
+      const slug = AI_POST_SLUGS[index]!;
+      const post = AI_BLOG_POSTS[slug];
+      expect(card).toHaveAttribute('href', localizedHref(post.canonical, 'lt'));
+      expect(within(card).getByRole('heading', { level: 2 }).textContent).toBe(post.lt.title);
+      expect(within(card).getByText(post.lt.excerpt)).toBeInTheDocument();
+      expect(within(card).getByText(post.lt.readTime)).toBeInTheDocument();
+      expect(within(card).getByText(post.lt.category)).toBeInTheDocument();
+      expect(card.querySelector('img')).toHaveAttribute('alt', AI_POST_ART[slug].alt.lt);
+    });
+  });
+
+  it('marks the cards that open English-only posts', async () => {
+    const { container } = await renderBlog('lt');
+    container.querySelectorAll('a.post').forEach((link) => {
+      // The AI posts open in Lithuanian (?lang=lt); the older posts are English only
+      if (link.getAttribute('href')?.includes('lang=lt')) expect(link).not.toHaveAttribute('hreflang');
+      else expect(link).toHaveAttribute('hreflang', 'en');
+    });
+    for (const slug of OLDER_SLUGS) {
+      expect(container.querySelector(`a.post[href="/blog/${slug}"]`)).toHaveAttribute('hreflang', 'en');
+    }
   });
 
   it('describes itself in Lithuanian, at the Lithuanian address', async () => {
@@ -180,12 +234,12 @@ describe('Blog page (Lithuanian)', () => {
     const page = nodes.find((node) => node['@type'] === 'CollectionPage');
     expect(page?.['@id']).toBe(`${SITE}/blog?lang=lt#webpage`);
     expect(page?.['inLanguage']).toBe('lt');
-    expect(page?.['name']).toBe('Straipsniai apie programinės įrangos kūrimą | Maxwell');
+    expect(page?.['name']).toBe(`${PAGES.blog!.lt!.title} | Maxwell`);
   });
 
   it('takes the Lithuanian title, description and address from the registry', async () => {
     const metadata = await generateMetadata({ params: Promise.resolve({ lang: 'lt' }) });
-    expect(metadata.title).toBe('Straipsniai apie programinės įrangos kūrimą');
+    expect(metadata.title).toBe(PAGES.blog!.lt!.title);
     expect(metadata.alternates?.canonical).toBe(`${SITE}/blog?lang=lt`);
     expect(metadata.openGraph).toMatchObject({ url: `${SITE}/blog?lang=lt`, locale: 'lt_LT' });
   });

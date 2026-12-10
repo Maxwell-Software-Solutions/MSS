@@ -3,6 +3,7 @@ import { join } from 'path';
 import { render, screen, within } from '@testing-library/react';
 import type { ImgHTMLAttributes, ReactElement } from 'react';
 import type { Metadata } from 'next';
+import { isAiPostSlug } from '@/lib/seo/blog-ai-posts';
 import { BLOG_POSTS, SITE_CONFIG } from '@/lib/seo/data';
 import { generateBlogMetadata } from '@/lib/seo/utils';
 import SolidPage, { metadata as solidMetadata } from './solid-principles/page';
@@ -52,8 +53,12 @@ function jsonLd(container: HTMLElement): Array<Record<string, unknown>> {
 }
 
 describe('blog posts', () => {
-  it('covers every post in the registry', () => {
-    expect(posts.map(([slug]) => slug).sort()).toEqual(Object.keys(BLOG_POSTS).sort());
+  it('covers every older post in the registry (the AI posts have their own suite in ai-posts/)', () => {
+    expect(posts.map(([slug]) => slug).sort()).toEqual(
+      Object.keys(BLOG_POSTS)
+        .filter((slug) => !isAiPostSlug(slug))
+        .sort()
+    );
   });
 
   describe.each(posts)('%s', (slug, Page, metadata) => {

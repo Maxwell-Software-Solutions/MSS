@@ -1,0 +1,40 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#171717"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="30%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#818181" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#818181" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="72%" cy="58%" r="45%">
+      <stop offset="0%" stop-color="#92761c" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#92761c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d7b030" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#d7b030" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#d7b030" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <rect width="1200" height="3" fill="#818181"/>
+  <g opacity="0.05" stroke="#ababab" stroke-width="1">
+    <line x1="0" y1="105" x2="1200" y2="105"/><line x1="0" y1="210" x2="1200" y2="210"/><line x1="0" y1="315" x2="1200" y2="315"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="525" x2="1200" y2="525"/>
+    <line x1="150" y1="0" x2="150" y2="630"/><line x1="300" y1="0" x2="300" y2="630"/><line x1="450" y1="0" x2="450" y2="630"/><line x1="600" y1="0" x2="600" y2="630"/><line x1="750" y1="0" x2="750" y2="630"/><line x1="900" y1="0" x2="900" y2="630"/><line x1="1050" y1="0" x2="1050" y2="630"/>
+  </g>
+  <g fill="#1a1a1a" stroke="#ababab" stroke-opacity="0.3" stroke-width="2">
+    <rect x="250" y="190" width="120" height="110" rx="12"/><rect x="395" y="190" width="120" height="110" rx="12"/><rect x="540" y="190" width="120" height="110" rx="12"/><rect x="685" y="190" width="120" height="110" rx="12"/><rect x="830" y="190" width="120" height="110" rx="12"/>
+    <rect x="250" y="325" width="120" height="110" rx="12"/><rect x="395" y="325" width="120" height="110" rx="12"/><rect x="540" y="325" width="120" height="110" rx="12"/><rect x="685" y="325" width="120" height="110" rx="12"/><rect x="830" y="325" width="120" height="110" rx="12"/>
+  </g>
+  <g fill="#ababab" fill-opacity="0.35">
+    <rect x="272" y="214" width="50" height="7" rx="3"/><rect x="272" y="232" width="36" height="7" rx="3"/><rect x="417" y="214" width="64" height="7" rx="3"/><rect x="417" y="232" width="56" height="7" rx="3"/><rect x="562" y="214" width="78" height="7" rx="3"/><rect x="562" y="232" width="36" height="7" rx="3"/><rect x="707" y="214" width="50" height="7" rx="3"/><rect x="707" y="232" width="56" height="7" rx="3"/><rect x="852" y="214" width="64" height="7" rx="3"/><rect x="852" y="232" width="36" height="7" rx="3"/>
+    <rect x="272" y="349" width="44" height="7" rx="3"/><rect x="272" y="367" width="58" height="7" rx="3"/><rect x="417" y="349" width="62" height="7" rx="3"/><rect x="417" y="367" width="48" height="7" rx="3"/><rect x="562" y="349" width="44" height="7" rx="3"/><rect x="562" y="367" width="38" height="7" rx="3"/><rect x="707" y="349" width="62" height="7" rx="3"/><rect x="707" y="367" width="58" height="7" rx="3"/><rect x="852" y="349" width="44" height="7" rx="3"/><rect x="852" y="367" width="48" height="7" rx="3"/>
+  </g>
+  <path d="M600 140 L 710 180 V 300 C 710 390, 650 450, 600 480 C 550 450, 490 390, 490 300 V 180 Z" fill="#121212" fill-opacity="0.92" stroke="#c9a227" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M600 175 L 680 205 V 300 C 680 370, 637 420, 600 444 C 563 420, 520 370, 520 300 V 205 Z" fill="none" stroke="#d7b030" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M565 310 L 592 337 L 640 285" fill="none" stroke="#d7b030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

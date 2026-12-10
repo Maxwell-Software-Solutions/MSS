@@ -1,0 +1,479 @@
+import type { AiPostContent } from '../../types';
+
+/**
+ * Lithuanian text of /blog/ai-agents-for-business?lang=lt, converted word for word on 10 Dec 2026 from the
+ * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-agents-for-business/lt.md.
+ * One change: the link to /services points at /services/ai-agents, the matching service page.
+ */
+const content: AiPostContent = {
+  lang: 'lt',
+  title: 'Individualūs DI agentai verslui: ką jie gali ir kaip pradėti',
+  intro: [
+    [
+      'Dirbtinio intelekto (DI) agentas yra programinė įranga, kuri, pasitelkdama kalbos modelį, siekia tikslo: pati nusprendžia, ką daryti toliau, naudojasi įrankiais, jungiančiais ją su jūsų CRM, ERP, el. pašto ar dokumentų sistemomis, ir tikrina rezultatą, kol užduotis bus atlikta arba prireiks žmogaus. Tuo DI agentai verslui skiriasi nuo pokalbių robotų, kurie atsako į klausimus, ir nuo įprasto automatizavimo, kuris kaskart kartoja tuos pačius žingsnius. Saugiausia pradėti nuo vieno individualaus DI agento, kuris atlieka siaurą užduotį ir turi minimalias teises, o viską, ką sunku atšaukti, tvirtina žmogus.',
+    ],
+  ],
+  summary: {
+    label: 'Trumpai',
+    items: [
+      [
+        'Pokalbių robotas atsako į klausimus, įprastas automatizavimas vykdo iš anksto nustatytą scenarijų, o agentas pats renkasi žingsnius ir veikia naudodamasis įrankiais.',
+      ],
+      [
+        'Agentą rinkitės, kai žingsniai kiekvienu atveju skiriasi, o įvestis nestruktūrizuota. Kitais atvejais įprastas automatizavimas paprastai yra pigesnis ir lengviau audituojamas.',
+      ],
+      [
+        'Agentui suteikite tik tuos įrankius ir teises, kurių jam reikia, o veiksmus, kuriuos sunku atšaukti, tegul tvirtina žmogus.',
+      ],
+      [
+        'Lyginamieji testai vis dar rodo, kad atlikdami kelių žingsnių darbus agentai dažnai klysta, todėl išbandykite juos su tikrais atvejais ir kiekvieną jų veiksmą įrašykite į žurnalą.',
+      ],
+      [
+        'ES neturi atskiro teisės akto agentams: jiems, kaip ir kitoms DI sistemoms, taikomas ES Dirbtinio intelekto aktas (DI aktas), o jei jie tvarko asmens duomenis, ir Bendrasis duomenų apsaugos reglamentas (BDAR).',
+      ],
+    ],
+  },
+  body: [
+    { type: 'h2', id: 'kas-yra-di-agentas', text: 'Kas yra DI agentas?' },
+    {
+      type: 'p',
+      content: [
+        'OpenAI praktiniame agentų kūrimo vadove agentai apibrėžiami vienu sakiniu: tai sistemos, kurios savarankiškai atlieka užduotis jūsų vardu. Vadove išskiriamos trys agento dalys: modelis samprotauja ir priima sprendimus, įrankiai leidžia jam veikti kitose sistemose, o instrukcijos su apsaugos priemonėmis nustato, kaip agentas elgiasi. OpenAI nelaiko paprastų pokalbių robotų agentais, nes juose modelis nevaldo, kaip atliekamas darbas.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Anthropic išskiria dviejų tipų sistemas. Darbo eigoje (angl. workflow) modeliai ir įrankiai veikia pagal seką, kurią programuotojas iš anksto numatė kode, o agente modelis pats valdo savo žingsnius ir įrankių naudojimą. Bendrovė siūlo agentus rinktis atviro pobūdžio problemoms, kurių žingsnių skaičių sunku arba neįmanoma numatyti, o darbo eigas aiškiai apibrėžtoms užduotims, kurioms reikia nuspėjamumo.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'ES terminų bazėje IATE DI agentas apibrėžiamas panašiai: tai programinė įranga su iš anksto nustatytomis taisyklėmis ir užduotimis, kuri suvokia savo virtualią aplinką, su ja sąveikauja ir veikia savarankiškai, kai tiesioginė žmogaus kontrolė minimali. Toje pačioje bazėje terminu „agentinis DI“ vadinama platesnė sritis ir ištisos agentinio DI sistemos, kuriose agentas yra tik viena iš sudedamųjų dalių. IATE pateikia ir lietuviškus terminus „DI agentas“ ir „agentinis DI“, todėl juos vartojame ir šiame straipsnyje.',
+      ],
+    },
+    {
+      type: 'table',
+      head: ['Kriterijus', 'Pokalbių robotas', 'Įprastas automatizavimas', 'DI agentas'],
+      rows: [
+        ['Pagrindinė užduotis', 'Atsako į klausimus', 'Vykdo iš anksto nustatytus žingsnius', 'Siekia tikslo'],
+        [
+          'Kas parenka žingsnius',
+          'Naudotojas, žinutė po žinutės',
+          'Programuotojas, iš anksto',
+          'Modelis, kiekvienu atveju atskirai',
+        ],
+        ['Ar veikia jūsų sistemose', 'Retai', 'Taip, kaskart vienodai', 'Taip, per jūsų leidžiamus įrankius'],
+        [
+          'Tipinė klaida',
+          'Klaidingas atsakymas',
+          'Sustoja, kai pasikeičia įvestis',
+          'Klaidingas veiksmas, kuris paveikia tolesnius žingsnius',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Ribos nėra griežtos: pokalbių robotas, galintis grąžinti klientui pinigus, jau veikia kaip agentas, o geros sistemos dažnai derina iš anksto nustatytus žingsnius su modelio sprendimais, kurie naudojami tik ten, kur jų iš tiesų reikia.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'ka-di-agentai-verslui-gali-atlikti-jusu-sistemose',
+      text: 'Ką DI agentai verslui gali atlikti jūsų sistemose',
+    },
+    {
+      type: 'p',
+      content: [
+        'Agentas veikia naudodamasis įrankiais. Įrankis yra apibrėžtas veiksmas, pavyzdžiui, užsakymų paieška, PDF failo skaitymas ar el. laiško juodraščio kūrimas. OpenAI vadove skiriami du įrankių tipai. Duomenų įrankiai gauna kontekstą (užklausa CRM sistemai, PDF dokumentų skaitymas, paieška internete), o veiksmų įrankiai ką nors pakeičia (el. laiškų siuntimas, CRM įrašo atnaujinimas, kreipinio perdavimas žmogui). Kiekvienas įrankis jungiasi prie vienos iš jūsų sistemų per programavimo sąsają (API) arba per Model Context Protocol (MCP). MCP yra atviras standartas, skirtas DI programoms sujungti su sistemomis, kuriose laikomi jūsų duomenys. Tipinės užduotys:',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'El. paštas:' },
+          ' surūšiuoti klientų ar tiekėjų laiškus, rasti susijusį užsakymą ir parengti atsakymo juodraštį, kurį išsiųs žmogus.',
+        ],
+        [
+          { strong: 'CRM:' },
+          ' po skambučio atnaujinti kontakto įrašą, užregistruoti veiklą ir pasiūlyti kitą žingsnį.',
+        ],
+        [
+          { strong: 'ERP ir užsakymai:' },
+          ' patikrinti likučius, pristatymo datas ar užsakymo būseną arba parengti užsakymo juodraštį, kurį patvirtins žmogus.',
+        ],
+        [
+          { strong: 'Dokumentai:' },
+          ' išgauti duomenis iš sąskaitų faktūrų, sutarčių ar važtaraščių, palyginti juos su pirkimo užsakymu ir pažymėti neatitikimus.',
+        ],
+        [
+          { strong: 'Vidinės užklausos:' },
+          ' atsakyti į darbuotojų klausimus pagal įmonės vidaus taisykles arba užregistruoti kreipinį su reikiama informacija.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Kiekvienai užduočiai reikia tinkamo konteksto: aiškių instrukcijų, gero rezultato pavyzdžių ir naujausių duomenų. Kaip jį parengti ir kaip MCP sujungia DI su įmonės sistemomis, aiškiname straipsnyje apie ',
+        { link: 'tinkamą kontekstą dirbtiniam intelektui', href: '/blog/ai-context-engineering' },
+        '.',
+      ],
+    },
+    { type: 'h2', id: 'kada-verta-rinktis-agenta', text: 'Kada verta rinktis agentą' },
+    {
+      type: 'p',
+      content: [
+        'OpenAI vadove siūloma pirmiausia imtis tų procesų, kurių nepavyko automatizuoti įprastais būdais, ypač šių trijų rūšių:',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Sudėtingi sprendimai:' },
+          ' reikia įvertinti situaciją, taikyti išimtis ar rinktis atsižvelgiant į kontekstą, pavyzdžiui, sprendžiant, ar grąžinti klientui pinigus.',
+        ],
+        [
+          { strong: 'Sunkiai prižiūrimos taisyklės:' },
+          ' taisyklių rinkiniai tokie dideli ir painūs, kad juos atnaujinti brangu arba lengva suklysti, pavyzdžiui, vertinant tiekėjų saugumą.',
+        ],
+        [
+          { strong: 'Nestruktūrizuoti duomenys:' },
+          ' reikia suprasti natūralią kalbą, išgauti prasmę iš dokumentų ar bendrauti su naudotojais, pavyzdžiui, nagrinėjant draudimo išmokos prašymą.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Jei užduotis aiškiai nepatenka į nė vieną iš šių grupių, vadove rašoma, kad gali pakakti deterministinio sprendimo. Anthropic primena ir kainą: agentinės sistemos dažnai mainais į geresnius rezultatus veikia lėčiau ir kainuoja daugiau, o dėl jų savarankiškumo klaidos gali kauptis. Geriausias sprendimas yra paprasčiausias veikiantis, o sudėtingumą verta didinti tik tada, kai to iš tiesų reikia.',
+      ],
+    },
+    { type: 'p', content: ['Praktiškai geras pirmasis agentas atitinka tris sąlygas:'] },
+    {
+      type: 'ul',
+      items: [
+        [
+          'Įvestis nestruktūrizuota (el. laiškai, PDF failai, laisvas tekstas), o žingsniai priklauso nuo jos, tačiau galimų veiksmų nedaug.',
+        ],
+        ['Galite patikrinti, ar rezultatas teisingas, geriausia pagal ankstesnius atvejus.'],
+        ['Klaidas galima pastebėti, kol jos dar nepadarė žalos, arba jas pigu ištaisyti.'],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Jei žingsniai niekada nesikeičia, įprastas automatizavimas yra pigesnis, greitesnis ir lengviau audituojamas (žr. mūsų straipsnį apie ',
+        { link: 'verslo procesų automatizavimą su DI', href: '/blog/ai-business-process-automation' },
+        ').',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Tiekėjus rinkitės atidžiai. 2025 m. birželį tyrimų ir konsultacijų bendrovė Gartner prognozavo, kad dėl augančių išlaidų, neaiškios naudos verslui arba nepakankamos rizikos kontrolės iki 2027 m. pabaigos bus nutraukta daugiau nei 40 proc. agentinio DI projektų. Gartner taip pat įspėjo apie reiškinį, kurį pavadino „agent washing“: esami produktai, pavyzdžiui, DI asistentai, robotizuoto procesų automatizavimo (RPA) įrankiai ir pokalbių robotai, pervadinami agentais, nors esminių agento galimybių neturi. Bendrovės vertinimu, iš tūkstančių agentinio DI tiekėjų tikri yra tik maždaug 130. Paprašykite bet kurio tiekėjo, taip pat ir mūsų, parodyti, kaip agentas tvarko jūsų pačių atvejus.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'zmogaus-dalyvavimas-procese-ka-agentas-gali-daryti-savarankiskai',
+      text: 'Žmogaus dalyvavimas procese: ką agentas gali daryti savarankiškai',
+    },
+    {
+      type: 'p',
+      content: [
+        'Žmogaus dalyvavimas procese (angl. human in the loop) reiškia, kad žmogus patvirtina tam tikrus agento veiksmus dar prieš juos įvykdant. OpenAI vadove nurodytos dvi situacijos, kai agentas turi perduoti valdymą žmogui: kai viršijamos nesėkmių ribos, pavyzdžiui, per daug kartų bandoma iš naujo, ir kai agentas ruošiasi atlikti didelės rizikos veiksmą. Vadove taip pat rašoma, kad jautriems, negrįžtamiems ar daug lemiantiems veiksmams, pavyzdžiui, užsakymų atšaukimui, didelių sumų grąžinimo tvirtinimui ar mokėjimams, turėtų būti taikoma žmogaus atliekama priežiūra, kol pasitikėjimas agentu išaugs. Panašiai ir dabartinėje MCP specifikacijoje (2026 m. gruodžio duomenimis, tai versija 2026-07-28) nurodyta, kad žmogus visada turėtų galėti atmesti agento įrankių iškvietimus.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Kad būtų aišku, kuriems veiksmams reikia patvirtinimo, OpenAI siūlo kiekvieną įrankį priskirti mažos, vidutinės arba didelės rizikos grupei. Vertinama, ar įrankis tik skaito duomenis, ar gali juos ir keisti, ar jo veiksmus galima atšaukti, kokių teisių jam reikia ir kokį finansinį poveikį jis gali turėti. Microsoft DI raudonoji komanda, kuri tikrina sistemų saugumą imituodama atakas, rekomenduoja taikyti tuo griežtesnius patvirtinimo reikalavimus, kuo sunkiau veiksmą atšaukti ir kuo plačiau gali išplisti žala. Praktiškai tai atrodo taip:',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Skaitymas ir juodraščiai' },
+          ' (paieška, apibendrinimas, klasifikavimas, juodraščių rengimas): agentas dirba savarankiškai.',
+        ],
+        [
+          { strong: 'Atšaukiami vidiniai pakeitimai' },
+          ' (CRM lauko atnaujinimas, užsakymo juodraščio sukūrimas): leidžiami, bet registruojami ir atrankiniu būdu tikrinami.',
+        ],
+        [
+          { strong: 'Negrįžtami arba išoriniai veiksmai' },
+          ' (žinutė klientui, pinigų grąžinimas, mokėjimas, trynimas, teisių keitimas): kiekvieną jų tvirtina žmogus.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Dar vieną paprastą patikrinimą siūlo bendrovės Meta agentų „dviejų taisyklė“ (angl. Agents Rule of Two). Kol įvesties manipuliacijos (angl. prompt injection) nepavyksta patikimai aptikti, vienoje sesijoje agentas turėtų derinti ne daugiau kaip du iš šių trijų dalykų: apdoroti nepatikimą įvestį, pasiekti jautrias sistemas ar privačius duomenis ir atlikti pakeitimus ar bendrauti su išore. Jei agentui reikia visų trijų, jis neturėtų veikti savarankiškai: jam būtina priežiūra, pavyzdžiui, žmogaus patvirtinimas. El. pašto agentas, kuris skaito gaunamus laiškus, ieško informacijos jūsų CRM sistemoje ir atsako siuntėjams, daro visus tris dalykus, todėl jo atsakymus pirmiausia turėtų peržiūrėti žmogus.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Patį patvirtinimo žingsnį taip pat reikia gerai apgalvoti. 2026 m. birželį ta pati Microsoft komanda, dvylika mėnesių testavusi jau veikiančias agentines sistemas, paskelbė, kad nuosekliausiai išnaudojama silpnoji vieta buvo žmogaus patvirtinimo apėjimas, pavyzdžiui, pasitelkiant patvirtinimų nuovargį (kai prašymų tiek daug, kad žmonės juos tvirtina neskaitę) ar palaipsnį eskalavimą. Komanda rekomenduoja sudėtinius veiksmus išskaidyti į atskirus žingsnius dar prieš pateikiant juos tvirtinti. Patvirtinimo prašymą ji siūlo formuoti pagal tikrus agento įrankių iškvietimus, o ne pagal tai, kaip juos aprašo pats agentas. Prašymų patvirtinti turėtų būti nedaug, o kiekvienas jų turi būti konkretus, kad žmonės juos iš tiesų skaitytų.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'kur-agentai-klysta-ir-kokios-ju-dabartines-ribos',
+      text: 'Kur agentai klysta ir kokios jų dabartinės ribos',
+    },
+    {
+      type: 'p',
+      content: ['2026 m. gruodžio duomenimis, tyrimų rezultatai vis dar rodo, kad agentus reikia prižiūrėti:'],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          'Salesforce sukurtame lyginamajame teste CRMArena-Pro, kurį sudaro pardavimų, klientų aptarnavimo ir komercinių pasiūlymų rengimo užduotys, pažangiausi agentai užduotis, pateiktas viena žinute, sėkmingai atliko maždaug 58 proc. atvejų, o kelių žinučių pokalbiuose maždaug 35 proc. Be to, jie patys savaime beveik neatsižvelgė į konfidencialumą (išankstinė publikacija, 2025 m. gegužė, to meto modeliai).',
+        ],
+        [
+          'Lyginamajame teste TheAgentCompany, kuris imituoja nedidelę programinės įrangos įmonę, geriausias išbandytas agentas visiškai savarankiškai atliko 30 proc. užduočių (2025 m. modeliai, naujesni gali pasiekti daugiau).',
+        ],
+        [
+          '2026 m. lapkritį tyrimų organizacija METR paskelbė, kad jos programinės įrangos kūrimo ir DI tyrimų testuose maždaug kas 3,6 mėnesio padvigubėja trukmė užduočių, kurias pažangiausi DI agentai atlieka 50 proc. patikimumu (trukmė matuojama kvalifikuoto žmogaus darbo laiku). Vis dėlto ten, kur nėra aiškaus grįžtamojo ryšio, agentai, regis, priima prastesnius sprendimus nei žmonės ekspertai.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Agentai sparčiai tobulėja, tačiau atlikdami kelių žingsnių verslo užduotis vis dar klysta pakankamai dažnai, kad jų darbą turėtų tikrinti žmogus.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        '2025 m. gruodį OWASP paskelbė sąrašą „Top 10 for Agentic Applications“, kuriame aprašytos pagrindinės agentų rizikos: nuo agento tikslo užgrobimo ir piktnaudžiavimo įrankiais iki atminties užnuodijimo ir grandininių gedimų. Verslo agentą projektuokite taip, kad jis būtų apsaugotas nuo šių rizikų:',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Užgrobtas tikslas:' },
+          ' agentas vykdo nurodymus, paslėptus el. laiške ar faile (įvesties manipuliacija). Apsaugos priemones aptariame straipsnyje apie ',
+          { link: 'DI saugumo rizikas', href: '/blog/ai-security-risks' },
+          '.',
+        ],
+        [
+          { strong: 'Per daug galios:' },
+          ' OWASP gairėse dėl perteklinių veikimo galių (angl. excessive agency) patariama agentui suteikti tik tuos įrankius ir teises, kurių jam reikia. Agentas turėtų veikti to naudotojo, kuriam padeda, vardu ir tik su būtiniausiomis teisėmis, o ne naudotis viena galinga bendra paskyra.',
+        ],
+        [
+          { strong: 'Įtikinamai atrodančios klaidos:' },
+          ' prieš išsaugodami rezultatus, patikrinkite juos pagal taisykles ir šaltinio duomenis.',
+        ],
+        [
+          { strong: 'Besikaupiančios klaidos:' },
+          ' vienas klaidingas žingsnis tampa kito pagrindu. Anthropic pažymi, kad kontrolei išlaikyti agentuose paprastai numatomos sustojimo sąlygos, pavyzdžiui, didžiausias iteracijų skaičius. Nustatykite ir išlaidų ribą kiekvienai užduočiai.',
+        ],
+        [
+          { strong: 'Duomenys patenka ne tiems žmonėms:' },
+          ' leiskite agentui gauti tik tai, ką gali matyti žmogus, kuriam jis padeda. Šią taisyklę įgyvendinkite savo sistemose, o ne palikite modelio nuožiūrai. Taip pataria ir OWASP.',
+        ],
+      ],
+    },
+    { type: 'h2', id: 'es-taisykles-taikomos-di-agentams', text: 'ES taisyklės, taikomos DI agentams' },
+    {
+      type: 'p',
+      content: [
+        '2026 m. gruodžio duomenimis, ES neturi atskiro teisės akto, skirto DI agentams. Taikomos bendrosios taisyklės:',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'DI aktas.' },
+          ' Jame DI agentai neapibrėžti. Agentas atitinka DI akto „DI sistemos“ apibrėžtį: tai mašina grindžiama sistema, suprojektuota veikti įvairiais autonomijos lygiais ir generuojanti išvedinius (pavyzdžiui, turinį, rekomendacijas ar sprendimus), kurie gali turėti įtakos fizinei ar virtualiai aplinkai. Įmonė, kuri naudoja DI sistemą pagal savo įgaliojimus, laikoma jos „diegėju“.',
+        ],
+        [
+          { strong: 'Raštingumas DI srityje.' },
+          ' Nuo 2025 m. vasario 2 d. DI sistemų tiekėjai ir diegėjai turi pareigą rūpintis savo darbuotojų raštingumu DI srityje. Reglamentu (ES) 2026/1744, kuriuo 2026 m. liepą iš dalies pakeistas DI aktas, ši pareiga performuluota: reikia imtis priemonių, padedančių ugdyti darbuotojų ir kitų asmenų, kurie jūsų vardu naudoja DI sistemas, raštingumą DI srityje, tačiau konkretaus lygio užtikrinti neprivaloma. Europos Komisija nurodo, kad sertifikato nereikia, o nuo 2026 m. rugpjūčio 2 d. šios pareigos vykdymą prižiūri ir užtikrina nacionalinės rinkos priežiūros institucijos. Pasirūpinkite, kad agentą prižiūrintys žmonės žinotų, ką jis daro ir kur gali suklysti.',
+        ],
+        [
+          { strong: 'Didelės rizikos sritys.' },
+          ' Jei agentas veikia DI akte nurodytoje didelės rizikos srityje, pavyzdžiui, darbuotojų atrankoje (tarkime, filtruoja darbo paraiškas) ar švietime, taikomos papildomos pareigos. Reglamentu (ES) 2026/1744 šių pareigų taikymo pradžia tokiose srityse perkelta iš 2026 m. rugpjūčio 2 d. į 2027 m. gruodžio 2 d.',
+        ],
+        [
+          { strong: 'BDAR.' },
+          ' Jei agentas tvarko asmens duomenis, reikia teisinio pagrindo, o duomenų turi būti tik tiek, kiek būtina užduočiai atlikti (duomenų kiekio mažinimo principas). Jei tikėtina, kad tvarkymas kels didelį pavojų, ypač kai naudojamos naujos technologijos, prieš jį pradedant reikia atlikti poveikio duomenų apsaugai vertinimą.',
+        ],
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'di-agentu-kurimas-verslui-pradekite-nuo-vieno-aiskiai-apibrezto-agento',
+      text: 'DI agentų kūrimas verslui: pradėkite nuo vieno aiškiai apibrėžto agento',
+    },
+    {
+      type: 'ol',
+      items: [
+        [
+          { strong: 'Pasirinkite vieną siaurą užduotį.' },
+          ' Pirmajam agentui tinka užduotis „rengti atsakymų juodraščius, kai teiraujamasi apie pristatymo datas“, o „aptarnauti klientus“ netinka.',
+        ],
+        [
+          { strong: 'Išmatuokite dabartinį procesą:' },
+          ' darbų apimtį, vieno atvejo trukmę ir klaidų dažnį, kad vėliau turėtumėte su kuo palyginti.',
+        ],
+        [
+          { strong: 'Surinkite kelias dešimtis tikrų ankstesnių atvejų' },
+          ' su žinomais teisingais rezultatais, įskaitant keblius, ir naudokite juos kaip testų rinkinį.',
+        ],
+        [
+          { strong: 'Pradėkite nuo prieigos tik skaitymui.' },
+          ' Teises keisti duomenis suteikite įrankiams po vieną ir kiekvienam tik būtiniausias.',
+        ],
+        [
+          { strong: 'Nustatykite patvirtinimo lygius ir ribas' },
+          ' žingsnių skaičiui, pakartotiniams bandymams ir vienos užduoties išlaidoms.',
+        ],
+        [
+          { strong: 'Patikrinkite, kokios taisyklės taikomos.' },
+          ' Jei tvarkomi asmens duomenys, įsitikinkite, kad turite teisinį pagrindą, ir išsiaiškinkite, ar reikia poveikio duomenų apsaugai vertinimo. Supažindinkite su agentu žmones, kurie jį prižiūrės. Jei užduotis susijusi su didelės rizikos sritimi, pavyzdžiui, darbuotojų atranka, kuo anksčiau pasikonsultuokite su teisininku.',
+        ],
+        [
+          { strong: 'Išbandykite izoliuotoje aplinkoje, tada paleiskite juodraščių režimu.' },
+          ' Anthropic rekomenduoja agentus išsamiai testuoti izoliuotose bandomosiose aplinkose. Vėliau leiskite agentui siūlyti, o sprendimus tegul priima žmonės. Rezultatus palyginkite su pradiniais rodikliais.',
+        ],
+        [
+          { strong: 'Agento veiklą plėskite pamažu' },
+          ' ir kas savaitę peržiūrėkite veiksmų žurnalus. Tą patį pataria ir OpenAI vadovas: pradėkite nuo nedidelės apimties, išbandykite su tikrais naudotojais ir naujų galimybių pridėkite palaipsniui.',
+        ],
+      ],
+    },
+    { type: 'h2', id: 'kaip-galime-padeti', text: 'Kaip galime padėti' },
+    {
+      type: 'p',
+      content: [
+        'Maxwell Software Solutions kuria individualius DI (AI) sprendimus įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Taip pat teikiame programinės įrangos inžinerijos paslaugas, pavyzdžiui, kodo auditą, dalinio darbo laiko technologijų vadovo (angl. fractional CTO) pagalbą ir kūrimo darbus. Jei kuriate pirmąjį agentą, galime padėti pasirinkti užduotį, prijungti agentą prie jūsų sistemų tik su būtiniausiomis teisėmis ir nuo pat pradžių įdiegti patvirtinimus bei veiksmų registravimą. Peržiūrėkite mūsų ',
+        { link: 'paslaugas', href: '/services/ai-agents' },
+        ' arba ',
+        { link: 'susisiekite su mumis', href: '/contact' },
+        '.',
+      ],
+    },
+  ],
+  faq: {
+    heading: 'DUK',
+    items: [
+      {
+        question: 'Kuo DI agentas skiriasi nuo pokalbių roboto?',
+        answer: 'Pokalbių robotas atsako į naudotojo klausimus. DI agentas siekia tikslo: pats pasirenka žingsnius ir naudojasi įrankiais, pavyzdžiui, ieško informacijos jūsų CRM sistemoje ar rengia el. laiško juodraštį. OpenAI agentų kūrimo vadove paprasti pokalbių robotai agentais nelaikomi, nes juose modelis nevaldo, kaip atliekamas darbas. Daugelyje verslo sistemų abu sprendimai derinami: naudotojas bendrauja pokalbio lange, o darbą fone atlieka agentas.',
+      },
+      {
+        question: 'Kokioms užduotims tinka DI agentai verslui?',
+        answer: 'Užduotims, kurių žingsniai kiekvienu atveju skiriasi, o įvestis nestruktūrizuota: pavyzdžiui, atsakyti į el. laiškus, atnaujinti CRM įrašus arba tikrinti, ar dokumentai atitinka užsakymus. Jei žingsniai niekada nesikeičia, įprastas automatizavimas paprastai yra pigesnis ir lengviau audituojamas.',
+      },
+      {
+        question: 'Ar DI agentų veiksmus turi tvirtinti žmogus?',
+        answer: 'Taip, jei veiksmai jautrūs arba juos sunku atšaukti. OpenAI agentų kūrimo vadove rekomenduojama, kad jautrius veiksmus, pavyzdžiui, užsakymų atšaukimą, didelių sumų grąžinimo tvirtinimą ar mokėjimus, prižiūrėtų žmogus, kol pasitikėjimas agentu išaugs. Mažos rizikos žingsnius, pavyzdžiui, paiešką ir juodraščių rengimą, agentas gali atlikti savarankiškai, jei jo veiksmai registruojami ir atrankiniu būdu tikrinami.',
+      },
+      {
+        question: 'Ar DI agentai ES reguliuojami?',
+        answer: '2026 m. gruodžio duomenimis, atskiro ES teisės akto DI agentams nėra. Agentas atitinka DI sistemos apibrėžtį, pateiktą ES DI akte, todėl jį naudojanti įmonė turi imtis priemonių, padedančių ugdyti darbuotojų raštingumą DI srityje, o didelės rizikos srityse, pavyzdžiui, darbuotojų atrankoje, nuo 2027 m. gruodžio 2 d. bus taikomos griežtesnės taisyklės. Jei agentas tvarko asmens duomenis, taikomas ir Bendrasis duomenų apsaugos reglamentas (BDAR).',
+      },
+      {
+        question: 'Nuo ko mažai įmonei pradėti diegti DI agentus?',
+        answer: 'Pasirinkite vieną siaurą užduotį su aiškia apimtimi ir aiškiu kriterijumi, kada ji laikoma atlikta, ir išmatuokite, kaip ji atliekama dabar. Tada suteikite agentui prieigą tik skaitymui, išbandykite jį su tikrais ankstesniais atvejais ir, prieš išplėsdami jo teises, leiskite žmonėms tvirtinti jo darbo rezultatus.',
+      },
+    ],
+  },
+  sources: {
+    heading: 'Šaltiniai',
+    items: [
+      {
+        title: 'A practical guide to building agents, OpenAI, 2025 m. balandis',
+        url: 'https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf',
+      },
+      {
+        title: 'Building effective agents, Anthropic, 2024-12-19',
+        url: 'https://www.anthropic.com/engineering/building-effective-agents',
+      },
+      {
+        title: 'AI agent (įrašas 3650758), IATE, ES terminų bazė, žiūrėta 2026-12-09',
+        url: 'https://iate.europa.eu/entry/result/3650758/en-lt',
+      },
+      {
+        title: 'Agentic AI (įrašas 3651376), IATE, ES terminų bazė, žiūrėta 2026-12-09',
+        url: 'https://iate.europa.eu/entry/result/3651376/en-lt',
+      },
+      {
+        title: 'Introducing the Model Context Protocol, Anthropic, 2024-11-25',
+        url: 'https://www.anthropic.com/news/model-context-protocol',
+      },
+      {
+        title: 'Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027, Gartner, 2025-06-25',
+        url: 'https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027',
+      },
+      {
+        title: 'Tools, Model Context Protocol specifikacija (versija 2026-07-28), žiūrėta 2026-12-09',
+        url: 'https://modelcontextprotocol.io/specification/2026-07-28/server/tools',
+      },
+      {
+        title: 'Updating the taxonomy of failure modes in agentic AI systems: What a year of red teaming taught us, Microsoft AI Red Team, Microsoft Security Blog, 2026-06-04',
+        url: 'https://www.microsoft.com/en-us/security/blog/2026/06/04/updating-taxonomy-failure-modes-agentic-ai-systems-year-red-teaming-taught-us/',
+      },
+      {
+        title: 'Agents Rule of Two: A Practical Approach to AI Agent Security, Meta AI, 2025-10-31',
+        url: 'https://ai.meta.com/blog/practical-ai-agent-security/',
+      },
+      {
+        title: 'CRMArena-Pro: Holistic Assessment of LLM Agents Across Diverse Business Scenarios and Interactions, arXiv išankstinė publikacija, 2025-05-24',
+        url: 'https://arxiv.org/abs/2505.18878',
+      },
+      {
+        title: 'TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks, arXiv išankstinė publikacija (v3), 2025-09-10',
+        url: 'https://arxiv.org/abs/2412.14161',
+      },
+      {
+        title: 'AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure, METR, 2026-11-20',
+        url: 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/',
+      },
+      {
+        title: 'OWASP Top 10 for Agentic Applications, OWASP GenAI Security Project, 2025-12-09',
+        url: 'https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/',
+      },
+      {
+        title: 'LLM06:2025 Excessive Agency, OWASP GenAI Security Project, žiūrėta 2026-12-09',
+        url: 'https://genai.owasp.org/llmrisk/llm062025-excessive-agency/',
+      },
+      {
+        title: 'Reglamentas (ES) 2024/1689 (Dirbtinio intelekto aktas), 3 straipsnis, Europos Sąjungos oficialusis leidinys, 2024-07-12',
+        url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj',
+      },
+      {
+        title: 'Reglamentas (ES) 2026/1744 (skaitmeninis omnibusas dėl DI), Europos Sąjungos oficialusis leidinys, 2026-07-24',
+        url: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj',
+      },
+      {
+        title: 'AI Literacy: Questions & Answers, Europos Komisija, atnaujinta 2026-11-26',
+        url: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers',
+      },
+      {
+        title: 'AI Act, Europos Komisija, atnaujinta 2026-11-27',
+        url: 'https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai',
+      },
+      {
+        title: 'Reglamentas (ES) 2016/679 (BDAR), 5, 6 ir 35 straipsniai, Europos Sąjungos oficialusis leidinys, 2016-05-04',
+        url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj',
+      },
+    ],
+  },
+};
+
+export default content;

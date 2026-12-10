@@ -1,0 +1,129 @@
+import type { Metadata } from 'next';
+import { AI_BLOG_POSTS, type AiPostSlug } from '@/lib/seo/blog-ai-posts';
+import { SITE_CONFIG } from '@/lib/seo/data';
+import {
+  generateBlogPostingSchema,
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  personId,
+  type JsonLdNode,
+} from '@/lib/seo/structured-data';
+import { languageAlternates } from '@/lib/seo/utils';
+import type { FaqItem, PostLang } from './types';
+
+/** Open Graph locale of each version */
+const LOCALE: Record<PostLang, string> = { en: SITE_CONFIG.locale, lt: SITE_CONFIG.alternateLocale };
+
+/** Absolute address of a version: /blog/<slug> in English, /blog/<slug>?lang=lt in Lithuanian */
+export function aiPostUrl(slug: AiPostSlug, lang: PostLang): string {
+  return languageAlternates(AI_BLOG_POSTS[slug].canonical)[lang];
+}
+
+/** The version's share image: the post's own (src/app/[lang]/blog/[slug]/opengraph-image.tsx), in its language */
+export function aiPostImageUrl(slug: AiPostSlug, lang: PostLang): string {
+  return `${SITE_CONFIG.url}/blog/${slug}/opengraph-image/${lang === 'lt' ? 'og-lt' : 'og'}`;
+}
+
+/** The registry fields of one version (the Lithuanian ones mirror the English ones) */
+function version(slug: AiPostSlug, lang: PostLang): {
+  title: string;
+  seoTitle: string;
+  description: string;
+  keywords: string[];
+  category: string;
+  tags: string[];
+} {
+  const post = AI_BLOG_POSTS[slug];
+  return lang === 'lt' ? post.lt : post;
+}
+
+/**
+ * Metadata of an AI post version. Both versions name each other (hreflang en, lt and x-default) and are their own
+ * canonical; <title> is the short `seoTitle` (the root template adds " | Maxwell"), og:title the visible H1. Absolute
+ * URLs and no metadataBase, as in the registry's generateMetadata.
+ */
+export function aiPostMetadata(slug: AiPostSlug, lang: PostLang): Metadata {
+  const post = AI_BLOG_POSTS[slug];
+  const { title, seoTitle, description, keywords, category, tags } = version(slug, lang);
+  const url = aiPostUrl(slug, lang);
+  const image = { url: aiPostImageUrl(slug, lang), width: 1200, height: 630, alt: title, type: 'image/png' };
+
+  return {
+    metadataBase: null,
+    title: seoTitle,
+    description,
+    keywords,
+    authors: [{ name: post.author, url: personId(post.author) }],
+    alternates: {
+      canonical: url,
+      languages: languageAlternates(post.canonical),
+    },
+    openGraph: {
+      title,
+      description,
+      type: 'article',
+      url,
+      siteName: SITE_CONFIG.name,
+      locale: LOCALE[lang],
+      alternateLocale: [LOCALE[lang === 'lt' ? 'en' : 'lt']],
+      publishedTime: post.publishedTime,
+      modifiedTime: post.modifiedTime,
+      authors: [post.author],
+      section: category,
+      tags,
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      site: SITE_CONFIG.social.twitter,
+      title,
+      description,
+      images: [image.url],
+    },
+  };
+}
+
+/**
+ * JSON-LD of an AI post version: BreadcrumbList (Lithuanian names and addresses on the Lithuanian version),
+ * BlogPosting with the Person author and the version's language, and FAQPage from the FAQ items the page shows.
+ *
+ * BlogPosting comes from the registry's generator; the Lithuanian version swaps in its own address, headline,
+ * description, section, keywords, language and share image.
+ */
+export function aiPostSchemas(slug: AiPostSlug, lang: PostLang, faq: readonly FaqItem[]): JsonLdNode[] {
+  const post = AI_BLOG_POSTS[slug];
+  const { title, description, category, tags } = version(slug, lang);
+  const url = aiPostUrl(slug, lang);
+  const path = lang === 'lt' ? `${post.canonical}?lang=lt` : post.canonical;
+
+  const breadcrumb = generateBreadcrumbSchema(
+    lang === 'lt'
+      ? [
+          { name: 'Pradžia', url: '/?lang=lt' },
+          { name: 'Tinklaraštis', url: '/blog?lang=lt' },
+          { name: title, url: path },
+        ]
+      : [
+          { name: 'Home', url: '/' },
+          { name: 'Blog', url: '/blog' },
+          { name: title, url: path },
+        ]
+  );
+
+  const posting: JsonLdNode = {
+    ...generateBlogPostingSchema(slug),
+    '@id': `${url}#article`,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    inLanguage: lang,
+    headline: title,
+    description,
+    articleSection: category,
+    keywords: tags,
+    image: { '@type': 'ImageObject', url: aiPostImageUrl(slug, lang), width: 1200, height: 630 },
+  };
+
+  const faqPage = generateFAQSchema(faq, { id: `${url}#faq`, lang });
+
+  return [breadcrumb, posting, faqPage];
+}

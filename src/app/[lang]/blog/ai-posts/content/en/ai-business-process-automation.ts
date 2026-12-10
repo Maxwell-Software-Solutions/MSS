@@ -1,0 +1,419 @@
+import type { AiPostContent } from '../../types';
+
+/**
+ * English text of /blog/ai-business-process-automation, converted word for word on 10 Dec 2026 from the
+ * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-business-process-automation/en.md.
+ * One change: the link to /services points at /services/process-automation, the matching service page.
+ */
+const content: AiPostContent = {
+  lang: 'en',
+  title: 'AI Business Process Automation: Which Processes to Automate First',
+  intro: [
+    [
+      'The best place to start with AI business process automation is frequent, repetitive office work built around text: pulling data out of documents, sorting emails and requests, moving data between systems, drafting customer service replies and writing recurring reports. A good first project covers one process with a clear right answer, a measured baseline and a person who approves anything risky. Below we explain how to automate business processes with AI, how to measure the result and where people should stay in control.',
+    ],
+  ],
+  summary: {
+    label: 'In short',
+    items: [
+      [
+        'Start with one frequent process where mistakes are easy to spot, and use AI only for the steps that need reading or writing.',
+      ],
+      ['Record a baseline first, then compare time, errors and turnaround after a pilot.'],
+      ['A person approves anything hard to undo: payments, refunds, contracts and customer messages.'],
+      [
+        'Treat incoming emails and documents as untrusted input, and keep the AI step that reads them away from sending, paying or deleting.',
+      ],
+      [
+        'In 2025, 21.3% of Lithuanian companies with 10 or more employees used AI, slightly above the EU average of 20.0% (Eurostat).',
+      ],
+    ],
+  },
+  body: [
+    {
+      type: 'h2',
+      id: 'what-is-ai-business-process-automation',
+      text: 'What is AI business process automation?',
+    },
+    {
+      type: 'p',
+      content: [
+        "AI business process automation uses AI models for the steps that need reading or writing, such as understanding an email, pulling fields from a PDF or drafting a reply, while ordinary software runs the fixed steps around them: fetching files, checking rules, writing to your systems and asking for approval. Language models can handle much of the variation that breaks rule-based automation, such as a new invoice layout or a customer's own wording.",
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Anthropic separates workflows, where models and tools follow predefined code paths, from agents, where models direct their own steps and tool use, and describes agents as suited to open-ended problems where the number of steps is hard to predict. A workflow usually suits a first project because every step is known, testable and easy to log. Our guide to ',
+        { link: 'AI agents for business', href: '/blog/ai-agents-for-business' },
+        ' explains when an agent is the better fit.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'where-eu-and-lithuanian-companies-stand-december-2026',
+      text: 'Where EU and Lithuanian companies stand (December 2026)',
+    },
+    {
+      type: 'p',
+      content: [
+        'According to Eurostat, 20.0% of EU enterprises with 10 or more employees (non-financial business sectors) used at least one AI technology in 2025, up from 13.5% in 2024. Lithuania reached 21.3%, up from 8.8%: the third-largest increase in the EU, after Denmark and Finland.',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'By size:' },
+          ' 17.0% of small EU companies (10 to 49 employees), 30.4% of medium-sized ones (50 to 249) and 55.0% of large ones (250 or more) used AI. In Lithuania the figures were 18.1%, 30.4% and 51.8%.',
+        ],
+        [
+          { strong: 'By use:' },
+          ' the most common AI technology was analysing written language, used by 11.8% of EU enterprises. Among companies using AI, the most common purposes were marketing or sales (34.7%) and organising business administration processes or management (31.1%).',
+        ],
+        [
+          { strong: 'Barriers:' },
+          ' among companies that considered AI but did not use it, 70.9% cited a lack of relevant expertise, 52.5% unclear legal consequences and 48.8% data protection or privacy concerns.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Analysing text is the most common use, and skills, legal clarity and data protection are the main blockers. A small first project with clear rules for data and approvals lets a team build skills and settle the legal and data questions on one process before it scales. Eurostat plans to update these figures on 15 December 2026, so check for newer data after that date.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'which-processes-to-automate-with-ai-first',
+      text: 'Which processes to automate with AI first',
+    },
+    {
+      type: 'p',
+      content: [
+        'These five areas tend to work well as first projects because the work is frequent, text-heavy and easy to check.',
+      ],
+    },
+    { type: 'h3', id: 'documents-and-data-extraction', text: 'Documents and data extraction' },
+    {
+      type: 'p',
+      content: [
+        'AI reads invoices, purchase orders, contracts and forms and returns the fields you need (supplier, dates, totals, line items, contract terms) in a fixed format. It can also check documents against your rules, for example whether an invoice matches its purchase order. Validation rules, such as totals that must add up or a supplier that must exist in your records, catch obvious extraction errors, and anything uncertain goes to a person.',
+      ],
+    },
+    { type: 'h3', id: 'email-and-request-triage', text: 'Email and request triage' },
+    {
+      type: 'p',
+      content: [
+        "AI reads each message in a shared inbox, labels it (order, complaint, invoice question, spam), extracts details such as customer, order number and urgency, and routes it to the right queue. Treat incoming mail as untrusted. OWASP describes indirect prompt injection, where instructions hidden in outside content such as web pages or files steer the model, and prompt injection is still first in OWASP's LLM Top 10 for 2026.",
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Meta\'s "Agents Rule of Two", which uses an inbox assistant as its example, says that until prompt injection can be reliably detected, an agent should not combine all three of these in one session without supervision such as human approval: untrusted input, access to sensitive systems or private data, and the ability to change things or communicate externally. So let the triage step read, label and route, and put sending, paying and changing records behind separate checks or a person\'s approval.',
+      ],
+    },
+    { type: 'h3', id: 'data-entry-between-systems', text: 'Data entry between systems' },
+    {
+      type: 'p',
+      content: [
+        'AI turns emails, PDFs and spreadsheets into structured records for your ERP, CRM or accounting system. Where both systems have an API, plain integration code is simpler and more predictable, so use the model only for messy input. Validate each record before it is written, and log every change so you can trace and undo it.',
+      ],
+    },
+    { type: 'h3', id: 'customer-service-drafts', text: 'Customer service drafts' },
+    {
+      type: 'p',
+      content: [
+        'AI drafts replies from your help articles, policies and order data, summarises long ticket histories and translates. A person edits and sends. In a peer-reviewed study of 5,172 customer-support agents, access to an AI assistant raised issues resolved per hour by 15% on average. The largest gains went to less experienced agents, while the most experienced saw small quality declines, one more reason to keep a person in charge of what is sent.',
+      ],
+    },
+    { type: 'h3', id: 'reporting', text: 'Reporting' },
+    {
+      type: 'p',
+      content: [
+        'AI turns figures and notes into weekly summaries and management reports that explain what changed. Pull the numbers from your database with ordinary queries and let the model write only the text around them, so it does not calculate or invent figures. The report owner reviews it before it is shared.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'example-automating-supplier-invoices-with-ai',
+      text: 'Example: automating supplier invoices with AI',
+    },
+    {
+      type: 'p',
+      content: [
+        'Here is how the pieces fit together for supplier invoices, a typical first candidate. Only two steps use AI; the rest is ordinary software and people.',
+      ],
+    },
+    {
+      type: 'ol',
+      items: [
+        [{ strong: 'Capture:' }, ' invoices arrive by email or upload and are stored with a unique ID.'],
+        [
+          { strong: 'Extract (AI):' },
+          ' the model returns supplier, invoice number, dates, totals, VAT and line items in a fixed format. It is told to leave a field empty rather than guess, so gaps fail validation.',
+        ],
+        [
+          { strong: 'Match (AI and rules):' },
+          ' the system finds the supplier and purchase order, and the model helps match line items that are worded differently.',
+        ],
+        [
+          { strong: 'Validate (rules):' },
+          ' totals add up, the invoice is not a duplicate, and amounts match the order within your tolerance.',
+        ],
+        [
+          { strong: 'Route:' },
+          ' invoices that pass every check go to the accounting system as drafts; the rest go to an exception queue with the reason shown.',
+        ],
+        [{ strong: 'Approve (person):' }, ' a named person approves payment, as before.'],
+        [
+          { strong: 'Log:' },
+          ' every extraction, correction and approval is recorded, which gives you the numbers for measuring the pilot.',
+        ],
+      ],
+    },
+    { type: 'h2', id: 'how-to-pick-your-first-process', text: 'How to pick your first process' },
+    { type: 'p', content: ['Pick a process that scores well on most of these:'] },
+    {
+      type: 'ul',
+      items: [
+        [{ strong: 'Volume:' }, ' it runs daily or weekly, so saved minutes add up.'],
+        [{ strong: 'A clear right answer:' }, ' two trained people would mostly agree on the result.'],
+        [
+          { strong: 'Easy to check and fix:' },
+          ' a person can verify the output quickly, and mistakes are easy to undo.',
+        ],
+        [{ strong: 'An owner:' }, ' someone who runs the process today and wants it improved.'],
+        [
+          { strong: 'A settled process:' },
+          ' people already do it the same way; if not, agree on the process before you automate it.',
+        ],
+        [{ strong: 'Little personal data:' }, ' fewer GDPR questions for a first project.'],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Avoid starting with decisions about people. AI used for recruitment and other employment decisions, such as software that sorts CVs, is listed as high-risk in Annex III of the EU AI Act. After the July 2026 amendment (Regulation (EU) 2026/1744), the high-risk rules for Annex III systems apply from 2 December 2027 (as of December 2026).',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Then build the smallest version that works. Anthropic advises "finding the simplest solution possible, and only increasing complexity when needed", and OpenAI\'s agent guide says: "Start small, validate with real users, and grow capabilities over time."',
+      ],
+    },
+    { type: 'h2', id: 'how-to-measure-the-results', text: 'How to measure the results' },
+    {
+      type: 'p',
+      content: ['Record a baseline before you change anything, then compare the same numbers after a pilot:'],
+    },
+    {
+      type: 'ul',
+      items: [
+        [{ strong: 'Human time per item,' }, ' including time spent checking AI output.'],
+        [{ strong: 'Turnaround time' }, ' from arrival to done.'],
+        [
+          { strong: 'Correction rate:' },
+          ' how often people change the AI result, plus errors that still slip through.',
+        ],
+        [{ strong: 'Exception rate:' }, ' the share of items sent to a person.'],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Google\'s DORA research team gives software teams similar advice in its 2026 report on the return on AI: know your baseline, expect a "J-curve" (a temporary productivity dip and period of instability early in adoption) and count the "verification tax", the time developers spend reviewing AI output. We apply the same logic to business processes: count checking time as a cost, and run the pilot long enough to get past the first weeks of adjustment.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        "Set business targets before the pilot, such as hours saved per month or a shorter turnaround, because time saved by individuals does not automatically show up in company results. In McKinsey's 2026 State of AI survey, 80% of respondents said AI had improved their individual productivity, but only 37% said it had contributed to their organisation's EBIT (earnings before interest and taxes), about the same share as a year earlier.",
+      ],
+    },
+    { type: 'h2', id: 'where-people-stay-in-control', text: 'Where people stay in control' },
+    {
+      type: 'p',
+      content: [
+        'Let AI read, sort and draft. A named person approves every step that is hard to undo or that touches money, customers, contracts or personal data.',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Approve the risky steps.' },
+          " OpenAI's agent guide says actions that are sensitive, irreversible or high-stakes, such as cancelling orders, authorising large refunds or making payments, should trigger human oversight until confidence in the agent's reliability grows. It also advises handing a case to a person when the system exceeds set limits, for example after repeated failed attempts.",
+        ],
+        [
+          { strong: 'Keep approvals few and meaningful.' },
+          " After a year of testing deployed agentic systems, Microsoft's AI Red Team found that getting past the human approval step, for example through consent fatigue, was the most consistently exploited failure mode. It recommends approval requirements that scale with how reversible an action is and how much damage it could do. Ask only where a mistake would matter, log the rest, and send uncertain cases to an exception queue instead of letting the system guess.",
+        ],
+        [
+          { strong: 'Handle personal data properly.' },
+          ' Invoices and emails often contain personal data, so the GDPR applies: you need a lawful basis, should use only the data the task needs, and may need a data protection impact assessment (DPIA) before processing that is likely to be high risk. See ',
+          { link: 'data security for AI', href: '/blog/data-security-for-ai' },
+          '.',
+        ],
+        [
+          { strong: 'Train the people who use it.' },
+          ' In a late-2024 OECD survey of more than 5,000 SMEs in seven OECD countries, a third or fewer of generative AI users trained staff or set internal guidelines. In Lithuania, the National Cyber Security Centre (NKSC) has published practical recommendations on using AI safely in organisations (November 2025, in Lithuanian). See ',
+          { link: 'working with AI', href: '/blog/working-with-ai' },
+          '.',
+        ],
+        [
+          { strong: 'Meet the AI literacy duty.' },
+          ' Under the EU AI Act, as amended in July 2026, providers and deployers of AI systems must take measures to support the AI literacy of their staff. The duty has applied since 2 February 2025, and the European Commission confirms it also covers companies whose staff only use AI tools, for example ChatGPT for advertising text or translation. No certificate or specific level is required, and you can keep an internal record of the training you provide.',
+        ],
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'how-to-automate-business-processes-with-ai-step-by-step',
+      text: 'How to automate business processes with AI, step by step',
+    },
+    {
+      type: 'ol',
+      items: [
+        [{ strong: 'List repetitive tasks' }, ' with their volume and time per item.'],
+        [{ strong: 'Score them' }, ' against the criteria above and pick one process with one owner.'],
+        [{ strong: 'Map the process' }, ' as it runs today, including exceptions and approvals.'],
+        [{ strong: 'Record a baseline' }, ' for a few weeks.'],
+        [
+          { strong: 'Set data rules:' },
+          ' approved tool, allowed data, processing location and whether a DPIA is needed.',
+        ],
+        [
+          { strong: 'Build a workflow:' },
+          ' fixed steps, AI only where needed, validation rules and an exception queue.',
+        ],
+        [
+          { strong: 'Test in shadow mode:' },
+          ' the system suggests, people work as usual, and you compare the results.',
+        ],
+        [{ strong: 'Pilot on live cases' }, ' with approvals in place, then scale, adjust or stop.'],
+      ],
+    },
+    { type: 'h2', id: 'how-we-can-help', text: 'How we can help' },
+    {
+      type: 'p',
+      content: [
+        'Maxwell Software Solutions builds custom AI solutions for companies in Lithuania and the EU: business process automation, AI agents and automation, document checking and data extraction, AI adoption and strategy, and AI products. We also offer software engineering services such as code audits, fractional CTO support and development. See our ',
+        { link: 'services', href: '/services/process-automation' },
+        ', or ',
+        { link: 'contact us', href: '/contact' },
+        ' to talk through your first process.',
+      ],
+    },
+  ],
+  faq: {
+    heading: 'FAQ',
+    items: [
+      {
+        question: 'Which business processes should we automate with AI first?',
+        answer: 'Start with a frequent, text-heavy process where a person can check the result quickly and a mistake is cheap to fix. Good candidates are extracting data from invoices, sorting incoming emails and requests, copying data between systems, drafting customer service replies and writing recurring reports.',
+      },
+      {
+        question: 'Should we use an AI agent or a fixed workflow?',
+        answer: 'For a first project, usually a fixed workflow: ordinary software runs the known steps and AI handles only the reading and writing. Anthropic describes agents, which direct their own steps and tool use, as suited to open-ended problems where the number of steps is hard to predict.',
+      },
+      {
+        question: 'How do we measure whether AI automation works?',
+        answer: 'Record a baseline before you start: human time per item, turnaround time, correction rate and exception rate. Run a pilot on real cases, compare the same numbers and count the time people spend checking AI output. Plan for a temporary dip in productivity while the team adjusts.',
+      },
+      {
+        question: 'Which steps should people still approve?',
+        answer: 'Any step that is hard to undo or that affects money, customers, contracts or personal data, such as payments, refunds, order cancellations and customer messages. Let AI read, sort and draft, and send uncertain cases to a person.',
+      },
+      {
+        question: 'How many companies in the EU and Lithuania use AI?',
+        answer: 'According to Eurostat, 20.0% of EU enterprises with 10 or more employees used at least one AI technology in 2025, up from 13.5% in 2024. Lithuania was at 21.3%, up from 8.8%, slightly above the EU average. These were the latest figures in early December 2026; Eurostat plans an update on 15 December 2026.',
+      },
+    ],
+  },
+  sources: {
+    heading: 'Sources',
+    items: [
+      {
+        title: '20% of EU enterprises use AI technologies, Eurostat, 11 December 2025',
+        url: 'https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2',
+      },
+      {
+        title: 'Artificial intelligence by size class of enterprise (isoc_eb_ai), Eurostat, updated 15 June 2026',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table',
+      },
+      {
+        title: 'Use of artificial intelligence in enterprises, Eurostat Statistics Explained, data extracted December 2025',
+        url: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises',
+      },
+      {
+        title: 'Building effective agents, Anthropic, 19 December 2024',
+        url: 'https://www.anthropic.com/engineering/building-effective-agents',
+      },
+      {
+        title: 'A practical guide to building agents, OpenAI, April 2025',
+        url: 'https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf',
+      },
+      {
+        title: 'LLM01:2025 Prompt Injection, OWASP GenAI Security Project, accessed December 2026',
+        url: 'https://genai.owasp.org/llmrisk/llm01-prompt-injection/',
+      },
+      {
+        title: 'OWASP GenAI LLM Top 10 2026, OWASP GenAI Security Project, August 2026',
+        url: 'https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/',
+      },
+      {
+        title: 'GenAI LLM Top 10 repository (2026 ranking), OWASP GenAI Security Project, GitHub',
+        url: 'https://github.com/GenAI-Security-Project/GenAI-LLM-Top10',
+      },
+      {
+        title: 'Agents Rule of Two: A Practical Approach to AI Agent Security, Meta AI, 31 October 2025',
+        url: 'https://ai.meta.com/blog/practical-ai-agent-security/',
+      },
+      {
+        title: 'Generative AI at Work, Brynjolfsson, Li and Raymond, Quarterly Journal of Economics, 2025',
+        url: 'https://doi.org/10.1093/qje/qjae044',
+      },
+      {
+        title: 'ROI of AI-assisted Software Development, DORA (Google Cloud), 2026 (v. 2026.1)',
+        url: 'https://services.google.com/fh/files/misc/dora-roi-of-ai-assisted-software-development-2026.pdf',
+      },
+      {
+        title: 'The state of AI in 2026: On the road to ROI, McKinsey & Company, August 2026',
+        url: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai',
+      },
+      {
+        title: 'Updating the taxonomy of failure modes in agentic AI systems: What a year of red teaming taught us, Microsoft Security Blog, 4 June 2026',
+        url: 'https://www.microsoft.com/en-us/security/blog/2026/06/04/updating-taxonomy-failure-modes-agentic-ai-systems-year-red-teaming-taught-us/',
+      },
+      {
+        title: 'Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, 4 May 2016',
+        url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj',
+      },
+      {
+        title: 'AI Act, European Commission, updated 27 November 2026',
+        url: 'https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai',
+      },
+      {
+        title: 'Regulation (EU) 2026/1744 (Digital Omnibus on AI), Official Journal of the European Union, 24 July 2026',
+        url: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj',
+      },
+      {
+        title: 'AI Literacy: Questions & Answers, European Commission, updated 26 November 2026',
+        url: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers',
+      },
+      {
+        title: 'Generative AI and the SME Workforce, OECD Publishing, 2025',
+        url: 'https://www.oecd.org/en/publications/generative-ai-and-the-sme-workforce_2d08b99d-en.html',
+      },
+      {
+        title: 'Rekomendacijos saugiam dirbtinio intelekto (DI) sprendimų naudojimui organizacijoje, NKSC, November 2025 (in Lithuanian)',
+        url: 'https://www.nksc.lt/doc/biuleteniai/R7-leidinys.pdf',
+      },
+    ],
+  },
+};
+
+export default content;

@@ -1,0 +1,465 @@
+/**
+ * Registry entries of the AI blog posts (Phase 2), English and Lithuanian.
+ *
+ * Every post is bilingual: English at `/blog/<slug>`, Lithuanian at `/blog/<slug>?lang=lt` (own canonical, hreflang
+ * en, lt and x-default, og:locale lt_LT). The text comes word for word from the fact-checked, native-reviewed
+ * Markdown in marketing/seo-2026-12/content/posts/<slug>/{en,lt}.md; only `seoTitle` is derived, so that the rendered
+ * "<seoTitle> | Maxwell" fits 30 to 60 characters.
+ *
+ * Field meaning, the same in both languages (`lt` mirrors the English fields):
+ * - `title`: the visible H1, BlogPosting headline and og:title;
+ * - `seoTitle`: the <title> text (the root template adds " | Maxwell");
+ * - `description`: meta description (70 to 160 characters);
+ * - `excerpt`, `category`, `readTime`, `tags`: blog card, share image and BlogPosting fields;
+ * - `keywords`: meta keywords.
+ *
+ * No value imports from ./data: data.ts spreads AI_BLOG_POSTS into BLOG_POSTS, so a value import back would be a cycle.
+ *
+ * @module seo/blog-ai-posts
+ */
+import type { BlogPostMeta } from './data';
+
+/** Publication day of the AI posts (YYYY-MM-DD, Vilnius). Also their last change, until a post is edited. */
+export const AI_POSTS_PUBLISHED = '2026-12-10';
+
+/** Author of the AI posts: his Person node and card are on /about (#mantas-maxwell-brasiunas). */
+export const AI_POSTS_AUTHOR = 'Mantas Maxwell Brasiunas';
+
+/** Slugs of the AI posts, newest first (all share one publication day; this is the blog index order). */
+export const AI_POST_SLUGS = [
+  'ai-context-engineering',
+  'working-with-ai',
+  'ai-security-risks',
+  'data-security-for-ai',
+  'datadog-ai-security-monitoring',
+  'ai-business-process-automation',
+  'ai-agents-for-business',
+  'ai-in-software-development',
+] as const;
+
+export type AiPostSlug = (typeof AI_POST_SLUGS)[number];
+
+/** Lithuanian version of a post's registry fields (served at `/blog/<slug>?lang=lt`) */
+export interface BlogPostLt {
+  /** Visible LT H1, headline and og:title */
+  title: string;
+  /** LT <title> text; " | Maxwell" is added */
+  seoTitle: string;
+  /** LT meta description (70 to 160 characters) */
+  description: string;
+  /** LT card text */
+  excerpt: string;
+  category: string;
+  readTime: string;
+  tags: string[];
+  keywords: string[];
+}
+
+/** An AI post: a BlogPostMeta with a required seoTitle, tags and a full Lithuanian version */
+export interface AiBlogPostMeta extends BlogPostMeta {
+  slug: AiPostSlug;
+  seoTitle: string;
+  tags: string[];
+  lt: BlogPostLt;
+}
+
+/** True when `slug` names one of the AI posts */
+export function isAiPostSlug(slug: string): slug is AiPostSlug {
+  return (AI_POST_SLUGS as readonly string[]).includes(slug);
+}
+
+const common = (slug: AiPostSlug) =>
+  ({
+    slug,
+    canonical: `/blog/${slug}`,
+    ogType: 'article',
+    author: AI_POSTS_AUTHOR,
+    publishedTime: AI_POSTS_PUBLISHED,
+    modifiedTime: AI_POSTS_PUBLISHED,
+  }) as const;
+
+/**
+ * The 8 AI posts, keyed by slug. Assignable to `Record<string, BlogPostMeta>`; data.ts spreads it into BLOG_POSTS.
+ * @constant
+ */
+export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
+  'ai-context-engineering': {
+    ...common('ai-context-engineering'),
+    title: 'Context Engineering: A Practical Guide to AI Context for Business',
+    seoTitle: 'Context Engineering: AI Context for Business',
+    description:
+      'Context engineering explained: how to get AI context for business tasks right with instructions, examples, documents, RAG and MCP, plus a checklist.',
+    excerpt:
+      'What context engineering is and how to give AI the right context for business tasks: instructions, examples, company documents, retrieval (RAG), context window limits and safe connections with MCP, plus a practical checklist.',
+    keywords: [
+      'context engineering',
+      'AI context for business',
+      'context window',
+      'retrieval-augmented generation',
+      'RAG',
+      'Model Context Protocol',
+      'MCP',
+      'prompt engineering',
+    ],
+    readTime: '9 min read',
+    category: 'AI Engineering',
+    tags: ['context engineering', 'RAG', 'Model Context Protocol', 'AI agents', 'AI for business'],
+    lt: {
+      title: 'Kontekstas dirbtiniam intelektui: praktinis konteksto inžinerijos vadovas',
+      seoTitle: 'Kontekstas dirbtiniam intelektui: vadovas verslui',
+      description:
+        'Kontekstas dirbtiniam intelektui verslo užduotyse: instrukcijos, pavyzdžiai, dokumentai, RAG ir MCP. Konteksto inžinerijos vadovas su kontroliniu sąrašu.',
+      excerpt:
+        'Kas yra konteksto inžinerija ir kaip parengti tinkamą DI kontekstą verslui: instrukcijos, pavyzdžiai, įmonės dokumentai, paieška (RAG), konteksto lango ribos ir saugus sistemų prijungimas per MCP, taip pat praktinis kontrolinis sąrašas.',
+      category: 'DI inžinerija',
+      readTime: '11 min. skaitymo',
+      tags: ['konteksto inžinerija', 'RAG', 'Model Context Protocol', 'DI agentai', 'DI verslui'],
+      keywords: [
+        'kontekstas dirbtiniam intelektui',
+        'DI kontekstas verslui',
+        'konteksto inžinerija',
+        'konteksto langas',
+        'paieška papildytas generavimas',
+        'RAG',
+        'Model Context Protocol',
+        'MCP',
+        'užklausų kūrimas',
+      ],
+    },
+  },
+  'working-with-ai': {
+    ...common('working-with-ai'),
+    title: 'Working With AI: How to Use AI at Work in Business and Software Teams',
+    seoTitle: 'Working With AI: How to Use AI at Work',
+    description:
+      'Working with AI, explained: how to use AI at work with clear tasks, good context, review matched to risk, human approval and measured results.',
+    excerpt:
+      'How business and software teams get real value from AI at work: clear tasks, good context, review matched to risk, human approval for key steps and honest measurement, with the evidence behind each habit.',
+    keywords: [
+      'working with AI',
+      'how to use AI at work',
+      'AI at work',
+      'AI productivity',
+      'AI adoption in companies',
+      'human in the loop',
+      'AI literacy',
+    ],
+    readTime: '9 min read',
+    category: 'AI for Business',
+    tags: ['AI adoption', 'AI productivity', 'AI assistants', 'Human oversight', 'AI literacy'],
+    lt: {
+      title: 'Darbas su dirbtiniu intelektu: kaip naudoti DI darbe verslo ir IT komandose',
+      seoTitle: 'Darbas su dirbtiniu intelektu: kaip naudoti DI',
+      description:
+        'Darbas su dirbtiniu intelektu: kaip naudoti DI darbe. Aiškios užduotys, geras kontekstas, patikra pagal riziką, žmogaus patvirtinimas ir rezultatų matavimas.',
+      excerpt:
+        'Kaip verslo ir IT komandoms gauti realios naudos iš DI darbe: aiškios užduotys, geras kontekstas, patikra pagal riziką, žmogaus patvirtinimas svarbiems žingsniams ir objektyvus rezultatų matavimas. Kiekvieną įprotį pagrindžiame tyrimais.',
+      category: 'DI verslui',
+      readTime: '9 min. skaitymo',
+      tags: ['DI diegimas', 'DI ir produktyvumas', 'DI asistentai', 'Žmogaus atliekama priežiūra', 'Raštingumas DI srityje'],
+      keywords: [
+        'darbas su dirbtiniu intelektu',
+        'kaip naudoti DI darbe',
+        'DI darbe',
+        'DI ir produktyvumas',
+        'DI diegimas įmonėje',
+        'žmogaus dalyvavimas procese',
+        'raštingumas DI srityje',
+      ],
+    },
+  },
+  'ai-security-risks': {
+    ...common('ai-security-risks'),
+    title: 'AI Security Risks: The 2026 OWASP LLM Top 10 and How to Reduce Them',
+    seoTitle: 'AI Security Risks: The 2026 OWASP LLM Top 10',
+    description:
+      'The main AI security risks in the 2026 OWASP Top 10 for LLM apps, from prompt injection to excessive agency, and the LLM security controls that reduce them.',
+    excerpt:
+      'Prompt injection, data leaks, overpowered agents, risky plugins and unchecked output: what the 2026 OWASP Top 10 for LLM apps means for your company, and which controls to use.',
+    keywords: [
+      'AI security risks',
+      'LLM security',
+      'OWASP Top 10 for LLM applications',
+      'OWASP LLM Top 10 2026',
+      'prompt injection',
+      'excessive agency',
+      'AI agent security',
+      'sensitive information disclosure',
+    ],
+    readTime: '9 min read',
+    category: 'AI Security',
+    tags: ['AI security', 'LLM security', 'OWASP', 'prompt injection', 'AI agents'],
+    lt: {
+      title: 'Dirbtinio intelekto saugumas: OWASP LLM Top 10 (2026) ir kaip mažinti rizikas',
+      seoTitle: 'Dirbtinio intelekto saugumas: OWASP LLM Top 10',
+      description:
+        'Dirbtinio intelekto saugumas įmonėje: 2026 m. OWASP LLM Top 10 rizikos, nuo įvesties manipuliacijos iki perteklinių veikimo galių, ir kaip jas mažinti.',
+      excerpt:
+        'Įvesties manipuliacija, duomenų nutekėjimas, per daug galių turintys agentai, rizikingi papildiniai ir nepatikrinta išvestis: ką 2026 m. OWASP LLM Top 10 reiškia jūsų įmonei ir kokias apsaugos priemones taikyti.',
+      category: 'DI saugumas',
+      readTime: '9 min. skaitymo',
+      tags: ['DI saugumas', 'LLM saugumas', 'OWASP', 'įvesties manipuliacija', 'DI agentai'],
+      keywords: [
+        'dirbtinio intelekto saugumas',
+        'DI saugumo rizikos',
+        'LLM saugumas',
+        'OWASP Top 10 LLM programoms',
+        'OWASP LLM Top 10 2026',
+        'įvesties manipuliacija',
+        'prompt injection',
+        'perteklinės veikimo galios',
+        'DI agentų saugumas',
+        'jautrios informacijos atskleidimas',
+      ],
+    },
+  },
+  'data-security-for-ai': {
+    ...common('data-security-for-ai'),
+    title: 'Data Security for AI: A GDPR and AI Act Checklist for EU Companies',
+    seoTitle: 'Data Security for AI: GDPR and AI Act Checklist',
+    description:
+      'Data security for AI explained: GDPR and AI basics (lawful basis, DPIA, minimisation), vendor training and retention settings, EU residency, AI Act dates.',
+    excerpt:
+      'How to keep company data safe and compliant when you use AI: what the GDPR asks, which vendor settings to check, where the EU AI Act stands in December 2026, and a checklist.',
+    keywords: [
+      'data security for AI',
+      'GDPR and AI',
+      'AI data privacy',
+      'DPIA for AI',
+      'AI data residency',
+      'AI training opt-out',
+      'EU AI Act timeline',
+    ],
+    readTime: '8 min read',
+    category: 'AI Security',
+    tags: ['Data security', 'GDPR', 'EU AI Act', 'DPIA', 'Data residency', 'Lithuania'],
+    lt: {
+      title: 'Duomenų saugumas naudojant DI: BDAR ir DI akto kontrolinis sąrašas ES įmonėms',
+      seoTitle: 'Duomenų saugumas naudojant DI: BDAR ir DI aktas',
+      description:
+        'Duomenų saugumas naudojant DI: ko reikalauja BDAR, kada reikia poveikio vertinimo, kuriuos tiekėjų nustatymus tikrinti ir kada taikomi DI akto reikalavimai.',
+      excerpt:
+        'Kaip apsaugoti įmonės duomenis ir laikytis reikalavimų naudojant DI: ko reikalauja BDAR, kuriuos tiekėjų nustatymus patikrinti ir kokia ES DI akto padėtis 2026 m. gruodį. Pabaigoje rasite kontrolinį sąrašą.',
+      category: 'DI saugumas',
+      readTime: '9 min. skaitymo',
+      tags: [
+        'Duomenų saugumas',
+        'BDAR',
+        'DI aktas',
+        'Poveikio duomenų apsaugai vertinimas',
+        'Duomenų tvarkymo vieta',
+        'Lietuva',
+      ],
+      keywords: [
+        'duomenų saugumas naudojant DI',
+        'BDAR ir dirbtinis intelektas',
+        'DI ir asmens duomenų apsauga',
+        'poveikio duomenų apsaugai vertinimas',
+        'DI duomenų tvarkymas ES',
+        'DI modelių mokymas įmonės duomenimis',
+        'DI akto terminai',
+      ],
+    },
+  },
+  'datadog-ai-security-monitoring': {
+    ...common('datadog-ai-security-monitoring'),
+    title: 'Datadog AI Security: A Practical Guide to Monitoring AI in Production',
+    seoTitle: 'Datadog AI Security: Monitoring AI in Production',
+    description:
+      'Datadog AI security in practice: what to trace, evaluate, block and alert on when monitoring AI agents and LLM apps in production, plus alternatives.',
+    excerpt:
+      'How to monitor and secure LLM apps and AI agents in production with Datadog: tracing, evaluations, sensitive data scanning, AI Guard, the alerts that matter, EU data checks and credible alternatives.',
+    keywords: [
+      'Datadog AI security',
+      'monitoring AI in production',
+      'Datadog Agent Observability',
+      'LLM observability',
+      'AI agent monitoring',
+      'Datadog AI Guard',
+      'OpenTelemetry GenAI semantic conventions',
+      'Langfuse',
+    ],
+    readTime: '9 min read',
+    category: 'AI Security',
+    tags: ['AI security', 'Datadog', 'LLM observability', 'AI agents', 'OpenTelemetry'],
+    lt: {
+      title: 'DI sistemų stebėsena: kaip naudoti Datadog dirbtinio intelekto saugumui',
+      seoTitle: 'DI sistemų stebėsena ir saugumas naudojant Datadog',
+      description:
+        'DI sistemų stebėsena praktiškai: ką sekti, vertinti, blokuoti ir apie ką įspėti, kai veikia DI agentai ir LLM programos. Datadog ir jo alternatyvos.',
+      excerpt:
+        'Kaip stebėti ir apsaugoti veikiančias LLM programas ir DI agentus naudojant Datadog: sekimas, vertinimai, jautrių duomenų aptikimas, AI Guard, svarbiausi įspėjimai, ES duomenų apsaugos patikra ir patikimos alternatyvos.',
+      category: 'DI saugumas',
+      readTime: '9 min. skaitymo',
+      tags: ['DI saugumas', 'Datadog', 'LLM stebėsena', 'DI agentai', 'OpenTelemetry'],
+      keywords: [
+        'DI sistemų stebėsena',
+        'Datadog dirbtinio intelekto saugumui',
+        'DI stebėsena gamybinėje aplinkoje',
+        'Datadog Agent Observability',
+        'LLM stebėsena',
+        'DI agentų stebėsena',
+        'Datadog AI Guard',
+        'OpenTelemetry GenAI semantinės konvencijos',
+        'Langfuse',
+      ],
+    },
+  },
+  'ai-business-process-automation': {
+    ...common('ai-business-process-automation'),
+    title: 'AI Business Process Automation: Which Processes to Automate First',
+    seoTitle: 'AI Business Process Automation: Where to Start',
+    description:
+      'How to automate business processes with AI: which processes to start with, how to measure a pilot and where people should stay in control.',
+    excerpt:
+      'Which processes to automate with AI first, how to pick and measure the first project, where people stay in control, and the latest EU and Lithuanian figures.',
+    keywords: [
+      'AI business process automation',
+      'automate business processes with AI',
+      'AI process automation for SMEs',
+      'AI data extraction from documents',
+      'AI email triage',
+      'AI adoption in Lithuania',
+      'human in the loop',
+    ],
+    readTime: '10 min read',
+    category: 'AI for Business',
+    tags: ['AI automation', 'Business process automation', 'SMEs', 'Document processing', 'Human oversight', 'Lithuania'],
+    lt: {
+      title: 'Verslo procesų automatizavimas su DI: ką automatizuoti pirmiausia',
+      seoTitle: 'Verslo procesų automatizavimas su DI: kaip pradėti',
+      description:
+        'Verslo procesų automatizavimas su DI: kuriuos procesus automatizuoti pirmiausia, kaip įvertinti bandomąjį projektą ir kur kontrolę turi išlaikyti žmonės.',
+      excerpt:
+        'Kuriuos procesus pirmiausia automatizuoti su DI, kaip pasirinkti ir įvertinti pirmąjį projektą, kur kontrolę turi išlaikyti žmonės ir ką rodo naujausi ES bei Lietuvos duomenys.',
+      category: 'DI verslui',
+      readTime: '10 min. skaitymo',
+      tags: [
+        'DI automatizavimas',
+        'Verslo procesų automatizavimas',
+        'MVĮ',
+        'Dokumentų apdorojimas',
+        'Žmogaus atliekama priežiūra',
+        'Lietuva',
+      ],
+      keywords: [
+        'verslo procesų automatizavimas su DI',
+        'procesų automatizavimas dirbtiniu intelektu',
+        'kaip automatizuoti verslo procesus su DI',
+        'DI automatizavimas MVĮ',
+        'duomenų išgavimas iš dokumentų su DI',
+        'el. laiškų rūšiavimas su DI',
+        'DI naudojimas Lietuvoje',
+        'žmogaus dalyvavimas procese',
+      ],
+    },
+  },
+  'ai-agents-for-business': {
+    ...common('ai-agents-for-business'),
+    title: 'Custom AI Agents for Business: What They Can Do and How to Start',
+    seoTitle: 'AI Agents for Business: Uses, Limits, First Steps',
+    description:
+      'AI agents for business explained: how they differ from chatbots and automation, where they fail, which EU rules apply and how to start one custom AI agent.',
+    excerpt:
+      'What an AI agent is, how it differs from a chatbot or a fixed automation, what it can do in your CRM, ERP, email and documents, where it fails, which EU rules apply, and how to start with one.',
+    keywords: [
+      'AI agents for business',
+      'custom AI agents',
+      'AI agent vs chatbot',
+      'agentic AI',
+      'human in the loop',
+      'AI agent use cases',
+      'AI agent limitations',
+      'agent washing',
+    ],
+    readTime: '11 min read',
+    category: 'AI for Business',
+    tags: ['AI agents', 'custom AI agents', 'AI for business', 'human in the loop', 'business automation', 'EU AI Act'],
+    lt: {
+      title: 'Individualūs DI agentai verslui: ką jie gali ir kaip pradėti',
+      seoTitle: 'DI agentai verslui: ką jie gali ir kaip pradėti',
+      description:
+        'DI agentai verslui: kuo jie skiriasi nuo pokalbių robotų ir automatizavimo, kur klysta, kokios ES taisyklės taikomos ir kaip pradėti nuo vieno agento.',
+      excerpt:
+        'Kas yra DI agentas, kuo jis skiriasi nuo pokalbių roboto ir įprasto automatizavimo, ką jis gali atlikti jūsų CRM ir ERP sistemose, el. pašte ir dokumentuose, kur klysta, kokios ES taisyklės taikomos ir kaip pradėti nuo vieno agento.',
+      category: 'DI verslui',
+      readTime: '11 min. skaitymo',
+      tags: [
+        'DI agentai',
+        'individualūs DI agentai',
+        'DI verslui',
+        'žmogaus dalyvavimas procese',
+        'verslo automatizavimas',
+        'DI aktas',
+      ],
+      keywords: [
+        'DI agentai verslui',
+        'DI agentų kūrimas verslui',
+        'individualūs DI agentai',
+        'DI agentas ir pokalbių robotas',
+        'agentinis DI',
+        'žmogaus dalyvavimas procese',
+        'DI agentų panaudojimo atvejai',
+        'DI agentų ribos',
+        'agent washing',
+      ],
+    },
+  },
+  'ai-in-software-development': {
+    ...common('ai-in-software-development'),
+    title: 'AI in Software Development: Using AI Coding Assistants Responsibly',
+    seoTitle: 'AI in Software Development: AI Coding Assistants',
+    description:
+      'How to use AI coding assistants in software development: context, small tasks, tests, review and security scanning, and what the latest research shows.',
+    excerpt:
+      'How development teams use AI coding assistants and agents without lowering quality: context, small tasks, tests, review, security scanning, ownership and what the 2025 and 2026 research shows.',
+    keywords: [
+      'AI in software development',
+      'AI coding assistants',
+      'AI coding agents',
+      'AI-generated code',
+      'AI code security',
+      'AI code review',
+      'developer productivity with AI',
+    ],
+    readTime: '10 min read',
+    category: 'AI Engineering',
+    tags: [
+      'AI in software development',
+      'AI coding assistants',
+      'AI coding agents',
+      'AI code security',
+      'Code review',
+      'Developer productivity',
+    ],
+    lt: {
+      title: 'DI programinės įrangos kūrime: kaip atsakingai naudoti programavimo asistentus',
+      seoTitle: 'DI programinės įrangos kūrime: kodo asistentai',
+      description:
+        'DI programinės įrangos kūrime: kaip naudoti programavimo asistentus. Kontekstas, mažos užduotys, testai, peržiūra, saugumo skenavimas ir naujausi tyrimai.',
+      excerpt:
+        'Kaip programuotojų komandos gali naudoti DI programavimo asistentus ir agentus neaukodamos kokybės: kontekstas, mažos užduotys, testai, peržiūra, saugumo skenavimas, atsakomybė bei 2025 ir 2026 m. tyrimų išvados.',
+      category: 'DI inžinerija',
+      readTime: '10 min. skaitymo',
+      tags: [
+        'DI programinės įrangos kūrime',
+        'DI programavimo asistentai',
+        'DI programavimo agentai',
+        'DI sugeneruoto kodo saugumas',
+        'Kodo peržiūra',
+        'Programuotojų produktyvumas',
+      ],
+      keywords: [
+        'DI programinės įrangos kūrime',
+        'dirbtinis intelektas programavime',
+        'DI programavimo asistentai',
+        'DI kodo asistentai',
+        'DI programavimo agentai',
+        'DI sugeneruotas kodas',
+        'DI sugeneruoto kodo saugumas',
+        'kodo peržiūra su DI',
+        'programuotojų produktyvumas su DI',
+      ],
+    },
+  },
+};
