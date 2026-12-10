@@ -8,6 +8,7 @@ import { LanguageProvider } from '@/lib/LanguageContext';
 import { AI_BLOG_POSTS, AI_POST_SLUGS, type AiPostSlug } from '@/lib/seo/blog-ai-posts';
 import { localizedHref } from '@/lib/localize';
 import { AI_POST_ART, AI_POST_CONTENT } from '.';
+import { englishPart } from './AiPost';
 import type { Inline, PostLang } from './types';
 import AgentsPage, { generateMetadata as agentsMetadata } from '../ai-agents-for-business/page';
 import AutomationPage, { generateMetadata as automationMetadata } from '../ai-business-process-automation/page';
@@ -282,6 +283,23 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
     });
   });
 
+  it('marks the English titles of its sources as English on the Lithuanian version only', async () => {
+    const { container } = await renderPost(slug, lang);
+    const marked = Array.from(container.querySelectorAll('h2#sources ~ ul a span[lang="en"]'), (span) => span.textContent);
+    if (lang === 'en') {
+      expect(marked).toEqual([]);
+      return;
+    }
+    const english = new Map(AI_POST_CONTENT[slug].en.sources.items.map((source) => [source.url, source.title]));
+    const expected = content.sources.items
+      .map((source) => englishPart(source.title, english.get(source.url)))
+      .filter(Boolean);
+    expect(marked).toEqual(expected);
+    // English titles of English sources are marked; Lithuanian words never are
+    expect(marked.length).toBeGreaterThan(0);
+    for (const text of marked) expect(text).not.toMatch(/[ąčęėįšųūž]/i);
+  });
+
   it('ends with related AI posts in the same language', async () => {
     const { container } = await renderPost(slug, lang);
     const related = container.querySelector('.related-reading') as HTMLElement;
@@ -334,5 +352,30 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
   it('has no accessibility violations', async () => {
     const { container } = await renderPost(slug, lang);
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('englishPart (English titles in Lithuanian source lines)', () => {
+  it('keeps the words both versions cite for the same source, whole words only', () => {
+    expect(
+      englishPart('A practical guide to building agents, OpenAI, 2025 m. balandis', 'A practical guide to building agents, OpenAI, April 2025')
+    ).toBe('A practical guide to building agents, OpenAI');
+    expect(
+      englishPart(
+        'Tools, Model Context Protocol specifikacija (versija 2026-07-28), žiūrėta 2026-12-09',
+        'Tools, Model Context Protocol specification (version 2026-07-28), accessed 2026-12-09'
+      )
+    ).toBe('Tools, Model Context Protocol');
+  });
+
+  it('marks nothing for Lithuanian sources, translated titles or sources the English post does not cite', () => {
+    expect(
+      englishPart(
+        'Rekomendacijos saugiam dirbtinio intelekto (DI) sprendimų naudojimui organizacijose, NKSC, 2025 m.',
+        'Rekomendacijos saugiam dirbtinio intelekto (DI) sprendimų naudojimui organizacijose, NKSC, 2025'
+      )
+    ).toBe('');
+    expect(englishPart('Reglamentas (ES) 2016/679 (BDAR)', 'Regulation (EU) 2016/679 (GDPR)')).toBe('');
+    expect(englishPart('AI Act, Europos Komisija', undefined)).toBe('');
   });
 });

@@ -49,6 +49,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [Atvejų studijos](https://www.maxwellsoftwaresolutions.com/case-studies?lang=lt)
 - [Apie mus](https://www.maxwellsoftwaresolutions.com/about?lang=lt): įmonės duomenys ir steigėjai
 - [Kontaktai](https://www.maxwellsoftwaresolutions.com/contact?lang=lt)
+- [Straipsniai apie DI ir programinės įrangos kūrimą](https://www.maxwellsoftwaresolutions.com/blog?lang=lt)
 - [Kontekstas dirbtiniam intelektui: praktinis konteksto inžinerijos vadovas](https://www.maxwellsoftwaresolutions.com/blog/ai-context-engineering?lang=lt)
 - [Darbas su dirbtiniu intelektu: kaip naudoti DI darbe verslo ir IT komandose](https://www.maxwellsoftwaresolutions.com/blog/working-with-ai?lang=lt)
 - [Dirbtinio intelekto saugumas: OWASP LLM Top 10 (2026) ir kaip mažinti rizikas](https://www.maxwellsoftwaresolutions.com/blog/ai-security-risks?lang=lt)

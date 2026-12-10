@@ -22,7 +22,7 @@ export type RichText = string | ReadonlyArray<string | HubLink>;
 
 /** One of the six core AI services: its own section with an H2, the text, and its own call to action. */
 export interface HubSection {
-  /** Section id, also the anchor in llms.txt and the Service structured data (`/services#<id>`) */
+  /** Section id: the anchor of the section on /services and the Service node id (`/#service-<id>`) */
   id: ServiceAnchor;
   heading: string;
   /** The first paragraph is the lead */
@@ -267,7 +267,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           question: 'How much does an AI project cost?',
           // The last sentence is the owner's rule of what is free, word for word, as on every page (10 Dec 2026)
           answer:
-            'It depends on the scope: how many systems the solution connects to, how much and what kind of data it handles, and how much has to be built new. That is why we do not publish a price list. The first 30-minute call is free. After it you get a written proposal with the scope and the price, and paid work starts only when you agree to it. The first call and a written note on one sample set are free; the pilot is paid.',
+            'It depends on the scope: how many systems the solution connects to, how much and what kind of data it handles, and how much has to be built new. That is why we do not publish a price list. After the first 30-minute call you get a written proposal with the scope and the price, and paid work starts only when you agree to it. The first call and a written note on one sample set are free; the pilot is paid.',
         },
         {
           question: 'How long does it take?',
@@ -277,7 +277,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         {
           question: 'How do we start?',
           answer:
-            'Book a free 30-minute call or write to admin@maxwellsoftwaresolutions.com. Tell us about one process or product idea. In the call we look at fit, goals and the fastest path to a working result. If you want documents checked, you can send us one set and get a written description of how AI would check it.',
+            'Book a free 30-minute call or write to admin@maxwellsoftwaresolutions.com. Tell us about one process or product idea. In the call we look at fit, goals and the fastest path to a working result. If you want documents checked, you can send us one set and get a written note on how AI would check it.',
         },
         {
           question: 'Which companies and industries do you work with?',
@@ -513,7 +513,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           question: 'Kiek kainuoja DI projektas?',
           // The last sentence is the owner's rule of what is free, word for word, as on every page (10 Dec 2026)
           answer:
-            'Kaina priklauso nuo darbų apimties: kiek sistemų reikės susieti, kiek ir kokių duomenų sprendimas apdoros ir kiek naujo reikės sukurti. Todėl kainoraščio neskelbiame. Pirmasis 30 minučių pokalbis nemokamas. Po jo raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o mokamus darbus pradedame tik jums sutikus. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
+            'Kaina priklauso nuo darbų apimties: kiek sistemų reikės susieti, kiek ir kokių duomenų sprendimas apdoros ir kiek naujo reikės sukurti. Todėl kainoraščio neskelbiame. Po pirmojo 30 minučių pokalbio raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o mokamus darbus pradedame tik jums sutikus. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
         },
         {
           question: 'Kiek laiko užtrunka?',
@@ -523,7 +523,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         {
           question: 'Kaip pradėti?',
           answer:
-            'Rezervuokite nemokamą 30 minučių pokalbį arba parašykite adresu admin@maxwellsoftwaresolutions.com. Papasakokite apie vieną procesą ar produkto idėją. Per pokalbį aptarsime jūsų tikslus, bendradarbiavimo galimybes ir greičiausią kelią iki veikiančio sprendimo. Jei norite patikrinti dokumentus, galite atsiųsti vieną dokumentų rinkinį ir gauti rašytinį sprendimo aprašą.',
+            'Rezervuokite nemokamą 30 minučių pokalbį arba parašykite adresu admin@maxwellsoftwaresolutions.com. Papasakokite apie vieną procesą ar produkto idėją. Per pokalbį aptarsime jūsų tikslus, bendradarbiavimo galimybes ir greičiausią kelią iki veikiančio sprendimo. Jei norite patikrinti dokumentus, galite atsiųsti vieną dokumentų rinkinį ir gauti rašytinę pastabą, kaip DI jį tikrintų.',
         },
         {
           question: 'Su kokiomis įmonėmis ir kokiose srityse dirbate?',

@@ -14,7 +14,7 @@ import { generateMetadata as genMeta } from '@/lib/seo/utils';
  *
  * Plain invoice scanning is already offered in Lithuania, so the pitch is the check between documents:
  * an AI flags what does not match, and a named person approves each line, all remotely. Moving data from invoices
- * and orders into a client's systems is offered too; the services page describes it.
+ * and orders into a client's systems is offered too; the document checking service page describes it.
  *
  * Its own /lt/ address (not the site's cookie or `?lang=` switch) so search engines and shared links always get
  * Lithuanian text. The middleware serves /lt/ addresses from the Lithuanian build, which renders <html lang="lt">.
@@ -26,7 +26,7 @@ const PAGE_URL = `${SITE_CONFIG.url}${PAGE.canonical}`;
 
 /** Where the "send one set" button writes to, with the subject already filled in. */
 const CHECK_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Dokumentų rinkinys patikrai')}`;
-const CHECK_LABEL = 'Atsiųskite vieną dokumentų rinkinį ir gausite rašytinį sprendimo aprašą';
+const CHECK_LABEL = 'Atsiųskite vieną dokumentų rinkinį ir gausite rašytinę pastabą';
 const BOOK_LABEL = 'Rezervuoti 30 min. pokalbį';
 /** The owner's wording of what is free, word for word; the same sentence stands on /lt/sarasu-palyginimas. */
 const FREE_RULE = 'Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.';
@@ -72,7 +72,7 @@ const questions: Array<{ question: string; answer: AnswerPart[] }> = [
     question: 'Ar tai sąskaitų nuskaitymas?',
     answer: [
       'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Duomenis iš sąskaitų ir užsakymų į jūsų sistemas taip pat perkeliame, žr. ',
-      { text: 'DI paslaugas', href: '/services?lang=lt#document-checking' },
+      { text: 'DI paslaugas', href: '/services/document-checking?lang=lt' },
       '.',
     ],
   },

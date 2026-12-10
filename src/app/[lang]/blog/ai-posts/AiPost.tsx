@@ -16,6 +16,28 @@ const TEXT: Record<PostLang, { contents: string; newTab: string }> = {
   lt: { contents: 'Turinys', newTab: '(atsidaro naujame skirtuke)' },
 };
 
+/** Lithuanian letters: words that have them are Lithuanian, whatever the English post cites */
+const LT_LETTERS = /[ąčęėįšųūž]/i;
+const LETTER = /[a-z0-9ąčęėįšųūž]/i;
+
+/**
+ * The start of a Lithuanian post's source line that the English post cites word for word for the same address: the
+ * source's own English title (and publisher). Marked lang="en", so screen readers read it as English. Empty when the
+ * two share nothing or the shared words are Lithuanian (a Lithuanian source cited under its own title in both).
+ */
+export function englishPart(citation: string, english: string | undefined): string {
+  if (!english) return '';
+  let n = 0;
+  while (n < citation.length && n < english.length && citation[n] === english[n]) n += 1;
+  let shared = citation.slice(0, n);
+  // The two differ inside a word: keep whole words only
+  if (n > 0 && n < citation.length && LETTER.test(citation[n]!) && LETTER.test(citation[n - 1]!)) {
+    shared = shared.slice(0, Math.max(shared.lastIndexOf(' '), 0));
+  }
+  shared = shared.replace(/[\s,(]+$/, '');
+  return LT_LETTERS.test(shared) ? '' : shared;
+}
+
 /** A link to another site, opened in a new tab and announced as such */
 function OutsideLink({ href, lang, children }: { href: string; lang: PostLang; children: ReactNode }): ReactElement {
   return (
@@ -114,6 +136,10 @@ export default function AiPost({ slug, lang }: AiPostProps): ReactElement {
   const meta = lang === 'lt' ? post.lt : post;
   const content = AI_POST_CONTENT[slug][lang];
   const art = AI_POST_ART[slug];
+  // On the Lithuanian version, the English post's source lines by address (to mark English titles)
+  const englishSources = new Map(
+    lang === 'lt' ? AI_POST_CONTENT[slug].en.sources.items.map((source) => [source.url, source.title] as const) : []
+  );
   const contents = [
     ...content.body.flatMap((block) => (block.type === 'h2' ? [{ href: `#${block.id}`, label: block.text }] : [])),
     { href: '#faq', label: content.faq.heading },
@@ -165,13 +191,23 @@ export default function AiPost({ slug, lang }: AiPostProps): ReactElement {
         <h2 id="sources">{content.sources.heading}</h2>
         {content.sources.note && <p>{content.sources.note}</p>}
         <ul>
-          {content.sources.items.map((source, index) => (
-            <li key={index}>
-              <OutsideLink href={source.url} lang={lang}>
-                {source.title}
-              </OutsideLink>
-            </li>
-          ))}
+          {content.sources.items.map((source, index) => {
+            const english = englishPart(source.title, englishSources.get(source.url));
+            return (
+              <li key={index}>
+                <OutsideLink href={source.url} lang={lang}>
+                  {english ? (
+                    <>
+                      <span lang="en">{english}</span>
+                      {source.title.slice(english.length)}
+                    </>
+                  ) : (
+                    source.title
+                  )}
+                </OutsideLink>
+              </li>
+            );
+          })}
         </ul>
 
         <RelatedArticles currentSlug={slug} lang={lang} />

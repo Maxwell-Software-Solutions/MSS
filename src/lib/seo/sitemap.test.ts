@@ -42,6 +42,12 @@ describe('sitemap', () => {
     }
   });
 
+  it('dates pages by their own last change: never in the future, and not one instant for all', () => {
+    const times = entries.map((entry) => (entry.lastModified as Date).getTime());
+    for (const time of times) expect(time).toBeLessThanOrEqual(Date.now());
+    expect(new Set(times).size).toBeGreaterThan(1);
+  });
+
   it('lists each URL as its own canonical (loc = canonical = og:url)', () => {
     for (const entry of entries) {
       const meta = metadataFor(entry.url);

@@ -2,7 +2,7 @@
 import { founders } from '@/app/[lang]/about/founders-data';
 import { CONTACT_EMAIL, CONTACT_PHONE } from '@/app/[lang]/contact/contact.constants';
 import { COMPANY } from '@/lib/legal/company';
-import { BLOG_POSTS, CONTENT_UPDATED, PAGES, SERVICES, SERVICE_ANCHORS } from '../data';
+import { BLOG_POSTS, PAGES, PHASE2_UPDATED, SERVICES, SERVICE_ANCHORS } from '../data';
 import {
   founderAnchor,
   generateBlogPostingSchema,
@@ -349,7 +349,7 @@ describe('WebPage', () => {
       publisher: ORG,
       primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/opengraph-image`, width: 1200, height: 630 },
       breadcrumb: { '@id': `${SITE}/services?lang=lt#breadcrumb` },
-      dateModified: CONTENT_UPDATED,
+      dateModified: PHASE2_UPDATED,
       translationOfWork: { '@id': `${SITE}/services#webpage` },
     });
   });

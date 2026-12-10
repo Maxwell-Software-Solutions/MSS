@@ -5,7 +5,8 @@ import { isBilingualPath } from '@/lib/localize';
 import { AI_POST_SLUGS } from './blog-ai-posts';
 import { BLOG_POSTS, PAGES, SERVICES, SERVICE_ANCHORS, SITE_CONFIG } from './data';
 
-const text = readFileSync(join(process.cwd(), 'public', 'llms.txt'), 'utf8');
+// Line endings as committed (a Windows checkout may turn them into CRLF)
+const text = readFileSync(join(process.cwd(), 'public', 'llms.txt'), 'utf8').replace(/\r\n/g, '\n');
 const links = Array.from(text.matchAll(/\]\((https:\/\/[^)\s]+)\)/g), (match) => match[1]!);
 const ownLinks = links.filter((link) => link.startsWith(`${SITE_CONFIG.url}/`));
 

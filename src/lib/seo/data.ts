@@ -23,6 +23,14 @@ import { LEGAL_UPDATED } from '@/lib/legal/company';
  */
 export const CONTENT_UPDATED = '2026-12-10';
 
+/**
+ * When the second release of 10 Dec 2026 finished its content (UTC): the six AI service pages and the pages whose copy
+ * changed with them (home, about, services hub, blog index, case studies, code audit, code health score and the two
+ * /lt/ pages). Later than CONTENT_UPDATED, the first release that day, which the live sitemap already lists, so crawlers
+ * see that these pages changed. The real time of the change, never the build time.
+ */
+export const PHASE2_UPDATED = '2026-12-10T07:30:00.000Z';
+
 // ============================================================================
 // Type Definitions
 // ============================================================================
@@ -225,7 +233,7 @@ export const PAGES: Record<string, PageMetadata> = {
     ],
     canonical: '/',
     ogType: 'website',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
     lt: {
       title: 'DI sprendimai verslui Lietuvoje ir ES | Maxwell',
       description:
@@ -239,7 +247,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Maxwell software solutions, MB is an AI software company in Vilnius, Lithuania, founded in 2025. Meet the founders and see our company facts.',
     keywords: [...KEYWORD_SETS.ai, 'AI engineers Vilnius', 'AI development team Lithuania', 'software consultancy Vilnius'],
     canonical: '/about',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
     lt: {
       title: 'Dirbtinio intelekto įmonė Vilniuje: apie mus',
       description:
@@ -252,7 +260,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'AI services for companies in Lithuania and the EU: custom AI solutions, AI agents, process automation, document checking, AI strategy and AI products.',
     keywords: [...KEYWORD_SETS.ai, 'AI agents Vilnius', 'AI services Lithuania', ...KEYWORD_SETS.core, 'code quality audit Vilnius'],
     canonical: '/services',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
     lt: {
       title: 'Individualūs DI sprendimai ir diegimas įmonėms',
       description:
@@ -272,7 +280,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'individualūs DI sprendimai įmonėms',
     ],
     canonical: '/services/custom-ai-solutions',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
     lt: {
       title: 'Individualūs DI sprendimai įmonėms Lietuvoje',
       description:
@@ -285,7 +293,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Custom AI agents for business in Lithuania and the EU: they sort requests, enter orders and update CRM and ERP records, while people approve key steps.',
     keywords: ['custom AI agents for business', 'AI agent development', 'AI agents Lithuania', 'DI agentų kūrimas verslui'],
     canonical: '/services/ai-agents',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
     lt: {
       title: 'DI agentų kūrimas verslui Lietuvoje ir ES',
       description:
@@ -303,7 +311,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'verslo procesų automatizavimas su DI',
     ],
     canonical: '/services/process-automation',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
     lt: {
       title: 'Verslo procesų automatizavimas su DI ES įmonėms',
       description:
@@ -321,7 +329,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dokumentų tikrinimas dirbtiniu intelektu',
     ],
     canonical: '/services/document-checking',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
     lt: {
       title: 'Dokumentų tikrinimas dirbtiniu intelektu',
       description:
@@ -339,7 +347,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinio intelekto diegimas įmonėje',
     ],
     canonical: '/services/ai-strategy',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
     lt: {
       title: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje',
       description:
@@ -352,7 +360,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'AI product development for companies in Lithuania and the EU: test your idea with a working prototype in weeks, then go live with people approving key steps.',
     keywords: ['AI product development', 'AI prototyping', 'LLM integration', 'DI produktų kūrimas'],
     canonical: '/services/ai-product-development',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
     lt: {
       title: 'DI produktų kūrimas ir prototipai Lietuvoje ir ES',
       description:
@@ -379,7 +387,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Practical articles on putting AI to work in a business and on building reliable software: AI agents, data security, testing, refactoring and CI/CD.',
     keywords: ['AI for business', 'AI agents', 'data security for AI', ...KEYWORD_SETS.architecture, ...KEYWORD_SETS.testing, 'software engineering blog'],
     canonical: '/blog',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
     lt: {
       title: 'Straipsniai apie DI ir programinės įrangos kūrimą',
       description:
@@ -437,7 +445,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'AI development company Vilnius',
     ],
     canonical: '/case-studies',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
     lt: {
       title: 'Tikras DI darbas: atvejų studijos',
       description:
@@ -474,7 +482,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Rate your codebase in 2 minutes: 15 questions on testing, deployment, security and engineering practice, with an instant score and next steps.',
     keywords: ['code health score', 'codebase assessment', 'engineering practices quiz', 'technical debt assessment', ...KEYWORD_SETS.core],
     canonical: '/code-health-score',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
   },
   codeAudit: {
     title: 'Code Audit and Technical Debt Assessment',
@@ -482,7 +490,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'An independent code audit of architecture, testing, CI/CD, security, performance and maintainability, with a prioritised roadmap in 5 business days.',
     keywords: ['code audit services', 'code review service', 'technical debt assessment', 'code quality review', ...KEYWORD_SETS.core],
     canonical: '/services/code-audit',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
   },
   fractionalCTO: {
     title: 'Fractional CTO: Part-Time Technical Leadership',
@@ -522,7 +530,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinis intelektas verslui',
     ],
     canonical: '/lt/dokumentu-sutikrinimas',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
   },
   // Free in-browser tool, Lithuanian only, same /lt/ rules as the page above
   listCompareLt: {
@@ -537,7 +545,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'nemokamas įrankis',
     ],
     canonical: '/lt/sarasu-palyginimas',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
   },
 };
 

@@ -356,7 +356,7 @@ export default function CodeHealthScorePage(): ReactElement | null {
             <p className="measure mb-6 mt-4 text-secondary" suppressHydrationWarning>
               {ht(
                 'codeHealth.cta.body',
-                'Book a free 15-minute architecture review. We will look at your actual codebase and give you a prioritised action plan. No obligation.'
+                'Book a free 15-minute architecture review. No obligation.'
               )}
             </p>
             <div className="page-actions">
@@ -367,7 +367,7 @@ export default function CodeHealthScorePage(): ReactElement | null {
                 rel="noopener noreferrer"
                 suppressHydrationWarning
               >
-                {ht('codeHealth.cta.button', 'Book a free architecture review')}
+                {ht('codeHealth.cta.button', 'Book free 15-min architecture review')}
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>

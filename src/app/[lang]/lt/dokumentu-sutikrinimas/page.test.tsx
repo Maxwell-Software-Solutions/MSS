@@ -3,12 +3,12 @@ import { axe } from 'jest-axe';
 import Page, { metadata } from './page';
 import sitemap from '@/app/sitemap';
 import { BOOKING_URL } from '@/lib/booking';
-import { CONTENT_UPDATED, PAGES } from '@/lib/seo/data';
+import { PAGES, PHASE2_UPDATED } from '@/lib/seo/data';
 import { isLithuanianPath } from '@/lib/page-language';
 
 const PATH = '/lt/dokumentu-sutikrinimas';
 const PAGE_URL = `https://www.maxwellsoftwaresolutions.com${PATH}`;
-const CTA = 'Atsiųskite vieną dokumentų rinkinį ir gausite rašytinį sprendimo aprašą';
+const CTA = 'Atsiųskite vieną dokumentų rinkinį ir gausite rašytinę pastabą';
 
 /** Parsed JSON-LD nodes in the rendered page */
 function jsonLd(container: HTMLElement): Array<Record<string, unknown>> {
@@ -49,7 +49,7 @@ describe('Lithuanian document cross-check page', () => {
   it('is in the sitemap with the content date', () => {
     const entry = sitemap().find((item) => item.url.endsWith(PATH));
     expect(entry).toBeDefined();
-    expect(entry?.lastModified).toEqual(new Date(CONTENT_UPDATED));
+    expect(entry?.lastModified).toEqual(new Date(PHASE2_UPDATED));
   });
 
   it('names the service in the H1, opens with the mismatch, and shows three examples and a person approving every line', () => {
@@ -103,7 +103,7 @@ describe('Lithuanian document cross-check page', () => {
     expect(link.closest('.doc-hero-copy')).toContainElement(screen.getAllByRole('link', { name: CTA })[0]!);
   });
 
-  it('says that data extraction is offered too and links to the AI services page', () => {
+  it('says that data extraction is offered too and links to the document checking service page', () => {
     render(<Page />);
     const answer = screen.getByRole('heading', { name: 'Ar tai sąskaitų nuskaitymas?' }).nextElementSibling as HTMLElement;
     expect(answer.textContent).toBe(
@@ -111,7 +111,7 @@ describe('Lithuanian document cross-check page', () => {
     );
     expect(within(answer).getByRole('link', { name: 'DI paslaugas' })).toHaveAttribute(
       'href',
-      '/services?lang=lt#document-checking'
+      '/services/document-checking?lang=lt'
     );
   });
 

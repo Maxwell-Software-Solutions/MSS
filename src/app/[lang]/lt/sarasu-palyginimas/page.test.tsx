@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import Page, { metadata } from './page';
 import sitemap from '@/app/sitemap';
-import { CONTENT_UPDATED, PAGES } from '@/lib/seo/data';
+import { PAGES, PHASE2_UPDATED } from '@/lib/seo/data';
 import { isLithuanianPath } from '@/lib/page-language';
 
 const PATH = '/lt/sarasu-palyginimas';
@@ -50,7 +50,7 @@ describe('Lithuanian list-compare page', () => {
   it('is in the sitemap', () => {
     const entry = sitemap().find((item) => item.url.endsWith(PATH));
     expect(entry).toBeDefined();
-    expect(entry?.lastModified).toEqual(new Date(CONTENT_UPDATED));
+    expect(entry?.lastModified).toEqual(new Date(PHASE2_UPDATED));
   });
 
   it('shows two labelled boxes, the sample button and the privacy note, and no result before both lists are in', () => {

@@ -7,6 +7,16 @@ import { CONTACT_EMAIL, CONTACT_EMAIL_MAILTO, CONTACT_PHONE, CONTACT_PHONE_TEL }
 import { useLanguage } from '@/lib/LanguageContext';
 import { COMPANY } from '@/lib/legal/company';
 
+/** The six AI service pages; each has a Lithuanian version, so LocalLink adds ?lang=lt on Lithuanian pages */
+const serviceLinks = [
+  { href: '/services/custom-ai-solutions', labelKey: 'footer.service.customAiSolutions' },
+  { href: '/services/ai-agents', labelKey: 'footer.service.aiAgents' },
+  { href: '/services/process-automation', labelKey: 'footer.service.processAutomation' },
+  { href: '/services/document-checking', labelKey: 'footer.service.documentChecking' },
+  { href: '/services/ai-strategy', labelKey: 'footer.service.aiStrategy' },
+  { href: '/services/ai-product-development', labelKey: 'footer.service.aiProductDevelopment' },
+];
+
 const primaryLinks = [
   { href: '/services', labelKey: 'nav.services' },
   { href: '/case-studies', labelKey: 'nav.caseStudies' },
@@ -37,7 +47,7 @@ export default function SiteFooter(): ReactElement {
   return (
     <footer className="border-t border-border bg-wash text-sm text-secondary" role="contentinfo">
       <div className="mx-auto max-w-6xl px-6 py-14 sm:px-10 sm:py-16">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.7fr)_repeat(2,minmax(0,1fr))]">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
           <div>
             <BrandLogo className="h-9 w-auto text-foreground" label="Maxwell Software Solutions" />
 
@@ -74,6 +84,19 @@ export default function SiteFooter(): ReactElement {
               </div>
             </dl>
           </div>
+
+          <nav aria-label={t('footer.aiServices')}>
+            <p className="font-medium text-foreground">{t('footer.aiServices')}</p>
+            <ul className="mt-2 lg:mt-4 lg:space-y-3">
+              {serviceLinks.map((link) => (
+                <li key={link.href}>
+                  <LocalLink className={linkClass} href={link.href}>
+                    {t(link.labelKey)}
+                  </LocalLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <nav aria-label={t('footer.company')}>
             <p className="font-medium text-foreground">{t('footer.company')}</p>

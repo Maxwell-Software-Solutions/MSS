@@ -143,6 +143,12 @@ describe('AppFooter provider details', () => {
     );
     const internal = Array.from(container.querySelectorAll('a[href^="/"]'), (link) => link.getAttribute('href'));
     expect(internal).toEqual([
+      '/services/custom-ai-solutions?lang=lt',
+      '/services/ai-agents?lang=lt',
+      '/services/process-automation?lang=lt',
+      '/services/document-checking?lang=lt',
+      '/services/ai-strategy?lang=lt',
+      '/services/ai-product-development?lang=lt',
       '/services?lang=lt',
       '/case-studies?lang=lt',
       '/services?lang=lt#process-heading',
@@ -154,6 +160,31 @@ describe('AppFooter provider details', () => {
       '/terms?lang=lt',
       '/security?lang=lt',
     ]);
+  });
+
+  it('links the six AI service pages from every page, in the page language', () => {
+    const pages: Array<[string, string, string]> = [
+      ['/services/custom-ai-solutions', 'Custom AI solutions', 'Individualūs DI sprendimai'],
+      ['/services/ai-agents', 'AI agents and automation', 'DI agentai ir automatizavimas'],
+      ['/services/process-automation', 'Business process automation', 'Verslo procesų automatizavimas'],
+      ['/services/document-checking', 'Document checking and data extraction', 'Dokumentų tikrinimas ir duomenų išgavimas'],
+      ['/services/ai-strategy', 'AI adoption and strategy', 'DI diegimas ir strategija'],
+      ['/services/ai-product-development', 'AI product development', 'DI produktų kūrimas'],
+    ];
+    const { unmount } = render(<SiteFooter />);
+    const english = within(screen.getByRole('navigation', { name: 'AI services' }));
+    for (const [href, name] of pages) expect(english.getByRole('link', { name })).toHaveAttribute('href', href);
+    unmount();
+
+    renderPlain(
+      <LanguageProvider initialLanguage="lt">
+        <SiteFooter />
+      </LanguageProvider>,
+    );
+    const lithuanian = within(screen.getByRole('navigation', { name: 'DI paslaugos' }));
+    for (const [href, , name] of pages) {
+      expect(lithuanian.getByRole('link', { name })).toHaveAttribute('href', `${href}?lang=lt`);
+    }
   });
 
   it('links the English pages by their plain addresses', () => {
