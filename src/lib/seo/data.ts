@@ -95,44 +95,6 @@ export interface ServiceOffering {
 }
 
 /**
- * FAQ item structure
- */
-export interface FAQItem {
-  /** Question text */
-  question: string;
-  /** Answer text */
-  answer: string;
-}
-
-/**
- * Content calendar item for planning future blog posts
- */
-export interface ContentIdea {
-  /** Post title */
-  title: string;
-  /** URL-friendly slug */
-  slug: string;
-  /** Primary target keyword */
-  targetKeyword: string;
-  /** Monthly search volume */
-  searchVolume: number;
-  /** Keyword difficulty */
-  difficulty: 'easy' | 'medium' | 'hard';
-  /** Content category */
-  category: string;
-  /** Content tags */
-  tags: string[];
-  /** Publication status */
-  status: 'planned' | 'in-progress' | 'published';
-  /** Planned/actual publish date (ISO 8601) */
-  publishDate?: string;
-  /** Editorial priority */
-  priority: 'high' | 'medium' | 'low';
-  /** Estimated reading time */
-  estimatedReadTime: string;
-}
-
-/**
  * Site configuration
  */
 export interface SiteConfig {
@@ -519,7 +481,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     publishedTime: '2024-12-19T00:00:00.000Z',
     modifiedTime: CONTENT_UPDATED,
     readTime: '10 min read',
-    category: 'Testing',
+    category: 'Business Value',
     section: 'Software Engineering',
     tags: ['TDD', 'Testing', 'Quality Assurance', 'Best Practices'],
   },
@@ -537,7 +499,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     publishedTime: '2024-12-19T00:00:00.000Z',
     modifiedTime: CONTENT_UPDATED,
     readTime: '12 min read',
-    category: 'Refactoring',
+    category: 'Software Modernization',
     section: 'Software Engineering',
     tags: ['Refactoring', 'Legacy Code', 'Technical Debt', 'Code Quality'],
   },
@@ -555,8 +517,8 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-21T00:00:00.000Z',
     modifiedTime: CONTENT_UPDATED,
-    readTime: '15 min read',
-    category: 'Architecture',
+    readTime: '12 min read',
+    category: 'Software Architecture',
     section: 'Software Engineering',
     tags: ['Microservices', 'Architecture', 'Distributed Systems', 'Scalability'],
   },
@@ -575,7 +537,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     publishedTime: '2024-12-22T00:00:00.000Z',
     modifiedTime: CONTENT_UPDATED,
     readTime: '11 min read',
-    category: 'DevOps',
+    category: 'DevOps & Automation',
     section: 'Software Engineering',
     tags: ['CI/CD', 'DevOps', 'Automation', 'Deployment'],
   },
@@ -593,8 +555,8 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-20T00:00:00.000Z',
     modifiedTime: CONTENT_UPDATED,
-    readTime: '9 min read',
-    category: 'API Design',
+    readTime: '10 min read',
+    category: 'API Development',
     section: 'Software Engineering',
     tags: ['API Design', 'REST', 'Web Services', 'Best Practices'],
   },
@@ -728,172 +690,8 @@ export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
 };
 
 // ============================================================================
-// FAQ Data
-// ============================================================================
-
-/**
- * Frequently asked questions organized by category (old developer-only answers; unused, removed at integration once
- * nothing imports them)
- * @constant
- */
-export const FAQS: Record<string, ReadonlyArray<FAQItem>> = {
-  general: [
-    {
-      question: 'What is a code quality audit?',
-      answer:
-        'A code quality audit is a comprehensive analysis of your codebase to identify technical debt, security vulnerabilities, performance bottlenecks, and maintainability issues. We examine code structure, testing coverage, documentation, and adherence to best practices, delivering actionable recommendations for improvement.',
-    },
-    {
-      question: 'What technologies do you support?',
-      answer:
-        'We have expertise across modern technology stacks including TypeScript/JavaScript, Python, Java, Go, React, Node.js, and major cloud platforms (AWS, Azure, GCP). Our engineering principles apply regardless of specific technology choices.',
-    },
-  ],
-  services: [
-    {
-      question: 'How long does a typical engagement last?',
-      answer:
-        'Engagement duration varies based on project scope. Code quality audits typically take 2-4 weeks, while ongoing reliability engineering or CI/CD optimization projects can range from 2-6 months. We work with you to define clear milestones and deliverables.',
-    },
-    {
-      question: 'Can you help with legacy code?',
-      answer:
-        'Absolutely. Legacy code transformation is one of our specialties. We use proven refactoring techniques, incremental migration strategies, and comprehensive testing to modernize codebases while minimizing risk to production systems.',
-    },
-  ],
-  process: [
-    {
-      question: 'Do you work with remote teams?',
-      answer:
-        'Yes, we work with teams worldwide. Our consultants are experienced in remote collaboration and can integrate seamlessly with your existing processes, whether you prefer daily standups, async communication, or hybrid models.',
-    },
-    {
-      question: 'Do you provide training for our team?',
-      answer:
-        'Yes, knowledge transfer is a core part of our engagements. We provide hands-on training, documentation, and mentoring to ensure your team can maintain and build upon the improvements we implement together.',
-    },
-  ],
-  pricing: [
-    {
-      question: 'How do you measure success?',
-      answer:
-        'We establish concrete metrics at the start of each engagement, such as defect reduction percentage, test coverage improvement, deployment frequency increase, MTTR reduction, or performance gains. Every recommendation includes measurable success criteria.',
-    },
-  ],
-};
-
-// ============================================================================
-// Content Calendar (P3-1: Content Strategy)
-// ============================================================================
-
-/**
- * Content calendar - planned blog posts
- * Move items to BLOG_POSTS when published
- * Track keyword targets, priorities, and publishing schedule
- */
-export const CONTENT_CALENDAR: ContentIdea[] = [
-  // High Priority - Q1 2026
-  {
-    title: 'Code Review Checklist: 15 Things Every Reviewer Should Check',
-    slug: 'code-review-checklist',
-    targetKeyword: 'code review checklist',
-    searchVolume: 2400,
-    difficulty: 'easy',
-    category: 'Code Quality',
-    tags: ['Code Review', 'Best Practices', 'Quality Assurance'],
-    status: 'planned',
-    priority: 'high',
-    estimatedReadTime: '10 min read',
-  },
-  {
-    title: 'Technical Debt: How to Identify, Measure, and Pay It Down',
-    slug: 'technical-debt-guide',
-    targetKeyword: 'technical debt',
-    searchVolume: 3600,
-    difficulty: 'medium',
-    category: 'Refactoring',
-    tags: ['Technical Debt', 'Code Quality', 'Maintenance'],
-    status: 'planned',
-    priority: 'high',
-    estimatedReadTime: '12 min read',
-  },
-  {
-    title: 'The Software Testing Pyramid: A Practical Guide',
-    slug: 'testing-pyramid-guide',
-    targetKeyword: 'testing pyramid',
-    searchVolume: 1900,
-    difficulty: 'easy',
-    category: 'Testing',
-    tags: ['Testing Strategy', 'Unit Testing', 'Integration Testing'],
-    status: 'planned',
-    priority: 'high',
-    estimatedReadTime: '11 min read',
-  },
-
-  // Medium Priority - Q2 2026
-  {
-    title: 'DevOps Security Best Practices: Shift-Left Security',
-    slug: 'devops-security-best-practices',
-    targetKeyword: 'devops security best practices',
-    searchVolume: 1200,
-    difficulty: 'medium',
-    category: 'DevOps',
-    tags: ['Security', 'DevOps', 'CI/CD'],
-    status: 'planned',
-    priority: 'medium',
-    estimatedReadTime: '13 min read',
-  },
-  {
-    title: 'Comparing CI/CD Tools: Jenkins vs GitLab CI vs GitHub Actions',
-    slug: 'cicd-tools-comparison',
-    targetKeyword: 'ci/cd tools comparison',
-    searchVolume: 890,
-    difficulty: 'medium',
-    category: 'DevOps',
-    tags: ['CI/CD', 'Tools', 'Comparison'],
-    status: 'planned',
-    priority: 'medium',
-    estimatedReadTime: '15 min read',
-  },
-
-  // Long-tail keywords - Q3 2026
-  {
-    title: 'How to Reduce Technical Debt in Legacy Systems',
-    slug: 'reduce-technical-debt-legacy-systems',
-    targetKeyword: 'how to reduce technical debt legacy systems',
-    searchVolume: 320,
-    difficulty: 'easy',
-    category: 'Refactoring',
-    tags: ['Legacy Code', 'Technical Debt', 'Refactoring'],
-    status: 'planned',
-    priority: 'medium',
-    estimatedReadTime: '14 min read',
-  },
-  {
-    title: 'What is Observability in Software Engineering?',
-    slug: 'what-is-observability',
-    targetKeyword: 'what is observability software',
-    searchVolume: 450,
-    difficulty: 'easy',
-    category: 'Reliability',
-    tags: ['Observability', 'Monitoring', 'DevOps'],
-    status: 'planned',
-    priority: 'low',
-    estimatedReadTime: '9 min read',
-  },
-];
-
-// ============================================================================
 // Helper Functions
 // ============================================================================
-
-/**
- * Get all FAQ items flattened into a single array
- * @returns All FAQ items across all categories
- */
-export function getAllFAQs(): FAQItem[] {
-  return Object.values(FAQS).flat();
-}
 
 /**
  * Validate that a page key exists in the registry

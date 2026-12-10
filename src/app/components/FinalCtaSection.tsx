@@ -3,9 +3,10 @@
 import type { ReactElement } from 'react';
 import { ButtonLink } from './ui';
 import { useLanguage } from '@/lib/LanguageContext';
+import { localizedHref } from '@/lib/localize';
 
 export default function FinalCtaSection(): ReactElement {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <section className="band" aria-labelledby="final-cta-heading">
@@ -16,10 +17,10 @@ export default function FinalCtaSection(): ReactElement {
           <span className="copy-short">{t('finalCta.body.short')}</span>
         </p>
         <div className="band-actions">
-          <ButtonLink href="/contact" variant="accent" size="lg">
+          <ButtonLink href={localizedHref('/contact', language)} variant="accent" size="lg">
             {t('finalCta.primary')}
           </ButtonLink>
-          <ButtonLink href="/services" variant="ghost" size="lg" className="link-quiet">
+          <ButtonLink href={localizedHref('/services', language)} variant="ghost" size="lg" className="link-quiet">
             {t('finalCta.secondary')}
           </ButtonLink>
         </div>

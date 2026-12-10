@@ -173,13 +173,13 @@ export function getCriticalTranslations(translations: Record<string, string>): R
     'contact.linkedin.label',
     'contact.linkedin.company',
 
-    // Not listed: the About page renders on the server with the whole dictionary, the services hub keeps its copy in
-    // services/hub-content.ts, and the blog keys come with the 'blog.' prefix below. Only keys read in the browser on
-    // pages that exist in both languages belong here (server-translations.test.ts checks them).
+    // Not listed: the About page and the blog index render on the server with the whole dictionary, and the services
+    // hub keeps its copy in services/hub-content.ts. Only keys read in the browser on pages that exist in both
+    // languages belong here (server-translations.test.ts checks them).
   ];
 
   // Whole groups for pages that read keys without a fallback, so their server HTML never shows a raw key
-  const criticalPrefixes = ['contactPage.', 'contactForm.', 'blog.', 'footer.'];
+  const criticalPrefixes = ['contactPage.', 'contactForm.', 'footer.'];
 
   const critical: Record<string, string> = {};
   for (const key of criticalKeys) {

@@ -4,6 +4,7 @@ import { memo, useEffect, useRef, useState, type ReactElement } from 'react';
 import Link from 'next/link';
 import CalendlyCTA from '../CalendlyCTA';
 import { useLanguage } from '@/lib/LanguageContext';
+import { localizedHref } from '@/lib/localize';
 import { POSTER_VIEWBOX, ribbonPosterLines } from './ribbon';
 import type { RibbonHandle } from './ribbonRenderer';
 import { whenPageSettled } from './whenPageSettled';
@@ -50,7 +51,7 @@ const RibbonPoster = memo(function RibbonPoster(): ReactElement {
 });
 
 export default function HeroStage(): ReactElement {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const stageRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const copyRef = useRef<HTMLDivElement | null>(null);
@@ -154,10 +155,10 @@ export default function HeroStage(): ReactElement {
             <span className="hero-lede-short">{t('hero.subtitle.short')}</span>
           </p>
           <div className="hero-actions flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="btn btn-accent btn-lg">
+            <Link href={localizedHref('/contact', language)} className="btn btn-accent btn-lg">
               {t('hero.cta.primary')}
             </Link>
-            <Link href="/services" className="btn hero-btn-quiet btn-lg">
+            <Link href={localizedHref('/services', language)} className="btn hero-btn-quiet btn-lg">
               {t('hero.cta.secondary')}
             </Link>
           </div>

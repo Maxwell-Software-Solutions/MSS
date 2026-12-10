@@ -123,9 +123,7 @@ export default function ServicesPage({ lang }: ServicesPageProps): ReactElement 
       </section>
 
       {/* The FAQPage structured data is built in page.tsx from the same items */}
-      <div id="faq">
-        <FaqSection title={hub.faq.heading} items={[...hub.faq.items]} tone />
-      </div>
+      <FaqSection id="faq" title={hub.faq.heading} items={[...hub.faq.items]} tone />
 
       <section className="band" aria-labelledby="services-cta-heading">
         <div className="wrap band-split">

@@ -13,8 +13,8 @@ const dictionaries: Array<[string, Record<string, string>]> = [
  * Client components rendered on pages that exist in both languages (/, /about, /services, /contact, /case-studies,
  * /blog and the legal pages). The server sends them only the critical translations, so every key they read must be
  * among those: then the Lithuanian server HTML is Lithuanian and the browser never fetches a whole dictionary.
- * Not listed: the About page and the services hub render on the server with no translation keys in the browser, and
- * about/FounderCard.tsx is not rendered anywhere (list it here if it ever is).
+ * Not listed: the About page, the blog index and the services hub render on the server with no translation keys in the
+ * browser, and about/FounderCard.tsx is not rendered anywhere (list it here if it ever is).
  */
 const BILINGUAL_CLIENT_COMPONENTS = [
   'src/app/[lang]/HomeContent.tsx',
@@ -36,7 +36,6 @@ const BILINGUAL_CLIENT_COMPONENTS = [
   'src/app/components/AppFooter.tsx',
   'src/app/components/ThemeToggle.tsx',
   'src/app/components/ScheduleCallButton.tsx',
-  'src/app/[lang]/blog/BlogIndexContent.tsx',
   'src/lib/useLanguageToggle.ts',
 ];
 
@@ -103,7 +102,7 @@ describe('translations', () => {
   it.each(dictionaries)('%s: every key a component on a bilingual page reads is sent with the page', (_language, dictionary) => {
     const critical = getCriticalTranslations(dictionary);
     const named = BILINGUAL_CLIENT_COMPONENTS.flatMap((path) => keysNamedIn(path, dictionary).map((key) => [path, key]));
-    expect(named.length).toBeGreaterThan(150);
+    expect(named.length).toBeGreaterThan(140);
     expect(named.filter(([, key]) => critical[key as string] !== dictionary[key as string])).toEqual([]);
   });
 

@@ -221,7 +221,7 @@
   "blog.refactoring.duration": "12",
   "blog.refactoring.category": "Software Modernization",
   "blog.refactoring.title": "Refactoring Legacy Code: Complete Guide to Modernizing Your Software Architecture",
-  "blog.refactoring.excerpt": "Learn proven strategies for refactoring legacy code, reducing technical debt, and improving software maintainability. Expert tips for modernizing old codebases with real-world case studies.",
+  "blog.refactoring.excerpt": "Learn proven strategies for refactoring legacy code, reducing technical debt, and improving software maintainability. Expert tips for modernizing old codebases, with a worked example.",
   "blog.api.date": "December 20, 2024",
   "blog.api.duration": "10",
   "blog.api.category": "API Development",

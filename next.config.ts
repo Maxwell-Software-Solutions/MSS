@@ -99,9 +99,6 @@ const nextConfig: NextConfig = {
   experimental: {
     // Unknown addresses render src/app/global-not-found.tsx: a complete 404 page in the server HTML
     globalNotFound: true,
-    // CSS inlined into the HTML instead of render-blocking <link> files; off unless MSS_INLINE_CSS=1 until the
-    // A/B measurement decides
-    inlineCss: process.env.MSS_INLINE_CSS === '1',
     serverActions: {
       bodySizeLimit: '2mb',
     },
@@ -208,8 +205,8 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'geolocation=(), microphone=(), camera=()' },
           { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains; preload' },
-          // No pop-up or other window relies on window.opener, so the site gets its own browsing context group
-          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+          // No Cross-Origin-Opener-Policy: it scores nothing here, and with it Lighthouse lost most local runs to
+          // NO_NAVSTART (29 of 42 against 0 of 94 without it, 9 Dec 2026), so the site could not be measured
           // No site-wide Cache-Control: prebuilt pages keep Vercel's own, which serves them from the CDN and drops them
           // on each deploy. An hour in the browser would keep old pages that point at scripts a new deploy removed.
         ],

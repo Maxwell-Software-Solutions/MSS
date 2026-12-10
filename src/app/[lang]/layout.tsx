@@ -169,7 +169,7 @@ export default async function RootLayout({
   const localBusinessSchema = generateLocalBusinessSchema();
 
   return (
-    <html lang={initialLang} className={plexSans.variable}>
+    <html lang={initialLang} className={plexSans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: FIRST_LOAD_SCRIPT }} />
       </head>

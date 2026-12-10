@@ -15,7 +15,6 @@ export { ListSection } from './ListSection';
 export { NeuroCard } from './NeuroCard';
 export { PageContainer } from './PageContainer';
 export { PageHeader } from './PageHeader';
-export { ProcessTimeline } from './ProcessTimeline';
 export { Section } from './Section';
 export { ServiceCard } from './ServiceCard';
 export { StatCard } from './StatCard';

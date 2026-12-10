@@ -10,12 +10,13 @@ import RealAiWork from '@/app/components/RealAiWork';
 import Rail from '@/app/components/Rail';
 import { useReveal } from '@/app/components/useReveal';
 import { useLanguage } from '@/lib/LanguageContext';
+import { localizedHref } from '@/lib/localize';
 import { FeatureCard, ButtonLink, LineIcon } from '@/app/components/ui';
 import type { LineIconName } from '@/app/components/ui';
 import '../home.css';
 
 export default function HomeContent(): ReactElement {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   useReveal();
 
   const aiServices: Array<{ icon: LineIconName; title: string; description: string }> = [
@@ -96,7 +97,7 @@ export default function HomeContent(): ReactElement {
           <div>
             <p className="lead">{t('about.section.description')}</p>
             <div className="page-actions">
-              <ButtonLink href="/about" variant="accent">
+              <ButtonLink href={localizedHref('/about', language)} variant="accent">
                 {t('about.section.cta')}
               </ButtonLink>
             </div>
@@ -135,10 +136,10 @@ export default function HomeContent(): ReactElement {
               <span className="copy-short">{t('contact.description.short')}</span>
             </p>
             <div className="band-actions">
-              <Link href="/contact" className="btn btn-accent btn-lg">
+              <Link href={localizedHref('/contact', language)} className="btn btn-accent btn-lg">
                 {t('contact.cta.primary')}
               </Link>
-              <ButtonLink href="/services" variant="ghost" size="lg" className="link-quiet">
+              <ButtonLink href={localizedHref('/services', language)} variant="ghost" size="lg" className="link-quiet">
                 {t('contact.cta.secondary')}
               </ButtonLink>
             </div>
