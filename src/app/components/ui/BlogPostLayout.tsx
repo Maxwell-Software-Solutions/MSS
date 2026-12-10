@@ -74,7 +74,10 @@ interface ArticleHeaderProps {
   title: string;
   /** ISO date of first publication (the registry's `publishedTime`) */
   published: string;
-  /** ISO date of the last content change (the registry's `modifiedTime`); shown when it differs from `published` */
+  /**
+   * ISO date of the last content change (the registry's `modifiedTime`). Always shown, also when it equals `published`;
+   * without it the post shows its published date as the updated date.
+   */
   updated?: string | undefined;
   /** Byline, linked to `authorHref` */
   author?: string | undefined;
@@ -102,7 +105,7 @@ export function ArticleHeader({
 }: ArticleHeaderProps): ReactElement {
   const text = HEADER_TEXT[lang];
   const publishedDay = isoDate(published);
-  const updatedDay = updated && isoDate(updated) !== publishedDay ? isoDate(updated) : undefined;
+  const updatedDay = isoDate(updated ?? published);
   return (
     <header className="article-head">
       <nav>
@@ -119,14 +122,10 @@ export function ArticleHeader({
         <span>
           {text.published} <time dateTime={publishedDay}>{formatPostDate(publishedDay, lang)}</time>
         </span>
-        {updatedDay && (
-          <>
-            <span aria-hidden="true">•</span>
-            <span>
-              {text.updated} <time dateTime={updatedDay}>{formatPostDate(updatedDay, lang)}</time>
-            </span>
-          </>
-        )}
+        <span aria-hidden="true">•</span>
+        <span>
+          {text.updated} <time dateTime={updatedDay}>{formatPostDate(updatedDay, lang)}</time>
+        </span>
         <span aria-hidden="true">•</span>
         <span>{readTime}</span>
         <span aria-hidden="true">•</span>

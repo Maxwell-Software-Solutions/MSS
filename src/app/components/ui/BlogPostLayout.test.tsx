@@ -3,7 +3,7 @@
  */
 import type { ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ArtImage } from './BlogPostLayout';
+import { ArticleHeader, ArtImage } from './BlogPostLayout';
 
 interface NextImageProps {
   src: string;
@@ -39,5 +39,36 @@ describe('ArtImage', () => {
     expect(html).toBe(renderToStaticMarkup(<NextImage {...art} fill className="object-cover" />));
     expect(html).toMatch(/^<img [^>]*loading="lazy"/);
     expect(html).not.toMatch(/fetchpriority|preload/i);
+  });
+});
+
+describe('ArticleHeader', () => {
+  const header = { title: 'A post', readTime: '5 min read', category: 'Code Health' };
+  /** The meta line as readers see it: tags dropped, the <time> days kept */
+  const meta = (html: string): { text: string; days: string[] } => ({
+    text: html.replace(/<[^>]+>/g, ''),
+    days: Array.from(html.matchAll(/<time datetime="([^"]+)"/gi), (match) => match[1]!),
+  });
+
+  it('shows the updated date also when it equals the published date', () => {
+    const { text, days } = meta(
+      renderToStaticMarkup(<ArticleHeader {...header} published="2026-12-10" updated="2026-12-10T10:23:00.000Z" />)
+    );
+    expect(days).toEqual(['2026-12-10', '2026-12-10']);
+    expect(text).toContain('Published December 10, 2026•Updated December 10, 2026');
+  });
+
+  it('shows a later updated date as given', () => {
+    const { text, days } = meta(
+      renderToStaticMarkup(<ArticleHeader {...header} published="2024-12-19T00:00:00.000Z" updated="2026-12-10" />)
+    );
+    expect(days).toEqual(['2024-12-19', '2026-12-10']);
+    expect(text).toContain('Published December 19, 2024•Updated December 10, 2026');
+  });
+
+  it('shows the published date as the updated date when no updated date is given, in Lithuanian too', () => {
+    const { text, days } = meta(renderToStaticMarkup(<ArticleHeader {...header} published="2026-12-10" lang="lt" />));
+    expect(days).toEqual(['2026-12-10', '2026-12-10']);
+    expect(text).toContain('Paskelbta 2026 m. gruodžio 10 d.•Atnaujinta 2026 m. gruodžio 10 d.');
   });
 });

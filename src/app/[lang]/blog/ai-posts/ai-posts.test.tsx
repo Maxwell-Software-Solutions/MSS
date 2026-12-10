@@ -155,7 +155,7 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
     expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
   });
 
-  it('shows the byline linked to the author on the About page, and the publication date', async () => {
+  it('shows the byline linked to the author on the About page, the published date and the updated date', async () => {
     const { container } = await renderPost(slug, lang);
     const meta = container.querySelector('.article-meta') as HTMLElement;
     expect(meta.textContent).toContain(lang === 'lt' ? `Autorius: ${AUTHOR}` : `By ${AUTHOR}`);
@@ -164,8 +164,10 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       localizedHref('/about#mantas-maxwell-brasiunas', lang)
     );
     const times = Array.from(meta.querySelectorAll('time'));
-    expect(times.map((time) => time.getAttribute('datetime'))).toEqual(['2026-12-10']);
+    // Updated the day it was published: the updated date still shows, the same day as dateModified and the sitemap
+    expect(times.map((time) => time.getAttribute('datetime'))).toEqual(['2026-12-10', '2026-12-10']);
     expect(meta.textContent).toContain(lang === 'lt' ? 'Paskelbta 2026 m. gruodžio 10 d.' : 'Published December 10, 2026');
+    expect(meta.textContent).toContain(lang === 'lt' ? 'Atnaujinta 2026 m. gruodžio 10 d.' : 'Updated December 10, 2026');
     expect(meta.textContent).toContain(version.readTime);
     expect(meta.textContent).toContain(version.category);
   });
