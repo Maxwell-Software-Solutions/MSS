@@ -1,7 +1,9 @@
 'use client';
 import { useState, useCallback, useEffect, type ReactElement } from 'react';
+import { flushSync } from 'react-dom';
 import { useSelectedLayoutSegments } from 'next/navigation';
 import MobileMenu from './navigation/MobileMenu';
+import { whenPageSettled } from './hero/whenPageSettled';
 import LocalLink from './LocalLink';
 import { useLanguageToggle } from '@/lib/useLanguageToggle';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
@@ -23,7 +25,17 @@ const LANG_TOGGLE_CLASS = 'lang-toggle px-2.5 py-0 text-[0.8125rem] font-semibol
 // Concise header + mobile menu toggle (<=60 lines)
 export default function HeaderNav(): ReactElement {
   const [open, setOpen] = useState(false);
-  const toggle = useCallback(() => setOpen((o) => !o), []);
+  // The phone menu panel is not part of the first render (the header's own links are the same ones). It is put in
+  // place, closed, once the page has settled, or sooner when a pointer goes down on the menu button or it takes focus.
+  const [menuReady, setMenuReady] = useState(false);
+  const prepareMenu = useCallback(() => setMenuReady(true), []);
+  useEffect(() => whenPageSettled(prepareMenu), [prepareMenu]);
+  const toggle = useCallback(() => {
+    // A click with no pointer-down or focus before it (a script, some assistive technology): the closed panel goes in
+    // first, so this first open slides in too
+    if (!menuReady) flushSync(prepareMenu);
+    setOpen((o) => !o);
+  }, [menuReady, prepareMenu]);
   const close = useCallback(() => setOpen(false), []);
   // The path below the hidden language segment, the same in the prebuilt page and in the browser
   const pathname = `/${useSelectedLayoutSegments().join('/')}`;
@@ -125,12 +137,15 @@ export default function HeaderNav(): ReactElement {
       >
         {ht('cta.bookCall', 'Book a call')}
       </a>
+      {/* It names the panel it controls only once that panel is in the page */}
       <button
         type="button"
         className="menu-toggle"
         aria-label={open ? ht('nav.menuClose', 'Close menu') : ht('nav.menuOpen', 'Open menu')}
         aria-expanded={open}
-        aria-controls="mobile-nav-panel"
+        aria-controls={menuReady ? 'mobile-nav-panel' : undefined}
+        onPointerDown={prepareMenu}
+        onFocus={prepareMenu}
         onClick={toggle}
         data-test="menu-toggle"
       >
@@ -157,7 +172,7 @@ export default function HeaderNav(): ReactElement {
           )}
         </svg>
       </button>
-      <MobileMenu open={open} onClose={close} />
+      {menuReady && <MobileMenu open={open} onClose={close} />}
     </nav>
   );
 }

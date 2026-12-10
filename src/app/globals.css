@@ -646,6 +646,25 @@ html[data-loading] .site-header .logo-stroke:nth-child(3) { animation-delay: 0.3
 }
 
 /* ============================================
+   FOOTER: below the first screen on every page, so the browser skips its style, layout and paint until it comes
+   near the screen. Until then it counts at about its real height: with the six AI service links, about 1,600px on
+   phones (the link lists two side by side in 44px rows), 1,450px on tablets and 600px on desktops. Once shown, auto
+   keeps the height it really had. Nothing in the footer reaches outside its box, and nothing follows it on the page.
+   ============================================ */
+footer[role='contentinfo'] {
+  content-visibility: auto;
+  contain-intrinsic-height: auto 1600px;
+}
+
+@media (min-width: 640px) {
+  footer[role='contentinfo'] { contain-intrinsic-height: auto 1450px; }
+}
+
+@media (min-width: 1024px) {
+  footer[role='contentinfo'] { contain-intrinsic-height: auto 600px; }
+}
+
+/* ============================================
    PHONES AND TABLETS — running text is never smaller than 16px.
    Unlayered, so it outranks the text-sm utilities used inside articles. Code keeps its size.
    ============================================ */

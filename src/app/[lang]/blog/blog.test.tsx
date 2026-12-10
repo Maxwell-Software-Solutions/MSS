@@ -1,6 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import type { ImgHTMLAttributes, ReactElement } from 'react';
 import BlogIndexPage, { generateMetadata } from './page';
 import { AI_POST_ART } from './ai-posts';
 import { AI_BLOG_POSTS, AI_POST_SLUGS, isAiPostSlug } from '@/lib/seo/blog-ai-posts';
@@ -14,20 +13,6 @@ expect.extend(toHaveNoViolations);
 /** The older, English-only posts (the registry also holds the AI posts once data.ts spreads them in) */
 const OLDER_SLUGS = Object.keys(BLOG_POSTS).filter((slug) => !isAiPostSlug(slug));
 const CARD_COUNT = AI_POST_SLUGS.length + OLDER_SLUGS.length;
-
-// Keeps priority and fetchPriority visible, so the test can see which card image loads first
-jest.mock('next/image', () => ({
-  __esModule: true,
-  default: function MockImage({
-    priority,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    fill: _fill,
-    ...rest
-  }: ImgHTMLAttributes<HTMLImageElement> & { priority?: boolean; fill?: boolean }): ReactElement {
-    // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
-    return <img {...rest} data-priority={priority ? 'true' : undefined} />;
-  },
-}));
 
 const SITE = 'https://www.maxwellsoftwaresolutions.com';
 const DASHES = /[\u2013\u2014]/;
@@ -118,10 +103,15 @@ describe('Blog page (English)', () => {
     const images = Array.from(container.querySelectorAll('img'));
     expect(images).toHaveLength(CARD_COUNT);
     expect(images[0]).toHaveAttribute('fetchpriority', 'high');
-    expect(images[0]).toHaveAttribute('data-priority', 'true');
+    expect(images[0]).not.toHaveAttribute('loading');
     images.slice(1).forEach((image) => {
       expect(image).not.toHaveAttribute('fetchpriority');
-      expect(image).not.toHaveAttribute('data-priority');
+      expect(image).toHaveAttribute('loading', 'lazy');
+    });
+    images.forEach((image) => {
+      expect(image).toHaveAttribute('decoding', 'async');
+      expect(image).toHaveAttribute('data-nimg', 'fill');
+      expect(image).toHaveClass('object-cover');
     });
   });
 

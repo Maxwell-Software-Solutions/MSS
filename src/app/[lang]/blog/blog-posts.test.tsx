@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { render, screen, within } from '@testing-library/react';
-import type { ImgHTMLAttributes, ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import type { Metadata } from 'next';
 import { isAiPostSlug } from '@/lib/seo/blog-ai-posts';
 import { BLOG_POSTS, SITE_CONFIG } from '@/lib/seo/data';
@@ -15,20 +15,6 @@ import CicdPage, { metadata as cicdMetadata } from './ci-cd-pipelines/page';
 import ApiDesignPage, { metadata as apiDesignMetadata } from './api-design-best-practices/page';
 import CodeHealthPage, { metadata as codeHealthMetadata } from './code-health-audit-business-impact/page';
 import SprintPage, { metadata as sprintMetadata } from './what-to-expect-2-week-sprint/page';
-
-// Keeps priority and fetchPriority visible, so the test can see that the hero art loads first
-jest.mock('next/image', () => ({
-  __esModule: true,
-  default: function MockImage({
-    priority,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    fill: _fill,
-    ...rest
-  }: ImgHTMLAttributes<HTMLImageElement> & { priority?: boolean; fill?: boolean }): ReactElement {
-    // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
-    return <img {...rest} data-priority={priority ? 'true' : undefined} />;
-  },
-}));
 
 const SITE = SITE_CONFIG.url;
 const DASHES = /[\u2013\u2014]/;
@@ -109,8 +95,12 @@ describe('blog posts', () => {
       const { container } = render(<Page />);
       const hero = container.querySelector('.article-art img');
       expect(hero).toHaveAttribute('fetchpriority', 'high');
-      expect(hero).toHaveAttribute('data-priority', 'true');
+      expect(hero).not.toHaveAttribute('loading');
       expect(hero?.getAttribute('alt')).toBeTruthy();
+      // Any other art on the page waits until it is near the screen
+      container.querySelectorAll('.art img').forEach((image) => {
+        if (image !== hero) expect(image).toHaveAttribute('loading', 'lazy');
+      });
     });
 
     it('carries a BlogPosting and a BreadcrumbList from the registry', () => {

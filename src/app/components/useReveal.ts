@@ -43,14 +43,23 @@ export function useReveal(): void {
       { rootMargin: '0px 0px -8% 0px' }
     );
 
-    for (const el of blocks) {
-      if (el.getBoundingClientRect().top < window.innerHeight) continue;
-      el.classList.add('reveal-pending');
-      pending.add(el);
-      observer.observe(el);
-    }
+    // Which blocks wait is read from a second observer's first report, which places every block by the browser's own
+    // layout: nothing is laid out ahead of time while the page starts. A block on the screen already (or above it)
+    // stays as it is; one below the screen is held back a frame later, while it is still out of sight.
+    const sorter = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement;
+        sorter.unobserve(el);
+        if (entry.boundingClientRect.top < (entry.rootBounds?.bottom ?? window.innerHeight)) continue;
+        el.classList.add('reveal-pending');
+        pending.add(el);
+        observer.observe(el);
+      }
+    });
+    for (const el of blocks) sorter.observe(el);
 
     const showAll = (): void => {
+      sorter.disconnect();
       observer.disconnect();
       for (const el of pending) el.classList.remove('reveal-pending');
       pending.clear();

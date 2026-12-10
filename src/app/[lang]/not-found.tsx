@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
 import { PageContainer, PageHeader } from '@/app/components/ui';

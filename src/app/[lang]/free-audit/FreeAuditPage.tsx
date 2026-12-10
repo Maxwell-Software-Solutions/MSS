@@ -1,9 +1,10 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import type { ReactElement } from 'react';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
-import { CheckIcon, FaqSection } from '@/app/components/ui';
+import { CheckIcon } from '@/app/components/ui/LineIcon';
+import { FaqSection } from '@/app/components/ui/FaqSection';
 
 export default function FreeAuditPage(): ReactElement {
   const ht = useHydratedTranslation();

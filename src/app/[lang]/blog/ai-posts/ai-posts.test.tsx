@@ -3,7 +3,7 @@ import { join } from 'path';
 import { render, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import type { Metadata } from 'next';
-import type { ImgHTMLAttributes, ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import { AI_BLOG_POSTS, AI_POST_SLUGS, type AiPostSlug } from '@/lib/seo/blog-ai-posts';
 import { localizedHref } from '@/lib/localize';
@@ -22,20 +22,6 @@ import WorkingPage, { generateMetadata as workingMetadata } from '../working-wit
 expect.extend(toHaveNoViolations);
 
 jest.mock('@/lib/LanguageContext');
-
-// Keeps priority and fetchPriority visible, so the test can see that the hero art loads first
-jest.mock('next/image', () => ({
-  __esModule: true,
-  default: function MockImage({
-    priority,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    fill: _fill,
-    ...rest
-  }: ImgHTMLAttributes<HTMLImageElement> & { priority?: boolean; fill?: boolean }): ReactElement {
-    // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
-    return <img {...rest} data-priority={priority ? 'true' : undefined} />;
-  },
-}));
 
 // BlogPosting comes from the registry (BLOG_POSTS), into which data.ts spreads AI_BLOG_POSTS. Should the registry not
 // hold the AI posts yet, the test adds them the same way; once it does, this changes nothing.

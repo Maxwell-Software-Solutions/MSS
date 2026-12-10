@@ -2,14 +2,6 @@ import { render, screen } from '@testing-library/react';
 import APIDesignPost from './APIDesignPost';
 import { LanguageProvider } from '@/lib/LanguageContext';
 
-// Mock next/image
-jest.mock('next/image', () => ({
-  __esModule: true,
-  default: function MockImage() {
-    return <div data-testid="mock-image" />;
-  },
-}));
-
 describe('APIDesignPost', () => {
   it('renders the blog post title', () => {
     render(

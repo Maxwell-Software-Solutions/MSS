@@ -1,8 +1,7 @@
 import type { ReactElement } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { LineIcon } from '@/app/components/ui';
-import { formatPostDate, isoDate } from '@/app/components/ui/BlogPostLayout';
+import Link from '@/app/components/IntentLink';
+import { LineIcon } from '@/app/components/ui/LineIcon';
+import { ArtImage, formatPostDate, isoDate } from '@/app/components/ui/BlogPostLayout';
 import { AI_BLOG_POSTS, AI_POST_SLUGS } from '@/lib/seo/blog-ai-posts';
 import { BLOG_POSTS } from '@/lib/seo/data';
 import { localizedHref } from '@/lib/localize';
@@ -199,11 +198,7 @@ export default function BlogIndexContent({ lang, translations }: BlogIndexConten
                   </div>
                 </div>
                 <div className="art">
-                  {index === 0 ? (
-                    <Image src={card.imageSrc} alt={card.imageAlt} fill className="object-cover" priority fetchPriority="high" />
-                  ) : (
-                    <Image src={card.imageSrc} alt={card.imageAlt} fill className="object-cover" />
-                  )}
+                  <ArtImage src={card.imageSrc} alt={card.imageAlt} priority={index === 0} />
                 </div>
               </Link>
             </article>

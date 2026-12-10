@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import { renderToString } from 'react-dom/server';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import HeaderNav from './HeaderNav';
 import { LanguageProvider } from '@/lib/LanguageContext';
 
@@ -14,6 +15,17 @@ jest.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
   useRouter: () => ({ push: jest.fn(), replace: jest.fn(), prefetch: jest.fn(), back: jest.fn(), forward: jest.fn(), refresh: jest.fn() }),
 }));
+
+// The page settles (loaded, painted, idle) when a test says so
+let mockSettle: (() => void) | null = null;
+const mockCancelSettle = jest.fn();
+jest.mock('./hero/whenPageSettled', () => ({
+  whenPageSettled: (task: () => void) => {
+    mockSettle = task;
+    return mockCancelSettle;
+  },
+}));
+const settle = (): void => act(() => mockSettle?.());
 
 const header = (lang: 'en' | 'lt'): ReactElement => (
   <LanguageProvider initialLanguage={lang}>
@@ -29,6 +41,8 @@ const langSwitch = (container: HTMLElement): HTMLElement =>
 
 beforeEach(() => {
   mockSegments = [];
+  mockSettle = null;
+  mockCancelSettle.mockClear();
 });
 
 describe('HeaderNav language switch', () => {
@@ -102,7 +116,7 @@ describe('HeaderNav on Lithuanian pages', () => {
     expect(html).toContain('aria-label="Pagrindinė navigacija"');
     expect(html).toContain('aria-label="Keisti temą"');
     expect(html).toContain('Įkeliama tema...');
-    expect(html).toContain('aria-label="Uždaryti meniu"');
+    expect(html).toContain('aria-label="Atidaryti meniu"');
   });
 
   it('names the theme switch in Lithuanian once it is ready', () => {
@@ -124,6 +138,8 @@ describe('MobileMenu language switch', () => {
   it('links the same page in the other language, with the language named in that language', () => {
     mockSegments = ['services'];
     const { container } = render(header('lt'));
+    settle();
+    expect(container.querySelector('#mobile-nav-panel [data-test="menu-close"]')).toHaveAccessibleName('Uždaryti meniu');
     const link = container.querySelector('#mobile-nav-panel .mobile-nav-lang-btn')!;
     expect(link.tagName).toBe('A');
     expect(link).toHaveAttribute('href', '/services');
@@ -131,5 +147,164 @@ describe('MobileMenu language switch', () => {
     expect(link).toHaveTextContent('English');
     expect(link).toHaveAccessibleName('English (EN)');
     expect(container.querySelector('#mobile-nav-panel a[href="/services?lang=lt"]')).not.toBeNull();
+  });
+});
+
+describe('Phone menu panel', () => {
+  const toggle = (): HTMLElement => screen.getByRole('button', { name: 'Open menu' });
+  const panel = (container: HTMLElement): HTMLElement | null => container.querySelector('#mobile-nav-panel');
+
+  afterEach(() => jest.restoreAllMocks());
+
+  it('is left out of the server HTML and the first render, while the header keeps the same links', () => {
+    const html = serverHtml('en');
+    expect(html).not.toContain('mobile-nav-panel');
+    expect(html).not.toContain('menu-close');
+    for (const href of ['/services', '/case-studies', '/about', '/blog']) expect(html).toContain(`href="${href}"`);
+
+    const { container } = render(header('en'));
+    expect(panel(container)).toBeNull();
+    expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle()).not.toHaveAttribute('aria-controls'); // never names a panel that is not there
+  });
+
+  it('goes in, closed, once the page has settled', () => {
+    const { container, unmount } = render(header('en'));
+    expect(mockSettle).not.toBeNull();
+    settle();
+    expect(panel(container)).toHaveAttribute('aria-hidden', 'true');
+    expect(panel(container)).toHaveClass('mobile-nav');
+    expect(panel(container)).not.toHaveClass('open');
+    expect(toggle()).toHaveAttribute('aria-controls', 'mobile-nav-panel');
+    unmount();
+    expect(mockCancelSettle).toHaveBeenCalled();
+  });
+
+  it('goes in, closed, when a pointer goes down on the menu button, before the click opens it', () => {
+    const { container } = render(header('en'));
+    fireEvent.pointerDown(toggle());
+    expect(panel(container)).not.toHaveClass('open');
+    expect(toggle()).toHaveAttribute('aria-controls', 'mobile-nav-panel');
+
+    fireEvent.click(toggle());
+    expect(panel(container)).toHaveClass('mobile-nav open');
+    expect(panel(container)).toHaveAttribute('role', 'dialog');
+    expect(screen.getByRole('button', { name: 'Close menu', expanded: true })).toHaveAttribute('aria-controls', 'mobile-nav-panel');
+  });
+
+  it('works from the keyboard: focus puts it in place, Enter opens, Escape closes and focus comes back, Space opens', async () => {
+    const user = userEvent.setup();
+    const { container } = render(header('en'));
+    const button = toggle();
+    act(() => button.focus());
+    expect(panel(container)).not.toBeNull();
+    expect(panel(container)).not.toHaveClass('open');
+
+    await user.keyboard('{Enter}');
+    expect(panel(container)).toHaveClass('open');
+    await waitFor(() => expect(within(panel(container)!).getByRole('link', { name: 'Services' })).toHaveFocus());
+
+    await user.keyboard('{Escape}');
+    expect(panel(container)).not.toHaveClass('open');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    await waitFor(() => expect(button).toHaveFocus());
+
+    await user.keyboard(' ');
+    expect(panel(container)).toHaveClass('open');
+  });
+
+  it('puts the closed panel in place before a click with nothing before it opens the panel, so it still slides in', () => {
+    const styled: string[] = [];
+    const getComputedStyle = window.getComputedStyle.bind(window);
+    jest.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
+      if (element.id === 'mobile-nav-panel') styled.push(element.className);
+      return getComputedStyle(element, pseudo);
+    });
+    const { container } = render(header('en'));
+    fireEvent.click(toggle());
+    expect(styled[0]).toBe('mobile-nav');
+    expect(panel(container)).toHaveClass('mobile-nav open');
+  });
+});
+
+describe('Phone menu panel while the first-load loader runs', () => {
+  // jsdom has no Web Animations, so each logo stroke gets a stand-in for its loader animation: the header logo's from
+  // `leads` (by position), the panel logo's made when the panel first asks, as the browser makes them at mount
+  interface FakeAnimation {
+    animationName: string;
+    startTime: number | null;
+    effect: { getTiming: () => EffectTiming; updateTiming: jest.Mock };
+    cancel: jest.Mock;
+  }
+  const loaderAnimation = (startTime: number | null, iterations: number): FakeAnimation => ({
+    animationName: 'loader-stroke',
+    startTime,
+    effect: { getTiming: () => ({ iterations }), updateTiming: jest.fn() },
+    cancel: jest.fn(),
+  });
+  let leads: Array<FakeAnimation | undefined> = [];
+  const panelAnimations = new Map<Element, FakeAnimation>();
+
+  beforeEach(() => {
+    panelAnimations.clear();
+    document.documentElement.setAttribute('data-loading', '');
+    Object.defineProperty(Element.prototype, 'getAnimations', {
+      configurable: true,
+      value(this: Element): FakeAnimation[] {
+        if (!this.classList.contains('logo-stroke')) return [];
+        if (this.closest('.site-logo')) {
+          const lead = leads[Array.from(this.parentElement!.children).indexOf(this)];
+          return lead ? [lead] : [];
+        }
+        const own = panelAnimations.get(this) ?? loaderAnimation(null, Infinity);
+        panelAnimations.set(this, own);
+        return [own];
+      },
+    });
+  });
+
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-loading');
+    delete (Element.prototype as Partial<Element>).getAnimations;
+  });
+
+  /** The header as the layout renders it, with the panel put in place by a pointer on the menu button */
+  const openPanelLogo = (): Array<FakeAnimation | undefined> => {
+    const { container } = render(<header className="site-header">{header('en')}</header>);
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Open menu' }));
+    const strokes = container.querySelectorAll('#mobile-nav-panel .logo-stroke');
+    expect(strokes).toHaveLength(3);
+    return Array.from(strokes, (stroke) => panelAnimations.get(stroke));
+  };
+
+  it('gives each panel stroke the timing of the header stroke in its place, and stops one whose twin has stopped', () => {
+    // After the load event: the first header stroke has finished, the second plays its last cycle, the third still runs
+    leads = [undefined, loaderAnimation(1200, 3), loaderAnimation(1200, Infinity)];
+    const [first, second, third] = openPanelLogo();
+    expect(first?.cancel).toHaveBeenCalledTimes(1);
+    expect(first?.effect.updateTiming).not.toHaveBeenCalled();
+    expect(second?.effect.updateTiming).toHaveBeenCalledWith({ iterations: 3 });
+    expect(second?.startTime).toBe(1200);
+    expect(third?.effect.updateTiming).toHaveBeenCalledWith({ iterations: Infinity });
+    expect(third?.startTime).toBe(1200);
+    expect([second?.cancel, third?.cancel].every((cancel) => cancel?.mock.calls.length === 0)).toBe(true);
+  });
+
+  it('leaves the start to the browser when the header strokes have no start time yet', () => {
+    leads = [loaderAnimation(null, Infinity), loaderAnimation(null, Infinity), loaderAnimation(null, Infinity)];
+    for (const own of openPanelLogo()) {
+      expect(own?.startTime).toBeNull();
+      expect(own?.effect.updateTiming).toHaveBeenCalledWith({ iterations: Infinity });
+      expect(own?.cancel).not.toHaveBeenCalled();
+    }
+  });
+
+  it('touches nothing when the loader is not running', () => {
+    document.documentElement.removeAttribute('data-loading');
+    leads = [loaderAnimation(1200, 3), loaderAnimation(1200, 3), loaderAnimation(1200, 3)];
+    const { container } = render(<header className="site-header">{header('en')}</header>);
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Open menu' }));
+    expect(container.querySelectorAll('#mobile-nav-panel .logo-stroke')).toHaveLength(3);
+    expect(panelAnimations.size).toBe(0);
   });
 });

@@ -1,10 +1,11 @@
 'use client';
 
 import type { ReactElement } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import { BOOKING_URL } from '@/lib/booking';
-import { CheckIcon, ExternalIcon, FaqSection, LineIcon } from '@/app/components/ui';
+import { CheckIcon, ExternalIcon, LineIcon } from '@/app/components/ui/LineIcon';
+import { FaqSection } from '@/app/components/ui/FaqSection';
 
 export default function AdvisoryPage(): ReactElement {
   const ht = useHydratedTranslation();

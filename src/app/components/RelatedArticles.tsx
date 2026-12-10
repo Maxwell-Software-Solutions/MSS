@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { getRelatedPosts } from '@/lib/seo/utils';
 import { AI_BLOG_POSTS, AI_POST_SLUGS, isAiPostSlug, type AiPostSlug } from '@/lib/seo/blog-ai-posts';
 import { localizedHref } from '@/lib/localize';

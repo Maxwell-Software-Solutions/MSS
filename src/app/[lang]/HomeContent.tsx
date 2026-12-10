@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactElement } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import HeroStage from '@/app/components/hero/HeroStage';
 import PromoFilm from '@/app/components/PromoFilm';
 import DeferredSections from '@/app/components/DeferredSections';
@@ -11,8 +11,9 @@ import Rail from '@/app/components/Rail';
 import { useReveal } from '@/app/components/useReveal';
 import { useLanguage } from '@/lib/LanguageContext';
 import { localizedHref } from '@/lib/localize';
-import { FeatureCard, ButtonLink, LineIcon } from '@/app/components/ui';
-import type { LineIconName } from '@/app/components/ui';
+import { FeatureCard } from '@/app/components/ui/FeatureCard';
+import { ButtonLink } from '@/app/components/ui/ButtonLink';
+import { LineIcon, type LineIconName } from '@/app/components/ui/LineIcon';
 import '../home.css';
 
 export default function HomeContent(): ReactElement {

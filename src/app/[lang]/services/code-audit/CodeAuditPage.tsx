@@ -1,10 +1,11 @@
 'use client';
 
 import type { ReactElement } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import { BOOKING_URL } from '@/lib/booking';
-import { CheckIcon, ExternalIcon, FaqSection } from '@/app/components/ui';
+import { CheckIcon, ExternalIcon } from '@/app/components/ui/LineIcon';
+import { FaqSection } from '@/app/components/ui/FaqSection';
 
 export default function CodeAuditPage(): ReactElement {
   const ht = useHydratedTranslation();

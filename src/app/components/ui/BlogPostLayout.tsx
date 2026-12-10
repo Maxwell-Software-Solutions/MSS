@@ -1,6 +1,5 @@
-import type { ReactElement, ReactNode } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
+import Link from '@/app/components/IntentLink';
 import { localizedHref } from '@/lib/localize';
 
 /** The company, author of every post written before the founders signed their own */
@@ -31,6 +30,44 @@ export function formatPostDate(value: string, lang: PostLanguage = 'en'): string
     day: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${isoDate(value)}T00:00:00Z`));
+}
+
+/** The style next/image gives a `fill` image: it covers its positioned frame, and its alt text stays hidden */
+const FILL_STYLE: CSSProperties = {
+  position: 'absolute',
+  height: '100%',
+  width: '100%',
+  left: 0,
+  top: 0,
+  right: 0,
+  bottom: 0,
+  color: 'transparent',
+};
+
+interface ArtImageProps {
+  src: string;
+  alt: string;
+  /** The largest thing in the first screen: fetched first and never lazily. Other art loads lazily. */
+  priority?: boolean | undefined;
+}
+
+/**
+ * Blog art (an SVG) filling its `.art` frame, as the exact <img> next/image rendered for it: next/image serves SVGs
+ * as they are, so all it added was its client JS. Same attributes in the same order, so the HTML stays the same.
+ */
+export function ArtImage({ src, alt, priority = false }: ArtImageProps): ReactElement {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- SVG art is served as is; next/image only adds JS here
+    <img
+      alt={alt}
+      {...(priority ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
+      decoding="async"
+      data-nimg="fill"
+      className="object-cover"
+      style={FILL_STYLE}
+      src={src}
+    />
+  );
 }
 
 interface ArticleHeaderProps {
@@ -117,7 +154,7 @@ export function BlogPostLayout({ heroImage, heroAlt, children, ...header }: Blog
       <ArticleHeader {...header} />
 
       <div className="art article-art">
-        <Image src={heroImage} alt={heroAlt} fill className="object-cover" priority fetchPriority="high" />
+        <ArtImage src={heroImage} alt={heroAlt} priority />
       </div>
 
       <div className="prose-flow">{children}</div>

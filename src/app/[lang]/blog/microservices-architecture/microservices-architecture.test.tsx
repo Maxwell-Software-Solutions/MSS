@@ -2,14 +2,6 @@ import { render, screen } from '@testing-library/react';
 import MicroservicesPost from './MicroservicesPost';
 import { LanguageProvider } from '@/lib/LanguageContext';
 
-// Mock next/image
-jest.mock('next/image', () => ({
-  __esModule: true,
-  default: function MockImage() {
-    return <div data-testid="mock-image" />;
-  },
-}));
-
 describe('MicroservicesPost', () => {
   it('renders the blog post title', () => {
     render(

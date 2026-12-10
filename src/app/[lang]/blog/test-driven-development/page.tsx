@@ -1,12 +1,11 @@
 import type { ReactElement } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import RelatedArticles from '@/app/components/RelatedArticles';
 import StructuredData from '@/app/components/StructuredData';
 import { generateBlogPostingSchema, generateBreadcrumbSchema } from '@/lib/seo/structured-data';
 import { generateBlogMetadata } from '@/lib/seo/utils';
 import { Alert, ButtonLink } from '@/app/components/ui';
-import { ArticleHeader } from '@/app/components/ui/BlogPostLayout';
+import { ArticleHeader, ArtImage } from '@/app/components/ui/BlogPostLayout';
 import { postByline } from '../post-byline';
 
 const SLUG = 'test-driven-development';
@@ -32,13 +31,10 @@ export default function TDDPost(): ReactElement {
 
         {/* Hero Image */}
         <div className="art article-art">
-          <Image
+          <ArtImage
             src="/images/blog/tdd-business-value.svg"
             alt="Test-Driven Development showing business metrics and code quality"
-            fill
-            className="object-cover"
             priority
-            fetchPriority="high"
           />
         </div>
 

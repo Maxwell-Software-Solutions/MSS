@@ -27,6 +27,26 @@ const eslintConfig = [
       ],
     },
   },
+  {
+    // next/link prefetches every link that comes near the screen; IntentLink waits for hover, touch or focus.
+    // global-not-found.tsx renders outside the app and sets prefetch={false} on each link. HeroStage.tsx is the
+    // protected hero: its two buttons keep prefetching /contact and /services as soon as they are on screen.
+    ignores: ['src/app/components/IntentLink.tsx', 'src/app/global-not-found.tsx', 'src/app/components/hero/HeroStage.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'next/link',
+              message:
+                "Import Link from '@/app/components/IntentLink' (or use LocalLink): it prefetches on hover, touch or focus instead of whenever a link nears the screen.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ];
 
 export default eslintConfig;

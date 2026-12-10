@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { Alert } from '@/app/components/ui';
+import { Alert } from '@/app/components/ui/Alert';
 import { useLanguage } from '@/lib/LanguageContext';
 import { CONTACT_EMAIL, CONTACT_EMAIL_MAILTO } from './contact.constants';
 import type { ContactFormStatus } from './useContactForm';

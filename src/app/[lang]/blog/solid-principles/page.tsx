@@ -1,12 +1,11 @@
 import type { ReactElement } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import RelatedArticles from '@/app/components/RelatedArticles';
 import StructuredData from '@/app/components/StructuredData';
 import { generateBlogPostingSchema, generateBreadcrumbSchema } from '@/lib/seo/structured-data';
 import { generateBlogMetadata } from '@/lib/seo/utils';
 import { ButtonLink } from '@/app/components/ui';
-import { ArticleHeader } from '@/app/components/ui/BlogPostLayout';
+import { ArticleHeader, ArtImage } from '@/app/components/ui/BlogPostLayout';
 import { postByline } from '../post-byline';
 
 const SLUG = 'solid-principles';
@@ -32,13 +31,10 @@ export default function SOLIDPrinciplesPost(): ReactElement {
 
         {/* Hero Image */}
         <div className="art article-art">
-          <Image
+          <ArtImage
             src="/images/blog/solid-principles-hero.svg"
             alt="SOLID Principles illustration showing five interconnected building blocks"
-            fill
-            className="object-cover"
             priority
-            fetchPriority="high"
           />
         </div>
 
@@ -143,11 +139,9 @@ export default function SOLIDPrinciplesPost(): ReactElement {
                 </div>
               </div>
               <div className="art relative h-64">
-                <Image
+                <ArtImage
                   src="/images/blog/srp-illustration.svg"
                   alt="Single Responsibility Principle showing one class with one responsibility"
-                  fill
-                  className="object-cover"
                 />
               </div>
             </div>
@@ -158,11 +152,9 @@ export default function SOLIDPrinciplesPost(): ReactElement {
             <h2 className="mb-6">2. Open/Closed Principle (OCP)</h2>
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div className="art relative h-64 order-2 lg:order-1">
-                <Image
+                <ArtImage
                   src="/images/blog/ocp-illustration.svg"
                   alt="Open/Closed Principle showing extension without modification"
-                  fill
-                  className="object-cover"
                 />
               </div>
               <div className="order-1 lg:order-2">
@@ -207,11 +199,9 @@ export default function SOLIDPrinciplesPost(): ReactElement {
                 </div>
               </div>
               <div className="art relative h-64">
-                <Image
+                <ArtImage
                   src="/images/blog/lsp-illustration.svg"
                   alt="Liskov Substitution Principle showing proper inheritance hierarchy"
-                  fill
-                  className="object-cover"
                 />
               </div>
             </div>
@@ -222,11 +212,9 @@ export default function SOLIDPrinciplesPost(): ReactElement {
             <h2 className="mb-6">4. Interface Segregation Principle (ISP)</h2>
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div className="art relative h-64 order-2 lg:order-1">
-                <Image
+                <ArtImage
                   src="/images/blog/isp-illustration.svg"
                   alt="Interface Segregation Principle showing focused interfaces"
-                  fill
-                  className="object-cover"
                 />
               </div>
               <div className="order-1 lg:order-2">
@@ -274,11 +262,9 @@ export default function SOLIDPrinciplesPost(): ReactElement {
                 </div>
               </div>
               <div className="art relative h-64">
-                <Image
+                <ArtImage
                   src="/images/blog/dip-illustration.svg"
                   alt="Dependency Inversion Principle showing abstraction layers"
-                  fill
-                  className="object-cover"
                 />
               </div>
             </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactElement } from 'react';
-import { ButtonLink } from './ui';
+import { ButtonLink } from './ui/ButtonLink';
 import { useLanguage } from '@/lib/LanguageContext';
 import { localizedHref } from '@/lib/localize';
 

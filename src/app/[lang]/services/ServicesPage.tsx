@@ -1,5 +1,5 @@
 import { Fragment, type ReactElement, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { ButtonLink } from '@/app/components/ui/ButtonLink';
 import { FaqSection } from '@/app/components/ui/FaqSection';
 import { ServiceCard } from '@/app/components/ui/ServiceCard';

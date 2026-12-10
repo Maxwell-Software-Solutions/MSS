@@ -1,13 +1,10 @@
 import type { ReactElement, ReactNode } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 
 export interface ServiceCardProps {
   title: string;
   /** Plain text, or text with links in it */
   summary: ReactNode;
-  imageSrc?: string; // optional supplemental image
-  imageAlt?: string;
   meta?: string;
   tone?: 'default' | 'accent';
   /** When set, the title is a link to this address */
@@ -20,8 +17,6 @@ export interface ServiceCardProps {
 export function ServiceCard({
   title,
   summary,
-  imageSrc,
-  imageAlt,
   meta,
   tone = 'default',
   href,
@@ -40,11 +35,6 @@ export function ServiceCard({
       </h3>
       <p>{summary}</p>
       {meta && <p className="service-meta">{meta}</p>}
-      {imageSrc && (
-        <div className="mt-3">
-          <Image src={imageSrc} alt={imageAlt || title} width={32} height={32} />
-        </div>
-      )}
     </article>
   );
 }

@@ -1,9 +1,9 @@
 'use client';
 
 import type { ReactElement } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
-import { CheckIcon } from '@/app/components/ui';
+import { CheckIcon } from '@/app/components/ui/LineIcon';
 
 interface PackageCardProps {
   name: string;

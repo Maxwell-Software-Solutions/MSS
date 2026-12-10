@@ -1,8 +1,7 @@
 import type { ReactElement } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { Alert, ButtonLink } from '@/app/components/ui';
-import { ArticleHeader } from '@/app/components/ui/BlogPostLayout';
+import { ArticleHeader, ArtImage } from '@/app/components/ui/BlogPostLayout';
 import RelatedArticles from '@/app/components/RelatedArticles';
 import StructuredData from '@/app/components/StructuredData';
 import { generateBlogPostingSchema, generateBreadcrumbSchema } from '@/lib/seo/structured-data';
@@ -32,13 +31,10 @@ export default function RefactoringLegacyCodePost(): ReactElement {
 
         {/* Hero Image */}
         <div className="art article-art">
-          <Image
+          <ArtImage
             src="/images/blog/refactoring-legacy-code.svg"
             alt="Legacy code refactoring showing transformation from old to new architecture"
-            fill
-            className="object-cover"
             priority
-            fetchPriority="high"
           />
         </div>
 

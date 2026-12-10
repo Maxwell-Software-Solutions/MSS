@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { generateBreadcrumbSchema, breadcrumbsFromPath } from '@/lib/seo/structured-data';
 import StructuredData from './StructuredData';
 

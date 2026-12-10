@@ -1,6 +1,7 @@
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import type { ReactElement } from 'react';
-import { BlogPostLayout, TableOfContents, ArticleSection, Alert } from '@/app/components/ui';
+import { BlogPostLayout } from '@/app/components/ui/BlogPostLayout';
+import { TableOfContents, ArticleSection, Alert } from '@/app/components/ui';
 import RelatedArticles from '@/app/components/RelatedArticles';
 import { postByline } from '../post-byline';
 

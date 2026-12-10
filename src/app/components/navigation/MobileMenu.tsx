@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useEffect, useCallback, type ReactElement } from 'react';
+import { useRef, useEffect, useLayoutEffect, useCallback, type ReactElement } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useLanguageToggle } from '@/lib/useLanguageToggle';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
@@ -17,6 +17,34 @@ export interface MobileMenuProps {
 const LANGUAGE_NAME = { lt: 'Lietuvių kalba', en: 'English' } as const;
 const FLAG = { lt: '🇱🇹', en: '🇬🇧' } as const;
 
+/** The first-load loader's animation on a logo stroke, if it has one (globals.css, html[data-loading]) */
+function loaderAnimation(stroke: Element | undefined): Animation | undefined {
+  return stroke?.getAnimations().find((animation) => /^loader-/.test((animation as Partial<CSSAnimation>).animationName ?? ''));
+}
+
+/**
+ * While the first-load loader runs, the logo in this panel takes its animation only when the panel is put in place,
+ * later than the header logo. Each stroke gets the timing of the header stroke in the same place, so both logos pulse
+ * in step and stop together, as when the panel was in the page from the start. A stroke whose header twin has already
+ * stopped stops too.
+ */
+function followHeaderLoader(panel: HTMLElement): void {
+  if (!document.documentElement.hasAttribute('data-loading') || typeof panel.getAnimations !== 'function') return;
+  const headerStrokes = document.querySelectorAll('.site-header .site-logo .logo-stroke');
+  panel.querySelectorAll('.logo-stroke').forEach((stroke, index) => {
+    const own = loaderAnimation(stroke);
+    if (!own?.effect) return;
+    const lead = loaderAnimation(headerStrokes[index]);
+    if (!lead?.effect) {
+      own.cancel();
+      return;
+    }
+    own.effect.updateTiming({ iterations: lead.effect.getTiming().iterations ?? Infinity });
+    // A header stroke with no start time yet starts in this same frame, as this one does
+    if (lead.startTime !== null) own.startTime = lead.startTime;
+  });
+}
+
 export function MobileMenu({ open, onClose }: MobileMenuProps): ReactElement {
   const { t } = useLanguage();
   const ht = useHydratedTranslation();
@@ -24,6 +52,16 @@ export function MobileMenu({ open, onClose }: MobileMenuProps): ReactElement {
   const panelRef = useRef<HTMLDivElement | null>(null);
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
   const prevFocus = useRef<HTMLElement | null>(null);
+
+  // The header puts this panel in place, closed, only shortly before it may first open (HeaderNav). Having the browser
+  // style the closed panel at once gives the slide-in its starting point even when the opening click comes before the
+  // next frame. Its logo joins a running loader before anything is painted.
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    getComputedStyle(panel).getPropertyValue('visibility');
+    followHeaderLoader(panel);
+  }, []);
 
   // Side effects when opening / closing
   useEffect(() => {

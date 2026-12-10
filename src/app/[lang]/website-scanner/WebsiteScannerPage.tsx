@@ -4,7 +4,7 @@ import type { ReactElement } from 'react';
 import { useState, useCallback } from 'react';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import { BOOKING_URL } from '@/lib/booking';
-import { LineIcon } from '@/app/components/ui';
+import { LineIcon } from '@/app/components/ui/LineIcon';
 
 // ============================================================================
 // Types

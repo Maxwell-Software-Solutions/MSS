@@ -194,6 +194,16 @@ describe('AppFooter provider details', () => {
     expect(internal.filter((href) => href?.includes('lang='))).toEqual([]);
   });
 
+  it('is skipped by the browser until it nears the screen, held at about its real height until then', () => {
+    const { container } = render(<SiteFooter />);
+    // the style sheet finds the footer by its role
+    expect(container.querySelector("footer[role='contentinfo']")).not.toBeNull();
+    const css = readFileSync(join(process.cwd(), 'src', 'app', 'globals.css'), 'utf8').replace(/\r\n/g, '\n');
+    expect(css).toContain("footer[role='contentinfo'] {\n  content-visibility: auto;\n  contain-intrinsic-height: auto 1600px;\n}");
+    expect(css).toMatch(/@media \(min-width: 640px\) \{\n  footer\[role='contentinfo'\] \{ contain-intrinsic-height: auto 1450px; \}/);
+    expect(css).toMatch(/@media \(min-width: 1024px\) \{\n  footer\[role='contentinfo'\] \{ contain-intrinsic-height: auto 600px; \}/);
+  });
+
   it('sends every footer text with the server-rendered page, in both languages', () => {
     for (const dictionary of [en, lt] as Array<Record<string, string>>) {
       const keys = Object.keys(dictionary).filter((key) => /^footer\.(legal\.|privacy|terms|security)/.test(key));

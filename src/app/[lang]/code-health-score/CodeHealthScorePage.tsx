@@ -1,10 +1,10 @@
 'use client';
 
 import { useState, type ReactElement } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import { BOOKING_URL } from '@/lib/booking';
-import { CheckIcon } from '@/app/components/ui';
+import { CheckIcon } from '@/app/components/ui/LineIcon';
 
 interface Question {
   key: string;

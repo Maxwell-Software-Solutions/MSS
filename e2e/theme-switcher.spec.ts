@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Theme Switcher', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
-    // The theme is applied once the page has hydrated, which can be after the load event
+    // The layout's head script sets the theme before the first paint; the switch itself works once the page has hydrated
     await expect(page.locator('html')).toHaveAttribute('data-theme', /^(light|dark)$/);
   });
 
@@ -52,7 +52,7 @@ test.describe('Theme Switcher', () => {
     await page.reload();
     await page.waitForLoadState('networkidle');
 
-    // Verify theme persisted (applied again once the reloaded page hydrates)
+    // Verify theme persisted (the head script applies the stored choice again before the reloaded page paints)
     await expect(html).toHaveAttribute('data-theme', changedTheme!);
   });
 

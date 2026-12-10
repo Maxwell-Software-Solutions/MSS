@@ -3,7 +3,10 @@
 import { useEffect, useState } from 'react';
 import type { ReactElement } from 'react';
 import './legal.css';
-import { ArticleSection, PageContainer, PageHeader, TableOfContents } from '@/app/components/ui';
+import { ArticleSection } from '@/app/components/ui/ArticleSection';
+import { PageContainer } from '@/app/components/ui/PageContainer';
+import { PageHeader } from '@/app/components/ui/PageHeader';
+import { TableOfContents } from '@/app/components/ui/TableOfContents';
 import { useLanguage } from '@/lib/LanguageContext';
 import { LEGAL_DOCS } from '@/lib/legal';
 import type { LegalKind } from '@/lib/legal';

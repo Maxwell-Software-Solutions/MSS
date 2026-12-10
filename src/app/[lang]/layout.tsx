@@ -12,6 +12,7 @@ import { generateOrganizationSchema, generateWebSiteSchema, generateLocalBusines
 import { loadServerTranslations, getCriticalTranslations } from '@/lib/server-translations';
 import { SITE_CONFIG, PAGES } from '@/lib/seo/data';
 import { CANONICAL_BASE_URL } from '@/lib/seo/url';
+import { THEME_SCRIPT } from '@/lib/theme-script';
 
 const siteUrl = CANONICAL_BASE_URL;
 
@@ -171,7 +172,8 @@ export default async function RootLayout({
   return (
     <html lang={initialLang} className={plexSans.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: FIRST_LOAD_SCRIPT }} />
+        {/* Still one inline script: the theme (lib/theme-script.ts) before the first paint, then the first-load loader */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + FIRST_LOAD_SCRIPT }} />
       </head>
       <body className="antialiased">
         <LanguageProvider initialLanguage={initialLang} criticalTranslations={criticalTranslations}>
