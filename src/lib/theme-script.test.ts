@@ -36,7 +36,7 @@ afterEach(() => {
 });
 
 describe('the theme before the first paint', () => {
-  const stored = ['light', 'dark', null, 'sepia'] as const;
+  const stored = ['light', 'dark', null, 'not-a-theme'] as const;
   const systems = [true, false, null] as const;
   const cases = stored.flatMap((choice) => systems.map((light) => [choice, light] as const));
 
