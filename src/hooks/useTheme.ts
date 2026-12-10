@@ -5,6 +5,15 @@ import { THEME_STORAGE_KEY as STORAGE_KEY } from '@/lib/theme-script';
 
 export type Theme = 'light' | 'dark';
 
+/** The stored choice; null when there is none or storage is blocked (it then throws, e.g. Safari with cookies off) */
+function storedTheme(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Get the initial theme based on:
  * 1. localStorage value (if set)
@@ -18,7 +27,7 @@ export function getInitialTheme(): Theme {
   }
 
   // Check localStorage first
-  const stored = localStorage.getItem(STORAGE_KEY);
+  const stored = storedTheme();
   if (stored === 'light' || stored === 'dark') {
     return stored;
   }
@@ -45,8 +54,10 @@ function applyTheme(theme: Theme): void {
  * Persist theme to localStorage
  */
 function persistTheme(theme: Theme): void {
-  if (typeof localStorage !== 'undefined') {
+  try {
     localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    // storage blocked: the choice lasts for this page only
   }
 }
 
@@ -74,7 +85,7 @@ export function useTheme() {
 
     const handleChange = (e: MediaQueryListEvent) => {
       // Only update if user hasn't manually set a preference
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = storedTheme();
       if (!stored) {
         const newTheme = e.matches ? 'dark' : 'light';
         setThemeState(newTheme);
