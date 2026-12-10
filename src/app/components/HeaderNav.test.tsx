@@ -27,6 +27,20 @@ jest.mock('./hero/whenPageSettled', () => ({
 }));
 const settle = (): void => act(() => mockSettle?.());
 
+/** Lets this many frames pass (jsdom runs requestAnimationFrame callbacks on a 60 Hz timer) */
+const frames = async (count: number): Promise<void> => {
+  await act(
+    () =>
+      new Promise<void>((resolve) => {
+        const next = (left: number): void => {
+          if (left === 0) resolve();
+          else requestAnimationFrame(() => next(left - 1));
+        };
+        next(count);
+      })
+  );
+};
+
 const header = (lang: 'en' | 'lt'): ReactElement => (
   <LanguageProvider initialLanguage={lang}>
     <HeaderNav />
@@ -180,16 +194,29 @@ describe('Phone menu panel', () => {
     expect(mockCancelSettle).toHaveBeenCalled();
   });
 
-  it('goes in, closed, when a pointer goes down on the menu button, before the click opens it', () => {
+  it('goes in, closed, when a pointer goes down on the menu button, before the click opens it', async () => {
     const { container } = render(header('en'));
     fireEvent.pointerDown(toggle());
     expect(panel(container)).not.toHaveClass('open');
     expect(toggle()).toHaveAttribute('aria-controls', 'mobile-nav-panel');
 
+    await frames(2); // a finger rests on the button for longer than that
     fireEvent.click(toggle());
     expect(panel(container)).toHaveClass('mobile-nav open');
     expect(panel(container)).toHaveAttribute('role', 'dialog');
     expect(screen.getByRole('button', { name: 'Close menu', expanded: true })).toHaveAttribute('aria-controls', 'mobile-nav-panel');
+  });
+
+  it('opens a quick tap two frames after the pointer went down, once the closed panel has been drawn', async () => {
+    const { container } = render(header('en'));
+    fireEvent.pointerDown(toggle());
+    fireEvent.click(toggle());
+    expect(panel(container)).not.toHaveClass('open');
+    expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+
+    await frames(2);
+    expect(panel(container)).toHaveClass('mobile-nav open');
+    expect(screen.getByRole('button', { name: 'Close menu', expanded: true })).toBeInTheDocument();
   });
 
   it('works from the keyboard: focus puts it in place, Enter opens, Escape closes and focus comes back, Space opens', async () => {
@@ -199,6 +226,7 @@ describe('Phone menu panel', () => {
     act(() => button.focus());
     expect(panel(container)).not.toBeNull();
     expect(panel(container)).not.toHaveClass('open');
+    await frames(2); // a key press comes well after the focus
 
     await user.keyboard('{Enter}');
     expect(panel(container)).toHaveClass('open');
@@ -213,17 +241,33 @@ describe('Phone menu panel', () => {
     expect(panel(container)).toHaveClass('open');
   });
 
-  it('puts the closed panel in place before a click with nothing before it opens the panel, so it still slides in', () => {
-    const styled: string[] = [];
-    const getComputedStyle = window.getComputedStyle.bind(window);
-    jest.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
-      if (element.id === 'mobile-nav-panel') styled.push(element.className);
-      return getComputedStyle(element, pseudo);
-    });
+  it('puts the panel in place on a click with nothing before it, lets one frame draw it closed, then opens it', async () => {
     const { container } = render(header('en'));
     fireEvent.click(toggle());
-    expect(styled[0]).toBe('mobile-nav');
+    expect(panel(container)).toHaveClass('mobile-nav');
+    expect(panel(container)).not.toHaveClass('open');
+    expect(toggle()).toHaveAttribute('aria-controls', 'mobile-nav-panel');
+    // What the next frame draws: the closed panel, the starting point of the slide
+    const drawnFirst = new Promise<string>((resolve) => requestAnimationFrame(() => resolve(panel(container)!.className)));
+
+    await frames(2);
+    expect(await drawnFirst).toBe('mobile-nav');
     expect(panel(container)).toHaveClass('mobile-nav open');
+    expect(panel(container)).toHaveAttribute('role', 'dialog');
+  });
+
+  it('takes back a click with a second one before the panel has been drawn, and toggles at once after that', async () => {
+    const { container } = render(header('en'));
+    fireEvent.click(toggle());
+    fireEvent.click(toggle());
+    await frames(2);
+    expect(panel(container)).not.toHaveClass('open');
+    expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(toggle());
+    expect(panel(container)).toHaveClass('mobile-nav open');
+    fireEvent.click(screen.getByRole('button', { name: 'Close menu', expanded: true }));
+    expect(panel(container)).not.toHaveClass('open');
   });
 });
 

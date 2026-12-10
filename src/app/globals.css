@@ -646,10 +646,12 @@ html[data-loading] .site-header .logo-stroke:nth-child(3) { animation-delay: 0.3
 }
 
 /* ============================================
-   FOOTER: below the first screen on every page, so the browser skips its style, layout and paint until it comes
-   near the screen. Until then it counts at about its real height: with the six AI service links, about 1,600px on
-   phones (the link lists two side by side in 44px rows), 1,450px on tablets and 600px on desktops. Once shown, auto
-   keeps the height it really had. Nothing in the footer reaches outside its box, and nothing follows it on the page.
+   FOOTER on phones and tablets: below the first screen on every page, so the browser skips its style, layout and
+   paint until it comes near the screen. Until then it counts at about its real height: with the six AI service links,
+   about 1,600px on phones (the link lists two side by side in 44px rows) and 1,450px on tablets. Once shown, auto keeps
+   the height it really had. Nothing in the footer reaches outside its box, and nothing follows it on the page.
+   From 1024px the footer is short and renders as it always did: its 14px text sits on 22.75px lines, and under the
+   paint containment that content-visibility brings, Chrome drew the last lines of its description 1px lower.
    ============================================ */
 footer[role='contentinfo'] {
   content-visibility: auto;
@@ -661,7 +663,7 @@ footer[role='contentinfo'] {
 }
 
 @media (min-width: 1024px) {
-  footer[role='contentinfo'] { contain-intrinsic-height: auto 600px; }
+  footer[role='contentinfo'] { content-visibility: visible; contain-intrinsic-height: none; }
 }
 
 /* ============================================

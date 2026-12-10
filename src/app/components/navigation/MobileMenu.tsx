@@ -53,14 +53,11 @@ export function MobileMenu({ open, onClose }: MobileMenuProps): ReactElement {
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
   const prevFocus = useRef<HTMLElement | null>(null);
 
-  // The header puts this panel in place, closed, only shortly before it may first open (HeaderNav). Having the browser
-  // style the closed panel at once gives the slide-in its starting point even when the opening click comes before the
-  // next frame. Its logo joins a running loader before anything is painted.
+  // The header puts this panel in place, closed, only shortly before it may first open, and opens it no sooner than the
+  // frame after the browser has drawn it closed (HeaderNav). Its logo joins a running loader before anything is painted.
   useLayoutEffect(() => {
     const panel = panelRef.current;
-    if (!panel) return;
-    getComputedStyle(panel).getPropertyValue('visibility');
-    followHeaderLoader(panel);
+    if (panel) followHeaderLoader(panel);
   }, []);
 
   // Side effects when opening / closing

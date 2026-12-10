@@ -45,12 +45,14 @@ export function useReveal(): void {
 
     // Which blocks wait is read from a second observer's first report, which places every block by the browser's own
     // layout: nothing is laid out ahead of time while the page starts. A block on the screen already (or above it)
-    // stays as it is; one below the screen is held back a frame later, while it is still out of sight.
+    // stays as it is; one below the screen is held back a frame later, while it is still out of sight. A block that is
+    // not shown at this width (the About section on phones) has no box: Chrome reports it at top 0 with an empty root
+    // box, so the window height is the screen's bottom there, and it stays as it is.
     const sorter = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         const el = entry.target as HTMLElement;
         sorter.unobserve(el);
-        if (entry.boundingClientRect.top < (entry.rootBounds?.bottom ?? window.innerHeight)) continue;
+        if (entry.boundingClientRect.top < (entry.rootBounds?.bottom || window.innerHeight)) continue;
         el.classList.add('reveal-pending');
         pending.add(el);
         observer.observe(el);

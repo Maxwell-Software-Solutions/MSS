@@ -48,9 +48,12 @@ test.describe('Mobile burger menu', () => {
 
   test('closed by default, opens, overlay closes, body scroll locked', async ({ page }) => {
     await page.goto('/');
+    // The closed panel is not in the server HTML: it goes in once the page has settled (load, first paint, idle), a
+    // moment after goto returns, so this waits for it rather than finding it at once
     await expect(page.locator(panel)).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator(toggleBtn)).toHaveAttribute('aria-expanded', 'false');
 
+    // A click before the panel has been drawn once opens it two frames later (HeaderNav), so this waits too
     await page.click(toggleBtn);
     await expect(page.locator(toggleBtn)).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator(panel)).toHaveAttribute('aria-hidden', 'false');

@@ -142,6 +142,17 @@ describe('useReveal', () => {
     expect(steps.style.transitionDelay).toBe('');
   });
 
+  it('leaves a block that is not shown at this width as it is: Chrome reports it at top 0 with an empty screen box', () => {
+    render(<Story />);
+    sorter().report([
+      { target: block('Cards'), top: 0, viewport: 0 }, // display: none, like the About section on phones
+      { target: block('Steps'), top: 900 },
+    ]);
+    expect(block('Cards')).not.toHaveClass('reveal-pending');
+    expect(revealer().targets.has(block('Cards'))).toBe(false);
+    expect(block('Steps')).toHaveClass('reveal-pending');
+  });
+
   it('uses the window height where the observer gives no screen box', () => {
     render(<Story />);
     sorter().report([

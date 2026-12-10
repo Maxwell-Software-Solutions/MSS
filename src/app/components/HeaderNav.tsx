@@ -1,5 +1,5 @@
 'use client';
-import { useState, useCallback, useEffect, type ReactElement } from 'react';
+import { useState, useCallback, useEffect, useRef, type ReactElement } from 'react';
 import { flushSync } from 'react-dom';
 import { useSelectedLayoutSegments } from 'next/navigation';
 import MobileMenu from './navigation/MobileMenu';
@@ -30,12 +30,33 @@ export default function HeaderNav(): ReactElement {
   const [menuReady, setMenuReady] = useState(false);
   const prepareMenu = useCallback(() => setMenuReady(true), []);
   useEffect(() => whenPageSettled(prepareMenu), [prepareMenu]);
+  // The panel slides in from where the browser last drew it, closed. A click that comes before that first drawing
+  // (one that puts the panel in place itself, from a script or some assistive technology, or a quick tap right after
+  // the pointer went down) opens it two frames after it went in. On a slow phone the frame that first lays out the
+  // panel is long, and a slide started in it would be over before the next frame, so the panel would just appear.
+  const drawn = useRef(false);
+  const openWhenDrawn = useRef(false);
+  useEffect(() => {
+    if (!menuReady) return undefined;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        drawn.current = true;
+        if (!openWhenDrawn.current) return;
+        openWhenDrawn.current = false;
+        flushSync(() => setOpen(true));
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [menuReady]);
   const toggle = useCallback(() => {
-    // A click with no pointer-down or focus before it (a script, some assistive technology): the closed panel goes in
-    // first, so this first open slides in too
-    if (!menuReady) flushSync(prepareMenu);
-    setOpen((o) => !o);
-  }, [menuReady, prepareMenu]);
+    if (drawn.current) {
+      setOpen((o) => !o);
+      return;
+    }
+    // A second click before then takes the first one back
+    prepareMenu();
+    openWhenDrawn.current = !openWhenDrawn.current;
+  }, [prepareMenu]);
   const close = useCallback(() => setOpen(false), []);
   // The path below the hidden language segment, the same in the prebuilt page and in the browser
   const pathname = `/${useSelectedLayoutSegments().join('/')}`;
