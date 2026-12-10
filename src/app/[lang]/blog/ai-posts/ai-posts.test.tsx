@@ -232,7 +232,7 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       isPartOf: { '@id': `${SITE}/#website` },
       breadcrumb: { '@id': `${url}#breadcrumb` },
       mainEntity: { '@id': `${url}#article` },
-      dateModified: '2026-12-10',
+      dateModified: '2026-12-10T00:00:00.000Z',
       primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
       ...(lang === 'lt'
         ? { translationOfWork: { '@id': `${other}#webpage` } }
@@ -253,8 +253,8 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       inLanguage: lang,
       headline: version.title,
       description: version.description,
-      datePublished: '2026-12-10',
-      dateModified: '2026-12-10',
+      datePublished: '2026-12-10T00:00:00.000Z',
+      dateModified: '2026-12-10T00:00:00.000Z',
       author: { '@type': 'Person', '@id': PERSON_ID, name: AUTHOR, url: PERSON_ID },
       publisher: { '@id': `${SITE}/#organization` },
       image: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },

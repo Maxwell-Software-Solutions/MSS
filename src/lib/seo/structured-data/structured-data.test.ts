@@ -4,6 +4,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE } from '@/app/[lang]/contact/contact.const
 import { COMPANY } from '@/lib/legal/company';
 import ltDictionary from '@/lib/translations/lt.json';
 import { BLOG_POSTS, PAGES, PHASE2_UPDATED, SERVICES, SERVICE_ANCHORS } from '../data';
+import { toSchemaDateTime } from './date';
 import {
   founderAnchor,
   generateBlogPostingSchema,
@@ -279,8 +280,8 @@ describe('BlogPosting', () => {
       inLanguage: 'en',
       headline: post.title,
       description: post.description,
-      datePublished: post.publishedTime,
-      dateModified: post.modifiedTime,
+      datePublished: toSchemaDateTime(post.publishedTime),
+      dateModified: toSchemaDateTime(post.modifiedTime),
       publisher: ORG,
       image: { '@type': 'ImageObject', url: `${url}/opengraph-image/og`, width: 1200, height: 630 },
     });
@@ -401,7 +402,7 @@ describe('WebPage', () => {
       dateModified: '2026-01-01',
     });
     expect(node['@type']).toBe('CollectionPage');
-    expect(node.dateModified).toBe('2026-01-01');
+    expect(node.dateModified).toBe('2026-01-01T00:00:00.000Z');
     expect(node).not.toHaveProperty('workTranslation');
     expect(node).not.toHaveProperty('translationOfWork');
   });

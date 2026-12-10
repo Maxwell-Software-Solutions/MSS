@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { isAiPostSlug } from '@/lib/seo/blog-ai-posts';
 import { BLOG_POSTS, SITE_CONFIG } from '@/lib/seo/data';
 import { generateBlogMetadata } from '@/lib/seo/utils';
+import { toSchemaDateTime } from '@/lib/seo/structured-data';
 import SolidPage, { metadata as solidMetadata } from './solid-principles/page';
 import TddPage, { metadata as tddMetadata } from './test-driven-development/page';
 import RefactoringPage, { metadata as refactoringMetadata } from './refactoring-legacy-code/page';
@@ -125,8 +126,8 @@ describe('blog posts', () => {
       expect(nodes[1]).toMatchObject({
         '@id': `${url}#article`,
         headline: post.title,
-        datePublished: post.publishedTime,
-        dateModified: post.modifiedTime,
+        datePublished: toSchemaDateTime(post.publishedTime),
+        dateModified: toSchemaDateTime(post.modifiedTime),
         author: { '@id': `${SITE}/#organization` },
         publisher: { '@id': `${SITE}/#organization` },
         image: { url: `${SITE}/blog/${slug}/opengraph-image/og`, width: 1200, height: 630 },

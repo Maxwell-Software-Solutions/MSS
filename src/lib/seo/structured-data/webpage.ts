@@ -1,4 +1,5 @@
 import { PAGES } from '../data';
+import { toSchemaDateTime } from './date';
 import { ORG_ID, SITE_IMAGE_URL, WEBSITE_ID, absoluteUrl, ref } from './ids';
 import type { JsonLdNode, SchemaLang } from './types';
 
@@ -53,7 +54,7 @@ export function generateWebPageSchema(input: WebPageSchemaInput): JsonLdNode {
     primaryImageOfPage: { '@type': 'ImageObject', url: SITE_IMAGE_URL, width: 1200, height: 630 },
     ...(isHome ? {} : { breadcrumb: ref(`${url}#breadcrumb`) }),
     ...(input.mainEntity ? { mainEntity: ref(input.mainEntity) } : {}),
-    ...(dateModified ? { dateModified } : {}),
+    ...(dateModified ? { dateModified: toSchemaDateTime(dateModified) } : {}),
     ...translation,
   };
 }

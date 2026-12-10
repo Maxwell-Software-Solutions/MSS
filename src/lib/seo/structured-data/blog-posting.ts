@@ -1,4 +1,5 @@
 import { BLOG_POSTS, SITE_CONFIG } from '../data';
+import { toSchemaDateTime } from './date';
 import { ORG_ID, SITE, WEBSITE_ID, absoluteUrl, ref } from './ids';
 import { personId } from './person';
 import type { JsonLdNode } from './types';
@@ -43,8 +44,8 @@ export function generateBlogPostingSchema(slug: string): JsonLdNode {
     inLanguage: 'en',
     headline,
     description: post.description,
-    datePublished: post.publishedTime,
-    dateModified: post.modifiedTime,
+    datePublished: toSchemaDateTime(post.publishedTime),
+    dateModified: toSchemaDateTime(post.modifiedTime),
     author,
     publisher: ref(ORG_ID),
     image: { '@type': 'ImageObject', url: blogImageUrl(slug), width: 1200, height: 630 },

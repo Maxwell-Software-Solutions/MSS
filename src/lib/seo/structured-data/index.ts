@@ -15,6 +15,8 @@ export { generatePersonSchemas, founderAnchor, personId } from './person';
 
 export { generateBreadcrumbSchema, breadcrumbsFromPath, type BreadcrumbItem } from './breadcrumb';
 
+export { toSchemaDateTime } from './date';
+
 export { generateBlogPostingSchema, blogImageUrl } from './blog-posting';
 
 export { generateFAQSchema, type FAQSchemaOptions } from './faq';
