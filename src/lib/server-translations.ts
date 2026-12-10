@@ -150,7 +150,6 @@ export function getCriticalTranslations(translations: Record<string, string>): R
     'realWork.lawfirm.meta',
     'realWork.lawfirm.title',
     'realWork.lawfirm.body',
-    'realWork.lawfirm.note',
     'realWork.cattery.meta',
     'realWork.cattery.title',
     'realWork.cattery.body',

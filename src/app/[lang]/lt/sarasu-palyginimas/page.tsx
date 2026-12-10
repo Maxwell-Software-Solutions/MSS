@@ -12,7 +12,8 @@ import { generateMetadata as genMeta } from '@/lib/seo/utils';
  *
  * Everything runs in the visitor's browser: no upload, no server call, no storage, no analytics on the content.
  * Same rules as the document-check page it leads to: its own /lt/ address, which the middleware serves from the
- * Lithuanian build, so it renders <html lang="lt">; no price, client name or statistic in the copy.
+ * Lithuanian build, so it renders <html lang="lt">; no price, client name or statistic in the copy. What is free
+ * follows the owner's one rule (10 Dec 2026), word for word as on the document-check page.
  */
 const PAGE = PAGES.listCompareLt!;
 
@@ -53,7 +54,7 @@ export default function ListComparePage(): ReactElement {
           <h2 id="more-heading">Reikia daugiau nei paprastų sąrašų?</h2>
           <p>
             Sudėtingesniems dokumentams (PDF, skenuoti, užsienio kalbomis) siūlome DI agentą su žmogaus patvirtinimu.
-            Pirmą rinkinį patikriname nemokamai.
+            Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.
           </p>
           <div className="band-actions">
             <Link href="/lt/dokumentu-sutikrinimas" className="btn btn-accent btn-lg">

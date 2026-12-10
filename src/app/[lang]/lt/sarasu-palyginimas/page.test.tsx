@@ -113,11 +113,12 @@ describe('Lithuanian list-compare page', () => {
     expect(screen.getByText(/Nepavyko rasti kodų ir kiekių/)).toBeInTheDocument();
   });
 
-  it('points to the document-check page, with the offer text', () => {
+  it('points to the document-check page, with the offer text and the one rule of what is free', () => {
     render(<Page />);
     expect(document.body.textContent).toContain(
-      'Sudėtingesniems dokumentams (PDF, skenuoti, užsienio kalbomis) siūlome DI agentą su žmogaus patvirtinimu. Pirmą rinkinį patikriname nemokamai.',
+      'Sudėtingesniems dokumentams (PDF, skenuoti, užsienio kalbomis) siūlome DI agentą su žmogaus patvirtinimu. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
     );
+    expect(document.body.textContent).not.toMatch(/Pirmą rinkinį patikriname nemokamai/);
     expect(screen.getByRole('link', { name: /Dokumentų sutikrinimas su DI agentu/ })).toHaveAttribute('href', '/lt/dokumentu-sutikrinimas');
   });
 

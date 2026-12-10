@@ -63,8 +63,18 @@ describe('Lithuanian document cross-check page', () => {
     expect(screen.getByRole('heading', { name: 'Sertifikatai' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Kiekvieną eilutę tvirtina žmogus' })).toBeInTheDocument();
     expect(document.body.textContent).toMatch(/nuotoliu/);
-    // first call and written note free, pilot paid (unchanged until the owner decides what is free)
-    expect(document.body.textContent).toContain('Pirmas pokalbis ir rašytinis sprendimo aprašas nemokami, bandomasis projektas mokamas.');
+    // The owner's one rule of what is free (10 Dec 2026), word for word, in the hero and in the closing band
+    const rule = 'Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.';
+    expect(document.body.textContent?.split(rule)).toHaveLength(3);
+    expect(document.body.textContent).not.toMatch(/rašytinis sprendimo aprašas nemokami/);
+  });
+
+  it('promises only the mismatches it finds, not every one', () => {
+    render(<Page />);
+    expect(
+      screen.getByText('DI sutikrina dokumentus tarpusavyje ir pažymi rastus nesutapimus: kuriuose dokumentuose ir kokios reikšmės skiriasi.')
+    ).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/kiekvieną nesutapimą/);
   });
 
   it('offers the send-a-set mailto to the company address and the booking page, twice each', () => {

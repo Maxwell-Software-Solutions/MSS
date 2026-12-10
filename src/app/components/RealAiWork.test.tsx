@@ -1,7 +1,10 @@
-import { screen, within } from '@testing-library/react';
+import { render as renderBare, screen, within } from '@testing-library/react';
 import { renderWithProviders as render } from '@/test/test-utils';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import RealAiWork from './RealAiWork';
+import { LanguageProvider } from '@/lib/LanguageContext';
+
+jest.mock('@/lib/LanguageContext');
 
 expect.extend(toHaveNoViolations);
 
@@ -17,10 +20,19 @@ describe('RealAiWork', () => {
     expect(screen.getByText(/design your own sign and watch it glow as you type/i)).toBeInTheDocument();
   });
 
-  it('says whose project the law firm work is', () => {
-    render(<RealAiWork />);
-    expect(screen.getByText("Our founder's own project")).toBeInTheDocument();
+  // Owner, 10 Dec 2026: the cattery is a client project, so no card carries the "founder's own project" label
+  it('labels no card as the founder’s own project, in either language, and keeps the cattery a client', () => {
+    const { container, unmount } = render(<RealAiWork />);
     expect(screen.getByText(/^a law firm$/i)).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/own project/i);
+    unmount();
+    const lt = renderBare(
+      <LanguageProvider initialLanguage="lt">
+        <RealAiWork />
+      </LanguageProvider>
+    );
+    expect(lt.container.textContent).not.toMatch(/įkūrėjo projekt/i);
+    expect(lt.container.textContent).toContain('Svetainę sukūrėme ir prižiūrime. Klientas komentuoja peržiūros versiją');
   });
 
   it('links the cattery and the neon-sign builder to their own sites, in a new tab', () => {

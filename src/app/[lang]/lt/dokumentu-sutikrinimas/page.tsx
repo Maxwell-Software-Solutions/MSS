@@ -18,8 +18,8 @@ import { generateMetadata as genMeta } from '@/lib/seo/utils';
  *
  * Its own /lt/ address (not the site's cookie or `?lang=` switch) so search engines and shared links always get
  * Lithuanian text. The middleware serves /lt/ addresses from the Lithuanian build, which renders <html lang="lt">.
- * No price, client name or figure belongs on this page. The first conversation and a written architecture
- * note are free; the pilot is paid.
+ * No price, client name or figure belongs on this page. What is free, one rule on every page (owner, 10 Dec 2026):
+ * the first call and a written note on one sample set are free; the pilot is paid.
  */
 const PAGE = PAGES.documentCrossCheckLt!;
 const PAGE_URL = `${SITE_CONFIG.url}${PAGE.canonical}`;
@@ -28,6 +28,8 @@ const PAGE_URL = `${SITE_CONFIG.url}${PAGE.canonical}`;
 const CHECK_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Dokumentų rinkinys patikrai')}`;
 const CHECK_LABEL = 'Atsiųskite vieną dokumentų rinkinį ir gausite rašytinį sprendimo aprašą';
 const BOOK_LABEL = 'Rezervuoti 30 min. pokalbį';
+/** The owner's wording of what is free, word for word; the same sentence stands on /lt/sarasu-palyginimas. */
+const FREE_RULE = 'Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.';
 
 // Lithuanian only: whole title, Lithuanian locale, canonical and hreflang pointing at itself (from the registry)
 export const metadata: Metadata = genMeta('documentCrossCheckLt', 'lt');
@@ -54,7 +56,7 @@ const steps = [
   { title: 'Atsiunčiate', body: 'Vieną dokumentų rinkinį el. paštu: PDF arba skenuotus failus.' },
   {
     title: 'DI palygina',
-    body: 'DI sutikrina dokumentus tarpusavyje ir pažymi kiekvieną nesutapimą: kuriuose dokumentuose ir kokios reikšmės skiriasi.',
+    body: 'DI sutikrina dokumentus tarpusavyje ir pažymi rastus nesutapimus: kuriuose dokumentuose ir kokios reikšmės skiriasi.',
   },
   {
     title: 'Žmogus tvirtina',
@@ -134,8 +136,8 @@ export default function DocumentCrossCheckPage(): ReactElement {
               kur jie prieštarauja vienas kitam.
             </p>
             <p>
-              Pirmas pokalbis ir rašytinis sprendimo aprašas nemokami, bandomasis projektas mokamas. Iš jūsų reikia tik
-              dokumentų: be vizitų, viskas nuotoliu. Jei laiško langas neatsidaro, rašykite adresu {CONTACT_EMAIL}.
+              {FREE_RULE} Iš jūsų reikia tik dokumentų: be vizitų, viskas nuotoliu. Jei laiško langas neatsidaro,
+              rašykite adresu {CONTACT_EMAIL}.
             </p>
             <div className="page-actions">
               <a href={CHECK_MAILTO} className="btn btn-accent btn-lg">
@@ -229,8 +231,7 @@ export default function DocumentCrossCheckPage(): ReactElement {
           <h2 id="start-heading">Pradėkite nuo vieno rinkinio</h2>
           <p>
             Atsiųskite vieną dokumentų rinkinį adresu {CONTACT_EMAIL}. Pagal jį aprašysime, kaip DI jį tikrintų ir ką
-            tvirtintų žmogus. Pirmas pokalbis ir rašytinis sprendimo aprašas nemokami, bandomasis projektas mokamas. Viskas
-            vyksta nuotoliu.
+            tvirtintų žmogus. {FREE_RULE} Viskas vyksta nuotoliu.
           </p>
           <div className="band-actions">
             <a href={CHECK_MAILTO} className="btn btn-accent btn-lg">

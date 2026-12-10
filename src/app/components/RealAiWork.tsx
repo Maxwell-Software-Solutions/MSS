@@ -15,8 +15,6 @@ type WorkKey = 'lawfirm' | 'cattery' | 'orchestrator' | 'neonova';
 interface Work {
   key: WorkKey;
   icon?: LineIconName;
-  /** Shown as a quiet line under the card, for work that is not a company engagement */
-  note?: boolean;
   link?: { href: string; label: string };
   /** The smaller card: a single row on desktop, a narrower card in the rail on phones */
   small?: boolean;
@@ -24,7 +22,7 @@ interface Work {
 
 // Only work we can stand behind. The law firm is not named and has no logo here.
 const WORK: Work[] = [
-  { key: 'lawfirm', icon: 'document', note: true },
+  { key: 'lawfirm', icon: 'document' },
   { key: 'cattery', icon: 'loop', link: { href: 'https://miausairovi.com', label: 'miausairovi.com' } },
   { key: 'orchestrator', icon: 'route' },
   { key: 'neonova', small: true, link: { href: 'https://neonova.company', label: 'neonova.company' } },
@@ -80,7 +78,6 @@ export default function RealAiWork({ variant = 'home' }: RealAiWorkProps): React
                   <p className="proof-meta">{t(`${prefix}.meta`)}</p>
                 </div>
                 <p className="proof-body">{t(`${prefix}.body`)}</p>
-                {work.note && <p className="proof-note">{t(`${prefix}.note`)}</p>}
                 {work.link && (
                   <a className="more" href={work.link.href} target="_blank" rel="noopener noreferrer">
                     {work.link.label}

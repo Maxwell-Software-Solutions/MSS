@@ -58,7 +58,8 @@ describe('About page', () => {
     render(<AboutPage />);
     expect(screen.getByRole('heading', { name: /Founders/i })).toBeInTheDocument();
     expect(screen.getAllByText('Mantas Maxwell Brasiunas')[0]).toBeInTheDocument();
-    expect(screen.getByText(/Software Engineer & SEO/i)).toBeInTheDocument();
+    expect(screen.getByText('Founder, AI software engineer')).toBeInTheDocument();
+    expect(screen.queryByText(/SEO/)).not.toBeInTheDocument();
     expect(screen.getAllByText('Petras Rolinskij')[0]).toBeInTheDocument();
     expect(screen.getByText(/Design Director/i)).toBeInTheDocument();
     expect(screen.getAllByText('Marek Wolosewicz')[0]).toBeInTheDocument();
@@ -130,7 +131,8 @@ describe('About page', () => {
     for (const founder of founders) {
       expect(screen.getByRole('img', { name: `Nuotraukoje: ${founder.name}` })).toBeInTheDocument();
     }
-    expect(container.textContent).not.toMatch(/Company facts|Legal name|Registered office|What we do/);
+    expect(screen.getByText('Įkūrėjas, DI programinės įrangos inžinierius')).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/Company facts|Legal name|Registered office|What we do|SEO/);
     expect(container.innerHTML).not.toMatch(/Professional photo/);
     expect(container.textContent).not.toMatch(DASHES);
   });
@@ -149,6 +151,10 @@ describe('About page', () => {
     expect(page).toMatchObject({
       '@id': 'https://www.maxwellsoftwaresolutions.com/about?lang=lt#webpage',
       inLanguage: 'lt',
+    });
+    expect(nodes.find((node) => node.name === 'Mantas Maxwell Brasiunas')).toMatchObject({
+      '@type': 'Person',
+      jobTitle: 'Founder, AI software engineer',
     });
     const people = nodes.filter((node) => node['@type'] === 'Person').map((node) => node['@id']);
     expect(people).toEqual(
