@@ -279,7 +279,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Maxwell Software Solutions kuria individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES. Mūsų sritys: DI diegimas ir strategija, DI agentai ir automatizavimas, verslo procesų automatizavimas, dokumentų tikrinimas ir duomenų išgavimas, DI produktai. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, dalinio darbo laiko technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Peržiūrėkite mūsų ',
+        'Maxwell Software Solutions kuria individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES. Mūsų sritys: DI diegimas ir strategija, DI agentai ir automatizavimas, verslo procesų automatizavimas, dokumentų tikrinimas ir duomenų išgavimas, DI produktai. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, ne visu etatu dirbančio technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Peržiūrėkite mūsų ',
         { link: 'paslaugas', href: '/services' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },

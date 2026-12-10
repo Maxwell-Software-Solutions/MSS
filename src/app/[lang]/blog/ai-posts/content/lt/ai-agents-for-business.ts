@@ -335,7 +335,7 @@ const content: AiPostContent = {
           ' su žinomais teisingais rezultatais, įskaitant keblius, ir naudokite juos kaip testų rinkinį.',
         ],
         [
-          { strong: 'Pradėkite nuo prieigos tik skaitymui.' },
+          { strong: 'Pradėkite nuo tik skaitymo prieigos.' },
           ' Teises keisti duomenis suteikite įrankiams po vieną ir kiekvienam tik būtiniausias.',
         ],
         [
@@ -360,8 +360,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Maxwell Software Solutions kuria individualius DI (AI) sprendimus įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Taip pat teikiame programinės įrangos inžinerijos paslaugas, pavyzdžiui, kodo auditą, dalinio darbo laiko technologijų vadovo (angl. fractional CTO) pagalbą ir kūrimo darbus. Jei kuriate pirmąjį agentą, galime padėti pasirinkti užduotį, prijungti agentą prie jūsų sistemų tik su būtiniausiomis teisėmis ir nuo pat pradžių įdiegti patvirtinimus bei veiksmų registravimą. Peržiūrėkite mūsų ',
-        { link: 'paslaugas', href: '/services/ai-agents' },
+        'Maxwell Software Solutions kuria individualius DI (AI) sprendimus įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Taip pat teikiame programinės įrangos inžinerijos paslaugas, pavyzdžiui, kodo auditą, ne visu etatu dirbančio technologijų vadovo (angl. fractional CTO) pagalbą ir kūrimo darbus. Jei kuriate pirmąjį agentą, galime padėti pasirinkti užduotį, prijungti agentą prie jūsų sistemų tik su būtiniausiomis teisėmis ir nuo pat pradžių įdiegti patvirtinimus bei veiksmų registravimą. Peržiūrėkite mūsų ',
+        { link: 'DI agentų kūrimo paslaugą', href: '/services/ai-agents' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },
         '.',
@@ -389,7 +389,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Nuo ko mažai įmonei pradėti diegti DI agentus?',
-        answer: 'Pasirinkite vieną siaurą užduotį su aiškia apimtimi ir aiškiu kriterijumi, kada ji laikoma atlikta, ir išmatuokite, kaip ji atliekama dabar. Tada suteikite agentui prieigą tik skaitymui, išbandykite jį su tikrais ankstesniais atvejais ir, prieš išplėsdami jo teises, leiskite žmonėms tvirtinti jo darbo rezultatus.',
+        answer: 'Pasirinkite vieną siaurą užduotį su aiškia apimtimi ir aiškiu kriterijumi, kada ji laikoma atlikta, ir išmatuokite, kaip ji atliekama dabar. Tada suteikite agentui tik skaitymo prieigą, išbandykite jį su tikrais ankstesniais atvejais ir, prieš išplėsdami jo teises, leiskite žmonėms tvirtinti jo darbo rezultatus.',
       },
     ],
   },

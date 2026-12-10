@@ -34,7 +34,7 @@ describe('Lithuanian document cross-check page', () => {
   it('takes its whole title, Lithuanian locale and self-referencing canonical and hreflang from the registry', () => {
     expect(PAGES.documentCrossCheckLt?.canonical).toBe(PATH);
     expect(metadata.title).toEqual({ absolute: PAGES.documentCrossCheckLt?.title });
-    expect(metadata.title).toEqual({ absolute: 'Dokumentų tikrinimas su DI: sąskaitos, važtaraščiai, CMR' });
+    expect(metadata.title).toEqual({ absolute: 'Dokumentų sutikrinimas su DI: sąskaitos, važtaraščiai, CMR' });
     expect(metadata.description).toBe(PAGES.documentCrossCheckLt?.description);
     expect(metadata.alternates?.canonical).toBe(PAGE_URL);
     expect(metadata.alternates?.languages).toEqual({ lt: PAGE_URL, 'x-default': PAGE_URL });
@@ -107,9 +107,9 @@ describe('Lithuanian document cross-check page', () => {
     render(<Page />);
     const answer = screen.getByRole('heading', { name: 'Ar tai sąskaitų nuskaitymas?' }).nextElementSibling as HTMLElement;
     expect(answer.textContent).toBe(
-      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Duomenis iš sąskaitų ir užsakymų į jūsų sistemas taip pat perkeliame, žr. DI paslaugas.'
+      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Duomenis iš sąskaitų ir užsakymų į jūsų sistemas taip pat perkeliame, žr. dokumentų tikrinimo ir duomenų išgavimo paslaugą.'
     );
-    expect(within(answer).getByRole('link', { name: 'DI paslaugas' })).toHaveAttribute(
+    expect(within(answer).getByRole('link', { name: 'dokumentų tikrinimo ir duomenų išgavimo paslaugą' })).toHaveAttribute(
       'href',
       '/services/document-checking?lang=lt'
     );

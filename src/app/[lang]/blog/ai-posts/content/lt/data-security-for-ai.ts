@@ -327,8 +327,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Kuriame individualius DI (AI) sprendimus įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, dalinio darbo laiko technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Duomenų apsaugą įtraukiame į kiekvieno sprendimo projektą nuo pat pradžių ir dirbame kartu su jūsų teisininku ar duomenų apsaugos pareigūnu, kuris atsako už teisinį vertinimą. Peržiūrėkite mūsų ',
-        { link: 'paslaugas', href: '/services/ai-strategy' },
+        'Kuriame individualius DI (AI) sprendimus įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, ne visu etatu dirbančio technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Duomenų apsaugą įtraukiame į kiekvieno sprendimo projektą nuo pat pradžių ir dirbame kartu su jūsų teisininku ar duomenų apsaugos pareigūnu, kuris atsako už teisinį vertinimą. Peržiūrėkite mūsų ',
+        { link: 'DI diegimo ir strategijos paslaugą', href: '/services/ai-strategy' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },
         '.',
@@ -352,7 +352,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Kada pradedamos taikyti ES DI akto didelės rizikos taisyklės?',
-        answer: 'Pagal 2026 m. liepos 8 d. Reglamentą (ES) 2026/1744, kuriuo pakeistas DI aktas, jos bus taikomos nuo 2027 m. gruodžio 2 d. III priede nurodytiems naudojimo atvejams tokiose srityse kaip užimtumas, o nuo 2028 m. rugpjūčio 2 d. DI, integruotam į I priede nurodytus produktus. Draudimai, pareiga rūpintis raštingumu DI srityje, bendrosios paskirties DI modelių taisyklės ir 50 straipsnio skaidrumo taisyklės jau taikomos.',
+        answer: 'Pagal 2026 m. liepos 8 d. Reglamentą (ES) 2026/1744, kuriuo iš dalies pakeistas DI aktas, jos bus taikomos nuo 2027 m. gruodžio 2 d. III priede nurodytiems naudojimo atvejams tokiose srityse kaip užimtumas, o nuo 2028 m. rugpjūčio 2 d. DI, integruotam į I priede nurodytus produktus. Draudimai, pareiga rūpintis raštingumu DI srityje, bendrosios paskirties DI modelių taisyklės ir 50 straipsnio skaidrumo taisyklės jau taikomos.',
       },
     ],
   },

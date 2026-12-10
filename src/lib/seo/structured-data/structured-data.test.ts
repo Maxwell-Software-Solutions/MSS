@@ -2,6 +2,7 @@
 import { founders } from '@/app/[lang]/about/founders-data';
 import { CONTACT_EMAIL, CONTACT_PHONE } from '@/app/[lang]/contact/contact.constants';
 import { COMPANY } from '@/lib/legal/company';
+import ltDictionary from '@/lib/translations/lt.json';
 import { BLOG_POSTS, PAGES, PHASE2_UPDATED, SERVICES, SERVICE_ANCHORS } from '../data';
 import {
   founderAnchor,
@@ -247,6 +248,20 @@ describe('Person', () => {
       });
       if (founder.photo) expect(person.image).toBe(`${SITE}${founder.photo}`);
     });
+  });
+
+  it('gives the role in the page language: on the Lithuanian About page, the role its card shows', () => {
+    const lt = generatePersonSchemas('lt');
+    expect(lt.map((person) => person['@id'])).toEqual(generatePersonSchemas().map((person) => person['@id']));
+    expect(lt[0]).toMatchObject({
+      name: 'Mantas Maxwell Brasiunas',
+      jobTitle: 'Įkūrėjas, DI programinės įrangos inžinierius',
+    });
+    lt.forEach((person, i) => {
+      const key = founders[i]!.name.split(' ')[0]!.toLowerCase();
+      expect(person.jobTitle).toBe((ltDictionary as Record<string, string>)[`about.founder.${key}.role`]);
+    });
+    expect(generatePersonSchemas('en')[0]?.jobTitle).toBe('Founder, AI software engineer');
   });
 });
 

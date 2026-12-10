@@ -643,11 +643,14 @@
   .toc li + li { margin-top: var(--space-1); }
   .toc a { color: var(--color-text-secondary); text-decoration: none; transition: color var(--transition-base); }
   .toc a:hover { color: var(--color-accent); }
-  /* Related reading at the end of a post: the contents list's look, last thing in the article */
-  .toc.related-reading { margin-bottom: 0; }
+  /* Related reading at the end of a post: the contents list's look, last thing in the article. Its own top margin
+     (the space .prose-flow gives a section after a section), so it keeps that space after a plain list too. */
+  .toc.related-reading { margin-top: var(--space-8); margin-bottom: 0; }
 
   @media (min-width: 640px) {
     .toc-columns { column-count: 2; column-gap: var(--column-gap); }
+    /* A contents item never starts in one column and ends in the other */
+    .toc-columns > li { break-inside: avoid; }
   }
 
   .alert {

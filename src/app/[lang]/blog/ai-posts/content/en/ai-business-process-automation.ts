@@ -301,7 +301,7 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'Maxwell Software Solutions builds custom AI solutions for companies in Lithuania and the EU: business process automation, AI agents and automation, document checking and data extraction, AI adoption and strategy, and AI products. We also offer software engineering services such as code audits, fractional CTO support and development. See our ',
-        { link: 'services', href: '/services/process-automation' },
+        { link: 'AI business process automation services', href: '/services/process-automation' },
         ', or ',
         { link: 'contact us', href: '/contact' },
         ' to talk through your first process.',

@@ -8,7 +8,7 @@ const content: ServicePageContent = {
   slug: 'process-automation',
   lang: 'lt',
   h1: 'Verslo procesų automatizavimas su DI įmonėms Lietuvoje ir ES',
-  metaTitle: 'Verslo procesų automatizavimas su DI ES įmonėms',
+  metaTitle: 'Verslo procesų automatizavimas su DI įmonėms ES',
   metaDescription: 'Verslo procesų automatizavimas su DI įmonėms Lietuvoje ir ES: mažiau rankinio el. laiškų, užsakymų ir sąskaitų tvarkymo, o svarbius žingsnius tvirtina žmonės.',
   primaryKeyword: 'verslo procesų automatizavimas su DI',
   intro: [

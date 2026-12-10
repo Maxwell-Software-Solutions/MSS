@@ -33,7 +33,7 @@ export default async function Page({ params }: PageProps): Promise<ReactElement>
   const webPage = generateWebPageSchema({ path, name: `${title} | Maxwell`, description, lang, type: 'AboutPage' });
   return (
     <>
-      <StructuredData schema={[breadcrumb, webPage, ...generatePersonSchemas()]} />
+      <StructuredData schema={[breadcrumb, webPage, ...generatePersonSchemas(lang)]} />
       <AboutPageComponent lang={lang} />
     </>
   );

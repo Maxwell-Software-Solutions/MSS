@@ -7,7 +7,7 @@ import type { AiPostContent } from '../../types';
  */
 const content: AiPostContent = {
   lang: 'en',
-  title: 'Custom AI Agents for Business: What They Can Do and How to Start',
+  title: 'AI Agents for Business: What They Can Do and How to Start',
   intro: [
     [
       'An AI agent is software that uses a language model to work towards a goal: it decides the next step, uses tools such as your CRM, ERP, email or document system, and checks the result until the task is done or a person must step in. That sets AI agents for business apart from a chatbot, which answers questions, and from a fixed automation, which repeats the same steps every time. The safest way to start is one custom AI agent with a narrow task, minimal permissions and a person approving anything that is hard to undo.',
@@ -218,7 +218,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        "Design the approval step itself with care. In June 2026, after twelve months of testing deployed agent systems, the same team reported that bypassing human approval, through methods such as consent fatigue and step-by-step escalation, was the most consistently exploited failure mode. It recommends splitting compound actions before they are shown for approval, and building approval prompts from the agent's actual tool calls, not from its own description of them. Keep approvals few and specific, so people still read them.",
+        "Design the approval step itself with care. In June 2026, after twelve months of testing deployed agent systems, Microsoft's AI Red Team reported that bypassing human approval, through methods such as consent fatigue and step-by-step escalation, was the most consistently exploited failure mode. It recommends splitting compound actions before they are shown for approval, and building approval prompts from the agent's actual tool calls, not from its own description of them. Keep approvals few and specific, so people still read them.",
       ],
     },
     { type: 'h2', id: 'failure-modes-and-current-limits', text: 'Failure modes and current limits' },
@@ -346,7 +346,7 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'Maxwell Software Solutions builds custom AI solutions for companies in Lithuania and the EU: AI agents and automation, business process automation, document checking and data extraction, AI adoption and strategy, and AI products. We also offer software engineering services such as code audits, fractional CTO support and development. For a first agent, we can help you choose the task, connect it to your systems with narrow permissions, and build in approvals and logging from the start. See our ',
-        { link: 'services', href: '/services/ai-agents' },
+        { link: 'custom AI agent services', href: '/services/ai-agents' },
         ' or ',
         { link: 'contact us', href: '/contact' },
         '.',

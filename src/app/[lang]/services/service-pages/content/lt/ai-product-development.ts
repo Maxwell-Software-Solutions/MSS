@@ -236,7 +236,7 @@ const content: ServicePageContent = {
       },
       {
         question: 'Kokius DI modelius naudojate ir ar mūsų duomenys gali likti įmonėje?',
-        answer: 'Naudojame pagrindinių tiekėjų modelius arba, kai duomenys turi likti jūsų įmonėje, atviruosius modelius, veikiančius jūsų infrastruktūroje. Kiekvienam žingsniui modelį parenkame pagal tai, kaip jis iš tiesų veikia, o ne pagal populiarumą: savo pačių darbui naudojame vidinę platformą, kuri jį paskirsto keliems modeliams ir patikrina rezultatus.',
+        answer: 'Naudojame pagrindinių tiekėjų modelius arba, kai duomenys turi likti jūsų įmonėje, atviruosius modelius, veikiančius jūsų infrastruktūroje. Kiekvienam žingsniui modelį parenkame pagal tai, kaip jis iš tiesų veikia, o ne pagal populiarumą: savo pačių darbui naudojame vidinę platformą, kuri užduotis paskirsto keliems modeliams ir patikrina rezultatus.',
       },
       {
         question: 'Kas kontroliuoja, ką atlieka DI?',

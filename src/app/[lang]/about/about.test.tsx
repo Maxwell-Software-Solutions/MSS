@@ -152,9 +152,10 @@ describe('About page', () => {
       '@id': 'https://www.maxwellsoftwaresolutions.com/about?lang=lt#webpage',
       inLanguage: 'lt',
     });
+    // The role as the Lithuanian card shows it (owner's wording), not the English one
     expect(nodes.find((node) => node.name === 'Mantas Maxwell Brasiunas')).toMatchObject({
       '@type': 'Person',
-      jobTitle: 'Founder, AI software engineer',
+      jobTitle: 'Įkūrėjas, DI programinės įrangos inžinierius',
     });
     const people = nodes.filter((node) => node['@type'] === 'Person').map((node) => node['@id']);
     expect(people).toEqual(

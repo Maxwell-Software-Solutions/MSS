@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const founders = [
   {
     name: 'Mantas Maxwell Brasiunas',
-    title: 'Founder & Principal Engineer',
+    title: 'Founder, AI software engineer',
     bio: 'Drives product vision and leads strategic architecture decisions with a focus on reliability and maintainability. With extensive experience in building scalable systems, Mantas ensures that every technical decision aligns with long-term business objectives while maintaining code quality and team velocity.',
     imagePosition: 'right' as const,
   },

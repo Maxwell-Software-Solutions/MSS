@@ -356,7 +356,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   },
   'ai-agents-for-business': {
     ...common('ai-agents-for-business'),
-    title: 'Custom AI Agents for Business: What They Can Do and How to Start',
+    title: 'AI Agents for Business: What They Can Do and How to Start',
     seoTitle: 'AI Agents for Business: Uses, Limits, First Steps',
     description:
       'AI agents for business explained: how they differ from chatbots and automation, where they fail, which EU rules apply and how to start one custom AI agent.',
@@ -433,16 +433,16 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'Developer productivity',
     ],
     lt: {
-      title: 'DI programinės įrangos kūrime: kaip atsakingai naudoti programavimo asistentus',
-      seoTitle: 'DI programinės įrangos kūrime: kodo asistentai',
+      title: 'DI kuriant programinę įrangą: kaip atsakingai naudoti programavimo asistentus',
+      seoTitle: 'DI kuriant programinę įrangą: kodo asistentai',
       description:
-        'DI programinės įrangos kūrime: kaip naudoti programavimo asistentus. Kontekstas, mažos užduotys, testai, peržiūra, saugumo skenavimas ir naujausi tyrimai.',
+        'DI kuriant programinę įrangą: kaip naudoti programavimo asistentus. Kontekstas, mažos užduotys, testai, peržiūra, saugumo skenavimas ir naujausi tyrimai.',
       excerpt:
         'Kaip programuotojų komandos gali naudoti DI programavimo asistentus ir agentus neaukodamos kokybės: kontekstas, mažos užduotys, testai, peržiūra, saugumo skenavimas, atsakomybė bei 2025 ir 2026 m. tyrimų išvados.',
       category: 'DI inžinerija',
       readTime: '10 min. skaitymo',
       tags: [
-        'DI programinės įrangos kūrime',
+        'DI kuriant programinę įrangą',
         'DI programavimo asistentai',
         'DI programavimo agentai',
         'DI sugeneruoto kodo saugumas',
@@ -450,7 +450,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
         'Programuotojų produktyvumas',
       ],
       keywords: [
-        'DI programinės įrangos kūrime',
+        'DI kuriant programinę įrangą',
         'dirbtinis intelektas programavime',
         'DI programavimo asistentai',
         'DI kodo asistentai',

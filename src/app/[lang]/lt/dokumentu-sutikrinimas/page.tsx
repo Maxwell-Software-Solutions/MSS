@@ -72,7 +72,7 @@ const questions: Array<{ question: string; answer: AnswerPart[] }> = [
     question: 'Ar tai sąskaitų nuskaitymas?',
     answer: [
       'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Duomenis iš sąskaitų ir užsakymų į jūsų sistemas taip pat perkeliame, žr. ',
-      { text: 'DI paslaugas', href: '/services/document-checking?lang=lt' },
+      { text: 'dokumentų tikrinimo ir duomenų išgavimo paslaugą', href: '/services/document-checking?lang=lt' },
       '.',
     ],
   },

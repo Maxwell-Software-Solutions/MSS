@@ -329,7 +329,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Kuriame individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Įvykių registravimą, stebėseną ir saugumą numatome nuo pat projekto pradžios. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, dalinio darbo laiko technologijų vadovo (CTO) paslaugas ir programinės įrangos kūrimą. Kodo auditas gali apimti ir esamos DI funkcijos žurnalų, įspėjimų ir kontrolės priemonių patikrą. Peržiūrėkite mūsų ',
+        'Kuriame individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Įvykių registravimą, stebėseną ir saugumą numatome nuo pat projekto pradžios. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, ne visu etatu dirbančio technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Kodo auditas gali apimti ir esamos DI funkcijos žurnalų, įspėjimų ir kontrolės priemonių patikrą. Peržiūrėkite mūsų ',
         { link: 'paslaugas', href: '/services' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },

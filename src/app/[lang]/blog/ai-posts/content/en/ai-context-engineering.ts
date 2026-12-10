@@ -306,7 +306,7 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'We build custom AI solutions for businesses in Lithuania and the EU (AI agents and automation, business process automation, document checking and data extraction, AI adoption and strategy, and AI products) and offer software engineering services such as code audits, fractional CTO support and development. Getting the context right, including retrieval and safe system connections, is a core part of that work. See our ',
-        { link: 'services', href: '/services/custom-ai-solutions' },
+        { link: 'custom AI solutions', href: '/services/custom-ai-solutions' },
         ' or ',
         { link: 'tell us about your task', href: '/contact' },
         '.',

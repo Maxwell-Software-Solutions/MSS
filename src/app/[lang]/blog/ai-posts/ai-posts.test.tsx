@@ -219,14 +219,36 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
     expect(container.querySelector('h2#faq')?.textContent).toBe(content.faq.heading);
   });
 
+  it('carries a WebPage that names its language, breadcrumb, main entity, share image and other language version', async () => {
+    const { container } = await renderPost(slug, lang);
+    const webPage = jsonLd(container).find((node) => node['@type'] === 'WebPage');
+    const other = lang === 'lt' ? `${SITE}/blog/${slug}` : `${SITE}/blog/${slug}?lang=lt`;
+    expect(webPage).toMatchObject({
+      '@id': `${url}#webpage`,
+      url,
+      name: `${version.seoTitle} | Maxwell`,
+      description: version.description,
+      inLanguage: lang,
+      isPartOf: { '@id': `${SITE}/#website` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      mainEntity: { '@id': `${url}#article` },
+      dateModified: '2026-12-10',
+      primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+      ...(lang === 'lt'
+        ? { translationOfWork: { '@id': `${other}#webpage` } }
+        : { workTranslation: { '@id': `${other}#webpage` } }),
+    });
+  });
+
   it('carries BlogPosting with the Person author, its language and its own share image', async () => {
     const { container } = await renderPost(slug, lang);
     const nodes = jsonLd(container);
-    expect(nodes.map((node) => node['@type'])).toEqual(['BreadcrumbList', 'BlogPosting', 'FAQPage']);
-    expect(nodes[1]).toMatchObject({
+    expect(nodes.map((node) => node['@type'])).toEqual(['BreadcrumbList', 'WebPage', 'BlogPosting', 'FAQPage']);
+    expect(nodes[0]?.['@id']).toBe(`${url}#breadcrumb`);
+    expect(nodes[2]).toMatchObject({
       '@id': `${url}#article`,
       url,
-      mainEntityOfPage: { '@id': url },
+      mainEntityOfPage: { '@id': `${url}#webpage` },
       isPartOf: { '@id': `${SITE}/#website` },
       inLanguage: lang,
       headline: version.title,

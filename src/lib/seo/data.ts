@@ -25,11 +25,12 @@ export const CONTENT_UPDATED = '2026-12-10';
 
 /**
  * When the second release of 10 Dec 2026 finished its content (UTC): the six AI service pages and the pages whose copy
- * changed with them (home, about, services hub, blog index, case studies, code audit, code health score and the two
- * /lt/ pages). Later than CONTENT_UPDATED, the first release that day, which the live sitemap already lists, so crawlers
- * see that these pages changed. The real time of the change, never the build time.
+ * changed with them (home, about, services hub, blog index, case studies, code audit, code health score, website
+ * scanner and the two /lt/ pages). Later than CONTENT_UPDATED, the first release that day, which the live sitemap
+ * already lists, so crawlers see that these pages changed. The time of the release commit (after the review fixes),
+ * never the build time; set it again if the release goes out much later.
  */
-export const PHASE2_UPDATED = '2026-12-10T07:30:00.000Z';
+export const PHASE2_UPDATED = '2026-12-10T10:23:00.000Z';
 
 // ============================================================================
 // Type Definitions
@@ -313,7 +314,7 @@ export const PAGES: Record<string, PageMetadata> = {
     canonical: '/services/process-automation',
     modifiedTime: PHASE2_UPDATED,
     lt: {
-      title: 'Verslo procesų automatizavimas su DI ES įmonėms',
+      title: 'Verslo procesų automatizavimas su DI įmonėms ES',
       description:
         'Verslo procesų automatizavimas su DI įmonėms Lietuvoje ir ES: mažiau rankinio el. laiškų, užsakymų ir sąskaitų tvarkymo, o svarbius žingsnius tvirtina žmonės.',
     },
@@ -514,11 +515,11 @@ export const PAGES: Record<string, PageMetadata> = {
       'Scan any website for free. Get instant scores for performance (Core Web Vitals), security headers, SEO, and accessibility. Powered by Google PageSpeed Insights.',
     keywords: ['website scanner', 'website health check', 'site speed test', 'security headers check', 'SEO audit tool', 'web performance', ...KEYWORD_SETS.core],
     canonical: '/website-scanner',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: PHASE2_UPDATED,
   },
   // Lithuanian-only page on its own /lt/ address; the title is used whole (no brand suffix), see the page file
   documentCrossCheckLt: {
-    title: 'Dokumentų tikrinimas su DI: sąskaitos, važtaraščiai, CMR',
+    title: 'Dokumentų sutikrinimas su DI: sąskaitos, važtaraščiai, CMR',
     description:
       'DI palygina sąskaitas, važtaraščius, CMR, brėžinius ir sertifikatus ir pažymi, kas nesutampa. Kiekvieną eilutę tvirtina žmogus. Dirbame nuotoliu.',
     keywords: [

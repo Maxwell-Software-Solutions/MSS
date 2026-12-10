@@ -7,10 +7,10 @@ import type { AiPostContent } from '../../types';
  */
 const content: AiPostContent = {
   lang: 'lt',
-  title: 'DI programinės įrangos kūrime: kaip atsakingai naudoti programavimo asistentus',
+  title: 'DI kuriant programinę įrangą: kaip atsakingai naudoti programavimo asistentus',
   intro: [
     [
-      'Dirbtinis intelektas (DI) jau padeda programuotojams rašyti kodą, testus ir dokumentaciją. DI programinės įrangos kūrime atsiperka tada, kai programavimo asistentai ir agentai gauna mažas, aiškiai apibrėžtas užduotis ir tinkamą kontekstą, o kiekvienam pakeitimui taikomi tie patys testai, peržiūra ir saugumo skenavimas kaip ir žmonių parašytam kodui. 2026 m. gruodžio duomenimis, tyrimų išvados apie darbo spartą nevienareikšmės, o didelė dalis DI sugeneruoto kodo vis dar neišlaiko saugumo testų. Todėl matuokite savo rezultatus ir tikrinkite kiekvieną pakeitimą. Už kiekvieną išleidžiamą kodo eilutę atsako konkretus programuotojas.',
+      'Dirbtinis intelektas (DI) jau padeda programuotojams rašyti kodą, testus ir dokumentaciją. Kuriant programinę įrangą, DI atsiperka tada, kai programavimo asistentai ir agentai gauna mažas, aiškiai apibrėžtas užduotis ir tinkamą kontekstą, o kiekvienam pakeitimui taikomi tie patys testai, peržiūra ir saugumo skenavimas kaip ir žmonių parašytam kodui. 2026 m. gruodžio duomenimis, tyrimų išvados apie darbo spartą nevienareikšmės, o didelė dalis DI sugeneruoto kodo vis dar neišlaiko saugumo testų. Todėl matuokite savo rezultatus ir tikrinkite kiekvieną pakeitimą. Už kiekvieną išleidžiamą kodo eilutę atsako konkretus programuotojas.',
     ],
   ],
   summary: {
@@ -198,8 +198,8 @@ const content: AiPostContent = {
     },
     {
       type: 'h2',
-      id: 'kaip-atsakingai-naudoti-di-programines-irangos-kurime-sesios-gerosios-praktikos',
-      text: 'Kaip atsakingai naudoti DI programinės įrangos kūrime: šešios gerosios praktikos',
+      id: 'kaip-atsakingai-naudoti-di-kuriant-programine-iranga-sesios-gerosios-praktikos',
+      text: 'Kaip atsakingai naudoti DI kuriant programinę įrangą: šešios gerosios praktikos',
     },
     {
       type: 'p',
@@ -329,7 +329,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Maxwell Software Solutions kuria individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES. Mūsų sritys: DI agentai ir automatizavimas, verslo procesų automatizavimas, dokumentų tikrinimas ir duomenų išgavimas, DI diegimas ir strategija, DI produktai. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, dalinio darbo laiko technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Galime padėti jūsų komandai įdiegti šiame straipsnyje aprašytas praktikas. Peržiūrėkite mūsų ',
+        'Maxwell Software Solutions kuria individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES. Mūsų sritys: DI agentai ir automatizavimas, verslo procesų automatizavimas, dokumentų tikrinimas ir duomenų išgavimas, DI diegimas ir strategija, DI produktai. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, ne visu etatu dirbančio technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Galime padėti jūsų komandai įdiegti šiame straipsnyje aprašytas praktikas. Peržiūrėkite mūsų ',
         { link: 'paslaugas', href: '/services' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },

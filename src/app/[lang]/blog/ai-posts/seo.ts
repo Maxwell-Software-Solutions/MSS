@@ -5,6 +5,7 @@ import {
   generateBlogPostingSchema,
   generateBreadcrumbSchema,
   generateFAQSchema,
+  generateWebPageSchema,
   personId,
   type JsonLdNode,
 } from '@/lib/seo/structured-data';
@@ -84,15 +85,17 @@ export function aiPostMetadata(slug: AiPostSlug, lang: PostLang): Metadata {
 }
 
 /**
- * JSON-LD of an AI post version: BreadcrumbList (Lithuanian names and addresses on the Lithuanian version),
- * BlogPosting with the Person author and the version's language, and FAQPage from the FAQ items the page shows.
+ * JSON-LD of an AI post version: BreadcrumbList (Lithuanian names and addresses on the Lithuanian version), the
+ * WebPage (as on the site's other bilingual pages: its language, breadcrumb, share image and the other language
+ * version), BlogPosting with the Person author and the version's language as the page's main entity, and FAQPage from
+ * the FAQ items the page shows.
  *
  * BlogPosting comes from the registry's generator; the Lithuanian version swaps in its own address, headline,
  * description, section, keywords, language and share image.
  */
 export function aiPostSchemas(slug: AiPostSlug, lang: PostLang, faq: readonly FaqItem[]): JsonLdNode[] {
   const post = AI_BLOG_POSTS[slug];
-  const { title, description, category, tags } = version(slug, lang);
+  const { title, seoTitle, description, category, tags } = version(slug, lang);
   const url = aiPostUrl(slug, lang);
   const path = lang === 'lt' ? `${post.canonical}?lang=lt` : post.canonical;
 
@@ -110,20 +113,38 @@ export function aiPostSchemas(slug: AiPostSlug, lang: PostLang, faq: readonly Fa
         ]
   );
 
+  const image = { '@type': 'ImageObject', url: aiPostImageUrl(slug, lang), width: 1200, height: 630 };
+
+  // The posts are not in PAGES, so the generator finds no registry entry: date and translation link are set here
+  const webPage: JsonLdNode = {
+    ...generateWebPageSchema({
+      path,
+      name: `${seoTitle} | Maxwell`,
+      description,
+      lang,
+      dateModified: post.modifiedTime,
+      mainEntity: `${url}#article`,
+    }),
+    primaryImageOfPage: image,
+    ...(lang === 'lt'
+      ? { translationOfWork: { '@id': `${aiPostUrl(slug, 'en')}#webpage` } }
+      : { workTranslation: { '@id': `${aiPostUrl(slug, 'lt')}#webpage` } }),
+  };
+
   const posting: JsonLdNode = {
     ...generateBlogPostingSchema(slug),
     '@id': `${url}#article`,
     url,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
     inLanguage: lang,
     headline: title,
     description,
     articleSection: category,
     keywords: tags,
-    image: { '@type': 'ImageObject', url: aiPostImageUrl(slug, lang), width: 1200, height: 630 },
+    image,
   };
 
   const faqPage = generateFAQSchema(faq, { id: `${url}#faq`, lang });
 
-  return [breadcrumb, posting, faqPage];
+  return [breadcrumb, webPage, posting, faqPage];
 }

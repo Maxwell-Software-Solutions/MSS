@@ -289,7 +289,7 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'We build custom AI solutions for companies in Lithuania and the EU: AI agents and automation, business process automation, document checking and data extraction, AI adoption and strategy, and AI products. We also provide software engineering services such as code audits, fractional CTO support and development. We plan data protection into each design from the start and work alongside your lawyer or data protection officer, who owns the legal assessment. See our ',
-        { link: 'services', href: '/services/ai-strategy' },
+        { link: 'AI adoption and strategy services', href: '/services/ai-strategy' },
         ' or ',
         { link: 'contact us', href: '/contact' },
         '.',

@@ -182,6 +182,10 @@ const content: ServicePageContent = {
               { link: 'Individualūs DI sprendimai įmonėms', href: '/services/custom-ai-solutions' },
               ': DI sprendimas, sukurtas vienai konkrečiai verslo problemai spręsti.',
             ],
+            [
+              { link: 'Dokumentų sutikrinimas su DI', href: '/lt/dokumentu-sutikrinimas' },
+              ': siuntos dokumentų, brėžinių ir sertifikatų sutikrinimo pavyzdžiai.',
+            ],
           ],
         },
         {
@@ -209,7 +213,7 @@ const content: ServicePageContent = {
     items: [
       {
         question: 'Kuo dokumentų tikrinimas skiriasi nuo duomenų išgavimo?',
-        answer: 'Duomenų išgavimas reiškia, kad DI perskaito dokumentą ir suveda jo duomenis į jūsų sistemas, pavyzdžiui, tiekėjo sąskaitos duomenis į ERP. Dokumentų tikrinimas reiškia, kad DI sutikrina dokumentus tarpusavyje arba su jūsų sąrašais bei taisyklėmis ir pažymi rastus nesutapimus, pavyzdžiui, kai sąskaitoje nurodytas didesnis kiekis nei važtaraštyje. Abiem atvejais DI dokumentus skaito taip pat, todėl vienas sprendimas gali atlikti abu darbus.',
+        answer: 'Duomenų išgavimas reiškia, kad DI perskaito dokumentą ir suveda jo duomenis į jūsų sistemas, pavyzdžiui, tiekėjo sąskaitos duomenis į ERP. Dokumentų tikrinimas reiškia, kad DI sutikrina dokumentus tarpusavyje arba su jūsų sąrašais bei taisyklėmis ir pažymi rastus nesutapimus, pavyzdžiui, kai sąskaitoje nurodytas didesnis kiekis nei važtaraštyje. Abiem atvejais DI dokumentus skaito vienodai, todėl vienas sprendimas gali atlikti abu darbus.',
       },
       {
         question: 'Ar DI gali suklysti? Kas tvirtina rezultatus?',

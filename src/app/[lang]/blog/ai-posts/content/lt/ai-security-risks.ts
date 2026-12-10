@@ -313,8 +313,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Kuriame individualius DI (AI) sprendimus įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Tokias apsaugos priemones, kokias aptarėme šiame straipsnyje, numatome nuo pat pradžių. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, dalinio darbo laiko technologijų vadovo (CTO) paslaugas ir kūrimo darbus. Kodo auditas gali apimti ir esamos DI funkcijos ar agento patikrą pagal OWASP sąrašus. Peržiūrėkite mūsų ',
-        { link: 'paslaugas', href: '/services/ai-strategy' },
+        'Kuriame individualius DI (AI) sprendimus įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Tokias apsaugos priemones, kokias aptarėme šiame straipsnyje, numatome nuo pat pradžių. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, ne visu etatu dirbančio technologijų vadovo (CTO) pagalbą ir kūrimo darbus. Kodo auditas gali apimti ir esamos DI funkcijos ar agento patikrą pagal OWASP sąrašus. Peržiūrėkite mūsų ',
+        { link: 'DI diegimo ir strategijos paslaugą', href: '/services/ai-strategy' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },
         '.',

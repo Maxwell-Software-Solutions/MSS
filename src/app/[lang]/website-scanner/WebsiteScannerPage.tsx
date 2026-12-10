@@ -654,7 +654,7 @@ export default function WebsiteScannerPage(): ReactElement {
               {ht('scanner.cta.title', 'Want a deeper analysis?')}
             </h2>
             <p className="measure mb-6 mt-4 text-secondary" suppressHydrationWarning>
-              {ht('scanner.cta.body', 'Book a free 15-minute expert review with Maxwell Software Solutions. We will walk through your results and identify the highest-impact fixes.')}
+              {ht('scanner.cta.body', 'Book a free 15-minute call with Maxwell Software Solutions to walk through your results.')}
             </p>
             <a
               href={BOOKING_URL}
@@ -663,7 +663,7 @@ export default function WebsiteScannerPage(): ReactElement {
               className="btn btn-accent"
               suppressHydrationWarning
             >
-              {ht('scanner.cta.button', 'Book Free Expert Review')}
+              {ht('scanner.cta.button', 'Book a free 15-min call')}
             </a>
           </div>
         </section>

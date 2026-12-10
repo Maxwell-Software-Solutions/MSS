@@ -14,7 +14,7 @@ const content: AiPostContent = {
     ],
   ],
   summary: {
-    label: 'Trumpai:',
+    label: 'Trumpai',
     items: [
       [
         'Tikslingas kontekstas veikia geriau nei gausus: ilgėjant įvesčiai tikslumas paprastai mažėja, net ir tada, kai modelis gali priimti labai daug teksto.',
@@ -221,7 +221,7 @@ const content: AiPostContent = {
       type: 'ul',
       items: [
         [
-          'Pradėkite nuo prieigos tik skaitymui ir kuo mažesnių teisių (idealiu atveju tų pačių, kurias turi pats naudotojas).',
+          'Pradėkite nuo tik skaitymo prieigos ir kuo mažesnių teisių (idealiu atveju tų pačių, kurias turi pats naudotojas).',
         ],
         ['Reikalaukite žmogaus patvirtinimo prieš bet kokį siuntimą, mokėjimą, trynimą ar įrašų keitimą.'],
         [
@@ -324,8 +324,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Kuriame individualius DI (AI) sprendimus įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Taip pat teikiame programinės įrangos inžinerijos paslaugas, pavyzdžiui, kodo auditą, dalinio darbo laiko technologijų vadovo (angl. fractional CTO) pagalbą ir programinės įrangos kūrimą. Tinkamai parengtas kontekstas, įskaitant paiešką ir saugų sistemų prijungimą, yra esminė šio darbo dalis. Peržiūrėkite mūsų ',
-        { link: 'paslaugas', href: '/services/custom-ai-solutions' },
+        'Kuriame individualius DI (AI) sprendimus įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Taip pat teikiame programinės įrangos inžinerijos paslaugas, pavyzdžiui, kodo auditą, ne visu etatu dirbančio technologijų vadovo (angl. fractional CTO) pagalbą ir programinės įrangos kūrimą. Tinkamai parengtas kontekstas, įskaitant paiešką ir saugų sistemų prijungimą, yra esminė šio darbo dalis. Peržiūrėkite mūsų ',
+        { link: 'individualius DI sprendimus', href: '/services/custom-ai-solutions' },
         ' arba ',
         { link: 'papasakokite apie savo užduotį', href: '/contact' },
         '.',
@@ -353,7 +353,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Ar saugu DI prijungti prie įmonės sistemų per MCP?',
-        answer: 'Gali būti saugu, jei sąranka kruopščiai apgalvota. MCP specifikacijoje nurodyta, kad žmogus turėtų galėti atmesti įrankių iškvietimus, serveriai privalo tikrinti įvestis ir taikyti prieigos kontrolę, o DI programa turėtų prašyti patvirtinti jautrias operacijas ir registruoti įrankių naudojimą. Pradėkite nuo prieigos tik skaitymui ir kuo mažesnių teisių, o veiksmams reikalaukite žmogaus patvirtinimo.',
+        answer: 'Gali būti saugu, jei sąranka kruopščiai apgalvota. MCP specifikacijoje nurodyta, kad žmogus turėtų galėti atmesti įrankių iškvietimus, serveriai privalo tikrinti įvestis ir taikyti prieigos kontrolę, o DI programa turėtų prašyti patvirtinti jautrias operacijas ir registruoti įrankių naudojimą. Pradėkite nuo tik skaitymo prieigos ir kuo mažesnių teisių, o veiksmams reikalaukite žmogaus patvirtinimo.',
       },
     ],
   },

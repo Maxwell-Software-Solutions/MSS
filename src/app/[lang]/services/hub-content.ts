@@ -381,7 +381,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
             ' naršyklėje.',
           ],
         ],
-        cta: { text: 'Daugiau apie dokumentų sutikrinimą', href: '/lt/dokumentu-sutikrinimas' },
+        cta: { text: 'Peržiūrėti sutikrinimo pavyzdžius', href: '/lt/dokumentu-sutikrinimas' },
         page: { text: 'Daugiau apie dokumentų tikrinimą ir duomenų išgavimą', href: '/services/document-checking' },
       },
       {

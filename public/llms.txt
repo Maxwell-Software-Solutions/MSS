@@ -31,7 +31,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [Data Security for AI: A GDPR and AI Act Checklist for EU Companies](https://www.maxwellsoftwaresolutions.com/blog/data-security-for-ai): lawful basis, DPIA, minimisation, vendor training and retention settings, EU residency, AI Act dates.
 - [Datadog AI Security: A Practical Guide to Monitoring AI in Production](https://www.maxwellsoftwaresolutions.com/blog/datadog-ai-security-monitoring): what to trace, evaluate, block and alert on when monitoring AI agents and LLM apps in production, plus alternatives.
 - [AI Business Process Automation: Which Processes to Automate First](https://www.maxwellsoftwaresolutions.com/blog/ai-business-process-automation): which processes to start with, how to measure a pilot and where people should stay in control.
-- [Custom AI Agents for Business: What They Can Do and How to Start](https://www.maxwellsoftwaresolutions.com/blog/ai-agents-for-business): how agents differ from chatbots and automation, where they fail, which EU rules apply and how to start.
+- [AI Agents for Business: What They Can Do and How to Start](https://www.maxwellsoftwaresolutions.com/blog/ai-agents-for-business): how agents differ from chatbots and automation, where they fail, which EU rules apply and how to start.
 - [AI in Software Development: Using AI Coding Assistants Responsibly](https://www.maxwellsoftwaresolutions.com/blog/ai-in-software-development): context, small tasks, tests, review and security scanning, and what the latest research shows.
 
 ## Lietuviškai
@@ -57,7 +57,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [DI sistemų stebėsena: kaip naudoti Datadog dirbtinio intelekto saugumui](https://www.maxwellsoftwaresolutions.com/blog/datadog-ai-security-monitoring?lang=lt)
 - [Verslo procesų automatizavimas su DI: ką automatizuoti pirmiausia](https://www.maxwellsoftwaresolutions.com/blog/ai-business-process-automation?lang=lt)
 - [Individualūs DI agentai verslui: ką jie gali ir kaip pradėti](https://www.maxwellsoftwaresolutions.com/blog/ai-agents-for-business?lang=lt)
-- [DI programinės įrangos kūrime: kaip atsakingai naudoti programavimo asistentus](https://www.maxwellsoftwaresolutions.com/blog/ai-in-software-development?lang=lt)
+- [DI kuriant programinę įrangą: kaip atsakingai naudoti programavimo asistentus](https://www.maxwellsoftwaresolutions.com/blog/ai-in-software-development?lang=lt)
 
 ## Company facts
 
