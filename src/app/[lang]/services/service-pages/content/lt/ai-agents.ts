@@ -1,0 +1,266 @@
+import type { ServicePageContent } from '../../types';
+
+/**
+ * Lithuanian text of /services/ai-agents?lang=lt, converted word for word on 10 Dec 2026 from the
+ * reviewed Markdown marketing/seo-2026-12/content/services/ai-agents/lt.md (front matter and body).
+ */
+const content: ServicePageContent = {
+  slug: 'ai-agents',
+  lang: 'lt',
+  h1: 'DI agentų kūrimas verslui: agentai, kurie dirba jūsų sistemose',
+  metaTitle: 'DI agentų kūrimas verslui Lietuvoje ir ES',
+  metaDescription: 'DI agentų kūrimas verslui Lietuvoje ir ES: agentai rūšiuoja užklausas, suveda užsakymus, atnaujina CRM ir ERP įrašus, o svarbius žingsnius tvirtina žmonės.',
+  primaryKeyword: 'DI agentų kūrimas verslui',
+  intro: [
+    [
+      'Kuriame individualius dirbtinio intelekto (DI) agentus, kurie skaito informaciją, priima sprendimus ir atlieka veiksmus jūsų komandos jau naudojamuose įrankiuose, pavyzdžiui, CRM ar ERP sistemoje, el. pašte, dokumentų saugykloje ar užklausų valdymo sistemoje. Esame Vilniuje ir dirbame su įmonėmis visoje Lietuvoje ir ES, tiek mažomis bei vidutinėmis, tiek didesnėmis. Toks DI agentų kūrimas verslui reiškia, kad rutininį darbą jūsų sistemose atlieka agentas, o svarbius žingsnius tvirtina vardu nurodytas žmogus.',
+    ],
+  ],
+  sections: [
+    {
+      id: 'ka-kuriame',
+      heading: 'Ką kuriame',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Pradedame nuo vienos aiškios, pasikartojančios užduoties. Tipiniai pavyzdžiai:',
+          ],
+        },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'Užklausų tvarkymas:' },
+              ' surūšiuoja gaunamus el. laiškus ir užklausas bei parengia atsakymų juodraščius, kuriuos išsiunčia žmogus.',
+            ],
+            [
+              { strong: 'Užsakymų ir sąskaitų suvedimas:' },
+              ' perskaito užsakymus ir tiekėjų sąskaitas el. laiškuose, PDF failuose ar skenuotuose dokumentuose, tada suveda jų duomenis į jūsų ERP sistemą ar apskaitos programą.',
+            ],
+            [
+              { strong: 'CRM ir ERP įrašai:' },
+              ' atnaujina klientų, užsakymų ir tiekėjų įrašus pagal naujus el. laiškus ir dokumentus.',
+            ],
+            [
+              { strong: 'Dokumentų tikrinimas:' },
+              ' sutikrina dokumentą su sąrašu ar kitu dokumentu, pavyzdžiui, sąskaitą su važtaraščiu, ir pažymi rastus nesutapimus.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Žingsnius, kuriems visada galioja tos pačios taisyklės, atlieka įprastos automatizavimo priemonės, o agentas imasi tų, kuriuose reikia skaityti ir vertinti. Agentai gali dirbti lietuvių ir anglų kalbomis, o jų apdorojami dokumentai gali būti ir kitomis kalbomis.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'kaip-vyksta-di-agentu-kurimas-verslui',
+      heading: 'Kaip vyksta DI agentų kūrimas verslui',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Agentą kuriame tais pačiais keturiais žingsniais kaip ir visus kitus mūsų DI sprendimus:',
+          ],
+        },
+        {
+          type: 'ol',
+          items: [
+            [
+              { strong: 'Randame, kur pritaikyti DI.' },
+              ' Dirbtuvės su jūsų komanda, duomenų ir sistemų apžvalga bei atrinktų užduočių sąrašas, surikiuotas pagal vertę ir reikalingas pastangas.',
+            ],
+            [
+              { strong: 'Prototipu patikriname idėją.' },
+              ' Veikiantis agento prototipas su jūsų duomenimis, išbandytas su žmonėmis, kurie juo naudosis. Tik tada nusprendžiate, ar kurti visą sprendimą.',
+            ],
+            [
+              { strong: 'Paruošiame realiam darbui.' },
+              ' Integracija su jūsų sistemomis, vertinimo rinkiniai ir testai, stebėsena bei patvirtinimo etapai ten, kur reikia žmogaus sprendimo. Modelį kiekvienam žingsniui parenkame pagal tai, kaip jis iš tiesų veikia.',
+            ],
+            [
+              { strong: 'Perduodame ir tobuliname.' },
+              ' Komandos mokymai, dokumentacija ir rezultatų matavimai, padedantys nuspręsti, kokios užduoties imtis toliau.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ka-gausite',
+      heading: 'Ką gausite',
+      blocks: [
+        {
+          type: 'ul',
+          items: [
+            [
+              'Veikiantis agentas jūsų pačių įrankiuose, susietas tik su tomis sistemomis ir duomenimis, kurių reikia jo užduočiai.',
+            ],
+            [
+              'Sutartos ribos: ką agentas atlieka savarankiškai ir kuriuos žingsnius tvirtina vardu nurodytas žmogus.',
+            ],
+            [
+              'Visų agento veiksmų žurnalas: matysite, ką jis padarė ir kodėl.',
+            ],
+            [
+              'Testavimas vertinimo rinkiniais prieš paleidimą ir po modelio ar instrukcijų pakeitimų.',
+            ],
+            [
+              'Kokybės, delsos ir sąnaudų stebėsena veikiančioje sistemoje.',
+            ],
+            ['Dokumentacija ir jūsų komandos mokymai.'],
+            [
+              'Išmatuoti rezultatai, parodantys, kurią užduotį patikėti agentui toliau.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      id: 'kur-di-agentai-verslui-tinka-geriausiai',
+      heading: 'Kur DI agentai verslui tinka geriausiai',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Agentas tinka ten, kur užduotys gaunamos el. laiškais, žinutėmis ar dokumentais, žingsniai kiekvienu atveju skiriasi, o rezultatą gali patikrinti žmogus. Tipinės sritys:',
+          ],
+        },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'Klientų aptarnavimas ir pardavimai:' },
+              ' užklausos, atsakymai ir CRM įrašų atnaujinimas.',
+            ],
+            [
+              { strong: 'Pirkimai ir finansai:' },
+              ' užsakymai, sąskaitos ir tiekėjų dokumentai.',
+            ],
+            [
+              { strong: 'Logistika ir sandėliavimas:' },
+              ' važtaraščiai, CMR ir pakavimo lapai.',
+            ],
+            [
+              { strong: 'Administravimas ir IT:' },
+              ' vidinės užklausos, kreipiniai ir įrašai.',
+            ],
+          ],
+        },
+        { type: 'p', content: ['Svarbiau ne sritis, o aiški, pasikartojanti užduotis.'] },
+      ],
+    },
+    {
+      id: 'duomenys-ir-saugumas',
+      heading: 'Duomenys ir saugumas',
+      blocks: [
+        {
+          type: 'ul',
+          items: [
+            [
+              'Svarbius žingsnius tvirtina vardu nurodytas žmogus, o kiekvienas veiksmas įrašomas į žurnalą.',
+            ],
+            [
+              'Prieš gaudami prieigą prie jūsų sistemų ar duomenų, pasirašome konfidencialumo sutartį.',
+            ],
+            [
+              'Prašome tik tos prieigos, kurios reikia užduočiai, o kai darbas leidžia, tik skaitymo prieigos arba išvalytų duomenų eksporto.',
+            ],
+            [
+              'Slaptažodžių, raktų ir prieigos žetonų nelaikome šaltinio kode ir nesiunčiame el. paštu.',
+            ],
+            [
+              'Kai tvarkome asmens duomenis jūsų vardu, veikiame kaip duomenų tvarkytojas pagal duomenų tvarkymo sutartį, numatytą Bendrojo duomenų apsaugos reglamento (BDAR) 28 straipsnyje.',
+            ],
+            [
+              'Agentus kuriame naudodami pagrindinių tiekėjų modelius arba, kai duomenys turi likti jūsų įmonėje, atviruosius modelius, veikiančius jūsų infrastruktūroje.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      id: 'susijusios-paslaugos',
+      heading: 'Susijusios paslaugos',
+      blocks: [
+        {
+          type: 'ul',
+          items: [
+            [
+              { link: 'Verslo procesų automatizavimas su DI', href: '/services/process-automation' },
+              ': kartu su jūsų komanda aprašome procesą ir automatizuojame jį žingsnis po žingsnio.',
+            ],
+            [
+              {
+                link: 'Dokumentų tikrinimas dirbtiniu intelektu ir duomenų išgavimas',
+                href: '/services/document-checking',
+              },
+              ': dokumentus sutikriname tarpusavyje ar su jūsų sąrašais, o jų duomenis perkeliame į jūsų sistemas.',
+            ],
+            [
+              { link: 'DI diegimas įmonėje: strategija ir mokymai', href: '/services/ai-strategy' },
+              ': jei dar nežinote, nuo kurios užduoties pradėti.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Peržiūrėkite visas mūsų paslaugas, nuo DI strategijos iki programinės įrangos inžinerijos, ',
+            { link: 'paslaugų puslapyje', href: '/services' },
+            ' arba ',
+            { link: 'susisiekite su mumis', href: '/contact' },
+            '. Daugiau apie tai, ',
+            { link: 'ką gali DI agentai ir kaip pradėti', href: '/blog/ai-agents-for-business' },
+            ' bei ',
+            { link: 'kaip mažinti dirbtinio intelekto saugumo rizikas', href: '/blog/ai-security-risks' },
+            ', rašome tinklaraštyje.',
+          ],
+        },
+      ],
+    },
+  ],
+  faq: {
+    heading: 'DUK',
+    items: [
+      {
+        question: 'Ar DI agentas gali suklysti? Kas išlaiko kontrolę?',
+        answer: 'Gali, todėl pats nieko svarbaus netvirtina. Kiekvienas agentas veikia aiškiai nustatytose ribose, svarbius žingsnius tvirtina vardu nurodytas žmogus, o visi agento veiksmai įrašomi į žurnalą. Prieš paleidimą agentą tikriname vertinimo rinkiniais, todėl modelio ar instrukcijų pakeitimai patikrinami anksčiau, nei pasiekia jūsų naudotojus.',
+      },
+      {
+        question: 'Kokiose sistemose gali dirbti DI agentas?',
+        answer: 'DI agentas dirba jūsų komandos jau naudojamuose įrankiuose, pavyzdžiui, CRM ar ERP sistemoje, el. pašte, dokumentų saugykloje ar užklausų valdymo sistemoje, todėl paprastai nieko keisti nereikia. Agentui suteikiama tik ta prieiga, kurios reikia jo užduočiai.',
+      },
+      {
+        question: 'Kiek laiko trunka DI agento kūrimas?',
+        answer: 'Pirmąjį veikiantį prototipą su jūsų duomenimis paprastai parengiame per kelias savaites. Kiek truks viso sprendimo kūrimas, priklauso nuo to, su kiek sistemų agentas bus susietas. Etapus ir terminus suderiname rašytiniame pasiūlyme.',
+      },
+      {
+        question: 'Kiek kainuoja individualus DI agentas?',
+        answer: 'Kaina priklauso nuo darbų apimties: su kiek sistemų agentas bus susietas, kiek ir kokių duomenų jis apdoros ir kiek naujo reikės sukurti. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas. Pavyzdinį rinkinį gali sudaryti kelios tipinės užklausos ar dokumentai, kuriuos agentas tvarkytų. Prieš pradėdami mokamus darbus, raštu pateikiame pasiūlymą su darbų apimtimi ir kaina.',
+      },
+      {
+        question: 'Kaip tvarkote mūsų duomenis ir kaip laikotės BDAR?',
+        answer: 'Prieš gaudami prieigą prie jūsų sistemų ar duomenų, pasirašome konfidencialumo sutartį ir prašome tik tos prieigos, kurios reikia užduočiai. Kai tvarkome asmens duomenis jūsų vardu, veikiame kaip duomenų tvarkytojas pagal duomenų tvarkymo sutartį (BDAR 28 straipsnis). Projektui pasibaigus jūsų medžiagą ištriname arba grąžiname, kaip pasirinksite, išskyrus tai, ką privalome saugoti pagal teisės aktus.',
+      },
+    ],
+  },
+  cta: {
+    id: 'pradekite-nuo-vienos-uzduoties',
+    heading: 'Pradėkite nuo vienos užduoties',
+    blocks: [
+      {
+        type: 'p',
+        content: [
+          { link: 'Susisiekite su mumis', href: '/contact' },
+          ' ir papasakokite, kokią užduotį norėtumėte patikėti agentui: įvertinsime, kaip jis galėtų ją atlikti jūsų sistemose. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
+        ],
+      },
+    ],
+  },
+};
+
+export default content;

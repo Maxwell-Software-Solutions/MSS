@@ -5,7 +5,11 @@
  * prebuilt in Lithuanian). Links on Lithuanian pages carry the parameter, so visitors and crawlers stay in Lithuanian.
  */
 
-/** Paths with a Lithuanian version at ?lang=lt. Must equal the PAGES entries that have `lt` (unit test). */
+/**
+ * Paths with a Lithuanian version at ?lang=lt. Must equal the registry entries (PAGES and BLOG_POSTS) that have `lt`
+ * (unit test). Written out rather than read from the registry: client components such as LocalLink and the home hero
+ * use this module, and importing the registry here would ship all of it to every visitor's browser.
+ */
 export const BILINGUAL_PATHS: ReadonlySet<string> = new Set([
   '/',
   '/about',
@@ -16,6 +20,22 @@ export const BILINGUAL_PATHS: ReadonlySet<string> = new Set([
   '/privacy',
   '/terms',
   '/security',
+  // The six AI service pages
+  '/services/custom-ai-solutions',
+  '/services/ai-agents',
+  '/services/process-automation',
+  '/services/document-checking',
+  '/services/ai-strategy',
+  '/services/ai-product-development',
+  // The eight AI posts
+  '/blog/ai-context-engineering',
+  '/blog/working-with-ai',
+  '/blog/ai-security-risks',
+  '/blog/data-security-for-ai',
+  '/blog/datadog-ai-security-monitoring',
+  '/blog/ai-business-process-automation',
+  '/blog/ai-agents-for-business',
+  '/blog/ai-in-software-development',
 ]);
 
 /** True when the page at this path (no query, no hash) has a Lithuanian version at ?lang=lt. */

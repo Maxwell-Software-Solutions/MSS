@@ -6,30 +6,57 @@ Lietuviškai: Maxwell software solutions, MB (įmonės kodas 307462076) yra dirb
 
 ## Services
 
-- [Custom AI solutions for business](https://www.maxwellsoftwaresolutions.com/services#custom-ai-solutions): AI built around one business problem, from the first use case to a system the team uses every day.
-- [AI agents and automation](https://www.maxwellsoftwaresolutions.com/services#ai-agents): agents that do real work in CRM, ERP, documents and ticketing, with people approving the steps that matter.
-- [Business process automation with AI](https://www.maxwellsoftwaresolutions.com/services#process-automation): repetitive office work such as e-mails, orders, invoices and requests handled by AI.
-- [AI document checking and data extraction](https://www.maxwellsoftwaresolutions.com/services#document-checking): AI that reads contracts, invoices and forms, checks them against lists and rules, and fills the results into spreadsheets or business systems.
-- [AI adoption and strategy](https://www.maxwellsoftwaresolutions.com/services#ai-strategy): the use cases worth doing, a readiness check of data and systems, a roadmap, governance and team training.
-- [AI product development and prototyping](https://www.maxwellsoftwaresolutions.com/services#ai-products): LLM features, knowledge assistants and working prototypes in weeks, with major model providers or open and local models when data must stay in-house.
+- [Custom AI solutions for business](https://www.maxwellsoftwaresolutions.com/services/custom-ai-solutions): AI built around one business problem, from the first use case to a system the team uses every day.
+- [AI agents and automation](https://www.maxwellsoftwaresolutions.com/services/ai-agents): agents that do real work in CRM, ERP, documents and ticketing, with people approving the steps that matter.
+- [Business process automation with AI](https://www.maxwellsoftwaresolutions.com/services/process-automation): repetitive office work such as e-mails, orders, invoices and requests handled by AI.
+- [AI document checking and data extraction](https://www.maxwellsoftwaresolutions.com/services/document-checking): AI that reads contracts, invoices and forms, checks them against lists and rules, and fills the results into spreadsheets or business systems.
+- [AI adoption and strategy](https://www.maxwellsoftwaresolutions.com/services/ai-strategy): the use cases worth doing, a readiness check of data and systems, a roadmap, governance and team training.
+- [AI product development and prototyping](https://www.maxwellsoftwaresolutions.com/services/ai-product-development): LLM features, knowledge assistants and working prototypes in weeks, with major model providers or open and local models when data must stay in-house.
 
 ## Key pages
 
 - [Home](https://www.maxwellsoftwaresolutions.com/): overview of AI services
-- [Services and common questions](https://www.maxwellsoftwaresolutions.com/services): services, process, cost, timeline, data security
+- [Services and common questions](https://www.maxwellsoftwaresolutions.com/services): all services, process, cost, timeline, data security
 - [Case studies](https://www.maxwellsoftwaresolutions.com/case-studies): AI work we have built
 - [About](https://www.maxwellsoftwaresolutions.com/about): company facts, founders and roles
 - [Contact](https://www.maxwellsoftwaresolutions.com/contact): admin@maxwellsoftwaresolutions.com, +37066360662
+
+## AI articles
+
+By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version of each article is the same address with ?lang=lt).
+
+- [Context Engineering: A Practical Guide to AI Context for Business](https://www.maxwellsoftwaresolutions.com/blog/ai-context-engineering): how to get AI context for business tasks right with instructions, examples, documents, RAG and MCP, plus a checklist.
+- [Working With AI: How to Use AI at Work in Business and Software Teams](https://www.maxwellsoftwaresolutions.com/blog/working-with-ai): clear tasks, good context, review matched to risk, human approval and measured results.
+- [AI Security Risks: The 2026 OWASP LLM Top 10 and How to Reduce Them](https://www.maxwellsoftwaresolutions.com/blog/ai-security-risks): the main risks for LLM apps, from prompt injection to excessive agency, and the controls that reduce them.
+- [Data Security for AI: A GDPR and AI Act Checklist for EU Companies](https://www.maxwellsoftwaresolutions.com/blog/data-security-for-ai): lawful basis, DPIA, minimisation, vendor training and retention settings, EU residency, AI Act dates.
+- [Datadog AI Security: A Practical Guide to Monitoring AI in Production](https://www.maxwellsoftwaresolutions.com/blog/datadog-ai-security-monitoring): what to trace, evaluate, block and alert on when monitoring AI agents and LLM apps in production, plus alternatives.
+- [AI Business Process Automation: Which Processes to Automate First](https://www.maxwellsoftwaresolutions.com/blog/ai-business-process-automation): which processes to start with, how to measure a pilot and where people should stay in control.
+- [Custom AI Agents for Business: What They Can Do and How to Start](https://www.maxwellsoftwaresolutions.com/blog/ai-agents-for-business): how agents differ from chatbots and automation, where they fail, which EU rules apply and how to start.
+- [AI in Software Development: Using AI Coding Assistants Responsibly](https://www.maxwellsoftwaresolutions.com/blog/ai-in-software-development): context, small tasks, tests, review and security scanning, and what the latest research shows.
 
 ## Lietuviškai
 
 - [Pradžia](https://www.maxwellsoftwaresolutions.com/?lang=lt): DI paslaugų apžvalga
 - [Paslaugos ir dažni klausimai](https://www.maxwellsoftwaresolutions.com/services?lang=lt): DI diegimas ir strategija, DI agentai ir automatizavimas, DI produktai
+- [Individualūs DI sprendimai įmonėms](https://www.maxwellsoftwaresolutions.com/services/custom-ai-solutions?lang=lt): DI pritaikome jūsų procesui, išbandome jūsų pačių duomenimis, o svarbius žingsnius tvirtina žmonės.
+- [DI agentų kūrimas verslui](https://www.maxwellsoftwaresolutions.com/services/ai-agents?lang=lt): agentai rūšiuoja užklausas, suveda užsakymus, atnaujina CRM ir ERP įrašus, o svarbius žingsnius tvirtina žmonės.
+- [Verslo procesų automatizavimas su DI](https://www.maxwellsoftwaresolutions.com/services/process-automation?lang=lt): mažiau rankinio el. laiškų, užsakymų ir sąskaitų tvarkymo, o svarbius žingsnius tvirtina žmonės.
+- [Dokumentų tikrinimas dirbtiniu intelektu](https://www.maxwellsoftwaresolutions.com/services/document-checking?lang=lt): sąskaitos, važtaraščiai, CMR. Rastus nesutapimus patvirtina arba atmeta vardu nurodytas žmogus.
+- [Dirbtinio intelekto diegimas įmonėje](https://www.maxwellsoftwaresolutions.com/services/ai-strategy?lang=lt): randame, kur DI atsiperka, įvertiname duomenis, sudarome veiksmų planą ir apmokome komandą. Tinka ir MVĮ.
+- [DI produktų kūrimas](https://www.maxwellsoftwaresolutions.com/services/ai-product-development?lang=lt): idėją per kelias savaites išbandote veikiančiu prototipu, o paleidus produktą svarbius žingsnius tvirtina žmonės.
 - [Dokumentų sutikrinimas](https://www.maxwellsoftwaresolutions.com/lt/dokumentu-sutikrinimas): DI palygina sąskaitas, važtaraščius, CMR ir sertifikatus
 - [Sąrašų palyginimas](https://www.maxwellsoftwaresolutions.com/lt/sarasu-palyginimas): nemokamas įrankis naršyklėje
 - [Atvejų studijos](https://www.maxwellsoftwaresolutions.com/case-studies?lang=lt)
 - [Apie mus](https://www.maxwellsoftwaresolutions.com/about?lang=lt): įmonės duomenys ir steigėjai
 - [Kontaktai](https://www.maxwellsoftwaresolutions.com/contact?lang=lt)
+- [Kontekstas dirbtiniam intelektui: praktinis konteksto inžinerijos vadovas](https://www.maxwellsoftwaresolutions.com/blog/ai-context-engineering?lang=lt)
+- [Darbas su dirbtiniu intelektu: kaip naudoti DI darbe verslo ir IT komandose](https://www.maxwellsoftwaresolutions.com/blog/working-with-ai?lang=lt)
+- [Dirbtinio intelekto saugumas: OWASP LLM Top 10 (2026) ir kaip mažinti rizikas](https://www.maxwellsoftwaresolutions.com/blog/ai-security-risks?lang=lt)
+- [Duomenų saugumas naudojant DI: BDAR ir DI akto kontrolinis sąrašas ES įmonėms](https://www.maxwellsoftwaresolutions.com/blog/data-security-for-ai?lang=lt)
+- [DI sistemų stebėsena: kaip naudoti Datadog dirbtinio intelekto saugumui](https://www.maxwellsoftwaresolutions.com/blog/datadog-ai-security-monitoring?lang=lt)
+- [Verslo procesų automatizavimas su DI: ką automatizuoti pirmiausia](https://www.maxwellsoftwaresolutions.com/blog/ai-business-process-automation?lang=lt)
+- [Individualūs DI agentai verslui: ką jie gali ir kaip pradėti](https://www.maxwellsoftwaresolutions.com/blog/ai-agents-for-business?lang=lt)
+- [DI programinės įrangos kūrime: kaip atsakingai naudoti programavimo asistentus](https://www.maxwellsoftwaresolutions.com/blog/ai-in-software-development?lang=lt)
 
 ## Company facts
 
@@ -51,5 +78,5 @@ Lietuviškai: Maxwell software solutions, MB (įmonės kodas 307462076) yra dirb
 
 ## Optional
 
-- [Insights](https://www.maxwellsoftwaresolutions.com/blog): engineering articles
+- [Insights](https://www.maxwellsoftwaresolutions.com/blog): all articles, on AI and on software engineering
 - [Privacy policy](https://www.maxwellsoftwaresolutions.com/privacy)

@@ -28,6 +28,8 @@ export interface HubSection {
   /** The first paragraph is the lead */
   paragraphs: readonly RichText[];
   cta: HubLink;
+  /** The service's own page (/services/<slug>), linked beside the call to action */
+  page: HubLink;
   /** Further links shown beside the call to action */
   more?: readonly HubLink[];
 }
@@ -96,6 +98,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           'From the first release the solution is evaluated and its quality and cost are tracked, so you can see what the AI did and why. Good places to start: incoming e-mails and requests, orders and invoices, documents that must match each other, a knowledge assistant for your team or a new AI feature for your customers. Before any paid work starts, you get a written proposal with the scope and the price, and at the end your team gets documentation and training.',
         ],
         cta: { text: 'Discuss your AI project', href: CONTACT },
+        page: { text: 'Learn more about custom AI solutions', href: '/services/custom-ai-solutions' },
       },
       {
         id: 'ai-agents',
@@ -106,6 +109,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           'Before release we test the agent with evaluation sets, and in production we track its quality, latency and cost. We start with one task, prove its value on your own data and add the next task once the first one works. Before we get access to your systems or data we sign a non-disclosure agreement, and we ask only for the access the task needs. We build agents for companies in Lithuania, the other Baltic states and across the EU.',
         ],
         cta: { text: 'Discuss an AI agent', href: CONTACT },
+        page: { text: 'Learn more about custom AI agents', href: '/services/ai-agents' },
       },
       {
         id: 'process-automation',
@@ -116,6 +120,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           'We start with one process, measure the result on your own data and only then move to the next one. The automation can connect to your e-mail, CRM, ERP, accounting software or spreadsheets. At the end you get the working automation inside your tools, documentation, training for the people who use it and measured results that show what to automate next. This suits small and mid-sized companies as well as larger teams, in Lithuania and across the EU.',
         ],
         cta: { text: 'Talk about a process to automate', href: CONTACT },
+        page: { text: 'Learn more about AI business process automation', href: '/services/process-automation' },
       },
       {
         id: 'document-checking',
@@ -130,6 +135,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           ],
         ],
         cta: { text: 'Ask about document checking', href: CONTACT },
+        page: { text: 'Learn more about AI document checking and data extraction', href: '/services/document-checking' },
         more: [{ text: 'More about document checking (in Lithuanian)', href: '/lt/dokumentu-sutikrinimas' }],
       },
       {
@@ -141,6 +147,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           'We then train your team to work with the new tools and processes, so the knowledge stays in your company. The usual next step is a prototype of the first chosen use case on your own data. We start where AI pays off, so the first proposals are the ones that bring value soonest. Workshops can run remotely, and we work with the people who know the processes best, so the list rests on real work rather than assumptions. This works for small and mid-sized companies as well as larger teams.',
         ],
         cta: { text: 'Plan your first AI use case', href: CONTACT },
+        page: { text: 'Learn more about AI adoption strategy', href: '/services/ai-strategy' },
       },
       {
         id: 'ai-products',
@@ -151,6 +158,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           'Examples: an assistant that answers questions from your own documents, an AI feature inside your web application, or a tool that drafts and checks content for a person to approve. A prototype can also run as a fixed 2-week sprint, and after launch we can keep maintaining and improving the product.',
         ],
         cta: { text: 'Discuss a product idea', href: CONTACT },
+        page: { text: 'Learn more about AI product development', href: '/services/ai-product-development' },
       },
     ],
     process: {
@@ -257,9 +265,9 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
       items: [
         {
           question: 'How much does an AI project cost?',
-          // The last sentence of the drafted answer waits for the owner's decision on what is free (plan 10.1)
+          // The last sentence is the owner's rule of what is free, word for word, as on every page (10 Dec 2026)
           answer:
-            'It depends on the scope: how many systems the solution connects to, how much and what kind of data it handles, and how much has to be built new. That is why we do not publish a price list. The first 30-minute call is free. After it you get a written proposal with the scope and the price, and paid work starts only when you agree to it.',
+            'It depends on the scope: how many systems the solution connects to, how much and what kind of data it handles, and how much has to be built new. That is why we do not publish a price list. The first 30-minute call is free. After it you get a written proposal with the scope and the price, and paid work starts only when you agree to it. The first call and a written note on one sample set are free; the pilot is paid.',
         },
         {
           question: 'How long does it take?',
@@ -337,6 +345,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           'Nuo pirmojo diegimo sprendimą vertiname, stebime jo kokybę ir sąnaudas, todėl matote, ką DI padarė ir kodėl. Nuo ko galima pradėti: gaunami el. laiškai ir užklausos, užsakymai ir sąskaitos, dokumentai, kurie turi sutapti, žinių asistentas komandai arba nauja DI funkcija jūsų klientams. Prieš pradėdami mokamus darbus, raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o projekto pabaigoje perduodame dokumentaciją ir apmokome jūsų komandą. Kiekvieno etapo rezultatus aptariame kartu, todėl žinote, kas jau padaryta ir kas bus daroma toliau.',
         ],
         cta: { text: 'Aptarti DI projektą', href: CONTACT },
+        page: { text: 'Daugiau apie individualius DI sprendimus', href: '/services/custom-ai-solutions' },
       },
       {
         id: 'ai-agents',
@@ -347,6 +356,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           'Prieš paleisdami agentą, jį tikriname vertinimo rinkiniais, o veikiančioje sistemoje stebime jo kokybę, delsą ir sąnaudas. Pradedame nuo vienos užduoties, jūsų duomenimis įrodome jos naudą ir tik tada pridedame kitą. Prieš gaudami prieigą prie jūsų sistemų ar duomenų, pasirašome konfidencialumo sutartį ir prašome tik tos prieigos, kurios reikia užduočiai. Agentai gali dirbti lietuvių ir anglų kalbomis, o jų apdorojami dokumentai gali būti ir kitomis kalbomis. DI agentus kuriame įmonėms Lietuvoje, kitose Baltijos šalyse ir visoje ES.',
         ],
         cta: { text: 'Aptarti DI agentą', href: CONTACT },
+        page: { text: 'Daugiau apie DI agentų kūrimą', href: '/services/ai-agents' },
       },
       {
         id: 'process-automation',
@@ -357,6 +367,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           'Pradedame nuo vieno proceso, rezultatą pamatuojame jūsų duomenimis ir tik tada imamės kito. Automatizavimą galima susieti su el. paštu, CRM, ERP, apskaitos programa ar lentelėmis. Pabaigoje gaunate veikiantį automatizavimą jūsų įrankiuose, dokumentaciją, mokymus darbuotojams, kurie juo naudosis, ir išmatuotus rezultatus, kurie padeda nuspręsti, ką automatizuoti toliau. Prieš pradėdami pasirašome konfidencialumo sutartį ir dirbame tik su ta prieiga, kurią suteikiate projektui. Tinka ir mažoms bei vidutinėms įmonėms, ir didesnėms komandoms Lietuvoje bei visoje ES.',
         ],
         cta: { text: 'Aptarti procesą', href: CONTACT },
+        page: { text: 'Daugiau apie verslo procesų automatizavimą', href: '/services/process-automation' },
       },
       {
         id: 'document-checking',
@@ -371,6 +382,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           ],
         ],
         cta: { text: 'Daugiau apie dokumentų sutikrinimą', href: '/lt/dokumentu-sutikrinimas' },
+        page: { text: 'Daugiau apie dokumentų tikrinimą ir duomenų išgavimą', href: '/services/document-checking' },
       },
       {
         id: 'ai-strategy',
@@ -381,6 +393,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           'Tada apmokome jūsų komandą dirbti su naujais įrankiais ir procesais, kad žinios liktų įmonėje. Įprastas kitas žingsnis yra pirmojo pasirinkto DI pritaikymo prototipas su jūsų duomenimis. Pradedame ten, kur DI atsiperka, todėl pirmiausia siūlome tai, kas greičiausiai duoda naudos. Dirbtuvės gali vykti nuotoliu. Dirbame su žmonėmis, kurie geriausiai žino jūsų procesus, todėl sąrašas remiasi tikru darbu, o ne prielaidomis. Tinka ir mažoms bei vidutinėms įmonėms, ir didesnėms komandoms.',
         ],
         cta: { text: 'Suplanuoti pirmąjį DI pritaikymą', href: CONTACT },
+        page: { text: 'Daugiau apie DI diegimą įmonėje', href: '/services/ai-strategy' },
       },
       {
         id: 'ai-products',
@@ -391,6 +404,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
           'Pavyzdžiui, tai gali būti asistentas, kuris atsako į klausimus remdamasis jūsų dokumentais, DI funkcija jūsų internetinėje programoje arba įrankis, kuris paruošia ir patikrina turinį, o žmogus jį patvirtina. Sprendimas gali būti skirtas ir jūsų komandai, ir jūsų klientams. Prototipą taip pat galima sukurti per fiksuotą dviejų savaičių sprintą, o po paleidimo produktą galime toliau prižiūrėti ir tobulinti.',
         ],
         cta: { text: 'Aptarti produkto idėją', href: CONTACT },
+        page: { text: 'Daugiau apie DI produktų kūrimą', href: '/services/ai-product-development' },
       },
     ],
     process: {
@@ -497,9 +511,9 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
       items: [
         {
           question: 'Kiek kainuoja DI projektas?',
-          // Without the drafted last sentence until the owner decides what is free (plan 10.1)
+          // The last sentence is the owner's rule of what is free, word for word, as on every page (10 Dec 2026)
           answer:
-            'Kaina priklauso nuo darbų apimties: kiek sistemų reikės susieti, kiek ir kokių duomenų sprendimas apdoros ir kiek naujo reikės sukurti. Todėl kainoraščio neskelbiame. Pirmasis 30 minučių pokalbis nemokamas. Po jo raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o mokamus darbus pradedame tik jums sutikus.',
+            'Kaina priklauso nuo darbų apimties: kiek sistemų reikės susieti, kiek ir kokių duomenų sprendimas apdoros ir kiek naujo reikės sukurti. Todėl kainoraščio neskelbiame. Pirmasis 30 minučių pokalbis nemokamas. Po jo raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o mokamus darbus pradedame tik jums sutikus. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
         },
         {
           question: 'Kiek laiko užtrunka?',

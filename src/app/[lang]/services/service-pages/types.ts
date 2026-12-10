@@ -1,0 +1,46 @@
+/**
+ * Typed content of the six AI service pages. Each page's text lives in content/<lang>/<slug>.ts, converted word for word
+ * from the reviewed Markdown at development time, so the pages render it on the server with no Markdown parser.
+ */
+import type { ServicePageSlug } from './slugs';
+
+/** Language of a page version: English at /services/<slug>, Lithuanian at /services/<slug>?lang=lt */
+export type ServicePageLang = 'en' | 'lt';
+
+/** A run of inline text: plain, bold, or a link to a site path (every link in the copy is internal) */
+export type Inline = string | { strong: string } | { link: string; href: string };
+
+/** One block of a section, in reading order */
+export type Block = { type: 'p'; content: Inline[] } | { type: 'ul' | 'ol'; items: Inline[][] };
+
+/** An H2 section of the page body */
+export interface ServicePageSection {
+  /** Element id of the H2, from its text */
+  id: string;
+  heading: string;
+  blocks: Block[];
+}
+
+export interface FaqItem {
+  question: string;
+  /** Plain text: the visible answer and the FAQPage JSON-LD answer are the same string */
+  answer: string;
+}
+
+export interface ServicePageContent {
+  slug: ServicePageSlug;
+  lang: ServicePageLang;
+  /** The visible H1 */
+  h1: string;
+  /** The reviewed <title> and meta description; the registry (PAGES) holds the same text (unit test) */
+  metaTitle: string;
+  metaDescription: string;
+  primaryKeyword: string;
+  /** Opening paragraphs before the first H2; the first is the lead */
+  intro: Inline[][];
+  /** The H2 sections between the opening and the FAQ, related services included */
+  sections: ServicePageSection[];
+  faq: { heading: string; items: FaqItem[] };
+  /** The closing call to action: the last H2 and its paragraphs (with the link to /contact) */
+  cta: { id: string; heading: string; blocks: Block[] };
+}

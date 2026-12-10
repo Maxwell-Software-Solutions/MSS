@@ -1,5 +1,7 @@
 /** @jest-environment node */
 import sitemap from '@/app/sitemap';
+import { aiPostMetadata } from '@/app/[lang]/blog/ai-posts/seo';
+import { isAiPostSlug } from './blog-ai-posts';
 import { BLOG_POSTS, PAGES } from './data';
 import { generateBlogMetadata, generateMetadata } from './utils';
 
@@ -11,6 +13,7 @@ function metadataFor(url: string): ReturnType<typeof generateMetadata> {
   const { pathname, searchParams } = new URL(url);
   const lang = searchParams.get('lang') ?? undefined;
   const post = Object.values(BLOG_POSTS).find((p) => p.canonical === pathname);
+  if (post && isAiPostSlug(post.slug)) return aiPostMetadata(post.slug, lang === 'lt' ? 'lt' : 'en');
   if (post) return generateBlogMetadata(post.slug);
   const key = Object.keys(PAGES).find((k) => PAGES[k]!.canonical === pathname);
   if (!key) throw new Error(`no registry entry for ${url}`);
@@ -18,10 +21,11 @@ function metadataFor(url: string): ReturnType<typeof generateMetadata> {
 }
 
 describe('sitemap', () => {
-  it('lists 36 unique absolute URLs on the www host', () => {
+  it('lists 64 unique absolute URLs on the www host', () => {
+    // 25 pages (15 of them also in Lithuanian) and 16 posts (the 8 AI posts also in Lithuanian)
     const urls = entries.map((entry) => entry.url);
-    expect(urls).toHaveLength(36);
-    expect(new Set(urls).size).toBe(36);
+    expect(urls).toHaveLength(64);
+    expect(new Set(urls).size).toBe(64);
     for (const url of urls) expect(url.startsWith(`${SITE}/`)).toBe(true);
     expect(urls).toEqual(expect.arrayContaining([`${SITE}/`, `${SITE}/?lang=lt`]));
   });
@@ -48,7 +52,8 @@ describe('sitemap', () => {
 
   it('gives both language versions the same en, lt and x-default alternates the pages name', () => {
     const bilingual = entries.filter((entry) => entry.alternates);
-    expect(bilingual).toHaveLength(2 * Object.values(PAGES).filter((page) => page.lt).length);
+    const withLt = [...Object.values(PAGES), ...Object.values(BLOG_POSTS)].filter((page) => page.lt);
+    expect(bilingual).toHaveLength(2 * withLt.length);
     for (const entry of bilingual) {
       const languages = entry.alternates?.languages;
       expect(languages).toEqual(metadataFor(entry.url).alternates?.languages);
@@ -59,7 +64,7 @@ describe('sitemap', () => {
   it('gives English-only and Lithuanian-only pages and posts no alternates', () => {
     for (const entry of entries.filter((e) => !e.alternates)) {
       const { pathname } = new URL(entry.url);
-      const page = Object.values(PAGES).find((p) => p.canonical === pathname);
+      const page = [...Object.values(PAGES), ...Object.values(BLOG_POSTS)].find((p) => p.canonical === pathname);
       expect(page?.lt).toBeUndefined();
     }
   });

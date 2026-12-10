@@ -8,6 +8,7 @@
  * @module seo/data
  */
 import { CANONICAL_BASE_URL } from './url';
+import { AI_BLOG_POSTS } from './blog-ai-posts';
 import { CONTACT_EMAIL } from '@/app/[lang]/contact/contact.constants';
 import { LEGAL_UPDATED } from '@/lib/legal/company';
 
@@ -90,6 +91,8 @@ export type ServiceAnchor = (typeof SERVICE_ANCHORS)[number];
 export interface ServiceOffering {
   /** schema.org serviceType (English, the same in both languages) */
   serviceType: string;
+  /** PAGES key of the service's own page (/services/<slug>, English and Lithuanian) */
+  pageKey: string;
   en: { name: string; description: string };
   lt: { name: string; description: string };
 }
@@ -256,6 +259,106 @@ export const PAGES: Record<string, PageMetadata> = {
         'DI paslaugos įmonėms Lietuvoje ir ES: individualūs DI sprendimai, DI agentai, verslo procesų automatizavimas, dokumentų tikrinimas ir DI diegimas.',
     },
   },
+  // The six AI service pages (/services/<slug>), each in English and Lithuanian. Titles and descriptions are the
+  // metaTitle and metaDescription of the reviewed page copy (marketing/seo-2026-12/content/services/<slug>/{en,lt}.md).
+  customAiSolutions: {
+    title: 'Custom AI Solutions for Business in Lithuania',
+    description:
+      'Custom AI solutions for business in Lithuania and the EU: AI built around your process, tested on your own data, with people approving key steps.',
+    keywords: [
+      'custom AI solutions for business',
+      'custom AI development',
+      'AI development company Vilnius',
+      'individualūs DI sprendimai įmonėms',
+    ],
+    canonical: '/services/custom-ai-solutions',
+    modifiedTime: CONTENT_UPDATED,
+    lt: {
+      title: 'Individualūs DI sprendimai įmonėms Lietuvoje',
+      description:
+        'Individualūs DI sprendimai įmonėms Lietuvoje ir ES: DI pritaikome jūsų procesui, išbandome jūsų pačių duomenimis, o svarbius žingsnius tvirtina žmonės.',
+    },
+  },
+  aiAgents: {
+    title: 'Custom AI Agents for Business in the EU',
+    description:
+      'Custom AI agents for business in Lithuania and the EU: they sort requests, enter orders and update CRM and ERP records, while people approve key steps.',
+    keywords: ['custom AI agents for business', 'AI agent development', 'AI agents Lithuania', 'DI agentų kūrimas verslui'],
+    canonical: '/services/ai-agents',
+    modifiedTime: CONTENT_UPDATED,
+    lt: {
+      title: 'DI agentų kūrimas verslui Lietuvoje ir ES',
+      description:
+        'DI agentų kūrimas verslui Lietuvoje ir ES: agentai rūšiuoja užklausas, suveda užsakymus, atnaujina CRM ir ERP įrašus, o svarbius žingsnius tvirtina žmonės.',
+    },
+  },
+  processAutomation: {
+    title: 'AI Business Process Automation for EU Companies',
+    description:
+      'AI business process automation for companies in Lithuania and the EU: less manual work on e-mails, orders and invoices, with people approving key steps.',
+    keywords: [
+      'AI business process automation',
+      'business process automation with AI',
+      'AI workflow automation',
+      'verslo procesų automatizavimas su DI',
+    ],
+    canonical: '/services/process-automation',
+    modifiedTime: CONTENT_UPDATED,
+    lt: {
+      title: 'Verslo procesų automatizavimas su DI ES įmonėms',
+      description:
+        'Verslo procesų automatizavimas su DI įmonėms Lietuvoje ir ES: mažiau rankinio el. laiškų, užsakymų ir sąskaitų tvarkymo, o svarbius žingsnius tvirtina žmonės.',
+    },
+  },
+  documentChecking: {
+    title: 'AI Document Checking and Data Extraction',
+    description:
+      'AI document checking and data extraction for invoices, delivery notes and CMR: AI flags the differences it finds for a named person to approve or reject.',
+    keywords: [
+      'AI document checking',
+      'AI data extraction',
+      'invoice and delivery note matching',
+      'dokumentų tikrinimas dirbtiniu intelektu',
+    ],
+    canonical: '/services/document-checking',
+    modifiedTime: CONTENT_UPDATED,
+    lt: {
+      title: 'Dokumentų tikrinimas dirbtiniu intelektu',
+      description:
+        'Dokumentų tikrinimas dirbtiniu intelektu ir duomenų išgavimas: sąskaitos, važtaraščiai, CMR. Rastus nesutapimus patvirtina arba atmeta vardu nurodytas žmogus.',
+    },
+  },
+  aiStrategy: {
+    title: 'AI Adoption Strategy for Companies in Lithuania',
+    description:
+      'AI adoption strategy for companies in Lithuania and the EU, SMEs included: find where AI pays off, check your data, plan a roadmap and train your team.',
+    keywords: [
+      'AI adoption strategy for companies',
+      'AI consultancy',
+      'AI consulting for SMEs',
+      'dirbtinio intelekto diegimas įmonėje',
+    ],
+    canonical: '/services/ai-strategy',
+    modifiedTime: CONTENT_UPDATED,
+    lt: {
+      title: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje',
+      description:
+        'Dirbtinio intelekto diegimas įmonėje Lietuvoje ir ES: randame, kur DI atsiperka, įvertiname duomenis, sudarome veiksmų planą ir apmokome komandą. Tinka ir MVĮ.',
+    },
+  },
+  aiProductDevelopment: {
+    title: 'AI Product Development and Prototyping in the EU',
+    description:
+      'AI product development for companies in Lithuania and the EU: test your idea with a working prototype in weeks, then go live with people approving key steps.',
+    keywords: ['AI product development', 'AI prototyping', 'LLM integration', 'DI produktų kūrimas'],
+    canonical: '/services/ai-product-development',
+    modifiedTime: CONTENT_UPDATED,
+    lt: {
+      title: 'DI produktų kūrimas ir prototipai Lietuvoje ir ES',
+      description:
+        'DI produktų kūrimas įmonėms Lietuvoje ir ES: idėją per kelias savaites išbandote veikiančiu prototipu, o paleidus produktą svarbius žingsnius tvirtina žmonės.',
+    },
+  },
   contact: {
     title: 'Contact Us: Vilnius, Lithuania',
     description:
@@ -269,17 +372,18 @@ export const PAGES: Record<string, PageMetadata> = {
         'Susisiekite dėl DI sprendimų, DI agentų ar verslo procesų automatizavimo jūsų įmonėje. Atsakome per vieną darbo dieną.',
     },
   },
+  // AI-inclusive wording since the AI posts went live (content.md section 5; the Lithuanian text is new)
   blog: {
-    title: 'Software Engineering Insights and Guides',
+    title: 'Insights on AI and Software Engineering',
     description:
-      'Practical guides on building reliable software: testing, refactoring, CI/CD, API design, architecture and code health, from our team in Vilnius.',
-    keywords: [...KEYWORD_SETS.architecture, ...KEYWORD_SETS.testing, 'software engineering blog'],
+      'Practical articles on putting AI to work in a business and on building reliable software: AI agents, data security, testing, refactoring and CI/CD.',
+    keywords: ['AI for business', 'AI agents', 'data security for AI', ...KEYWORD_SETS.architecture, ...KEYWORD_SETS.testing, 'software engineering blog'],
     canonical: '/blog',
     modifiedTime: CONTENT_UPDATED,
     lt: {
-      title: 'Straipsniai apie programinės įrangos kūrimą',
+      title: 'Straipsniai apie DI ir programinės įrangos kūrimą',
       description:
-        'Praktiniai straipsniai apie patikimą programinę įrangą: testavimas, refaktoringas, CI/CD, API projektavimas, architektūra ir kodo kokybė.',
+        'Praktiniai straipsniai apie DI naudojimą versle ir patikimos programinės įrangos kūrimą: DI agentai, duomenų saugumas, testavimas, refaktoringas ir CI/CD.',
     },
   },
   privacy: {
@@ -590,6 +694,8 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     category: 'Rapid Development',
     tags: ['Sprint', 'MVP', 'Rapid Development'],
   },
+  // The 8 AI posts by Mantas Maxwell Brasiunas, English and Lithuanian (./blog-ai-posts.ts holds their text)
+  ...AI_BLOG_POSTS,
 };
 
 // ============================================================================
@@ -603,6 +709,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
 export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
   'custom-ai-solutions': {
     serviceType: 'Custom AI development',
+    pageKey: 'customAiSolutions',
     en: {
       name: 'Custom AI solutions for business',
       description:
@@ -616,6 +723,7 @@ export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
   },
   'ai-agents': {
     serviceType: 'AI agent development',
+    pageKey: 'aiAgents',
     en: {
       name: 'AI agents and automation',
       description:
@@ -629,6 +737,7 @@ export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
   },
   'process-automation': {
     serviceType: 'Business process automation',
+    pageKey: 'processAutomation',
     en: {
       name: 'Business process automation with AI',
       description:
@@ -642,6 +751,7 @@ export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
   },
   'document-checking': {
     serviceType: 'Document processing and data extraction',
+    pageKey: 'documentChecking',
     en: {
       name: 'AI document checking and data extraction',
       description:
@@ -655,6 +765,7 @@ export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
   },
   'ai-strategy': {
     serviceType: 'AI consulting',
+    pageKey: 'aiStrategy',
     en: {
       name: 'AI adoption and strategy',
       description:
@@ -668,6 +779,7 @@ export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
   },
   'ai-products': {
     serviceType: 'AI product development',
+    pageKey: 'aiProductDevelopment',
     en: {
       name: 'AI product development',
       description:

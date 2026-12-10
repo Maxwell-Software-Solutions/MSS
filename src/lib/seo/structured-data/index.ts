@@ -9,7 +9,7 @@ export { generateWebSiteSchema } from './website';
 
 export { generateWebPageSchema, type WebPageSchemaInput } from './webpage';
 
-export { generateServiceCatalogSchema, serviceId, serviceUrl } from './services';
+export { generateServiceCatalogSchema, generateServiceSchema, serviceId, serviceUrl } from './services';
 
 export { generatePersonSchemas, founderAnchor, personId } from './person';
 

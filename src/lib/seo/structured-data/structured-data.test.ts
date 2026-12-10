@@ -2,7 +2,7 @@
 import { founders } from '@/app/[lang]/about/founders-data';
 import { CONTACT_EMAIL, CONTACT_PHONE } from '@/app/[lang]/contact/contact.constants';
 import { COMPANY } from '@/lib/legal/company';
-import { BLOG_POSTS, CONTENT_UPDATED, PAGES, SERVICE_ANCHORS } from '../data';
+import { BLOG_POSTS, CONTENT_UPDATED, PAGES, SERVICES, SERVICE_ANCHORS } from '../data';
 import {
   founderAnchor,
   generateBlogPostingSchema,
@@ -12,6 +12,7 @@ import {
   generateOrganizationSchema,
   generatePersonSchemas,
   generateServiceCatalogSchema,
+  generateServiceSchema,
   generateWebPageSchema,
   generateWebSiteSchema,
   type JsonLdNode,
@@ -166,10 +167,13 @@ describe('Service catalog', () => {
     expect(services).toHaveLength(6);
     services.forEach((service, i) => {
       const anchor = SERVICE_ANCHORS[i]!;
+      // the url is the service's own page, /services/<slug>, in the page language
+      const page = PAGES[SERVICES[anchor].pageKey]!;
+      expect(page.canonical).toMatch(/^\/services\/[a-z-]+$/);
       expect(service).toMatchObject({
         '@type': 'Service',
         '@id': `${SITE}/#service-${anchor}`,
-        url: `${SITE}/services${lang === 'lt' ? '?lang=lt' : ''}#${anchor}`,
+        url: `${SITE}${page.canonical}${lang === 'lt' ? '?lang=lt' : ''}`,
         provider: ORG,
         areaServed: [
           { '@type': 'Country', name: 'Lithuania' },
@@ -194,6 +198,20 @@ describe('Service catalog', () => {
       'AI product development',
     ]) {
       expect(names).toContain(phrase);
+    }
+  });
+
+  it.each(['en', 'lt'] as const)('%s: the service page carries the same Service node as the catalog', (lang) => {
+    const catalog = generateServiceCatalogSchema(lang).slice(1);
+    SERVICE_ANCHORS.forEach((anchor, i) => expect(generateServiceSchema(anchor, lang)).toEqual(catalog[i]));
+  });
+
+  it('gives every core service its own bilingual page in the registry', () => {
+    const keys = SERVICE_ANCHORS.map((anchor) => SERVICES[anchor].pageKey);
+    expect(new Set(keys).size).toBe(SERVICE_ANCHORS.length);
+    for (const key of keys) {
+      expect(PAGES[key]).toBeDefined();
+      expect(PAGES[key]!.lt).toBeDefined();
     }
   });
 
@@ -252,8 +270,13 @@ describe('BlogPosting', () => {
       image: { '@type': 'ImageObject', url: `${url}/opengraph-image/og`, width: 1200, height: 630 },
     });
     expect((node.headline as string).length).toBeLessThanOrEqual(110);
-    // Owner decision: the existing posts keep the company as author
-    expect(node.author).toEqual(ORG);
+    // Owner decision: the older posts keep the company as author; the AI posts name Mantas Maxwell Brasiunas
+    const mantas = `${SITE}/about#mantas-maxwell-brasiunas`;
+    expect(node.author).toEqual(
+      post.author === 'Maxwell Software Solutions'
+        ? ORG
+        : { '@type': 'Person', '@id': mantas, name: 'Mantas Maxwell Brasiunas', url: mantas }
+    );
     expect(Date.parse(String(node.dateModified))).toBeGreaterThanOrEqual(Date.parse(String(node.datePublished)));
   });
 
@@ -336,6 +359,21 @@ describe('WebPage', () => {
     expect(node['@id']).toBe(`${SITE}/#webpage`);
     expect(node).not.toHaveProperty('breadcrumb');
     expect(node.workTranslation).toEqual({ '@id': `${SITE}/?lang=lt#webpage` });
+  });
+
+  it('points at its main entity when given', () => {
+    const node = generateWebPageSchema({
+      path: '/services/ai-agents?lang=lt',
+      name: 'x',
+      description: 'y',
+      lang: 'lt',
+      mainEntity: `${SITE}/#service-ai-agents`,
+    });
+    expect(node.mainEntity).toEqual({ '@id': `${SITE}/#service-ai-agents` });
+    expect(node.translationOfWork).toEqual({ '@id': `${SITE}/services/ai-agents#webpage` });
+    expect(generateWebPageSchema({ path: '/about', name: 'x', description: 'y', lang: 'en' })).not.toHaveProperty(
+      'mainEntity'
+    );
   });
 
   it('takes the page type and date when given; /lt/ pages have no translation', () => {

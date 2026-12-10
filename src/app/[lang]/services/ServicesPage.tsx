@@ -11,8 +11,9 @@ interface ServicesPageProps {
 }
 
 /**
- * The services hub: the six AI services first, each in its own section with its own call to action, then how we work,
- * the software engineering services with links to their pages, the questions buyers ask, and the closing call.
+ * The services hub: the six AI services first, each in its own section with its own call to action and a link to the
+ * service's own page, then how we work, the software engineering services with links to their pages, the questions
+ * buyers ask, and the closing call.
  *
  * A server component: every word is in the server HTML of both language builds, and nothing here needs JavaScript.
  * The copy lives in hub-content.ts; the page file builds the structured data from the same content.
@@ -62,6 +63,9 @@ export default function ServicesPage({ lang }: ServicesPageProps): ReactElement 
                   <ButtonLink href={href(section.cta.href)} variant="accent">
                     {section.cta.text}
                   </ButtonLink>
+                  <Link href={href(section.page.href)} className="link">
+                    {section.page.text}
+                  </Link>
                   {section.more?.map((link) => (
                     <Link key={link.href} href={href(link.href)} className="link">
                       {link.text}

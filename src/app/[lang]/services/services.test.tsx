@@ -4,7 +4,7 @@ import type { ReactElement } from 'react';
 import Page, { generateMetadata } from './page';
 import ServicesPage from './ServicesPage';
 import { HUB_CONTENT, plainText, type HubLang } from './hub-content';
-import { PAGES, SERVICE_ANCHORS, type ServiceAnchor } from '@/lib/seo/data';
+import { PAGES, SERVICES, SERVICE_ANCHORS, type ServiceAnchor } from '@/lib/seo/data';
 
 expect.extend(toHaveNoViolations);
 
@@ -45,6 +45,19 @@ const LINKED_PAGES = [
   '/lt/dokumentu-sutikrinimas',
 ];
 
+/** The own page of each AI service, /services/<slug> */
+const SERVICE_PAGE: Record<ServiceAnchor, string> = {
+  'custom-ai-solutions': '/services/custom-ai-solutions',
+  'ai-agents': '/services/ai-agents',
+  'process-automation': '/services/process-automation',
+  'document-checking': '/services/document-checking',
+  'ai-strategy': '/services/ai-strategy',
+  'ai-products': '/services/ai-product-development',
+};
+
+/** Links that keep ?lang=lt on the Lithuanian hub: the bilingual pages it links */
+const BILINGUAL_TARGETS = ['/contact', '/case-studies', ...Object.values(SERVICE_PAGE)];
+
 /** The page as the server renders it: structured data and the visible page */
 async function renderPage(lang: HubLang): Promise<ReturnType<typeof render>> {
   const element = (await Page({ params: Promise.resolve({ lang }) })) as ReactElement;
@@ -66,6 +79,12 @@ function visibleText(container: HTMLElement): string {
 }
 
 const words = (text: string): number => text.split(/\s+/).filter(Boolean).length;
+
+/** The owner's rule of what is free (CONTEXT.md, 10 Dec 2026), the same sentence on every page */
+const FREE_RULE: Record<HubLang, string> = {
+  en: 'The first call and a written note on one sample set are free; the pilot is paid.',
+  lt: 'Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
+};
 
 describe.each(LANGS)('services hub (%s)', (lang) => {
   const hub = HUB_CONTENT[lang];
@@ -95,6 +114,20 @@ describe.each(LANGS)('services hub (%s)', (lang) => {
       const buttons = Array.from(section.querySelectorAll('a.btn'));
       expect(buttons).toHaveLength(1);
       expect(buttons[0]).toHaveTextContent(hub.sections[index]!.cta.text);
+    });
+  });
+
+  it('links every AI service section to the service\'s own page, in the page language', () => {
+    const { container } = render(<ServicesPage lang={lang} />);
+    SERVICE_ANCHORS.forEach((anchor, index) => {
+      const section = container.querySelector(`section#${anchor}`) as HTMLElement;
+      const page = hub.sections[index]!.page;
+      expect(page.href).toBe(SERVICE_PAGE[anchor]);
+      expect(PAGES[SERVICES[anchor].pageKey]!.canonical).toBe(SERVICE_PAGE[anchor]);
+      const link = within(section).getByRole('link', { name: page.text });
+      expect(link).toHaveAttribute('href', lang === 'lt' ? `${SERVICE_PAGE[anchor]}?lang=lt` : SERVICE_PAGE[anchor]);
+      // a descriptive text, never a bare "Learn more" (Lighthouse link-text audit)
+      expect(page.text).toMatch(lang === 'lt' ? /^Daugiau apie \S+/ : /^Learn more about \S+/);
     });
   });
 
@@ -142,7 +175,7 @@ describe.each(LANGS)('services hub (%s)', (lang) => {
       expect(hrefs.some((href) => href.includes('lang='))).toBe(false);
     }
     // English-only and Lithuanian-only pages never get the parameter
-    for (const href of hrefs.filter((h) => !h.startsWith('/contact') && !h.startsWith('/case-studies'))) {
+    for (const href of hrefs.filter((h) => !BILINGUAL_TARGETS.includes(h.replace(/[?#].*$/, '')))) {
       expect(href).not.toContain('lang=');
     }
   });
@@ -183,10 +216,10 @@ describe.each(LANGS)('services hub (%s)', (lang) => {
     expect(faqPage.mainEntity.map((q) => ({ question: q.name, answer: q.acceptedAnswer.text }))).toEqual(visible);
   });
 
-  it('leaves out the pilot sentence of the cost answer until the owner decides what is free', () => {
+  it('ends the cost answer with the owner\'s rule of what is free, word for word', () => {
     const cost = hub.faq.items[0]!.answer;
-    expect(cost).not.toMatch(/pilot|bandomasis/i);
     expect(cost).toMatch(/30/);
+    expect(cost.endsWith(FREE_RULE[lang])).toBe(true);
   });
 
   it('emits the breadcrumb, the page, the six services and the FAQ as structured data', async () => {
@@ -210,8 +243,11 @@ describe.each(LANGS)('services hub (%s)', (lang) => {
     const webPage = nodes.find((node) => node['@type'] === 'WebPage') as Record<string, unknown>;
     expect(webPage['@id']).toBe(`${SITE}${path}#webpage`);
     expect(webPage.inLanguage).toBe(lang);
+    // each Service node points at the service's own page in the page language
     const services = nodes.filter((node) => node['@type'] === 'Service') as Array<{ url: string }>;
-    expect(services.map((service) => service.url)).toEqual(SERVICE_ANCHORS.map((anchor) => `${SITE}${path}#${anchor}`));
+    expect(services.map((service) => service.url)).toEqual(
+      SERVICE_ANCHORS.map((anchor) => `${SITE}${SERVICE_PAGE[anchor]}${lang === 'lt' ? '?lang=lt' : ''}`)
+    );
     expect(nodes.some((node) => node['@type'] === 'OfferCatalog')).toBe(true);
   });
 

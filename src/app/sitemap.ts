@@ -6,6 +6,12 @@ import { languageAlternates } from '@/lib/seo/utils';
 const PRIORITY: Record<string, number> = {
   home: 1.0,
   services: 0.9,
+  customAiSolutions: 0.8,
+  aiAgents: 0.8,
+  processAutomation: 0.8,
+  documentChecking: 0.8,
+  aiStrategy: 0.8,
+  aiProductDevelopment: 0.8,
   about: 0.8,
   blog: 0.8,
   caseStudies: 0.8,
@@ -55,12 +61,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ];
   });
 
-  const blogPosts = Object.values(BLOG_POSTS).map((post) => ({
-    url: `${SITE_CONFIG.url}${post.canonical}`,
-    lastModified: new Date(post.modifiedTime),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
+  // Posts with a Lithuanian version (the AI posts) are listed twice too, with the same alternates as the pages above
+  const blogPosts = Object.values(BLOG_POSTS).flatMap((post): MetadataRoute.Sitemap => {
+    const entry = {
+      url: `${SITE_CONFIG.url}${post.canonical}`,
+      lastModified: new Date(post.modifiedTime),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    };
+    if (!post.lt) return [entry];
+    const languages = languageAlternates(post.canonical);
+    return [
+      { ...entry, alternates: { languages } },
+      { ...entry, url: languages.lt, alternates: { languages } },
+    ];
+  });
 
   return [...staticPages, ...blogPosts];
 }

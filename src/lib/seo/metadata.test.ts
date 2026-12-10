@@ -1,5 +1,7 @@
 /** @jest-environment node */
 import type { Metadata } from 'next';
+import { aiPostMetadata } from '@/app/[lang]/blog/ai-posts/seo';
+import { AI_POST_SLUGS, isAiPostSlug } from './blog-ai-posts';
 import { BLOG_POSTS, CONTENT_UPDATED, PAGES } from './data';
 import { generateBlogMetadata, generateMetadata } from './utils';
 
@@ -41,12 +43,21 @@ const rendered: Rendered[] = [
     if (page.lt) versions.push(render(`${key} (lt)`, generateMetadata(key, 'lt'), templated));
     return versions;
   }),
-  ...Object.keys(BLOG_POSTS).map((slug) => render(`blog/${slug}`, generateBlogMetadata(slug), true)),
+  // The older posts are English only; the AI posts have both versions and their own metadata (ai-posts/seo.ts)
+  ...Object.keys(BLOG_POSTS).flatMap((slug) =>
+    isAiPostSlug(slug)
+      ? [
+          render(`blog/${slug}`, aiPostMetadata(slug, 'en'), true),
+          render(`blog/${slug} (lt)`, aiPostMetadata(slug, 'lt'), true),
+        ]
+      : [render(`blog/${slug}`, generateBlogMetadata(slug), true)]
+  ),
 ];
 
 describe('rendered titles and descriptions', () => {
-  it('cover all 36 indexable URLs', () => {
-    expect(rendered).toHaveLength(36);
+  it('cover all 64 indexable URLs', () => {
+    // 25 pages (15 of them also in Lithuanian) and 16 posts (the 8 AI posts also in Lithuanian)
+    expect(rendered).toHaveLength(64);
   });
 
   it.each(rendered.map((r) => [r.page, r] as const))('%s: title 30 to 60 characters', (_, r) => {
@@ -102,6 +113,7 @@ describe('registry', () => {
       'api-design-best-practices': '2024-12-20',
       'code-health-audit-business-impact': '2026-03-28',
       'what-to-expect-2-week-sprint': '2026-03-28',
+      ...Object.fromEntries(AI_POST_SLUGS.map((slug) => [slug, '2026-12-10'])),
     };
     expect(Object.keys(BLOG_POSTS).sort()).toEqual(Object.keys(shown).sort());
     for (const [slug, post] of Object.entries(BLOG_POSTS)) {
@@ -112,8 +124,10 @@ describe('registry', () => {
     }
   });
 
-  it('keeps "Maxwell Software Solutions" as the author of the existing posts', () => {
-    for (const post of Object.values(BLOG_POSTS)) expect(post.author).toBe('Maxwell Software Solutions');
+  it('keeps "Maxwell Software Solutions" as the author of the older posts; the AI posts are by Mantas Maxwell Brasiunas', () => {
+    for (const post of Object.values(BLOG_POSTS)) {
+      expect(post.author).toBe(isAiPostSlug(post.slug) ? 'Mantas Maxwell Brasiunas' : 'Maxwell Software Solutions');
+    }
   });
 
   it('gives Lithuanian versions to the pages that render full Lithuanian text', () => {
@@ -121,7 +135,25 @@ describe('registry', () => {
       .filter(([, page]) => page.lt)
       .map(([key]) => key);
     expect(bilingual.sort()).toEqual(
-      ['about', 'blog', 'caseStudies', 'contact', 'home', 'privacy', 'security', 'services', 'terms'].sort()
+      [
+        'about',
+        'blog',
+        'caseStudies',
+        'contact',
+        'home',
+        'privacy',
+        'security',
+        'services',
+        'terms',
+        'customAiSolutions',
+        'aiAgents',
+        'processAutomation',
+        'documentChecking',
+        'aiStrategy',
+        'aiProductDevelopment',
+      ].sort()
     );
+    const bilingualPosts = Object.values(BLOG_POSTS).filter((post) => post.lt).map((post) => post.slug);
+    expect(bilingualPosts.sort()).toEqual([...AI_POST_SLUGS].sort());
   });
 });

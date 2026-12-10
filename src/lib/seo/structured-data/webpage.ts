@@ -15,11 +15,14 @@ export interface WebPageSchemaInput {
   type?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | undefined;
   /** ISO 8601 date of the last content change; defaults to the registry's modifiedTime for the path */
   dateModified?: string | undefined;
+  /** `@id` of the node the page is chiefly about, such as a service page's Service node */
+  mainEntity?: string | undefined;
 }
 
 /**
  * WebPage node for one language version of a page: `@id` is its URL plus "#webpage", part of the WebSite, about the
- * Organization, pointing at its BreadcrumbList (every page except home has one) and at its other language version.
+ * Organization, pointing at its BreadcrumbList (every page except home has one), at its main entity when given and at
+ * its other language version.
  *
  * @returns WebPage (or AboutPage, ContactPage, CollectionPage) node for JSON-LD
  */
@@ -49,6 +52,7 @@ export function generateWebPageSchema(input: WebPageSchemaInput): JsonLdNode {
     publisher: ref(ORG_ID),
     primaryImageOfPage: { '@type': 'ImageObject', url: SITE_IMAGE_URL, width: 1200, height: 630 },
     ...(isHome ? {} : { breadcrumb: ref(`${url}#breadcrumb`) }),
+    ...(input.mainEntity ? { mainEntity: ref(input.mainEntity) } : {}),
     ...(dateModified ? { dateModified } : {}),
     ...translation,
   };

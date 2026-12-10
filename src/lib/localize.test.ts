@@ -1,9 +1,9 @@
-import { PAGES } from '@/lib/seo/data';
+import { BLOG_POSTS, PAGES } from '@/lib/seo/data';
 import { BILINGUAL_PATHS, isBilingualPath, localizedHref } from './localize';
 
 describe('BILINGUAL_PATHS', () => {
-  it('lists exactly the registry pages that have a Lithuanian version', () => {
-    const registry = Object.values(PAGES)
+  it('lists exactly the registry pages and posts that have a Lithuanian version', () => {
+    const registry = [...Object.values(PAGES), ...Object.values(BLOG_POSTS)]
       .filter((page) => page.lt)
       .map((page) => page.canonical);
     expect([...BILINGUAL_PATHS].sort()).toEqual([...registry].sort());
@@ -12,6 +12,8 @@ describe('BILINGUAL_PATHS', () => {
   it('knows a bilingual path by its path only', () => {
     expect(isBilingualPath('/')).toBe(true);
     expect(isBilingualPath('/blog')).toBe(true);
+    expect(isBilingualPath('/services/ai-agents')).toBe(true);
+    expect(isBilingualPath('/blog/ai-agents-for-business')).toBe(true);
     for (const path of ['/blog/solid-principles', '/services/code-audit', '/lt/dokumentu-sutikrinimas', '/about/', '']) {
       expect(isBilingualPath(path)).toBe(false);
     }
@@ -23,6 +25,8 @@ describe('localizedHref', () => {
     expect(localizedHref('/', 'lt')).toBe('/?lang=lt');
     expect(localizedHref('/services', 'lt')).toBe('/services?lang=lt');
     expect(localizedHref('/privacy', 'lt')).toBe('/privacy?lang=lt');
+    expect(localizedHref('/services/document-checking', 'lt')).toBe('/services/document-checking?lang=lt');
+    expect(localizedHref('/blog/working-with-ai', 'lt')).toBe('/blog/working-with-ai?lang=lt');
   });
 
   it('keeps the hash and other parameters', () => {
