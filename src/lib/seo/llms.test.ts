@@ -8,13 +8,19 @@ import { BLOG_POSTS, PAGES, SERVICES, SERVICE_ANCHORS, SITE_CONFIG } from './dat
 // Line endings as committed (a Windows checkout may turn them into CRLF)
 const text = readFileSync(join(process.cwd(), 'public', 'llms.txt'), 'utf8').replace(/\r\n/g, '\n');
 const links = Array.from(text.matchAll(/\]\((https:\/\/[^)\s]+)\)/g), (match) => match[1]!);
-const ownLinks = links.filter((link) => link.startsWith(`${SITE_CONFIG.url}/`));
+// Pages of the site; /llms-full.txt is the full text, built by a route (its own test: llms-full.test.ts)
+const FULL = `${SITE_CONFIG.url}/llms-full.txt`;
+const ownLinks = links.filter((link) => link.startsWith(`${SITE_CONFIG.url}/`) && link !== FULL);
 
 describe('llms.txt', () => {
   it('follows the format: H1, summary blockquote, linked sections', () => {
     expect(text.startsWith('# Maxwell Software Solutions\n\n> ')).toBe(true);
     expect(text).toMatch(/^## Services$/m);
     expect(text).toMatch(/^## AI articles$/m);
+  });
+
+  it('links /llms-full.txt, the full text built from the same content as the pages', () => {
+    expect(links).toContain(FULL);
   });
 
   it('links only pages of the site that exist, with ?lang=lt only on pages that have a Lithuanian version', () => {

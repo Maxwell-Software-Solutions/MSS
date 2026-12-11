@@ -84,4 +84,5 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 ## Optional
 
 - [Insights](https://www.maxwellsoftwaresolutions.com/blog): all articles, on AI and on software engineering
+- [Full text for AI assistants](https://www.maxwellsoftwaresolutions.com/llms-full.txt): company facts, services, common questions, a summary of every article with the key points of the AI articles, and the AI glossary, in English and Lithuanian
 - [Privacy policy](https://www.maxwellsoftwaresolutions.com/privacy)
