@@ -30,7 +30,7 @@ const content: AiPostContent = {
         'Gaunamus el. laiškus ir dokumentus laikykite nepatikima įvestimi, o juos skaitančiam DI žingsniui neleiskite siųsti, mokėti ar trinti.',
       ],
       [
-        'Eurostato duomenimis, 2025 m. DI naudojo 21,3 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o tai šiek tiek viršijo ES vidurkį (20,0 proc.).',
+        'Eurostato duomenimis, 2025 m. DI naudojo 21,3 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o tai šiek tiek viršijo visos ES rodiklį (20,0 proc.).',
       ],
     ],
   },
@@ -384,7 +384,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Kiek ES ir Lietuvos įmonių naudoja DI?',
-        answer: 'Eurostato duomenimis, 2025 m. bent vieną DI technologiją naudojo 20,0 proc. ES įmonių, turinčių 10 ar daugiau darbuotojų (2024 m. 13,5 proc.). Lietuvoje šis rodiklis siekė 21,3 proc. (2024 m. 8,8 proc.) ir šiek tiek viršijo ES vidurkį. Tai buvo naujausi duomenys 2026 m. gruodžio pradžioje: Eurostatas juos planuoja atnaujinti 2026 m. gruodžio 15 d.',
+        answer: 'Eurostato duomenimis, 2025 m. bent vieną DI technologiją naudojo 20,0 proc. ES įmonių, turinčių 10 ar daugiau darbuotojų (2024 m. 13,5 proc.). Lietuvoje šis rodiklis siekė 21,3 proc. (2024 m. 8,8 proc.) ir šiek tiek viršijo visos ES rodiklį. Tai buvo naujausi duomenys 2026 m. gruodžio pradžioje: Eurostatas juos planuoja atnaujinti 2026 m. gruodžio 15 d.',
       },
     ],
   },

@@ -102,7 +102,7 @@ function header(): string {
   return [
     `# ${SITE_CONFIG.name}`,
     `> ${COMPANY.brand} (${COMPANY.registerName}, company code ${COMPANY.code}) builds custom AI solutions for businesses in Lithuania and the EU and offers software engineering services. This is the full text behind ${SITE}/llms.txt: company facts, services, common questions, a summary of every article with the key points of the AI articles, and the AI glossary, in English and Lithuanian. It is built from the same content as the pages. The AI articles and the glossary are by [${author}](${SITE}/about#${anchor}) (${founderRole(author, 'en')}).`,
-    `Lietuviškai: ${COMPANY.brand} kuria individualius DI sprendimus verslui Lietuvoje ir ES bei teikia programinės įrangos inžinerijos paslaugas. Šiame faile rasite įmonės duomenis, paslaugas, dažniausiai užduodamus klausimus, visų straipsnių santraukas, DI straipsnių svarbiausius teiginius ir DI terminų žodyną anglų ir lietuvių kalbomis. Failas sudaromas iš to paties turinio, kurį rodo svetainės puslapiai. DI straipsnių ir žodyno autorius: [${author}](${SITE}/about?lang=lt#${anchor}) (${founderRole(author, 'lt')}).`,
+    `Lietuviškai: ${COMPANY.brand} kuria individualius DI sprendimus verslui Lietuvoje ir ES bei teikia programinės įrangos inžinerijos paslaugas. Šiame faile rasite įmonės duomenis, paslaugas, dažniausiai užduodamus klausimus, visų straipsnių santraukas, DI straipsnių svarbiausius teiginius ir DI terminų žodyną anglų ir lietuvių kalbomis. Failas sudaromas iš to paties turinio, kurį rodo svetainės puslapiai. DI straipsnių ir žodyno autorius: [${author}](${SITE}/about?lang=lt#${anchor}) (${founderRole(author, 'lt').replace(/^\p{Lu}/u, (c) => c.toLocaleLowerCase('lt'))}).`,
   ].join('\n\n');
 }
 

@@ -319,7 +319,7 @@ const content: AiPostContent = {
     heading: 'Key points',
     items: [
       'Context engineering means choosing what an AI model sees when it does a task: instructions, examples, documents, data from your systems and tool results.',
-      'Prompt engineering is one part of context engineering; for AI assistants and agents, designing the rest of the context is most of the work.',
+      'Prompt engineering is one part of context engineering; when building AI assistants and agents, designing the rest of the context is most of the work.',
       'Retrieval (RAG) suits large, changing or access-controlled documents; in 2024 Anthropic suggested putting a knowledge base under about 200,000 tokens in the prompt in full.',
       'When connecting AI through MCP, start read-only with the narrowest permissions and require human approval for anything that sends, pays, deletes or changes records.',
       'Give AI one maintained version of each document, with an owner; an outdated copy gives the model a second, wrong answer to choose from.',

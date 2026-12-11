@@ -12,7 +12,7 @@ const content: AiPostContent = {
   title: 'Dirbtinis intelektas Lietuvos įmonėse: ką rodo statistika',
   intro: [
     [
-      'Daugiau nei trečdalis Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, jau naudoja dirbtinį intelektą (DI). Valstybės duomenų agentūros duomenimis, 2026 m. bent vieną DI technologiją naudojo 34,7 proc. tokių įmonių, o 2025 ir 2024 m. ši dalis siekė atitinkamai 21,3 ir 8,8 proc. Naujausiais metais, už kuriuos skelbiami visų ES šalių duomenys (2025 m.), Lietuvos rodiklis šiek tiek viršijo visos ES rodiklį (21,3 proc., palyginti su 20,0 proc.): Lietuva aplenkė Latviją ir Lenkiją, nedaug atsiliko nuo Estijos ir gerokai atsiliko nuo Suomijos.',
+      'Daugiau nei trečdalis Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, jau naudoja dirbtinį intelektą (DI). Valstybės duomenų agentūros duomenimis, 2026 m. bent vieną DI technologiją naudojo 34,7 proc. tokių įmonių, o 2025 ir 2024 m. ši dalis siekė atitinkamai 21,3 ir 8,8 proc. Naujausiais metais, už kuriuos skelbiami visų ES šalių duomenys (2025 m.), Lietuvos rodiklis šiek tiek viršijo visos ES rodiklį (21,3 proc., palyginti su 20,0 proc.): Lietuva lenkė Latviją ir Lenkiją, nedaug atsiliko nuo Estijos ir gerokai atsiliko nuo Suomijos.',
     ],
     [
       'Atsisiuntėme oficialias Eurostato ir Valstybės duomenų agentūros lenteles ir pažiūrėjome, kaip Lietuvos įmonės atrodo ES kontekste, kurios įmonės naudoja DI, kam jį naudoja ir kas stabdo kitas. Pabaigoje paaiškiname, ką šie skaičiai reiškia įmonei, kuri sprendžia, nuo ko pradėti, ir kaip dirbome su duomenimis.',
@@ -25,7 +25,7 @@ const content: AiPostContent = {
         'Valstybės duomenų agentūros duomenimis, 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o 2024 m. tokių įmonių buvo 8,8 proc.',
       ],
       [
-        '2025 m. Lietuva (21,3 proc.) šiek tiek lenkė ES (20,0 proc.), buvo arti Estijos (23,4 proc.), aplenkė Latviją (12,2 proc.) ir Lenkiją (8,4 proc.), bet atsiliko nuo Suomijos (37,8 proc.), rodo Eurostato duomenys.',
+        '2025 m. Lietuva (21,3 proc.) šiek tiek lenkė ES (20,0 proc.), buvo arti Estijos (23,4 proc.), gerokai lenkė Latviją (12,2 proc.) ir Lenkiją (8,4 proc.), bet atsiliko nuo Suomijos (37,8 proc.), rodo Eurostato duomenys.',
       ],
       [
         'Svarbus įmonės dydis: 2026 m. DI naudojo 30,8 proc. mažų Lietuvos įmonių (10-49 darbuotojų), 46,7 proc. vidutinių ir 71,6 proc. didelių įmonių.',
@@ -74,6 +74,7 @@ const content: AiPostContent = {
     },
     {
       type: 'table',
+      caption: 'Bent vieną DI technologiją naudojusių įmonių, turinčių 10 ar daugiau darbuotojų, dalis 2023-2025 m. (proc.)',
       head: ['Šalis', '2023 m.', '2024 m.', '2025 m.'],
       rows: [
         ['Lietuva', '4,9', '8,8', '21,3'],
@@ -103,6 +104,7 @@ const content: AiPostContent = {
     },
     {
       type: 'table',
+      caption: 'Bent vieną DI technologiją naudojusių įmonių dalis pagal įmonės dydį: Lietuva 2024-2026 m. ir ES 2025 m. (proc.)',
       head: ['Įmonės dydis', '2024 m.', '2025 m.', '2026 m.', 'ES 2025 m.'],
       rows: [
         ['10-49 darbuotojai', '6,5', '18,1', '30,8', '17,0'],
@@ -157,6 +159,7 @@ const content: AiPostContent = {
     },
     {
       type: 'table',
+      caption: 'DI naudojusių įmonių dalis pagal DI naudojimo tikslą, 2025 m. (proc.)',
       head: ['Paskirtis', 'Lietuva', 'ES'],
       rows: [
         ['Rinkodara ar pardavimai', '36,8', '34,7'],
@@ -177,6 +180,7 @@ const content: AiPostContent = {
     },
     {
       type: 'table',
+      caption: 'DI naudojusių įmonių, turinčių 10 ar daugiau darbuotojų, dalis pagal sektorių, 2025 m. (proc.)',
       head: ['Sektorius', 'Lietuva', 'ES'],
       rows: [
         ['Informacija ir ryšiai', '60,2', '62,5'],
@@ -204,7 +208,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Valstybės duomenų agentūra šiuos būdus pateikia ir kaip visų įmonių, turinčių 10 ar daugiau darbuotojų, dalį. 2026 m. DI, kurį pagal sutartį sukūrė ar pritaikė išorės paslaugų teikėjai, naudojo 16,4 proc. įmonių, o savo darbuotojų sukurtą DI naudojo 4,9 proc. įmonių. 2026 m. tyrime šis klausimas užduotas kitaip (nebeliko atskiro atsakymo varianto apie paruoštą komercinę programinę įrangą), todėl paskelbti tik šių dviejų būdų rodikliai ir jų negalima tiesiogiai lyginti su 2025 m. duomenimis (atitinkamai 6,4 ir 4,4 proc.).',
+        'Valstybės duomenų agentūra šiuos būdus pateikia ir kaip visų įmonių, turinčių 10 ar daugiau darbuotojų, dalį. 2026 m. DI, kurį pagal sutartį sukūrė ar pritaikė išorės paslaugų teikėjai, naudojo 16,4 proc. įmonių, o savo darbuotojų sukurtą DI naudojo 4,9 proc. įmonių. 2026 m. tyrime šis klausimas užduotas kitaip: nebeliko atskiro atsakymo varianto apie paruoštą komercinę programinę įrangą. Už 2026 m. Valstybės duomenų agentūra paskelbė tik šių dviejų būdų rodiklius. Jų negalima tiesiogiai lyginti su 2025 m. duomenimis (atitinkamai 6,4 ir 4,4 proc.).',
       ],
     },
     { type: 'h2', id: 'kas-stabdo-imones', text: 'Kas stabdo įmones' },
@@ -228,7 +232,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Nemažai DI nenaudojančių įmonių apie jį galvoja: 2025 m. galimybę naudoti DI svarstė 20,6 proc. jo nenaudojusių Lietuvos įmonių, o visoje ES tokių įmonių buvo 14,2 proc.',
+        'Nemažai DI nenaudojančių įmonių jau yra svarsčiusios galimybę jį naudoti: 2025 m. tokių buvo 20,6 proc. DI nenaudojusių Lietuvos įmonių, o visoje ES jų buvo 14,2 proc.',
       ],
     },
     {
@@ -283,7 +287,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Visi skaičiai yra oficialioji statistika iš ES įmonių informacinių ir ryšių technologijų (IRT) naudojimo ir elektroninės prekybos tyrimo, kurį kasmet pagal bendrą pavyzdinį klausimyną atlieka nacionalinės statistikos institucijos. Tyrimas apima pramonės, statybos ir rinkos paslaugų įmones, turinčias 10 ar daugiau darbuotojų ir savarankiškai dirbančių asmenų, išskyrus finansų sektorių. Jis paprastai vyksta pirmąjį metų pusmetį; 2025 m. buvo apklausta 157 000 iš 1,53 mln. ES įmonių.',
+        'Visi skaičiai yra oficialioji statistika iš ES įmonių informacinių ir ryšių technologijų (IRT) naudojimo ir elektroninės prekybos tyrimo, kurį kasmet pagal bendrą pavyzdinį klausimyną atlieka nacionalinės statistikos institucijos. Tyrimas apima apdirbamosios gamybos, energijos ir vandens tiekimo, statybos, prekybos, transporto, apgyvendinimo ir maitinimo, informacijos ir ryšių, nekilnojamojo turto, profesinės ir administracinės veiklos bei kompiuterių taisymo įmones, turinčias 10 ar daugiau darbuotojų ir savarankiškai dirbančių asmenų; kasybos ir finansų sektorių įmonės neįtraukiamos. Jis paprastai vyksta pirmąjį metų pusmetį; 2025 m. buvo apklausta 157 000 iš 1,53 mln. ES įmonių.',
       ],
     },
     {
@@ -335,9 +339,9 @@ const content: AiPostContent = {
     heading: 'Svarbiausia',
     items: [
       'Eurostato duomenimis, 2025 m. DI naudojusių Lietuvos įmonių dalis per metus išaugo 12,5 procentinio punkto: tai trečias pagal dydį augimas ES.',
-      'Daugiausia DI naudoja informacijos ir ryšių įmonės: 2025 m. jį naudojo 60,2 proc. tokių Lietuvos įmonių ir 62,5 proc. tokių įmonių visoje ES.',
-      'Dažniausiai įmonės renkasi paruoštus DI įrankius: 2025 m. 45,7 proc. DI naudojusių Lietuvos įmonių naudojo komercinę, iš karto naudoti parengtą programinę įrangą ar sistemas.',
-      '2025 m. galimybę naudoti DI svarstė 20,6 proc. jo nenaudojusių Lietuvos įmonių, o visoje ES tokių įmonių buvo 14,2 proc.',
+      'Eurostato duomenimis, daugiausia DI naudoja informacijos ir ryšių įmonės: 2025 m. jį naudojo 60,2 proc. tokių Lietuvos įmonių ir 62,5 proc. tokių įmonių visoje ES.',
+      'Dažniausiai įmonės renkasi paruoštus DI įrankius: 2025 m. 45,7 proc. DI naudojusių Lietuvos įmonių naudojo komercinę, iš karto naudoti parengtą programinę įrangą (Eurostato duomenys).',
+      'Eurostato 2025 m. duomenimis, galimybę naudoti DI kada nors svarstė 20,6 proc. jo nenaudojusių Lietuvos įmonių, o visoje ES tokių įmonių buvo 14,2 proc.',
       'Pirmajam DI projektui tinka dažnai pasikartojantis, daug darbo su tekstu reikalaujantis procesas, kurio rezultatą žmogus gali greitai patikrinti, pavyzdžiui, el. laiškų rūšiavimas.',
     ],
   },
@@ -393,6 +397,10 @@ const content: AiPostContent = {
       {
         title: 'Dirbtinio intelekto programinės įrangos ar sistemos įsigijimo būdas (S4R179), Oficialiosios statistikos portalas, Valstybės duomenų agentūra, atnaujinta 2026 m. spalio 14 d.',
         url: 'https://osp.stat.gov.lt/statistiniu-rodikliu-analize?indicator=S4R179',
+      },
+      {
+        title: 'Komisijos įgyvendinimo reglamentas (ES) 2025/1310 (tema „IRT naudojimas ir e. prekyba“, 2026 ataskaitiniai metai), EUR-Lex',
+        url: 'https://eur-lex.europa.eu/eli/reg_impl/2025/1310/oj/lit',
       },
     ],
   },

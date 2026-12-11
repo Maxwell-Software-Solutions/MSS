@@ -9,9 +9,9 @@ import type { PostLang } from './types';
 export const AI_POST_SUMMARIES: Readonly<Record<AiPostSlug, Readonly<Record<PostLang, string>>>> = {
   'ai-adoption-lithuania': {
     en:
-      'An original data study of AI use by Lithuanian companies, built from official Eurostat and Statistics Lithuania tables downloaded on 11 December 2026. It compares Lithuania with the EU and its neighbours, breaks AI use down by company size, technology, purpose and sector, shows how companies get AI and what holds them back, and ends with practical advice on where to start.',
+      'An overview of official statistics on AI use by Lithuanian companies, built from Eurostat and Statistics Lithuania tables downloaded on 11 December 2026. It compares Lithuania with the EU and its neighbours, breaks AI use down by company size, technology, purpose and sector, shows how companies get AI and what holds them back, and ends with practical advice on where to start and a note on sources and method.',
     lt:
-      'Oficialiosios statistikos apžvalga apie DI naudojimą Lietuvos įmonėse, parengta pagal Eurostato ir Valstybės duomenų agentūros lenteles, atsisiųstas 2026 m. gruodžio 11 d. Joje Lietuva lyginama su ES ir kaimyninėmis šalimis, DI naudojimas nagrinėjamas pagal įmonių dydį, technologijas, paskirtį ir sektorius, parodoma, kaip įmonės įsigyja DI ir kas jas stabdo, o pabaigoje patariama, nuo ko pradėti.',
+      'Oficialiosios statistikos apžvalga apie DI naudojimą Lietuvos įmonėse, parengta pagal Eurostato ir Valstybės duomenų agentūros lenteles, atsisiųstas 2026 m. gruodžio 11 d. Joje Lietuva lyginama su ES ir kaimyninėmis šalimis, DI naudojimas nagrinėjamas pagal įmonių dydį, technologijas, paskirtį ir sektorius, parodoma, kaip įmonės įsigyja DI ir kas jas stabdo, o pabaigoje patariama, nuo ko pradėti, ir aprašomi šaltiniai bei metodika.',
   },
   'ai-context-engineering': {
     en:

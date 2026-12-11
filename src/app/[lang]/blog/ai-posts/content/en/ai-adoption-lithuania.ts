@@ -75,6 +75,7 @@ const content: AiPostContent = {
     },
     {
       type: 'table',
+      caption: 'Share of companies with 10 or more employees using at least one AI technology, 2023 to 2025 (%)',
       head: ['Country', '2023', '2024', '2025'],
       rows: [
         ['Lithuania', '4.9', '8.8', '21.3'],
@@ -104,6 +105,7 @@ const content: AiPostContent = {
     },
     {
       type: 'table',
+      caption: 'Share of companies using at least one AI technology, by company size: Lithuania 2024 to 2026 and EU 2025 (%)',
       head: ['Company size', '2024', '2025', '2026', 'EU 2025'],
       rows: [
         ['10 to 49 employees', '6.5', '18.1', '30.8', '17.0'],
@@ -158,6 +160,7 @@ const content: AiPostContent = {
     },
     {
       type: 'table',
+      caption: 'Share of companies using AI that used it for each purpose, 2025 (%)',
       head: ['Purpose', 'Lithuania', 'EU'],
       rows: [
         ['Marketing or sales', '36.8', '34.7'],
@@ -178,6 +181,7 @@ const content: AiPostContent = {
     },
     {
       type: 'table',
+      caption: 'Share of companies with 10 or more employees using AI, by sector, 2025 (%)',
       head: ['Sector', 'Lithuania', 'EU'],
       rows: [
         ['Information and communication', '60.2', '62.5'],
@@ -205,7 +209,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Statistics Lithuania also gives these routes as a share of all companies with 10 or more employees. In 2026, 16.4% of companies used AI that outside providers had developed or modified for them under contract, and 4.9% used AI developed by their own employees. The 2026 survey asked this question in a new way, with no separate answer for ready-made commercial software, so only these two routes were published for 2026, and they are not directly comparable with the 2025 figures (6.4% and 4.4%).',
+        'Statistics Lithuania also gives these routes as a share of all companies with 10 or more employees. In 2026, 16.4% of companies used AI that outside providers had developed or modified for them under contract, and 4.9% used AI developed by their own employees. The 2026 survey asked this question in a new way, with no separate answer for ready-made commercial software. For 2026, Statistics Lithuania published only these two routes, and they are not directly comparable with the 2025 figures (6.4% and 4.4%).',
       ],
     },
     { type: 'h2', id: 'what-holds-companies-back', text: 'What holds companies back' },
@@ -229,7 +233,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Many of the companies that do not use AI are thinking about it: in 2025, 20.6% of Lithuanian companies without AI had considered using it, against 14.2% in the EU.',
+        'Many of the companies that do not use AI have considered it: in 2025, 20.6% of Lithuanian companies without AI had considered using it, against 14.2% in the EU.',
       ],
     },
     {
@@ -284,7 +288,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'All figures are official statistics from the EU survey on ICT usage and e-commerce in enterprises, which national statistical offices run every year with a common model questionnaire. It covers companies with 10 or more employees and self-employed persons in industry, construction and market services, without the financial sector. The survey usually runs in the first half of the year; in 2025, 157,000 of the 1.53 million enterprises in the EU were surveyed.',
+        'All figures are official statistics from the EU survey on ICT usage and e-commerce in enterprises, which national statistical offices run every year with a common model questionnaire. It covers companies with 10 or more employees and self-employed persons in manufacturing, energy and water supply, construction, trade, transport, accommodation and food, information and communication, real estate, professional and administrative services, and computer repair, without mining or the financial sector. The survey usually runs in the first half of the year; in 2025, 157,000 of the 1.53 million enterprises in the EU were surveyed.',
       ],
     },
     {
@@ -336,9 +340,9 @@ const content: AiPostContent = {
     heading: 'Key points',
     items: [
       "Lithuania's share of companies using AI rose 12.5 percentage points from 2024 to 2025, the third-largest increase in the EU, according to Eurostat.",
-      'By sector, information and communication companies lead: in 2025, 60.2% of them in Lithuania used AI, against 62.5% across the EU.',
-      'Ready-made software is the most common way to get AI: in 2025, 45.7% of Lithuanian companies using AI used ready-to-use commercial software or systems.',
-      'Many companies without AI are thinking about it: in 2025, 20.6% of such Lithuanian companies had considered AI, against 14.2% across the EU.',
+      'By sector, information and communication companies lead: in 2025, 60.2% of them in Lithuania used AI, against 62.5% across the EU (Eurostat).',
+      'Ready-made software is the most common way to get AI: in 2025, 45.7% of Lithuanian companies using AI used ready-to-use commercial software (Eurostat).',
+      'In 2025, 20.6% of Lithuanian companies without AI had at some point considered it, against 14.2% across the EU (Eurostat).',
       'A good first AI project is a frequent, text-heavy process whose result a person can check quickly, such as sorting emails.',
     ],
   },
@@ -388,12 +392,16 @@ const content: AiPostContent = {
         url: 'https://ec.europa.eu/eurostat/cache/metadata/en/isoc_e_esms.htm',
       },
       {
-        title: 'Enterprises using artificial intelligence technologies (S4R178), Official Statistics Portal, State Data Agency (Statistics Lithuania), updated 14 October 2026',
+        title: 'Purposes of artificial intelligence software or systems usage in enterprises (S4R178), Official Statistics Portal, State Data Agency (Statistics Lithuania), updated 14 October 2026',
         url: 'https://osp.stat.gov.lt/en/statistiniu-rodikliu-analize?indicator=S4R178',
       },
       {
         title: 'Enterprises using artificial intelligence software or systems: method of acquisition (S4R179), Official Statistics Portal, State Data Agency (Statistics Lithuania), updated 14 October 2026',
         url: 'https://osp.stat.gov.lt/en/statistiniu-rodikliu-analize?indicator=S4R179',
+      },
+      {
+        title: 'Commission Implementing Regulation (EU) 2025/1310, technical specifications for ICT usage and e-commerce, reference year 2026, EUR-Lex',
+        url: 'https://eur-lex.europa.eu/eli/reg_impl/2025/1310/oj/eng',
       },
     ],
   },

@@ -26,7 +26,7 @@ const content: AiPostContent = {
         'Treat incoming emails and documents as untrusted input, and keep the AI step that reads them away from sending, paying or deleting.',
       ],
       [
-        'In 2025, 21.3% of Lithuanian companies with 10 or more employees used AI, slightly above the EU average of 20.0% (Eurostat).',
+        'In 2025, 21.3% of Lithuanian companies with 10 or more employees used AI, slightly above the EU figure of 20.0% (Eurostat).',
       ],
     ],
   },
@@ -348,7 +348,7 @@ const content: AiPostContent = {
       },
       {
         question: 'How many companies in the EU and Lithuania use AI?',
-        answer: 'According to Eurostat, 20.0% of EU enterprises with 10 or more employees used at least one AI technology in 2025, up from 13.5% in 2024. Lithuania was at 21.3%, up from 8.8%, slightly above the EU average. These were the latest figures in early December 2026; Eurostat plans an update on 15 December 2026.',
+        answer: 'According to Eurostat, 20.0% of EU enterprises with 10 or more employees used at least one AI technology in 2025, up from 13.5% in 2024. Lithuania was at 21.3%, up from 8.8%, slightly above the EU figure. These were the latest figures in early December 2026; Eurostat plans an update on 15 December 2026.',
       },
     ],
   },

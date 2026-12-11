@@ -231,7 +231,7 @@ const content: AiPostContent = {
         ],
         [
           '2027 m. gruodžio 2 d.',
-          'Didelės rizikos taisyklės III priede nurodytiems naudojimo atvejams tokiose srityse kaip užimtumas, švietimas, biometrija ir kritinė infrastruktūra',
+          'Didelės rizikos taisyklės III priede nurodytiems naudojimo atvejams tokiose srityse kaip užimtumas, švietimas, biometrija ir ypatingos svarbos infrastruktūra',
         ],
         ['2028 m. rugpjūčio 2 d.', 'Didelės rizikos taisyklės DI, integruotam į I priede nurodytus produktus'],
       ],
@@ -342,7 +342,7 @@ const content: AiPostContent = {
       'Rūpintis duomenų saugumu naudojant DI pradėkite nuo visų naudojamų DI įrankių sąrašo, įskaitant nemokamas paskyras, kurias darbuotojai susikūrė patys.',
       'DI įrankiui, kuris reitinguoja kandidatus į darbą, reikėtų poveikio duomenų apsaugai vertinimo, o įrankiui, kuris rengia įprastus laiškus tiekėjams, jo greičiausiai nereikės.',
       'DI užklausų žurnaluose, pokalbių įrašuose, vektoriniuose indeksuose ir stebėsenos duomenyse gali būti asmens duomenų, todėl jiems taikykite tas pačias duomenų kiekio mažinimo ir ištrynimo taisykles.',
-      'DI užklausoms apdoroti Europoje OpenAI reikalavimus atitinkančioms organizacijoms siūlo projektus Europos regione, o Microsoft siūlo ES „DataZone“ diegimus; OpenAI projekto regiono vėliau pakeisti neleidžia.',
+      'DI užklausoms apdoroti Europoje OpenAI siūlo projektus Europos regione reikalavimus atitinkančioms organizacijoms, o Microsoft siūlo ES „DataZone“ diegimus; OpenAI neleidžia vėliau pakeisti projekto regiono.',
       '2026 m. lapkričio 5 d. Seimas priėmė Europos Sąjungos dirbtinio intelekto akto įgyvendinimo įstatymą; rinkos priežiūrą koordinuoja Ryšių reguliavimo tarnyba (RRT).',
     ],
   },
