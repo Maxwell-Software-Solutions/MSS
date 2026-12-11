@@ -86,6 +86,7 @@ export default function BarChart({ chart, lang }: BarChartProps): ReactElement {
         <summary>{TEXT[lang].table}</summary>
         <div className="table-scroll" tabIndex={0}>
           <table className="table">
+            <caption className="sr-only">{chart.title}</caption>
             <thead>
               <tr>
                 <th scope="col">{chart.head[0]}</th>
@@ -95,7 +96,7 @@ export default function BarChart({ chart, lang }: BarChartProps): ReactElement {
             <tbody>
               {chart.bars.map((bar) => (
                 <tr key={bar.label}>
-                  <td>{bar.label}</td>
+                  <th scope="row">{bar.label}</th>
                   <td>{bar.display}</td>
                 </tr>
               ))}

@@ -39,7 +39,7 @@ export type Block =
   | { type: 'h2' | 'h3'; id: string; text: string }
   | { type: 'p'; content: Inline[] }
   | { type: 'ul' | 'ol'; items: Inline[][] }
-  | { type: 'table'; head: string[]; rows: string[][] }
+  | { type: 'table'; head: string[]; rows: string[][]; caption?: string }
   | BarChartBlock;
 
 export interface FaqItem {

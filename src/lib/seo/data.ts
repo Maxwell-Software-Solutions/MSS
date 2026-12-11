@@ -617,7 +617,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     ogType: 'article',
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-19T00:00:00.000Z',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: '2026-12-11',
     readTime: '10 min read',
     category: 'Business Value',
     tags: ['TDD', 'Testing', 'Quality Assurance', 'Best Practices'],

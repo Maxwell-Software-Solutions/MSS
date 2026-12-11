@@ -76,7 +76,12 @@ export default function RelatedArticles({ currentSlug, limit = 3, lang = 'en' }:
       <ul>
         {links.map((link) => (
           <li key={link.slug}>
-            <Link href={link.href}>• {link.title}</Link>
+            <Link href={link.href}>
+              <span>
+                <span aria-hidden="true">• </span>
+                {link.title}
+              </span>
+            </Link>
           </li>
         ))}
       </ul>

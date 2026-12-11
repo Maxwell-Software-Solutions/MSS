@@ -352,6 +352,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   },
   'ai-business-process-automation': {
     ...common('ai-business-process-automation'),
+    modifiedTime: '2026-12-11',
     title: 'AI Business Process Automation: Which Processes to Automate First',
     seoTitle: 'AI Business Process Automation: Where to Start',
     description:

@@ -55,6 +55,9 @@ const DASHES = /[–—]/;
 type PublishedDay = '2026-12-10' | '2026-12-11';
 const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = { 'ai-adoption-lithuania': '2026-12-11' };
 const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-12-10';
+/** Last change of each AI post: the automation post was corrected on 11 December 2026 */
+const UPDATED: Partial<Record<AiPostSlug, PublishedDay>> = { 'ai-business-process-automation': '2026-12-11' };
+const updated = (slug: AiPostSlug): PublishedDay => UPDATED[slug] ?? published(slug);
 
 /** A publication day as readers see it */
 const SHOWN_DATE: Record<PublishedDay, Record<PostLang, string>> = {
@@ -109,7 +112,7 @@ describe('AI post registry entries', () => {
     expect(post.canonical).toBe(`/blog/${slug}`);
     expect(post.author).toBe(AUTHOR);
     expect(post.publishedTime).toBe(published(slug));
-    expect(post.modifiedTime).toBe(post.publishedTime);
+    expect(post.modifiedTime).toBe(updated(slug));
     expect(post.ogType).toBe('article');
   });
 
@@ -204,11 +207,12 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       localizedHref('/about#mantas-maxwell-brasiunas', lang)
     );
     const times = Array.from(meta.querySelectorAll('time'));
-    // Updated the day it was published: the updated date still shows, the same day as dateModified and the sitemap
-    expect(times.map((time) => time.getAttribute('datetime'))).toEqual([published(slug), published(slug)]);
+    // The updated date always shows the last change (the published day if none since), as dateModified and the sitemap
+    expect(times.map((time) => time.getAttribute('datetime'))).toEqual([published(slug), updated(slug)]);
     const day = SHOWN_DATE[published(slug)][lang];
+    const changed = SHOWN_DATE[updated(slug)][lang];
     expect(meta.textContent).toContain(lang === 'lt' ? `Paskelbta ${day}` : `Published ${day}`);
-    expect(meta.textContent).toContain(lang === 'lt' ? `Atnaujinta ${day}` : `Updated ${day}`);
+    expect(meta.textContent).toContain(lang === 'lt' ? `Atnaujinta ${changed}` : `Updated ${changed}`);
     expect(meta.textContent).toContain(version.readTime);
     expect(meta.textContent).toContain(version.category);
   });
@@ -281,7 +285,7 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       isPartOf: { '@id': `${SITE}/#website` },
       breadcrumb: { '@id': `${url}#breadcrumb` },
       mainEntity: { '@id': `${url}#article` },
-      dateModified: `${published(slug)}T00:00:00.000Z`,
+      dateModified: `${updated(slug)}T00:00:00.000Z`,
       primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
       ...(lang === 'lt'
         ? { translationOfWork: { '@id': `${other}#webpage` } }
@@ -303,7 +307,7 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       headline: version.title,
       description: version.description,
       datePublished: `${published(slug)}T00:00:00.000Z`,
-      dateModified: `${published(slug)}T00:00:00.000Z`,
+      dateModified: `${updated(slug)}T00:00:00.000Z`,
       author: { '@type': 'Person', '@id': PERSON_ID, name: AUTHOR, url: PERSON_ID },
       publisher: { '@id': `${SITE}/#organization` },
       image: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
@@ -407,7 +411,7 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       locale: lang === 'lt' ? 'lt_LT' : 'en_US',
       alternateLocale: [lang === 'lt' ? 'en_US' : 'lt_LT'],
       publishedTime: published(slug),
-      modifiedTime: published(slug),
+      modifiedTime: updated(slug),
       section: version.category,
       tags: version.tags,
       images: [{ url: image, width: 1200, height: 630, alt: version.title, type: 'image/png' }],

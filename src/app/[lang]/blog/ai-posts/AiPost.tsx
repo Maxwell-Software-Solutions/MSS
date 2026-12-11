@@ -98,6 +98,7 @@ function renderBlock(block: Block, index: number, lang: PostLang): ReactElement 
       return (
         <div key={index} className="table-scroll my-6" tabIndex={0}>
           <table className="table">
+            {block.caption && <caption className="sr-only">{block.caption}</caption>}
             <thead>
               <tr>
                 {block.head.map((cell, cellIndex) => (
@@ -110,9 +111,15 @@ function renderBlock(block: Block, index: number, lang: PostLang): ReactElement 
             <tbody>
               {block.rows.map((row, rowIndex) => (
                 <tr key={rowIndex}>
-                  {row.map((cell, cellIndex) => (
-                    <td key={cellIndex}>{cell}</td>
-                  ))}
+                  {row.map((cell, cellIndex) =>
+                    cellIndex === 0 ? (
+                      <th key={cellIndex} scope="row">
+                        {cell}
+                      </th>
+                    ) : (
+                      <td key={cellIndex}>{cell}</td>
+                    )
+                  )}
                 </tr>
               ))}
             </tbody>
