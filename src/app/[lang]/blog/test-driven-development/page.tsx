@@ -32,8 +32,8 @@ export default function TDDPost(): ReactElement {
         {/* Hero Image */}
         <div className="art article-art">
           <ArtImage
-            src="/images/blog/tdd-business-value.svg"
-            alt="Test-Driven Development showing business metrics and code quality"
+            src="/images/blog/tdd-hero.svg"
+            alt="The red, green, refactor cycle of test-driven development"
             priority
           />
         </div>
@@ -43,8 +43,8 @@ export default function TDDPost(): ReactElement {
           <h2 className="mb-4 text-accent">Executive Summary</h2>
           <p className="mb-4">
             Test-Driven Development (TDD) isn&apos;t just a development practice. It is a business strategy that
-            reduces costs, improves reliability, and accelerates time-to-market. Teams that adopt it report
-            <strong>fewer production bugs</strong> and <strong>faster delivery cycles</strong>.
+            reduces costs, improves reliability, and accelerates time-to-market. Studies at IBM and Microsoft found{' '}
+            <strong>far fewer defects</strong>, for <strong>some extra development time up front</strong>.
           </p>
         </section>
 
@@ -232,7 +232,7 @@ export default function TDDPost(): ReactElement {
                     <span className="font-semibold">$60,000</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Faster Development</span>
+                    <span>Easier Later Changes</span>
                     <span className="font-semibold">$40,000</span>
                   </div>
                   <div className="flex justify-between">
@@ -249,7 +249,7 @@ export default function TDDPost(): ReactElement {
               </div>
             </div>
             <div className="mt-6">
-              <div className="text-2xl font-light tabular-nums text-accent">ROI: 212% in Year 1</div>
+              <div className="text-2xl font-light tabular-nums text-accent">Example ROI: 212% in year 1</div>
               <p>$40K investment → $125K return = $85K net benefit</p>
             </div>
           </div>
@@ -280,20 +280,34 @@ export default function TDDPost(): ReactElement {
           </div>
           <div className="note mt-8">
             <h3 className="mb-4">Success Metrics to Track</h3>
+            <p className="mb-4 text-sm">
+              Measure these before you start and again a few months in. For comparison, here is what published studies
+              found, including the extra time.
+            </p>
             <div className="grid md:grid-cols-3 gap-4">
               <div>
                 <div className="text-2xl font-light tabular-nums text-accent">↓ 50%</div>
-                <div className="text-sm">Production Bugs</div>
+                <div className="text-sm">Defects found in testing, one IBM team</div>
               </div>
               <div>
-                <div className="text-2xl font-light tabular-nums text-accent">↑ 30%</div>
-                <div className="text-sm">Development Speed</div>
+                <div className="text-2xl font-light tabular-nums text-accent">↑ 15 to 35%</div>
+                <div className="text-sm">Initial development time, four IBM and Microsoft teams</div>
               </div>
               <div>
-                <div className="text-2xl font-light tabular-nums text-accent">↑ 95%</div>
-                <div className="text-sm">Code Coverage</div>
+                <div className="text-2xl font-light tabular-nums text-accent">95%</div>
+                <div className="text-sm">Code covered by unit tests, the same IBM team</div>
               </div>
             </div>
+            <p className="mt-4 text-sm">
+              Sources:{' '}
+              <a href="https://doi.org/10.1109/ICSE.2003.1201238" target="_blank" rel="noopener noreferrer">
+                Maximilien and Williams, 2003<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              {', '}
+              <a href="https://doi.org/10.1007/s10664-008-9062-z" target="_blank" rel="noopener noreferrer">
+                Nagappan et al., 2008<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
           </div>
         </section>
 
@@ -317,8 +331,7 @@ export default function TDDPost(): ReactElement {
         <section className="callout block-gap">
           <h2 className="mb-4">Ready to Transform Your Development Process?</h2>
           <p className="mb-6">
-            At Maxwell Software Solutions, we&apos;ve helped dozens of teams implement TDD and achieve measurable
-            business results. Our{' '}
+            At Maxwell Software Solutions, we help teams put TDD into practice. Our{' '}
             <Link href="/services" className="text-accent underline hover:no-underline font-medium">
               Testing Strategy &amp; Implementation service
             </Link>{' '}

@@ -30,8 +30,8 @@ describe('Test-Driven Development blog post', () => {
 
   it('renders the hero image with proper alt text', () => {
     render(<TDDPost />);
-    const heroImage = screen.getByAltText('Test-Driven Development showing business metrics and code quality');
-    expect(heroImage).toBeInTheDocument();
+    const heroImage = screen.getByAltText('The red, green, refactor cycle of test-driven development');
+    expect(heroImage).toHaveAttribute('src', '/images/blog/tdd-hero.svg');
   });
 
   it('renders the executive summary section', () => {
@@ -45,7 +45,19 @@ describe('Test-Driven Development blog post', () => {
     expect(screen.queryByText('40-80%')).not.toBeInTheDocument();
     expect(screen.queryByText('25-50%')).not.toBeInTheDocument();
     expect(screen.queryByText('3-5x')).not.toBeInTheDocument();
-    expect(screen.getByText('fewer production bugs')).toBeInTheDocument();
+    expect(screen.getByText('far fewer defects')).toBeInTheDocument();
+  });
+
+  it('links the studies its figures come from', () => {
+    render(<TDDPost />);
+    expect(screen.getByRole('link', { name: /Maximilien and Williams, 2003/ })).toHaveAttribute(
+      'href',
+      'https://doi.org/10.1109/ICSE.2003.1201238'
+    );
+    expect(screen.getByRole('link', { name: /Nagappan et al., 2008/ })).toHaveAttribute(
+      'href',
+      'https://doi.org/10.1007/s10664-008-9062-z'
+    );
   });
 
   it('renders the introduction section', () => {
