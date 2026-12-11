@@ -124,6 +124,32 @@ describe('AI post registry entries', () => {
     expect(AI_POST_CONTENT[slug][lang].lang).toBe(lang);
   });
 
+  it.each(versions)('%s (%s): 3 to 5 key points of at most 25 words each', (slug, lang) => {
+    const { summary, keyPoints } = AI_POST_CONTENT[slug][lang];
+    // The two boxes are styled as a pair, so every post uses the same two labels
+    expect(summary.label).toBe(lang === 'lt' ? 'Trumpai' : 'In short');
+    expect(keyPoints.heading).toBe(lang === 'lt' ? 'Svarbiausia' : 'Key points');
+    expect(keyPoints.items.length).toBeGreaterThanOrEqual(3);
+    expect(keyPoints.items.length).toBeLessThanOrEqual(5);
+    for (const item of keyPoints.items) expect(item.trim().split(/\s+/).length).toBeLessThanOrEqual(25);
+  });
+
+  it.each(versions)('%s (%s): the key points add to the "In short" box instead of repeating it', (slug, lang) => {
+    const { summary, keyPoints } = AI_POST_CONTENT[slug][lang];
+    const words = (text: string): Set<string> => new Set(text.toLowerCase().match(/[a-z0-9ąčęėįšųūž]+/g) ?? []);
+    const plain = (runs: readonly Inline[]): string =>
+      runs.map((run) => (typeof run === 'string' ? run : 'strong' in run ? run.strong : 'em' in run ? run.em : run.link)).join('');
+    // A point repeats a bullet when they share half the words of the shorter one
+    const repeats = keyPoints.items.flatMap((point) =>
+      summary.items.flatMap((item) => {
+        const [a, b] = [words(point), words(plain(item))];
+        const shared = [...a].filter((word) => b.has(word)).length / Math.min(a.size, b.size);
+        return shared >= 0.5 ? [`${point} | ${plain(item)}`] : [];
+      })
+    );
+    expect(repeats).toEqual([]);
+  });
+
   it('gives every version its own title and description', () => {
     const all = AI_POST_SLUGS.flatMap((slug) => [AI_BLOG_POSTS[slug], AI_BLOG_POSTS[slug].lt]);
     const seoTitles = all.map((v) => v.seoTitle);
@@ -187,7 +213,7 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
     expect(meta.textContent).toContain(version.category);
   });
 
-  it('shows the opening, the summary, the body, the FAQ and the sources in full', async () => {
+  it('shows the opening, the summary, the body, the key points, the FAQ and the sources in full', async () => {
     const { container } = await renderPost(slug, lang);
     const text = container.querySelector('.prose-flow')?.textContent ?? '';
     const plain = (runs: readonly Inline[]): string =>
@@ -207,10 +233,24 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
         expect(image?.getAttribute('aria-label')).toContain(block.title);
       }
     }
+    expect(text).toContain(content.keyPoints.heading);
+    for (const item of content.keyPoints.items) expect(text).toContain(item);
     for (const source of content.sources.items) expect(text).toContain(source.title);
     expect(container.querySelector('.article-art img')).toHaveAttribute('src', AI_POST_ART[slug].src);
     expect(container.querySelector('.article-art img')).toHaveAttribute('alt', AI_POST_ART[slug].alt[lang]);
     expect(container.querySelector('.article-art img')).toHaveAttribute('fetchpriority', 'high');
+  });
+
+  it('shows the key points as an H2 box right before "How we can help", listed in the contents', async () => {
+    const { container } = await renderPost(slug, lang);
+    const heading = container.querySelector('h2#key-points');
+    expect(heading?.textContent).toBe(content.keyPoints.heading);
+    expect(Array.from(heading?.parentElement?.querySelectorAll('li') ?? [], (item) => item.textContent)).toEqual(
+      content.keyPoints.items
+    );
+    const ids = Array.from(container.querySelectorAll('.prose-flow h2[id]'), (h2) => h2.id);
+    expect(ids[ids.indexOf('key-points') + 1]).toBe(lang === 'lt' ? 'kaip-galime-padeti' : 'how-we-can-help');
+    expect(container.querySelector('.toc a[href="#key-points"]')?.textContent).toBe(`• ${content.keyPoints.heading}`);
   });
 
   it('shows the FAQ, and its FAQPage JSON-LD says exactly what the page shows', async () => {

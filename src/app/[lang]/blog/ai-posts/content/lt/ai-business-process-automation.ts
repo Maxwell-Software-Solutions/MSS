@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * Lithuanian text of /blog/ai-business-process-automation?lang=lt, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-business-process-automation/lt.md.
  * One change: the link to /services points at /services/process-automation, the matching service page.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -352,6 +353,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Svarbiausia',
+    items: [
+      'Pirmajam automatizavimui su DI tinka procesas, kuris vyksta dažnai, turi aiškų teisingą atsakymą ir savininką, yra lengvai patikrinamas ir apima mažai asmens duomenų.',
+      'Pirmajam DI automatizavimo projektui dažniausiai labiau tinka darbo eiga nei agentas, nes kiekvienas jos žingsnis yra žinomas, jį galima išbandyti ir lengva registruoti.',
+      'Tiekėjų sąskaitų faktūrų procese DI gali prireikti tik dviejuose žingsniuose (duomenų išgavimas ir eilučių susiejimas), o visa kita atlieka įprasta programinė įranga ir žmonės.',
+      'Prieš bandomąjį projektą nustatykite verslo tikslus: McKinsey 2026 m. apklausoje DI naudą asmeniniam produktyvumui nurodė 80 proc. respondentų, o indėlį į EBIT tik 37 proc.',
+      'DI automatizavimo nepradėkite nuo sprendimų dėl žmonių: DI akto didelės rizikos reikalavimai, pavyzdžiui, gyvenimo aprašymų rūšiavimui, bus taikomi nuo 2027 m. gruodžio 2 d.',
+    ],
+  },
   faq: {
     heading: 'DUK',
     items: [

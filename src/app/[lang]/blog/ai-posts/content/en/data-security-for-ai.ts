@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * English text of /blog/data-security-for-ai, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/data-security-for-ai/en.md.
  * One change: the link to /services points at /services/ai-strategy, the matching service page.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -296,6 +297,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Key points',
+    items: [
+      'Start data security for AI with a list of every AI tool in use, including free accounts staff opened themselves.',
+      'An AI tool that ranks job applicants should get a data protection impact assessment; one that drafts routine supplier emails is unlikely to need one.',
+      'AI prompt logs, chat transcripts, vector indexes and monitoring traces can contain personal data, so apply the same minimisation and deletion rules to them.',
+      "For AI processing in Europe, OpenAI offers Europe projects to eligible organisations and Microsoft offers EU DataZone deployments; OpenAI fixes a project's region at creation.",
+      "On 5 November 2026, Lithuania's Seimas adopted the law implementing the EU AI Act; the Communications Regulatory Authority (RRT) coordinates market surveillance.",
+    ],
+  },
   faq: {
     heading: 'FAQ',
     items: [

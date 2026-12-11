@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * English text of /blog/ai-security-risks, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-security-risks/en.md.
  * One change: the link to /services points at /services/ai-strategy, the matching service page.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -290,6 +291,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Key points',
+    items: [
+      "The biggest AI security risks are prompt injection, sensitive data leaks, excessive agency, supply chain weaknesses and unchecked output, all in OWASP's 2026 Top 10.",
+      'Indirect prompt injection hides instructions in outside content the AI processes, such as a web page, an email or a document in your knowledge base.',
+      'An AI assistant searching all company documents can quote a payroll file to anyone, so filter results by access rights before the model sees them.',
+      "In OWASP's 2026 list, excessive agency rose from sixth to third place, so if you build or buy AI agents, start there.",
+      'In a 2026 preprint, 3.6% to 5.0% of package mentions by five frontier AI models were invented, and attackers can publish malware under such names.',
+    ],
+  },
   faq: {
     heading: 'FAQ',
     items: [

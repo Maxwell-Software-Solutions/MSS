@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * English text of /blog/working-with-ai, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/working-with-ai/en.md.
  * Nothing changed.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -274,6 +275,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Key points',
+    items: [
+      'AI assistants work best with text, code and structured data, and help most when a person checks the result faster than they could produce it.',
+      'AI is a poor fit where facts are missing, no clear right answer exists, or a small error is costly and hard to spot.',
+      'On suitable tasks, AI gains are real: a peer-reviewed study of 5,172 support agents found AI raised issues resolved per hour by 15% on average.',
+      'First, name an owner and write a one-page AI policy: approved tools, allowed data, what always needs human review and who to ask.',
+      'Since 2 February 2025, the EU AI Act has required AI literacy measures for staff using AI; the European Commission says no certificate is needed.',
+    ],
+  },
   faq: {
     heading: 'FAQ',
     items: [

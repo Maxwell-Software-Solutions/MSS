@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * Lithuanian text of /blog/ai-context-engineering?lang=lt, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-context-engineering/lt.md.
  * One change: the link to /services points at /services/custom-ai-solutions, the matching service page.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -332,6 +333,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Svarbiausia',
+    items: [
+      'Konteksto inžinerija yra darbas, kurio metu parenkama, ką DI modelis mato atlikdamas užduotį: instrukcijas, pavyzdžius, dokumentus, duomenis iš jūsų sistemų ir įrankių rezultatus.',
+      'Užklausų kūrimas (angl. prompt engineering) yra viena konteksto inžinerijos dalių: kuriant DI asistentus ir agentus, didžiąją darbo dalį sudaro likusio konteksto planavimas.',
+      'Paieška (RAG) tinka dideliems, kintantiems ar ribotos prieigos dokumentams; Anthropic 2024 m. siūlė mažesnę nei maždaug 200 000 žetonų žinių bazę visą įdėti į užklausą.',
+      'Jungdami DI per MCP, pradėkite nuo tik skaitymo prieigos ir kuo mažesnių teisių, o prieš kiekvieną siuntimą, mokėjimą, trynimą ar įrašų keitimą reikalaukite žmogaus patvirtinimo.',
+      'Kiekvieno DI naudojamo dokumento turėkite vieną prižiūrimą versiją ir atsakingą asmenį: pasenusi kopija modeliui pasiūlo antrą, klaidingą atsakymą, kurį jis gali ir pasirinkti.',
+    ],
+  },
   faq: {
     heading: 'DUK',
     items: [

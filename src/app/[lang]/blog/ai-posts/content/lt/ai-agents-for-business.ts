@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * Lithuanian text of /blog/ai-agents-for-business?lang=lt, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-agents-for-business/lt.md.
  * One change: the link to /services points at /services/ai-agents, the matching service page.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -368,6 +369,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Svarbiausia',
+    items: [
+      'OpenAI agentų kūrimo vadove DI agentai apibrėžiami taip: tai sistemos, kurios savarankiškai atlieka užduotis jūsų vardu; jas sudaro modelis, įrankiai ir instrukcijos su apsaugos priemonėmis.',
+      'Geras pirmasis DI agentas turi nedaug galimų veiksmų, jo rezultatus galima patikrinti pagal ankstesnius atvejus, o klaidos pastebimos laiku arba pigiai ištaisomos.',
+      'DI agentas gali savarankiškai skaityti ir rengti juodraščius, jo atšaukiami vidiniai pakeitimai registruojami ir atrankiniu būdu tikrinami, o kiekvieną negrįžtamą ar išorinį veiksmą tvirtina žmogus.',
+      'Salesforce lyginamajame teste CRMArena-Pro (išankstinė publikacija, 2025 m. gegužė) pažangiausi DI agentai atliko maždaug 58 proc. vienos žinutės užduočių, o kelių žinučių pokalbiuose 35 proc.',
+      'Pagal DI aktą, iš dalies pakeistą 2026 m. liepą, įmonė, kuri naudoja DI agentą, turi imtis priemonių, padedančių ugdyti darbuotojų raštingumą DI srityje.',
+    ],
+  },
   faq: {
     heading: 'DUK',
     items: [

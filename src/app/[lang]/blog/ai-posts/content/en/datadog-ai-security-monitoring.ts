@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * English text of /blog/datadog-ai-security-monitoring, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/datadog-ai-security-monitoring/en.md.
  * Nothing changed.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -310,6 +311,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Key points',
+    items: [
+      'Monitoring AI in production means recording what it saw and did, judging if it was safe and correct, blocking clear threats and alerting a person.',
+      'Datadog covers AI security in four layers: Agent Observability tracing, evaluations with Sensitive Data Scanner, AI Guard runtime checks and Cloud SIEM rules.',
+      "Microsoft's AI Red Team found bypassing approval was the most consistently exploited failure mode in deployed agents, so alert on approvers who accept almost everything.",
+      'AI monitoring dashboards are not protection: monitoring shows what happened, while permissions, approvals and runtime checks limit what can happen.',
+      'Self-hosted Langfuse and Arize Phoenix, alternatives to Datadog, keep AI traces on your servers, but you run, patch and back them up.',
+    ],
+  },
   faq: {
     heading: 'FAQ',
     items: [

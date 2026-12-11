@@ -129,10 +129,16 @@ interface AiPostProps {
   lang: PostLang;
 }
 
+/** A contents entry for each H2 among the blocks */
+function headings(blocks: readonly Block[]): Array<{ href: string; label: string }> {
+  return blocks.flatMap((block) => (block.type === 'h2' ? [{ href: `#${block.id}`, label: block.text }] : []));
+}
+
 /**
  * An AI post in one language, rendered on the server: H1, byline linked to the author's card on /about, published and
- * updated dates, the opening paragraphs, the "In short" points, contents, the body, the FAQ (also FAQPage JSON-LD from
- * the same items), the sources and related posts. JSON-LD: BreadcrumbList, BlogPosting (Person author), FAQPage.
+ * updated dates, the opening paragraphs, the "In short" points, contents, the body with the "Key points" box right
+ * before "How we can help", the FAQ (also FAQPage JSON-LD from the same items), the sources and related posts. JSON-LD:
+ * BreadcrumbList, BlogPosting (Person author), FAQPage.
  */
 export default function AiPost({ slug, lang }: AiPostProps): ReactElement {
   const post = AI_BLOG_POSTS[slug];
@@ -143,8 +149,14 @@ export default function AiPost({ slug, lang }: AiPostProps): ReactElement {
   const englishSources = new Map(
     lang === 'lt' ? AI_POST_CONTENT[slug].en.sources.items.map((source) => [source.url, source.title] as const) : []
   );
+  // "How we can help" is the body's last H2: the "Key points" box closes the article right before it
+  const help = content.body.findLastIndex((block) => block.type === 'h2');
+  const article = content.body.slice(0, help);
+  const closing = content.body.slice(help);
   const contents = [
-    ...content.body.flatMap((block) => (block.type === 'h2' ? [{ href: `#${block.id}`, label: block.text }] : [])),
+    ...headings(article),
+    { href: '#key-points', label: content.keyPoints.heading },
+    ...headings(closing),
     { href: '#faq', label: content.faq.heading },
     { href: '#sources', label: content.sources.heading },
   ];
@@ -181,7 +193,21 @@ export default function AiPost({ slug, lang }: AiPostProps): ReactElement {
 
         <TableOfContents items={contents} title={TEXT[lang].contents} />
 
-        {content.body.map((block, index) => renderBlock(block, index, lang))}
+        {article.map((block, index) => renderBlock(block, index, lang))}
+
+        {/* A real H2 (listed in the contents) that looks like the "In short" label, so the two boxes read as a pair */}
+        <div className="note my-6">
+          <h2 id="key-points" className="text-[1em] leading-[inherit] font-semibold tracking-normal">
+            {content.keyPoints.heading}
+          </h2>
+          <ul>
+            {content.keyPoints.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        {closing.map((block, index) => renderBlock(block, help + index, lang))}
 
         <h2 id="faq">{content.faq.heading}</h2>
         {content.faq.items.map((item) => (

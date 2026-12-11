@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * Lithuanian text of /blog/working-with-ai?lang=lt, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/working-with-ai/lt.md.
  * Nothing changed.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -287,6 +288,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Svarbiausia',
+    items: [
+      'DI asistentai geriausiai dirba su tekstu, kodu ir struktūrizuotais duomenimis, o daugiausia naudos duoda, kai žmogus rezultatą patikrina greičiau, nei pats jį parengtų.',
+      'DI netinka ten, kur jam trūksta reikiamų faktų, kur nėra aiškiai teisingo atsakymo arba kur net nedidelė klaida brangiai kainuoja ir yra sunkiai pastebima.',
+      'Kai užduotis tinka DI, nauda yra reali: recenzuotame 5172 klientų aptarnavimo darbuotojų tyrime DI vidutiniškai 15 proc. padidino per valandą išsprendžiamų kreipinių skaičių.',
+      'Pirmiausia paskirkite atsakingą asmenį ir parašykite vieno puslapio DI naudojimo taisykles: kokie įrankiai patvirtinti, kokie duomenys leidžiami, kam būtina žmogaus patikra ir į ką kreiptis.',
+      'ES DI aktas nuo 2025 m. vasario 2 d. reikalauja imtis priemonių DI naudojančių darbuotojų raštingumui DI srityje ugdyti; Europos Komisija nurodo, kad sertifikato nereikia.',
+    ],
+  },
   faq: {
     heading: 'DUK',
     items: [

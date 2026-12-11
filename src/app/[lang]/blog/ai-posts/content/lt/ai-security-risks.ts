@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * Lithuanian text of /blog/ai-security-risks?lang=lt, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-security-risks/lt.md.
  * One change: the link to /services points at /services/ai-strategy, the matching service page.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -321,6 +322,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Svarbiausia',
+    items: [
+      '2026 m. OWASP sąraše yra visos penkios didžiausios DI saugumo rizikos: įvesties manipuliacija, jautrių duomenų nutekėjimas, perteklinės veikimo galios, tiekimo grandinės spragos ir nepatikrinta išvestis.',
+      'Netiesioginės įvesties manipuliacijos atveju nurodymai paslepiami išoriniame turinyje, kurį apdoroja DI, pavyzdžiui, tinklalapyje, el. laiške ar jūsų žinių bazės dokumente.',
+      'DI asistentas, ieškantis visuose įmonės dokumentuose, bet kuriam paklaususiam gali pacituoti darbo užmokesčio žiniaraštį, todėl rezultatus filtruokite pagal prieigos teises dar prieš jiems pasiekiant modelį.',
+      'OWASP sąraše perteklinės veikimo galios 2026 m. pakilo iš šeštos į trečią vietą, todėl kurdami ar pirkdami DI agentus pradėkite nuo šios rizikos.',
+      '2026 m. dar nerecenzuotame penkių pažangiausių DI modelių tyrime 3,6-5,0 proc. paketų paminėjimų nurodė neegzistuojančius paketus, o piktavaliai tokiais pavadinimais gali paskelbti kenkėjišką kodą.',
+    ],
+  },
   faq: {
     heading: 'DUK',
     items: [

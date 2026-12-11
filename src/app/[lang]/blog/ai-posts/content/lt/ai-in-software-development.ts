@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * Lithuanian text of /blog/ai-in-software-development?lang=lt, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-in-software-development/lt.md.
  * Nothing changed.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -337,6 +338,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Svarbiausia',
+    items: [
+      'DI programavimo asistentai siūlo ir paaiškina kodą, o programavimo agentai patys redaguoja failus, vykdo komandas ir parengia sujungimo užklausas, todėl jų rizika didesnė.',
+      'Dar nerecenzuotame SusVibes testų rinkinyje DI programavimo agento sprendimai buvo funkciškai teisingi 57 proc. atvejų, o saugūs tik 11,8 proc.',
+      'Google DORA tyrėjai DI vadina „stiprintuvu“: 2025 m. didesnis DI naudojimas buvo susijęs su spartesniu pakeitimų pristatymu, bet ir su didesniu pristatymo nestabilumu.',
+      'DI programavimo agentams suteikite tik tokią prieigą, kokios reikia jų užduočiai, neduokite gamybinės aplinkos prisijungimo duomenų, o pakeitimų sujungimą ir diegimą tegu tvirtina žmogus.',
+      'Pirmosioms DI programavimo užduotims tinka testai esamam kodui, šabloninis kodas, gerai testais padengto kodo pertvarkymas ir dokumentacija; autentifikavimo ir mokėjimų kodą griežtai kontroliuoja žmonės.',
+    ],
+  },
   faq: {
     heading: 'DUK',
     items: [

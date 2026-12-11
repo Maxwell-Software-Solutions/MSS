@@ -64,6 +64,12 @@ export interface AiPostContent {
   summary: { label: string; items: Inline[][] };
   /** From the first H2 to the end of "How we can help" */
   body: Block[];
+  /**
+   * The "Key points" box, shown as an H2 (#key-points) right before "How we can help" and in /llms-full.txt: 3 to 5
+   * plain sentences of at most 25 words with main answers of the post that the "In short" box does not already give
+   * (a definition, a decision rule, a first step, a number with its source), so readers and AI assistants can quote them
+   */
+  keyPoints: { heading: string; items: string[] };
   faq: { heading: string; items: FaqItem[] };
   /** Sources list; `note` is a line above it (when the sources were checked) */
   sources: { heading: string; note?: string; items: SourceItem[] };

@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * Lithuanian text of /blog/datadog-ai-security-monitoring?lang=lt, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/datadog-ai-security-monitoring/lt.md.
  * Nothing changed.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -337,6 +338,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Svarbiausia',
+    items: [
+      'DI sistemų stebėsena apima keturis darbus: užfiksuoti, ką DI matė ir darė; įvertinti, ar tai buvo saugu ir teisinga; blokuoti akivaizdžiausias grėsmes; įspėti žmogų.',
+      'Datadog DI saugumui siūlo keturis sluoksnius: Agent Observability sekimą, vertinimus su Sensitive Data Scanner, AI Guard patikras vykdymo metu ir Cloud SIEM taisykles.',
+      'Microsoft DI raudonoji komanda nustatė, kad nuosekliausiai išnaudojama veikiančių agentų silpnoji vieta buvo žmogaus patvirtinimo apėjimas, todėl siųskite įspėjimą, kai tvirtintojas patvirtina beveik viską.',
+      'DI stebėsenos skydeliai nėra apsauga: stebėsena parodo, kas įvyko, o tai, kas gali įvykti, riboja teisės, patvirtinimai ir patikros vykdymo metu.',
+      'Langfuse ir Arize Phoenix, Datadog alternatyvos, gali veikti jūsų serveriuose, tad DI sekimo įrašai lieka įmonėje, bet jų priežiūra, atnaujinimai ir atsarginės kopijos tenka jums.',
+    ],
+  },
   faq: {
     heading: 'DUK',
     items: [

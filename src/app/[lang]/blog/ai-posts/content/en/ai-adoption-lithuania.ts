@@ -5,7 +5,8 @@ import type { AiPostContent } from '../../types';
  * downloaded the same day: Eurostat isoc_eb_ai (updated 15 June 2026) and isoc_eb_ain2 (updated 10 December 2026),
  * Statistics Lithuania S4R178 and S4R179 (updated 14 October 2026). Every figure, with its table code, filters,
  * unit, year and query address, is listed in marketing/seo-2026-12/innov/data-study/SOURCES.md; the raw responses
- * are in data-study/raw/. Figures are rounded to one decimal place, half up.
+ * are in data-study/raw/. Figures are rounded to one decimal place, half up. `keyPoints` (11 Dec 2026): main answers
+ * from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -331,6 +332,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Key points',
+    items: [
+      "Lithuania's share of companies using AI rose 12.5 percentage points from 2024 to 2025, the third-largest increase in the EU, according to Eurostat.",
+      'By sector, information and communication companies lead: in 2025, 60.2% of them in Lithuania used AI, against 62.5% across the EU.',
+      'Ready-made software is the most common way to get AI: in 2025, 45.7% of Lithuanian companies using AI used ready-to-use commercial software or systems.',
+      'Many companies without AI are thinking about it: in 2025, 20.6% of such Lithuanian companies had considered AI, against 14.2% across the EU.',
+      'A good first AI project is a frequent, text-heavy process whose result a person can check quickly, such as sorting emails.',
+    ],
+  },
   faq: {
     heading: 'FAQ',
     items: [

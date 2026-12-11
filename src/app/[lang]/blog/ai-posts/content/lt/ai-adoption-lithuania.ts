@@ -4,7 +4,8 @@ import type { AiPostContent } from '../../types';
  * Lithuanian text of /blog/ai-adoption-lithuania?lang=lt, written on 11 Dec 2026 from the same official tables as the
  * English version: Eurostat isoc_eb_ai (updated 15 June 2026) and isoc_eb_ain2 (updated 10 December 2026), Statistics
  * Lithuania (Valstybės duomenų agentūra) S4R178 and S4R179 (updated 14 October 2026). Figures and their sources are
- * listed in marketing/seo-2026-12/innov/data-study/SOURCES.md. Ranges use a plain hyphen.
+ * listed in marketing/seo-2026-12/innov/data-study/SOURCES.md. Ranges use a plain hyphen. `keyPoints` (11 Dec 2026):
+ * main answers from this text that "Trumpai" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -330,6 +331,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Svarbiausia',
+    items: [
+      'Eurostato duomenimis, 2025 m. DI naudojusių Lietuvos įmonių dalis per metus išaugo 12,5 procentinio punkto: tai trečias pagal dydį augimas ES.',
+      'Daugiausia DI naudoja informacijos ir ryšių įmonės: 2025 m. jį naudojo 60,2 proc. tokių Lietuvos įmonių ir 62,5 proc. tokių įmonių visoje ES.',
+      'Dažniausiai įmonės renkasi paruoštus DI įrankius: 2025 m. 45,7 proc. DI naudojusių Lietuvos įmonių naudojo komercinę, iš karto naudoti parengtą programinę įrangą ar sistemas.',
+      '2025 m. galimybę naudoti DI svarstė 20,6 proc. jo nenaudojusių Lietuvos įmonių, o visoje ES tokių įmonių buvo 14,2 proc.',
+      'Pirmajam DI projektui tinka dažnai pasikartojantis, daug darbo su tekstu reikalaujantis procesas, kurio rezultatą žmogus gali greitai patikrinti, pavyzdžiui, el. laiškų rūšiavimas.',
+    ],
+  },
   faq: {
     heading: 'DUK',
     items: [

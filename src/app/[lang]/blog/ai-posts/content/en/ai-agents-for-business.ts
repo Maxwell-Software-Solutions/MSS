@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * English text of /blog/ai-agents-for-business, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-agents-for-business/en.md.
  * One change: the link to /services points at /services/ai-agents, the matching service page.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -353,6 +354,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Key points',
+    items: [
+      "OpenAI's guide defines AI agents as systems that independently accomplish tasks on your behalf, built from a model, tools and instructions with guardrails.",
+      'A good first AI agent has few possible actions, results checkable against past cases, and mistakes that are caught early or cheap to undo.',
+      'An AI agent may read and draft alone; its reversible internal changes are logged and spot-checked, and a person approves each irreversible or external action.',
+      "In Salesforce's CRMArena-Pro preprint (May 2025), leading AI agents succeeded about 58% of the time on single-turn tasks and 35% in multi-turn conversations.",
+      "Under the AI Act, as amended in July 2026, a company using an AI agent must take measures to support its staff's AI literacy.",
+    ],
+  },
   faq: {
     heading: 'FAQ',
     items: [

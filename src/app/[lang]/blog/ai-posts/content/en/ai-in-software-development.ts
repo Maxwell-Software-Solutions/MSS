@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * English text of /blog/ai-in-software-development, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-in-software-development/en.md.
  * Nothing changed.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -321,6 +322,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Key points',
+    items: [
+      'AI coding assistants suggest and explain code, while coding agents edit files, run commands and prepare pull requests themselves, so they carry more risk.',
+      "In the SusVibes preprint benchmark, an AI coding agent's solutions were functionally correct 57% of the time but secure only 11.8% of the time.",
+      "Google's DORA research calls AI an amplifier: in 2025, higher AI adoption was linked to higher delivery throughput but also to more delivery instability.",
+      'Give AI coding agents only the access their task needs and no production credentials, and have a person approve merges and deployments.',
+      'Good first AI coding tasks are tests for existing code, boilerplate, refactoring well-tested code and documentation; authentication and payments code stays under close human control.',
+    ],
+  },
   faq: {
     heading: 'FAQ',
     items: [

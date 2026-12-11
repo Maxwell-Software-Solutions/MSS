@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * Lithuanian text of /blog/data-security-for-ai?lang=lt, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/data-security-for-ai/lt.md.
  * One change: the link to /services points at /services/ai-strategy, the matching service page.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -335,6 +336,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Svarbiausia',
+    items: [
+      'Rūpintis duomenų saugumu naudojant DI pradėkite nuo visų naudojamų DI įrankių sąrašo, įskaitant nemokamas paskyras, kurias darbuotojai susikūrė patys.',
+      'DI įrankiui, kuris reitinguoja kandidatus į darbą, reikėtų poveikio duomenų apsaugai vertinimo, o įrankiui, kuris rengia įprastus laiškus tiekėjams, jo greičiausiai nereikės.',
+      'DI užklausų žurnaluose, pokalbių įrašuose, vektoriniuose indeksuose ir stebėsenos duomenyse gali būti asmens duomenų, todėl jiems taikykite tas pačias duomenų kiekio mažinimo ir ištrynimo taisykles.',
+      'DI užklausoms apdoroti Europoje OpenAI reikalavimus atitinkančioms organizacijoms siūlo projektus Europos regione, o Microsoft siūlo ES „DataZone“ diegimus; OpenAI projekto regiono vėliau pakeisti neleidžia.',
+      '2026 m. lapkričio 5 d. Seimas priėmė Europos Sąjungos dirbtinio intelekto akto įgyvendinimo įstatymą; rinkos priežiūrą koordinuoja Ryšių reguliavimo tarnyba (RRT).',
+    ],
+  },
   faq: {
     heading: 'DUK',
     items: [

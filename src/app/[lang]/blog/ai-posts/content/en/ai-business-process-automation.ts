@@ -4,6 +4,7 @@ import type { AiPostContent } from '../../types';
  * English text of /blog/ai-business-process-automation, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-business-process-automation/en.md.
  * One change: the link to /services points at /services/process-automation, the matching service page.
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -316,6 +317,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Key points',
+    items: [
+      'A good first AI automation process runs often, has a clear right answer and an owner, is easy to check and involves little personal data.',
+      'A fixed workflow usually suits a first AI automation project better than an agent, because every step is known, testable and easy to log.',
+      'A supplier invoice workflow can use AI in only two steps (extracting fields and matching line items), with ordinary software and people doing the rest.',
+      "Set business targets before an AI pilot: in McKinsey's 2026 survey, 80% said AI improved individual productivity, but only 37% said it contributed to EBIT.",
+      'Avoid starting AI automation with decisions about people: EU AI Act high-risk rules, for example for CV sorting, apply from 2 December 2027.',
+    ],
+  },
   faq: {
     heading: 'FAQ',
     items: [

@@ -3,7 +3,9 @@ import type { AiPostContent } from '../../types';
 /**
  * English text of /blog/ai-context-engineering, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-context-engineering/en.md.
- * One change: the link to /services points at /services/custom-ai-solutions, the matching service page.
+ * Two changes: the link to /services points at /services/custom-ai-solutions, the matching service page, and
+ * the "In short" label has no colon, as in the other seven posts (11 Dec 2026).
+ * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -14,7 +16,7 @@ const content: AiPostContent = {
     ],
   ],
   summary: {
-    label: 'In short:',
+    label: 'In short',
     items: [
       [
         'Focused context beats more context: accuracy tends to drop as inputs grow, even in very large context windows.',
@@ -313,6 +315,16 @@ const content: AiPostContent = {
       ],
     },
   ],
+  keyPoints: {
+    heading: 'Key points',
+    items: [
+      'Context engineering means choosing what an AI model sees when it does a task: instructions, examples, documents, data from your systems and tool results.',
+      'Prompt engineering is one part of context engineering; for AI assistants and agents, designing the rest of the context is most of the work.',
+      'Retrieval (RAG) suits large, changing or access-controlled documents; in 2024 Anthropic suggested putting a knowledge base under about 200,000 tokens in the prompt in full.',
+      'When connecting AI through MCP, start read-only with the narrowest permissions and require human approval for anything that sends, pays, deletes or changes records.',
+      'Give AI one maintained version of each document, with an owner; an outdated copy gives the model a second, wrong answer to choose from.',
+    ],
+  },
   faq: {
     heading: 'FAQ',
     items: [
