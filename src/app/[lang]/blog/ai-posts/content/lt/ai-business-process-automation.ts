@@ -73,11 +73,11 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Pagal paskirtį:' },
-          ' dažniausiai naudota DI technologija buvo rašytinės kalbos analizė, kurią taikė 11,8 proc. ES įmonių. DI naudojančios įmonės jį dažniausiai pasitelkė rinkodarai ar pardavimams (34,7 proc.) ir verslo administravimo procesams ar valdymui organizuoti (31,1 proc.).',
+          ' dažniausiai naudota DI technologija buvo rašytinės kalbos analizė, kurią taikė 11,8 proc. ES įmonių. DI naudojančios įmonės jį dažniausiai pasitelkė rinkodarai ar pardavimams (34,7 proc.) ir verslo administravimo procesams ar valdymui organizuoti (31,0 proc.).',
         ],
         [
           { strong: 'Kliūtys:' },
-          ' iš įmonių, kurios svarstė galimybę naudoti DI, bet jo nenaudojo, 70,9 proc. nurodė reikiamos kompetencijos trūkumą, 52,5 proc. neaiškias teisines pasekmes, o 48,8 proc. susirūpinimą dėl duomenų apsaugos ar privatumo.',
+          ' 2025 m. iš įmonių, kurios svarstė galimybę naudoti DI, bet jo nenaudojo, 70,3 proc. nurodė reikiamos kompetencijos trūkumą, 53,6 proc. minėjo neaiškias teisines pasekmes, o 52,7 proc. išsakė susirūpinimą dėl duomenų apsaugos ar privatumo.',
         ],
       ],
     },
@@ -85,6 +85,14 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'Taigi DI dažniausiai naudojamas tekstui analizuoti, o jo diegimą labiausiai stabdo kompetencijos trūkumas, teisinis neaiškumas ir duomenų apsaugos klausimai. Nedidelis pirmasis projektas su aiškiomis duomenų ir patvirtinimų taisyklėmis leidžia komandai įgyti įgūdžių ir viename procese išspręsti teisinius bei duomenų klausimus, prieš plečiant sprendimą. Eurostatas šiuos duomenis planuoja atnaujinti 2026 m. gruodžio 15 d., todėl po šios datos pasitikrinkite, ar nėra naujesnių.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Šio skyriaus skaičiai pateikiami pagal Eurostato lentelę isoc_eb_ai (atnaujinta 2026 m. birželio 15 d.); kai Statistics Explained straipsnio ir lentelės skaičiai skiriasi, remiamės lentele. Daugiau apie Lietuvą, įskaitant 2026 m. Valstybės duomenų agentūros duomenis, rasite straipsnyje apie ',
+        { link: 'DI naudojimą Lietuvos įmonėse', href: '/blog/ai-adoption-lithuania' },
+        '.',
       ],
     },
     {

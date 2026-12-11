@@ -19,14 +19,18 @@
  */
 import type { BlogPostMeta } from './data';
 
-/** Publication day of the AI posts (YYYY-MM-DD, Vilnius). Also their last change, until a post is edited. */
+/** Publication day of the first eight AI posts (YYYY-MM-DD, Vilnius); also their last change until edited. */
 export const AI_POSTS_PUBLISHED = '2026-12-10';
+
+/** Publication day of the data post on AI adoption in Lithuania: the day it goes live (never a future day). */
+export const AI_ADOPTION_LITHUANIA_PUBLISHED = '2026-12-11';
 
 /** Author of the AI posts: his Person node and card are on /about (#mantas-maxwell-brasiunas). */
 export const AI_POSTS_AUTHOR = 'Mantas Maxwell Brasiunas';
 
-/** Slugs of the AI posts, newest first (all share one publication day; this is the blog index order). */
+/** Slugs of the AI posts, newest first (this is the blog index order). */
 export const AI_POST_SLUGS = [
+  'ai-adoption-lithuania',
   'ai-context-engineering',
   'working-with-ai',
   'ai-security-risks',
@@ -68,21 +72,62 @@ export function isAiPostSlug(slug: string): slug is AiPostSlug {
   return (AI_POST_SLUGS as readonly string[]).includes(slug);
 }
 
-const common = (slug: AiPostSlug) =>
+const common = (slug: AiPostSlug, published: string = AI_POSTS_PUBLISHED) =>
   ({
     slug,
     canonical: `/blog/${slug}`,
     ogType: 'article',
     author: AI_POSTS_AUTHOR,
-    publishedTime: AI_POSTS_PUBLISHED,
-    modifiedTime: AI_POSTS_PUBLISHED,
+    publishedTime: published,
+    modifiedTime: published,
   }) as const;
 
 /**
- * The 8 AI posts, keyed by slug. Assignable to `Record<string, BlogPostMeta>`; data.ts spreads it into BLOG_POSTS.
+ * The 9 AI posts, keyed by slug. Assignable to `Record<string, BlogPostMeta>`; data.ts spreads it into BLOG_POSTS.
  * @constant
  */
 export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
+  'ai-adoption-lithuania': {
+    ...common('ai-adoption-lithuania', AI_ADOPTION_LITHUANIA_PUBLISHED),
+    title: 'AI Adoption in Lithuania: What the Statistics Show',
+    seoTitle: 'AI Adoption in Lithuania: Official Data vs the EU',
+    description:
+      'Official data: 34.7% of Lithuanian companies with 10+ employees used AI in 2026. How Lithuania compares with the EU and its neighbours, and where to start.',
+    excerpt:
+      'Official Eurostat and Statistics Lithuania data on AI use by Lithuanian companies with 10 or more employees: 34.7% in 2026, the 2025 comparison with the EU, Estonia, Latvia, Poland and Finland, use by company size and sector, the main obstacles and where to start.',
+    keywords: [
+      'AI adoption in Lithuania',
+      'AI use in Lithuanian companies',
+      'Lithuania AI statistics',
+      'Eurostat AI statistics',
+      'AI adoption EU comparison',
+      'AI use by company size',
+      'AI in Baltic companies',
+    ],
+    readTime: '9 min read',
+    category: 'AI for Business',
+    tags: ['AI adoption', 'Lithuania', 'AI statistics', 'Eurostat', 'SMEs', 'AI for business'],
+    lt: {
+      title: 'Dirbtinis intelektas Lietuvos įmonėse: ką rodo statistika',
+      seoTitle: 'DI naudojimas Lietuvos įmonėse: palyginimas su ES',
+      description:
+        'Oficiali statistika: 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų. Palyginimas su ES ir kaimynėmis bei nuo ko pradėti.',
+      excerpt:
+        'Oficialūs Eurostato ir Valstybės duomenų agentūros duomenys apie DI naudojimą Lietuvos įmonėse: 2026 m. DI naudojo 34,7 proc. įmonių, turinčių 10 ar daugiau darbuotojų. Palyginimas su ES, Estija, Latvija, Lenkija ir Suomija, DI naudojimas pagal įmonės dydį ir sektorių, pagrindinės kliūtys ir nuo ko pradėti.',
+      category: 'DI verslui',
+      readTime: '9 min. skaitymo',
+      tags: ['DI diegimas', 'Lietuva', 'DI statistika', 'Eurostatas', 'MVĮ', 'DI verslui'],
+      keywords: [
+        'DI naudojimas Lietuvos įmonėse',
+        'dirbtinio intelekto naudojimas Lietuvoje',
+        'kiek įmonių naudoja DI',
+        'DI statistika',
+        'Eurostato DI duomenys',
+        'DI naudojimas ES',
+        'DI naudojimas pagal įmonės dydį',
+      ],
+    },
+  },
   'ai-context-engineering': {
     ...common('ai-context-engineering'),
     title: 'Context Engineering: A Practical Guide to AI Context for Business',

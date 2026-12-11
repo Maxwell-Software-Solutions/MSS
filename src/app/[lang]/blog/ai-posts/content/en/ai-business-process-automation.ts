@@ -69,11 +69,11 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'By use:' },
-          ' the most common AI technology was analysing written language, used by 11.8% of EU enterprises. Among companies using AI, the most common purposes were marketing or sales (34.7%) and organising business administration processes or management (31.1%).',
+          ' the most common AI technology was analysing written language, used by 11.8% of EU enterprises. Among companies using AI, the most common purposes were marketing or sales (34.7%) and organising business administration processes or management (31.0%).',
         ],
         [
           { strong: 'Barriers:' },
-          ' among companies that considered AI but did not use it, 70.9% cited a lack of relevant expertise, 52.5% unclear legal consequences and 48.8% data protection or privacy concerns.',
+          ' in 2025, among companies that considered AI but did not use it, 70.3% cited a lack of relevant expertise, 53.6% unclear legal consequences and 52.7% data protection or privacy concerns.',
         ],
       ],
     },
@@ -81,6 +81,14 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'Analysing text is the most common use, and skills, legal clarity and data protection are the main blockers. A small first project with clear rules for data and approvals lets a team build skills and settle the legal and data questions on one process before it scales. Eurostat plans to update these figures on 15 December 2026, so check for newer data after that date.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        "The figures in this section are from Eurostat's table isoc_eb_ai, updated 15 June 2026; where the Statistics Explained article gives different figures, we use the table. For more on Lithuania, including 2026 figures from Statistics Lithuania, see our article on ",
+        { link: 'AI adoption in Lithuania', href: '/blog/ai-adoption-lithuania' },
+        '.',
       ],
     },
     {

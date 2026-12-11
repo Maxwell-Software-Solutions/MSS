@@ -25,6 +25,7 @@ Lietuviškai: Maxwell software solutions, MB (įmonės kodas 307462076) yra dirb
 
 By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version of each article is the same address with ?lang=lt).
 
+- [AI Adoption in Lithuania: What the Statistics Show](https://www.maxwellsoftwaresolutions.com/blog/ai-adoption-lithuania): official Eurostat and Statistics Lithuania figures on AI use by companies, compared with the EU and neighbouring countries, by company size and sector, and where to start.
 - [Context Engineering: A Practical Guide to AI Context for Business](https://www.maxwellsoftwaresolutions.com/blog/ai-context-engineering): how to get AI context for business tasks right with instructions, examples, documents, RAG and MCP, plus a checklist.
 - [Working With AI: How to Use AI at Work in Business and Software Teams](https://www.maxwellsoftwaresolutions.com/blog/working-with-ai): clear tasks, good context, review matched to risk, human approval and measured results.
 - [AI Security Risks: The 2026 OWASP LLM Top 10 and How to Reduce Them](https://www.maxwellsoftwaresolutions.com/blog/ai-security-risks): the main risks for LLM apps, from prompt injection to excessive agency, and the controls that reduce them.
@@ -42,7 +43,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [DI agentų kūrimas verslui](https://www.maxwellsoftwaresolutions.com/services/ai-agents?lang=lt): agentai rūšiuoja užklausas, suveda užsakymus, atnaujina CRM ir ERP įrašus, o svarbius žingsnius tvirtina žmonės.
 - [Verslo procesų automatizavimas su DI](https://www.maxwellsoftwaresolutions.com/services/process-automation?lang=lt): mažiau rankinio el. laiškų, užsakymų ir sąskaitų tvarkymo, o svarbius žingsnius tvirtina žmonės.
 - [Dokumentų tikrinimas dirbtiniu intelektu](https://www.maxwellsoftwaresolutions.com/services/document-checking?lang=lt): sąskaitos, važtaraščiai, CMR. Rastus nesutapimus patvirtina arba atmeta vardu nurodytas žmogus.
-- [Dirbtinio intelekto diegimas įmonėje](https://www.maxwellsoftwaresolutions.com/services/ai-strategy?lang=lt): randame, kur DI atsiperka, įvertiname duomenis, sudarome veiksmų planą ir apmokome komandą. Tinka ir MVĮ.
+- [Dirbtinio intelekto diegimas įmonėje](https://www.maxwellsoftwaresolutions.com/services/ai-strategy?lang=lt): randame, kur DI atsiperka, įvertiname duomenis, sudarome veiksmų planą ir mokome komandą. Tinka ir MVĮ.
 - [DI produktų kūrimas](https://www.maxwellsoftwaresolutions.com/services/ai-product-development?lang=lt): idėją per kelias savaites išbandote veikiančiu prototipu, o paleidus produktą svarbius žingsnius tvirtina žmonės.
 - [Dokumentų sutikrinimas](https://www.maxwellsoftwaresolutions.com/lt/dokumentu-sutikrinimas): DI palygina sąskaitas, važtaraščius, CMR ir sertifikatus
 - [Sąrašų palyginimas](https://www.maxwellsoftwaresolutions.com/lt/sarasu-palyginimas): nemokamas įrankis naršyklėje
@@ -50,6 +51,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [Apie mus](https://www.maxwellsoftwaresolutions.com/about?lang=lt): įmonės duomenys ir steigėjai
 - [Kontaktai](https://www.maxwellsoftwaresolutions.com/contact?lang=lt)
 - [Straipsniai apie DI ir programinės įrangos kūrimą](https://www.maxwellsoftwaresolutions.com/blog?lang=lt)
+- [Dirbtinis intelektas Lietuvos įmonėse: ką rodo statistika](https://www.maxwellsoftwaresolutions.com/blog/ai-adoption-lithuania?lang=lt)
 - [Kontekstas dirbtiniam intelektui: praktinis konteksto inžinerijos vadovas](https://www.maxwellsoftwaresolutions.com/blog/ai-context-engineering?lang=lt)
 - [Darbas su dirbtiniu intelektu: kaip naudoti DI darbe verslo ir IT komandose](https://www.maxwellsoftwaresolutions.com/blog/working-with-ai?lang=lt)
 - [Dirbtinio intelekto saugumas: OWASP LLM Top 10 (2026) ir kaip mažinti rizikas](https://www.maxwellsoftwaresolutions.com/blog/ai-security-risks?lang=lt)

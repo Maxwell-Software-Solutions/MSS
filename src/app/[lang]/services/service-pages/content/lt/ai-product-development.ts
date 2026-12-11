@@ -198,7 +198,7 @@ const content: ServicePageContent = {
             ],
             [
               { link: 'DI diegimas įmonėje: strategija ir mokymai', href: '/services/ai-strategy' },
-              ': padedame pasirinkti, kurią idėją įgyvendinti pirmiausia, parengiame veiksmų planą ir apmokome jūsų komandą.',
+              ': padedame pasirinkti, kurią idėją įgyvendinti pirmiausia, parengiame veiksmų planą ir mokome jūsų komandą.',
             ],
           ],
         },

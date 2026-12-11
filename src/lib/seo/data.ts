@@ -348,11 +348,12 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinio intelekto diegimas įmonėje',
     ],
     canonical: '/services/ai-strategy',
-    modifiedTime: PHASE2_UPDATED,
+    // 11 Dec 2026: further reading links the AI adoption data post
+    modifiedTime: '2026-12-11',
     lt: {
       title: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje',
       description:
-        'Dirbtinio intelekto diegimas įmonėje Lietuvoje ir ES: randame, kur DI atsiperka, įvertiname duomenis, sudarome veiksmų planą ir apmokome komandą. Tinka ir MVĮ.',
+        'Dirbtinio intelekto diegimas įmonėje Lietuvoje ir ES: randame, kur DI atsiperka, įvertiname duomenis, sudarome veiksmų planą ir mokome komandą. Tinka ir MVĮ.',
     },
   },
   aiProductDevelopment: {
@@ -388,7 +389,8 @@ export const PAGES: Record<string, PageMetadata> = {
       'Practical articles on putting AI to work in a business and on building reliable software: AI agents, data security, testing, refactoring and CI/CD.',
     keywords: ['AI for business', 'AI agents', 'data security for AI', ...KEYWORD_SETS.architecture, ...KEYWORD_SETS.testing, 'software engineering blog'],
     canonical: '/blog',
-    modifiedTime: PHASE2_UPDATED,
+    // 11 Dec 2026: the AI adoption data post's card
+    modifiedTime: '2026-12-11',
     lt: {
       title: 'Straipsniai apie DI ir programinės įrangos kūrimą',
       description:
@@ -783,7 +785,7 @@ export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
     lt: {
       name: 'DI diegimas ir strategija',
       description:
-        'Atrenkame vertingas DI taikymo galimybes, įvertiname duomenų ir sistemų pasirengimą, parengiame veiksmų planą bei valdymo taisykles ir apmokome jūsų komandą.',
+        'Atrenkame vertingas DI taikymo galimybes, įvertiname duomenų ir sistemų pasirengimą, parengiame veiksmų planą bei valdymo taisykles ir mokome jūsų komandą.',
     },
   },
   'ai-products': {

@@ -49,7 +49,8 @@ describe('Blog page (English)', () => {
       const time = card.querySelector('time') as HTMLTimeElement;
       expect(time.getAttribute('datetime')).toBe(post.publishedTime.slice(0, 10));
     }
-    expect(screen.getAllByText('December 10, 2026')).toHaveLength(AI_POST_SLUGS.length);
+    expect(screen.getAllByText('December 10, 2026')).toHaveLength(AI_POST_SLUGS.length - 1);
+    expect(screen.getAllByText('December 11, 2026')).toHaveLength(1);
     expect(screen.getAllByText('December 19, 2024')).toHaveLength(3);
     expect(screen.getAllByText('March 28, 2026')).toHaveLength(2);
     expect(screen.getByText('December 20, 2024')).toBeInTheDocument();
@@ -175,7 +176,8 @@ describe('Blog page (Lithuanian)', () => {
       '/blog/solid-principles'
     );
     expect(screen.getAllByText(lt['blog.readMore'])).toHaveLength(CARD_COUNT);
-    expect(screen.getAllByText('2026 m. gruodžio 10 d.')).toHaveLength(AI_POST_SLUGS.length);
+    expect(screen.getAllByText('2026 m. gruodžio 10 d.')).toHaveLength(AI_POST_SLUGS.length - 1);
+    expect(screen.getAllByText('2026 m. gruodžio 11 d.')).toHaveLength(1);
     expect(screen.getAllByText('2024 m. gruodžio 19 d.')).toHaveLength(3);
     expect(screen.getAllByText('2026 m. kovo 28 d.')).toHaveLength(2);
     expect(screen.queryByText(/December|March/)).not.toBeInTheDocument();

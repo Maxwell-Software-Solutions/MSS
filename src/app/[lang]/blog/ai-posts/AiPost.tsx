@@ -7,6 +7,7 @@ import { TableOfContents } from '@/app/components/ui/TableOfContents';
 import { AI_BLOG_POSTS, type AiPostSlug } from '@/lib/seo/blog-ai-posts';
 import { founderAnchor } from '@/lib/seo/structured-data';
 import { AI_POST_ART, AI_POST_CONTENT } from '.';
+import BarChart from './BarChart';
 import { aiPostSchemas } from './seo';
 import type { Block, Inline, PostLang } from './types';
 
@@ -118,6 +119,8 @@ function renderBlock(block: Block, index: number, lang: PostLang): ReactElement 
           </table>
         </div>
       );
+    case 'barChart':
+      return <BarChart key={index} chart={block} lang={lang} />;
   }
 }
 

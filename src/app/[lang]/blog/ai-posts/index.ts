@@ -1,5 +1,7 @@
 import type { AiPostSlug } from '@/lib/seo/blog-ai-posts';
 import type { AiPostContent, PostLang } from './types';
+import adoptionEn from './content/en/ai-adoption-lithuania';
+import adoptionLt from './content/lt/ai-adoption-lithuania';
 import agentsEn from './content/en/ai-agents-for-business';
 import agentsLt from './content/lt/ai-agents-for-business';
 import automationEn from './content/en/ai-business-process-automation';
@@ -19,6 +21,7 @@ import workingLt from './content/lt/working-with-ai';
 
 /** The text of every AI post, both languages */
 export const AI_POST_CONTENT: Readonly<Record<AiPostSlug, Readonly<Record<PostLang, AiPostContent>>>> = {
+  'ai-adoption-lithuania': { en: adoptionEn, lt: adoptionLt },
   'ai-context-engineering': { en: contextEn, lt: contextLt },
   'working-with-ai': { en: workingEn, lt: workingLt },
   'ai-security-risks': { en: securityEn, lt: securityLt },
@@ -37,6 +40,13 @@ export interface PostArt {
 
 /** Hero and card art of the AI posts */
 export const AI_POST_ART: Readonly<Record<AiPostSlug, PostArt>> = {
+  'ai-adoption-lithuania': {
+    src: '/images/blog/ai/ai-adoption-lithuania.svg',
+    alt: {
+      en: 'Abstract horizontal bars of different lengths, one in gold, beside a dashed reference line and a rising line, representing AI use by companies in Lithuania compared with the EU',
+      lt: 'Abstraktūs skirtingo ilgio horizontalūs stulpeliai, vienas iš jų auksinis, šalia brūkšninės atskaitos linijos ir kylančios kreivės, simbolizuojantys DI naudojimą Lietuvos įmonėse, palyginti su ES',
+    },
+  },
   'ai-context-engineering': {
     src: '/images/blog/ai/ai-context-engineering.svg',
     alt: {

@@ -9,11 +9,11 @@ const content: ServicePageContent = {
   lang: 'lt',
   h1: 'Dirbtinio intelekto diegimas įmonėje: strategija verslui Lietuvoje ir ES',
   metaTitle: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje',
-  metaDescription: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje ir ES: randame, kur DI atsiperka, įvertiname duomenis, sudarome veiksmų planą ir apmokome komandą. Tinka ir MVĮ.',
+  metaDescription: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje ir ES: randame, kur DI atsiperka, įvertiname duomenis, sudarome veiksmų planą ir mokome komandą. Tinka ir MVĮ.',
   primaryKeyword: 'dirbtinio intelekto diegimas įmonėje',
   intro: [
     [
-      'Mūsų dirbtinio intelekto (DI) konsultacijos parodo, kur DI jūsų įmonėje atsipirktų, dar prieš nusprendžiant ką nors kurti. Įmonėms Lietuvoje ir visoje ES parengiame DI diegimo strategiją: atrenkame vertingas DI taikymo galimybes, įvertiname duomenų ir sistemų pasirengimą, sudarome veiksmų planą bei DI naudojimo taisykles ir apmokome jūsų komandą. Taip dirbtinio intelekto diegimas įmonėje prasideda nuo aiškaus plano: žinote, nuo kurio DI pritaikymo pradėti, ko jam reikės ir kas ką tvirtins.',
+      'Mūsų dirbtinio intelekto (DI) konsultacijos parodo, kur DI jūsų įmonėje atsipirktų, dar prieš nusprendžiant ką nors kurti. Įmonėms Lietuvoje ir visoje ES parengiame DI diegimo strategiją: atrenkame vertingas DI taikymo galimybes, įvertiname duomenų ir sistemų pasirengimą, sudarome veiksmų planą bei DI naudojimo taisykles ir mokome jūsų komandą. Taip dirbtinio intelekto diegimas įmonėje prasideda nuo aiškaus plano: žinote, nuo kurio DI pritaikymo pradėti, ko jam reikės ir kas ką tvirtins.',
     ],
   ],
   sections: [
@@ -189,8 +189,10 @@ const content: ServicePageContent = {
             { link: 'susisiekite su mumis', href: '/contact' },
             '. Tinklaraštyje plačiau rašome apie tai, ',
             { link: 'kaip naudoti DI darbe', href: '/blog/working-with-ai' },
-            ', ir apie ',
+            ', apie ',
             { link: 'duomenų saugumą naudojant DI', href: '/blog/data-security-for-ai' },
+            ' ir apie ',
+            { link: 'DI naudojimą Lietuvos įmonėse', href: '/blog/ai-adoption-lithuania' },
             '.',
           ],
         },
@@ -217,8 +219,8 @@ const content: ServicePageContent = {
         answer: 'Kaina priklauso nuo darbų apimties: kiek procesų, komandų ir sistemų reikės įtraukti. Prieš pradėdami mokamus darbus, raštu pateikiame pasiūlymą su darbų apimtimi ir kaina. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas. Pavyzdinį rinkinį gali sudaryti keli tipiniai el. laiškai, užsakymai ar dokumentai.',
       },
       {
-        question: 'Ar apmokote mūsų komandą naudotis DI?',
-        answer: 'Taip. Mokymai yra šios paslaugos dalis: apmokome jūsų komandą dirbti naujais įrankiais ir pagal naujus procesus, kad žinios liktų jūsų įmonėje. Be to, kiekvieną projektą užbaigiame mokymais ir dokumentacija žmonėms, kurie naudosis sprendimu.',
+        question: 'Ar mokote mūsų komandą naudotis DI?',
+        answer: 'Taip. Mokymai yra šios paslaugos dalis: mokome jūsų komandą dirbti naujais įrankiais ir pagal naujus procesus, kad žinios liktų jūsų įmonėje. Be to, kiekvieną projektą užbaigiame mokymais ir dokumentacija žmonėms, kurie naudosis sprendimu.',
       },
       {
         question: 'Kas išlaiko kontrolę, kai DI jau naudojamas?',

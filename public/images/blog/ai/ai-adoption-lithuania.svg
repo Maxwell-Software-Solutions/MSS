@@ -1,0 +1,66 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#171717"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="30%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#818181" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#818181" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="72%" cy="58%" r="45%">
+      <stop offset="0%" stop-color="#92761c" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#92761c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d7b030" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#d7b030" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#d7b030" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c9a227" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#d7b030" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <rect width="1200" height="3" fill="#818181"/>
+  <g opacity="0.05" stroke="#ababab" stroke-width="1">
+    <line x1="0" y1="105" x2="1200" y2="105"/><line x1="0" y1="210" x2="1200" y2="210"/><line x1="0" y1="315" x2="1200" y2="315"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="525" x2="1200" y2="525"/>
+    <line x1="150" y1="0" x2="150" y2="630"/><line x1="300" y1="0" x2="300" y2="630"/><line x1="450" y1="0" x2="450" y2="630"/><line x1="600" y1="0" x2="600" y2="630"/><line x1="750" y1="0" x2="750" y2="630"/><line x1="900" y1="0" x2="900" y2="630"/><line x1="1050" y1="0" x2="1050" y2="630"/>
+  </g>
+  <path d="M190 128 C 400 78, 800 78, 1010 128" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-dasharray="3 14" stroke-linecap="round"/>
+
+  <!-- Share of companies using AI in 2025, one bar per country, 14 units per percentage point:
+       Finland 37.8, Estonia 23.4, Lithuania 21.3 (gold), Latvia 12.2, Poland 8.4; the dashed line is the EU at 20.0 -->
+  <rect x="96" y="172" width="652" height="300" rx="20" fill="#141414" stroke="#ababab" stroke-opacity="0.3" stroke-width="2"/>
+  <g fill="#ababab" fill-opacity="0.45">
+    <rect x="124" y="207" width="44" height="8" rx="3"/>
+    <rect x="124" y="262" width="36" height="8" rx="3"/>
+    <rect x="124" y="372" width="40" height="8" rx="3"/>
+    <rect x="124" y="427" width="32" height="8" rx="3"/>
+  </g>
+  <rect x="124" y="317" width="48" height="8" rx="3" fill="#d7b030" fill-opacity="0.9"/>
+  <g fill="#ababab" fill-opacity="0.35">
+    <rect x="190" y="196" width="529" height="30" rx="8"/>
+    <rect x="190" y="251" width="328" height="30" rx="8"/>
+    <rect x="190" y="361" width="171" height="30" rx="8"/>
+    <rect x="190" y="416" width="118" height="30" rx="8"/>
+  </g>
+  <rect x="190" y="306" width="298" height="30" rx="8" fill="url(#bar)"/>
+  <path d="M470 186 V 458" stroke="#c9a227" stroke-width="3" stroke-dasharray="6 10" stroke-linecap="round"/>
+
+  <!-- Lithuania 2023 to 2026, 5 units per percentage point from the baseline: 4.9, 8.8, 21.3, 34.7 -->
+  <rect x="790" y="172" width="314" height="300" rx="20" fill="#1b1b1b" stroke="#ababab" stroke-opacity="0.45" stroke-width="2.5"/>
+  <g stroke="#ababab" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round">
+    <path d="M826 420 H 1068"/>
+    <path d="M846 420 V 430"/><path d="M916 420 V 430"/><path d="M986 420 V 430"/><path d="M1056 420 V 430"/>
+  </g>
+  <path d="M846 395.5 L 916 376 L 986 313.5 L 1056 246.5" fill="none" stroke="#d7b030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#141414" stroke="#c9a227" stroke-width="3">
+    <circle cx="846" cy="395.5" r="7"/><circle cx="916" cy="376" r="7"/><circle cx="986" cy="313.5" r="7"/>
+  </g>
+  <circle cx="1056" cy="246.5" r="16" fill="#141414" stroke="#c9a227" stroke-width="3"/>
+  <circle cx="1056" cy="246.5" r="7" fill="#d7b030" fill-opacity="0.9"/>
+</svg>

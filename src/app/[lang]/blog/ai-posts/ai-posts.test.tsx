@@ -10,6 +10,7 @@ import { localizedHref } from '@/lib/localize';
 import { AI_POST_ART, AI_POST_CONTENT } from '.';
 import { englishPart } from './AiPost';
 import type { Inline, PostLang } from './types';
+import AdoptionPage, { generateMetadata as adoptionMetadata } from '../ai-adoption-lithuania/page';
 import AgentsPage, { generateMetadata as agentsMetadata } from '../ai-agents-for-business/page';
 import AutomationPage, { generateMetadata as automationMetadata } from '../ai-business-process-automation/page';
 import ContextPage, { generateMetadata as contextMetadata } from '../ai-context-engineering/page';
@@ -34,6 +35,7 @@ jest.mock('@/lib/seo/data', () => {
 type PageProps = { params: Promise<{ lang: string }> };
 
 const pages: Record<AiPostSlug, [(props: PageProps) => Promise<ReactElement>, (props: PageProps) => Promise<Metadata>]> = {
+  'ai-adoption-lithuania': [AdoptionPage, adoptionMetadata],
   'ai-agents-for-business': [AgentsPage, agentsMetadata],
   'ai-business-process-automation': [AutomationPage, automationMetadata],
   'ai-context-engineering': [ContextPage, contextMetadata],
@@ -49,8 +51,20 @@ const AUTHOR = 'Mantas Maxwell Brasiunas';
 const PERSON_ID = `${SITE}/about#mantas-maxwell-brasiunas`;
 const DASHES = /[–—]/;
 
+/** Publication day of each AI post: the first eight share 10 December 2026 */
+type PublishedDay = '2026-12-10' | '2026-12-11';
+const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = { 'ai-adoption-lithuania': '2026-12-11' };
+const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-12-10';
+
+/** A publication day as readers see it */
+const SHOWN_DATE: Record<PublishedDay, Record<PostLang, string>> = {
+  '2026-12-10': { en: 'December 10, 2026', lt: '2026 m. gruodžio 10 d.' },
+  '2026-12-11': { en: 'December 11, 2026', lt: '2026 m. gruodžio 11 d.' },
+};
+
 /** The service page each post's "/services" link leads to */
 const SERVICE_PAGE: Record<AiPostSlug, string> = {
+  'ai-adoption-lithuania': '/services/ai-strategy',
   'ai-agents-for-business': '/services/ai-agents',
   'ai-business-process-automation': '/services/process-automation',
   'data-security-for-ai': '/services/ai-strategy',
@@ -94,7 +108,7 @@ describe('AI post registry entries', () => {
     expect(post.slug).toBe(slug);
     expect(post.canonical).toBe(`/blog/${slug}`);
     expect(post.author).toBe(AUTHOR);
-    expect(post.publishedTime).toBe('2026-12-10');
+    expect(post.publishedTime).toBe(published(slug));
     expect(post.modifiedTime).toBe(post.publishedTime);
     expect(post.ogType).toBe('article');
   });
@@ -165,9 +179,10 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
     );
     const times = Array.from(meta.querySelectorAll('time'));
     // Updated the day it was published: the updated date still shows, the same day as dateModified and the sitemap
-    expect(times.map((time) => time.getAttribute('datetime'))).toEqual(['2026-12-10', '2026-12-10']);
-    expect(meta.textContent).toContain(lang === 'lt' ? 'Paskelbta 2026 m. gruodžio 10 d.' : 'Published December 10, 2026');
-    expect(meta.textContent).toContain(lang === 'lt' ? 'Atnaujinta 2026 m. gruodžio 10 d.' : 'Updated December 10, 2026');
+    expect(times.map((time) => time.getAttribute('datetime'))).toEqual([published(slug), published(slug)]);
+    const day = SHOWN_DATE[published(slug)][lang];
+    expect(meta.textContent).toContain(lang === 'lt' ? `Paskelbta ${day}` : `Published ${day}`);
+    expect(meta.textContent).toContain(lang === 'lt' ? `Atnaujinta ${day}` : `Updated ${day}`);
     expect(meta.textContent).toContain(version.readTime);
     expect(meta.textContent).toContain(version.category);
   });
@@ -185,6 +200,12 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       if (block.type === 'p') expect(text).toContain(plain(block.content));
       if (block.type === 'ul' || block.type === 'ol') block.items.forEach((item) => expect(text).toContain(plain(item)));
       if (block.type === 'table') [...block.head, ...block.rows.flat()].forEach((cell) => expect(text).toContain(cell));
+      if (block.type === 'barChart') {
+        const bars = block.bars.flatMap((bar) => [bar.label, bar.display]);
+        [block.title, block.unit, ...block.head, ...bars, block.source].forEach((cell) => expect(text).toContain(cell));
+        const image = container.querySelector(`figure#${block.id} svg[role="img"]`);
+        expect(image?.getAttribute('aria-label')).toContain(block.title);
+      }
     }
     for (const source of content.sources.items) expect(text).toContain(source.title);
     expect(container.querySelector('.article-art img')).toHaveAttribute('src', AI_POST_ART[slug].src);
@@ -220,7 +241,7 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       isPartOf: { '@id': `${SITE}/#website` },
       breadcrumb: { '@id': `${url}#breadcrumb` },
       mainEntity: { '@id': `${url}#article` },
-      dateModified: '2026-12-10T00:00:00.000Z',
+      dateModified: `${published(slug)}T00:00:00.000Z`,
       primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
       ...(lang === 'lt'
         ? { translationOfWork: { '@id': `${other}#webpage` } }
@@ -241,8 +262,8 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       inLanguage: lang,
       headline: version.title,
       description: version.description,
-      datePublished: '2026-12-10T00:00:00.000Z',
-      dateModified: '2026-12-10T00:00:00.000Z',
+      datePublished: `${published(slug)}T00:00:00.000Z`,
+      dateModified: `${published(slug)}T00:00:00.000Z`,
       author: { '@type': 'Person', '@id': PERSON_ID, name: AUTHOR, url: PERSON_ID },
       publisher: { '@id': `${SITE}/#organization` },
       image: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
@@ -345,8 +366,8 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       description: version.description,
       locale: lang === 'lt' ? 'lt_LT' : 'en_US',
       alternateLocale: [lang === 'lt' ? 'en_US' : 'lt_LT'],
-      publishedTime: '2026-12-10',
-      modifiedTime: '2026-12-10',
+      publishedTime: published(slug),
+      modifiedTime: published(slug),
       section: version.category,
       tags: version.tags,
       images: [{ url: image, width: 1200, height: 630, alt: version.title, type: 'image/png' }],

@@ -27,7 +27,8 @@ export const BILINGUAL_PATHS: ReadonlySet<string> = new Set([
   '/services/document-checking',
   '/services/ai-strategy',
   '/services/ai-product-development',
-  // The eight AI posts
+  // The nine AI posts
+  '/blog/ai-adoption-lithuania',
   '/blog/ai-context-engineering',
   '/blog/working-with-ai',
   '/blog/ai-security-risks',

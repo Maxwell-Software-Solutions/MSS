@@ -9,12 +9,38 @@ export type PostLang = 'en' | 'lt';
 /** A run of inline text: plain, bold, italic, or a link (internal links start with "/", outside links with https) */
 export type Inline = string | { strong: string } | { em: string } | { link: string; href: string };
 
+/** One bar of a bar chart: `value` sets its length, `display` is the figure as the text writes it */
+export interface ChartBar {
+  label: string;
+  value: number;
+  display: string;
+  /** Drawn in the accent colour: the bar the text is about */
+  highlight?: boolean;
+}
+
+/** A horizontal bar chart, drawn on the server as SVG with its data table and source line (BarChart.tsx) */
+export interface BarChartBlock {
+  type: 'barChart';
+  /** Unique on the page: the figure's id */
+  id: string;
+  /** Caption: what, where and when */
+  title: string;
+  /** What the numbers are, e.g. "% of companies with 10 or more employees" */
+  unit: string;
+  /** Data table header: the label column and the value column */
+  head: [string, string];
+  bars: ChartBar[];
+  /** Source line under the chart: table code, unit, year, update date */
+  source: string;
+}
+
 /** One block of the article body, in reading order */
 export type Block =
   | { type: 'h2' | 'h3'; id: string; text: string }
   | { type: 'p'; content: Inline[] }
   | { type: 'ul' | 'ol'; items: Inline[][] }
-  | { type: 'table'; head: string[]; rows: string[][] };
+  | { type: 'table'; head: string[]; rows: string[][] }
+  | BarChartBlock;
 
 export interface FaqItem {
   question: string;
