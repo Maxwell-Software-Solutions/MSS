@@ -348,7 +348,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinio intelekto diegimas įmonėje',
     ],
     canonical: '/services/ai-strategy',
-    // 11 Dec 2026: further reading links the AI adoption data post
+    // 11 Dec 2026: further reading links the AI adoption data post and the AI glossary
     modifiedTime: '2026-12-11',
     lt: {
       title: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje',
@@ -389,12 +389,36 @@ export const PAGES: Record<string, PageMetadata> = {
       'Practical articles on putting AI to work in a business and on building reliable software: AI agents, data security, testing, refactoring and CI/CD.',
     keywords: ['AI for business', 'AI agents', 'data security for AI', ...KEYWORD_SETS.architecture, ...KEYWORD_SETS.testing, 'software engineering blog'],
     canonical: '/blog',
-    // 11 Dec 2026: the AI adoption data post's card
+    // 11 Dec 2026: the AI adoption data post's card and the line linking the AI glossary
     modifiedTime: '2026-12-11',
     lt: {
       title: 'Straipsniai apie DI ir programinės įrangos kūrimą',
       description:
         'Praktiniai straipsniai apie DI naudojimą versle ir patikimos programinės įrangos kūrimą: DI agentai, duomenų saugumas, testavimas, refaktoringas ir CI/CD.',
+    },
+  },
+  // AI glossary for business buyers, English and Lithuanian (src/app/[lang]/ai-glossary/). Set modifiedTime to the
+  // day it goes live, and again whenever a definition changes.
+  aiGlossary: {
+    title: 'AI Glossary for Business: Key Terms Explained',
+    description:
+      'Plain definitions of the AI terms business owners meet when buying or using AI, from AI agents and RAG to guardrails, GDPR and the EU AI Act.',
+    keywords: [
+      'AI glossary',
+      'AI terms for business',
+      'AI terminology explained',
+      'AI agent definition',
+      'retrieval-augmented generation',
+      'EU AI Act terms',
+      'DI terminų žodynas',
+      'dirbtinio intelekto terminai',
+    ],
+    canonical: '/ai-glossary',
+    modifiedTime: '2026-12-11',
+    lt: {
+      title: 'Dirbtinio intelekto terminų žodynas verslui',
+      description:
+        'Paprasti DI terminų paaiškinimai verslui: nuo DI agentų ir RAG iki apsaugos priemonių, BDAR ir DI akto. Prie kiekvieno termino nuoroda į paslaugą ar straipsnį.',
     },
   },
   privacy: {

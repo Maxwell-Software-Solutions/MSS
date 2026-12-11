@@ -55,9 +55,9 @@ const rendered: Rendered[] = [
 ];
 
 describe('rendered titles and descriptions', () => {
-  it('cover all 66 indexable URLs', () => {
-    // 25 pages (15 of them also in Lithuanian) and 17 posts (the 9 AI posts also in Lithuanian)
-    expect(rendered).toHaveLength(66);
+  it('cover all 68 indexable URLs', () => {
+    // 26 pages (16 of them also in Lithuanian) and 17 posts (the 9 AI posts also in Lithuanian)
+    expect(rendered).toHaveLength(68);
   });
 
   it.each(rendered.map((r) => [r.page, r] as const))('%s: title 30 to 60 characters', (_, r) => {
@@ -152,6 +152,7 @@ describe('registry', () => {
         'documentChecking',
         'aiStrategy',
         'aiProductDevelopment',
+        'aiGlossary',
       ].sort()
     );
     const bilingualPosts = Object.values(BLOG_POSTS).filter((post) => post.lt).map((post) => post.slug);

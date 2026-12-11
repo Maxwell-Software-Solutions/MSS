@@ -20,6 +20,7 @@ Lietuviškai: Maxwell software solutions, MB (įmonės kodas 307462076) yra dirb
 - [Case studies](https://www.maxwellsoftwaresolutions.com/case-studies): AI work we have built
 - [About](https://www.maxwellsoftwaresolutions.com/about): company facts, founders and roles
 - [Contact](https://www.maxwellsoftwaresolutions.com/contact): admin@maxwellsoftwaresolutions.com, +37066360662
+- [AI glossary for business](https://www.maxwellsoftwaresolutions.com/ai-glossary): plain definitions of the AI terms business buyers meet, from AI agents and RAG to the GDPR and the EU AI Act, each with a question to ask a vendor
 
 ## AI articles
 
@@ -52,6 +53,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [Kontaktai](https://www.maxwellsoftwaresolutions.com/contact?lang=lt)
 - [Straipsniai apie DI ir programinės įrangos kūrimą](https://www.maxwellsoftwaresolutions.com/blog?lang=lt)
 - [Dirbtinis intelektas Lietuvos įmonėse: ką rodo statistika](https://www.maxwellsoftwaresolutions.com/blog/ai-adoption-lithuania?lang=lt)
+- [Dirbtinio intelekto terminų žodynas verslui](https://www.maxwellsoftwaresolutions.com/ai-glossary?lang=lt): paprasti DI terminų paaiškinimai, prie kiekvieno klausimas tiekėjui
 - [Kontekstas dirbtiniam intelektui: praktinis konteksto inžinerijos vadovas](https://www.maxwellsoftwaresolutions.com/blog/ai-context-engineering?lang=lt)
 - [Darbas su dirbtiniu intelektu: kaip naudoti DI darbe verslo ir IT komandose](https://www.maxwellsoftwaresolutions.com/blog/working-with-ai?lang=lt)
 - [Dirbtinio intelekto saugumas: OWASP LLM Top 10 (2026) ir kaip mažinti rizikas](https://www.maxwellsoftwaresolutions.com/blog/ai-security-risks?lang=lt)

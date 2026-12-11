@@ -152,6 +152,11 @@ describe('Blog page (English)', () => {
     expect(metadata.openGraph).toMatchObject({ url: `${SITE}/blog`, locale: 'en_US' });
   });
 
+  it('links the AI glossary from the header', async () => {
+    await renderBlog('en');
+    expect(screen.getByRole('link', { name: 'AI glossary' })).toHaveAttribute('href', '/ai-glossary');
+  });
+
   it('shows no en or em dash', async () => {
     const { container } = await renderBlog('en');
     expect(container.innerHTML).not.toMatch(DASHES);
@@ -234,6 +239,11 @@ describe('Blog page (Lithuanian)', () => {
     expect(metadata.title).toBe(PAGES.blog!.lt!.title);
     expect(metadata.alternates?.canonical).toBe(`${SITE}/blog?lang=lt`);
     expect(metadata.openGraph).toMatchObject({ url: `${SITE}/blog?lang=lt`, locale: 'lt_LT' });
+  });
+
+  it('links the Lithuanian AI glossary from the header', async () => {
+    await renderBlog('lt');
+    expect(screen.getByRole('link', { name: 'DI terminų žodyne' })).toHaveAttribute('href', '/ai-glossary?lang=lt');
   });
 
   it('shows no en or em dash', async () => {

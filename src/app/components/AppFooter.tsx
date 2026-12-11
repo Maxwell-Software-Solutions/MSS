@@ -22,6 +22,7 @@ const primaryLinks = [
   { href: '/case-studies', labelKey: 'nav.caseStudies' },
   { href: '/services#process-heading', labelKey: 'footer.process' },
   { href: '/blog', labelKey: 'footer.insights' },
+  { href: '/ai-glossary', labelKey: 'footer.glossary' },
 ];
 
 const resourceLinks = [

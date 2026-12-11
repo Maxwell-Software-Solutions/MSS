@@ -153,6 +153,7 @@ describe('AppFooter provider details', () => {
       '/case-studies?lang=lt',
       '/services?lang=lt#process-heading',
       '/blog?lang=lt',
+      '/ai-glossary?lang=lt',
       '/privacy?lang=lt',
       '/terms?lang=lt',
       '/security?lang=lt',

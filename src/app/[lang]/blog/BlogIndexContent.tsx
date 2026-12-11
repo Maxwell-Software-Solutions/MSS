@@ -156,6 +156,20 @@ function cardsFor(lang: Lang, t: (key: string) => string): Card[] {
 
 const eyebrow: Record<Lang, string> = { en: 'Blog', lt: 'Tinklaraštis' };
 
+/** The line under the lead that points to the AI glossary, in the page language */
+const glossaryNote: Record<Lang, { before: string; link: string; after: string }> = {
+  en: {
+    before: 'Not sure what a term means? Our ',
+    link: 'AI glossary',
+    after: ' gives plain definitions of the AI terms business owners meet, from AI agents to the EU AI Act.',
+  },
+  lt: {
+    before: 'Nesate tikri, ką reiškia terminas? Mūsų ',
+    link: 'DI terminų žodyne',
+    after: ' paaiškiname DI terminus, su kuriais susiduria įmonių vadovai: nuo DI agentų iki ES DI akto.',
+  },
+};
+
 interface BlogIndexContentProps {
   lang: Lang;
   /** The page language's dictionary (loadServerTranslations) */
@@ -175,6 +189,13 @@ export default function BlogIndexContent({ lang, translations }: BlogIndexConten
         <div className="eyebrow">{eyebrow[lang]}</div>
         <h1>{t('blog.title')}</h1>
         <p className="lead">{t('blog.subtitle')}</p>
+        <p>
+          {glossaryNote[lang].before}
+          <Link href={localizedHref('/ai-glossary', lang)} className="link">
+            {glossaryNote[lang].link}
+          </Link>
+          {glossaryNote[lang].after}
+        </p>
       </header>
 
       <div className="section">

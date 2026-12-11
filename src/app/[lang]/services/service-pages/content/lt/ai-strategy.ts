@@ -193,6 +193,8 @@ const content: ServicePageContent = {
             { link: 'duomenų saugumą naudojant DI', href: '/blog/data-security-for-ai' },
             ' ir apie ',
             { link: 'DI naudojimą Lietuvos įmonėse', href: '/blog/ai-adoption-lithuania' },
+            '. Pagrindinių DI terminų paaiškinimus rasite ',
+            { link: 'DI terminų žodyne', href: '/ai-glossary' },
             '.',
           ],
         },

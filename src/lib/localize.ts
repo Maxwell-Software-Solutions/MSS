@@ -37,6 +37,8 @@ export const BILINGUAL_PATHS: ReadonlySet<string> = new Set([
   '/blog/ai-business-process-automation',
   '/blog/ai-agents-for-business',
   '/blog/ai-in-software-development',
+  // The AI glossary
+  '/ai-glossary',
 ]);
 
 /** True when the page at this path (no query, no hash) has a Lithuanian version at ?lang=lt. */
