@@ -146,6 +146,11 @@ describe('AI glossary page', () => {
     });
   });
 
+  it.each(LANGS)('%s: names the author of the byline in the head, linked to the About page', async (lang) => {
+    const meta = await generateMetadata({ params: Promise.resolve({ lang }) });
+    expect(meta.authors).toEqual([{ name: 'Mantas Maxwell Brasiunas', url: `${SITE}/about#mantas-maxwell-brasiunas` }]);
+  });
+
   it.each(LANGS)('%s: shows the H1, the byline and every term as an H3 <dfn> under its anchor', async (lang) => {
     const { container, getByRole } = await renderGlossary(lang);
     const content = GLOSSARY_CONTENT[lang];

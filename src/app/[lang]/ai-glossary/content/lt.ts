@@ -12,7 +12,7 @@ const content: GlossaryContent = {
   h1: 'Dirbtinio intelekto (DI) terminų žodynas verslui',
   intro: [
     'Šiame žodyne paprastais žodžiais paaiškiname dirbtinio intelekto (DI) terminus, su kuriais susiduria įmonių vadovai, kai perka ar naudoja DI sprendimus. Prie kiekvieno termino rasite trumpą apibrėžtį, klausimą, kurį verta užduoti tiekėjui ar savo komandai, ir nuorodas į paslaugą ar straipsnį, kuriame temą aptariame išsamiau.',
-    'Teisės aktų terminai atitinka oficialius tekstus 2026 m. gruodžio padėtimi. Kur lietuviškas terminas dar nenusistovėjęs, skliausteliuose nurodome ir angliškąjį. Terminai suskirstyti pagal temas, o abėcėlinis sąrašas padės greitai rasti reikiamą terminą.',
+    'Teisės aktų terminai atitinka oficialius tekstus 2026 m. gruodžio padėtimi. Kur naudinga, skliausteliuose nurodome ir angliškąjį terminą. Terminai suskirstyti pagal temas, o abėcėlinis sąrašas padės greitai rasti reikiamą terminą.',
   ],
   labels: {
     by: 'Autorius:',
@@ -57,7 +57,7 @@ const content: GlossaryContent = {
       term: 'Dirbtinis intelektas (DI)',
       alternateNames: ['DI', 'DI sistema'],
       definition:
-        'Programinė įranga, atliekanti užduotis, kurias paprastai siejame su žmogaus intelektu, pavyzdžiui, kalbos supratimą, vaizdų atpažinimą ar prognozavimą. Dauguma šiandieninių DI sprendimų dėsningumų mokosi iš duomenų, o ne vien vykdo žmonių parašytas taisykles. ES dirbtinio intelekto akte tokia programinė įranga vadinama DI sistema: tai mašina grindžiama sistema, kuri iš gautų duomenų daro išvadą, kaip generuoti rezultatus, pavyzdžiui, prognozes, turinį, rekomendacijas ar sprendimus.',
+        'Programinė įranga, atliekanti užduotis, kurias paprastai siejame su žmogaus intelektu, pavyzdžiui, kalbos supratimą, vaizdų atpažinimą ar prognozavimą. Dauguma šiandieninių DI sprendimų dėsningumus išmoksta iš duomenų, o ne vien vykdo žmonių parašytas taisykles. ES dirbtinio intelekto akte tokia programinė įranga vadinama DI sistema: tai mašina grindžiama sistema, kuri iš gautų duomenų daro išvadą, kaip generuoti rezultatus, pavyzdžiui, prognozes, turinį, rekomendacijas ar sprendimus.',
       ask: 'Kuri šio sprendimo dalis yra DI, o kurios veikia pagal įprastas programines taisykles?',
     },
     'generative-ai': {
@@ -100,7 +100,7 @@ const content: GlossaryContent = {
       english: 'prompt',
       alternateNames: ['system prompt'],
       definition:
-        'Nurodymai ir duomenys, kuriuos pateikiate DI modeliui vienai užduočiai atlikti: pats prašymas ir kartu siunčiamas vaidmuo, taisyklės, pavyzdžiai ar dokumentai. Pastovūs sprendimo kūrėjo nustatyti nurodymai dažnai vadinami sisteminėmis instrukcijomis (angl. system prompt). Aiškioje užklausoje nurodoma, koks tikslas, kaip atrodo geras rezultatas ir ką daryti, kai trūksta informacijos.',
+        'Nurodymai ir duomenys, kuriuos pateikiate DI modeliui vienai užduočiai atlikti: pats prašymas ir kartu siunčiamas vaidmuo, taisyklės, pavyzdžiai ar dokumentai. Pastovūs sprendimo kūrėjo nustatyti nurodymai dažnai vadinami sistemine užklausa arba sisteminėmis instrukcijomis (angl. system prompt). Aiškioje užklausoje nurodoma, koks tikslas, kaip atrodo geras rezultatas ir ką daryti, kai trūksta informacijos.',
       ask: 'Ar galime matyti sistemos naudojamas instrukcijas, sekti jų versijas ir valdyti, kas gali jas keisti?',
     },
     context: {
@@ -164,14 +164,14 @@ const content: GlossaryContent = {
       term: 'Žmogaus dalyvavimas procese',
       english: 'human in the loop',
       definition:
-        'Sprendimo sandara, kai žmogus peržiūri arba patvirtina tam tikrus DI rezultatus ar veiksmus, pavyzdžiui, mokėjimus, pinigų grąžinimą, žinutes klientams ar sprendimus dėl žmonių, dar prieš juos įvykdant. Gerai sukurtoje sistemoje vardu nurodytam žmogui perduodami tik neaiškūs ar didelio poveikio atvejai, rodomi įrodymai ir užfiksuojamas kiekvienas sprendimas, kad tvirtinimas netaptų formalumu. DI aktas didelės rizikos sistemoms atskirai reikalauja žmogaus atliekamos priežiūros.',
+        'Sprendimo sandara, kai žmogus peržiūri arba patvirtina tam tikrus DI rezultatus ar veiksmus, pavyzdžiui, mokėjimus, pinigų grąžinimą, žinutes klientams ar sprendimus dėl žmonių, dar prieš juos įvykdant. Gerai sukurtoje sistemoje vardu nurodytam žmogui perduodami tik neaiškūs ar didelio poveikio atvejai, rodomi įrodymai ir užfiksuojamas kiekvienas sprendimas, kad tvirtinimas netaptų formalumu. DI aktas didelės rizikos sistemoms atskirai reikalaus žmogaus atliekamos priežiūros.',
       ask: 'Kuriems žingsniams reikia patvirtinimo, kas jį duoda ir ką tas žmogus mato prieš priimdamas sprendimą?',
     },
     guardrails: {
       term: 'Apsaugos priemonės',
       english: 'guardrails',
       definition:
-        'Kontrolės priemonės aplink DI sistemą, neleidžiančios jai peržengti nustatytų ribų: tikrinama, kas į ją patenka (pavyzdžiui, blokuojami asmens duomenys ar įtartini nurodymai), kas iš jos išeina (formatas, tonas ar draudžiamos temos), ir ribojami veiksmai (pavyzdžiui, sumų limitai ar tik skaitymo prieiga). Jos riziką mažina, bet nepašalina, todėl geriausiai veikia keliais sluoksniais kartu su stebėsena ir žmogaus patvirtinimu.',
+        'Kontrolės priemonės, neleidžiančios DI sistemai peržengti nustatytų ribų: tikrinama, kas į ją patenka (pavyzdžiui, blokuojami asmens duomenys ar įtartini nurodymai), kas iš jos išeina (formatas, tonas ar draudžiamos temos), ir ribojami veiksmai (pavyzdžiui, sumų limitai ar tik skaitymo prieiga). Šios priemonės riziką mažina, bet jos nepašalina, todėl geriausiai veikia keliais sluoksniais kartu su stebėsena ir žmogaus patvirtinimu.',
       ask: 'Kokias įvestis, rezultatus ir veiksmus blokuoja jūsų apsaugos priemonės ir kaip tikrinate, ar jos veikia?',
     },
     'prompt-injection': {
@@ -240,7 +240,7 @@ const content: GlossaryContent = {
     pilot: {
       term: 'Bandomasis projektas',
       definition:
-        'Ribotas veikiančio sprendimo naudojimas kasdieniame darbe su nedidele grupe, tikrais atvejais ir sutartais rodikliais, dar prieš diegiant jį plačiau. Pirmiausia išmatuokite pradinius rodiklius, bandymą vykdykite pakankamai ilgai, kad praeitų pirmosios prisitaikymo savaitės, ir įskaičiuokite laiką, kurį žmonės skiria DI rezultatams tikrinti. Bandomasis projektas turi baigtis aiškiu sprendimu: plėsti, keisti arba sustabdyti.',
+        'Ribotas veikiančio sprendimo naudojimas kasdieniame darbe su nedidele grupe, tikrais atvejais ir sutartais rodikliais, dar prieš diegiant jį plačiau. Pirmiausia išmatuokite pradinius rodiklius, bandymą vykdykite pakankamai ilgai, kad praeitų pradinis prisitaikymo laikotarpis, ir įskaičiuokite laiką, kurį žmonės skiria DI rezultatams tikrinti. Bandomasis projektas turi baigtis aiškiu sprendimu: plėsti, keisti arba sustabdyti.',
       ask: 'Kuriuos rodiklius palyginsime prieš bandomąjį projektą ir po jo ir kas priims galutinį sprendimą?',
     },
     evaluation: {
@@ -283,14 +283,14 @@ const content: GlossaryContent = {
       english: 'data residency',
       definition:
         'Vieta, kurioje jūsų duomenys saugomi ir tvarkomi. Kai kurie DI paslaugų teikėjai reikalavimus atitinkantiems klientams siūlo ES arba EEE regioną, kuris kartais pasirenkamas kuriant projektą ir vėliau nebekeičiamas; kiti duomenis tvarko visame pasaulyje. BDAR nereikalauja duomenis tvarkyti tik ES, tačiau asmens duomenys už EEE ribų gali būti perduodami tik laikantis jo V skyriaus sąlygų, pavyzdžiui, remiantis sprendimu dėl tinkamumo arba standartinėmis sutarčių sąlygomis.',
-      ask: 'Kur tiksliai saugomos ir tvarkomos mūsų užklausos, failai, žurnalai ir atsarginės kopijos, įskaitant kitus duomenų tvarkytojus?',
+      ask: 'Kur tiksliai saugomos ir tvarkomos mūsų užklausos, failai, žurnalai ir atsarginės kopijos, taip pat ir pas kitus duomenų tvarkytojus?',
     },
     'eu-ai-act': {
       term: 'Dirbtinio intelekto aktas (DI aktas)',
       alternateNames: ['DI aktas', 'AI Act'],
       definition:
         'Reglamentas (ES) 2024/1689 (angl. AI Act), dirbtinio intelekto teisės aktas, įsigaliojęs 2024 m. rugpjūčio 1 d. ir taikomas etapais. Jis draudžia kai kurias praktikas, nustato griežtas taisykles didelės rizikos sistemoms ir skaidrumo pareigas, pavyzdžiui, pokalbių robotams, o minimalios rizikos sistemoms, pavyzdžiui, šlamšto filtrams, nenustato specialių taisyklių, išskyrus raštingumo DI srityje pareigą. Po 2026 m. liepos pakeitimo didelės rizikos taisyklės III priedo sritims taikomos nuo 2027 m. gruodžio 2 d.',
-      ask: 'Kuriai DI akto rizikos kategorijai priklauso šis naudojimo atvejis ir ar mes būsime jo tiekėjas, ar diegėjas?',
+      ask: 'Kuriai DI akto rizikos kategorijai priklauso šis naudojimo atvejis ir ar mes būsime šios DI sistemos tiekėjas, ar diegėjas?',
     },
     'provider-and-deployer': {
       term: 'Tiekėjas ir diegėjas',
@@ -302,7 +302,7 @@ const content: GlossaryContent = {
     'high-risk-ai-system': {
       term: 'Didelės rizikos DI sistema',
       definition:
-        'Pagal DI aktą daugiausia DI, naudojamas III priede išvardytose srityse, pavyzdžiui, įdarbinant ir valdant darbuotojus, švietime, vertinant kreditingumą, biometrijoje ir kritinėje infrastruktūroje, ir DI, kuris yra reglamentuojamų gaminių saugos komponentas. Tiekėjai privalo valdyti riziką, užtikrinti duomenų kokybę, dokumentaciją, įrašų saugojimą, žmogaus atliekamą priežiūrą, tikslumą ir saugumą; pareigų turi ir diegėjai. Taisyklės taikomos nuo 2027 m. gruodžio 2 d. (III priedas) ir 2028 m. rugpjūčio 2 d. (I priedas).',
+        'Pagal DI aktą daugiausia DI, naudojamas III priede išvardytiems tikslams, pavyzdžiui, kandidatams atrinkti, egzaminams vertinti ar kreditingumui įvertinti, ir DI, kuris yra I priedo gaminių, kurių atitiktį vertina trečioji šalis, saugos komponentas. Tiekėjai privalo valdyti riziką, užtikrinti duomenų kokybę, dokumentaciją, įrašų saugojimą, žmogaus atliekamą priežiūrą, tikslumą ir saugumą; pareigų turi ir diegėjai. Taisyklės taikomos nuo 2027 m. gruodžio 2 d. (III priedas) ir 2028 m. rugpjūčio 2 d. (I priedas).',
       ask: 'Ar šis naudojimas gali patekti į III priedą, pavyzdžiui, jei vertinami kandidatai į darbą ar kreditingumas?',
     },
     'ai-literacy': {
@@ -316,7 +316,7 @@ const content: GlossaryContent = {
       term: 'Skaidrumo pareigos',
       english: 'transparency obligations',
       definition:
-        'DI akto 50 straipsnyje nustatytos pareigos, taikomos nuo 2026 m. rugpjūčio 2 d. Žmonės turi būti informuojami, kad bendrauja su DI sistema, pavyzdžiui, pokalbių robotu, nebent tai akivaizdu. Generatyvinio DI tiekėjai privalo kompiuterio skaitomu formatu pažymėti, kad turinys sugeneruotas dirbtinai, o diegėjai turi atskleisti, kad sintetinė sankaita (angl. deepfake) ir tam tikrais atvejais visuomenei informuoti skelbiamas tekstas yra sugeneruoti dirbtinai.',
+        'DI akto 50 straipsnyje nustatytos pareigos, taikomos nuo 2026 m. rugpjūčio 2 d. Žmonės turi būti informuojami, kad bendrauja su DI sistema, pavyzdžiui, pokalbių robotu, nebent tai akivaizdu. Generatyvinio DI tiekėjai privalo kompiuterio skaitomu formatu pažymėti, kad turinys sugeneruotas dirbtinai, o diegėjai turi atskleisti, kad sintetinė sankaita (angl. deepfake) ir tam tikrais atvejais visuomenei informuoti skelbiamas tekstas yra sugeneruoti dirbtinai arba manipuliuojant.',
       ask: 'Kur naudotojai matys, kad bendrauja su DI, ir ar sugeneruotas turinys pažymėtas?',
     },
   },
@@ -344,6 +344,11 @@ const content: GlossaryContent = {
         title:
           'Reglamentas (ES) 2024/1689 (Dirbtinio intelekto aktas), 3, 4, 6, 14, 26 ir 50 straipsniai, I ir III priedai, Europos Sąjungos oficialusis leidinys, 2024 m. liepos 12 d.',
         url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj',
+      },
+      {
+        title:
+          'Reglamentas (ES) 2024/1689 (Dirbtinio intelekto aktas), konsoliduotas tekstas su Reglamento (ES) 2026/1744 pakeitimais, 2026 m. liepos 27 d. redakcija, EUR-Lex',
+        url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27',
       },
       {
         title:

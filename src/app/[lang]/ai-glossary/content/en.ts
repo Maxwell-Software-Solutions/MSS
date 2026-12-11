@@ -154,7 +154,7 @@ const content: GlossaryContent = {
     'human-in-the-loop': {
       term: 'Human in the loop',
       definition:
-        'A design in which a person reviews or approves certain AI outputs or actions before they take effect, such as payments, refunds, messages to customers or decisions about people. Good set-ups send only uncertain or high-impact cases to a named person, show the evidence and record each decision, so approval does not become a rubber stamp. The EU AI Act separately requires human oversight for high-risk systems.',
+        'A design in which a person reviews or approves certain AI outputs or actions before they take effect, such as payments, refunds, messages to customers or decisions about people. Good set-ups send only uncertain or high-impact cases to a named person, show the evidence and record each decision, so approval does not become a rubber stamp. The EU AI Act will separately require human oversight for high-risk systems.',
       ask: 'Which steps need approval, who gives it, and what does that person see before deciding?',
     },
     guardrails: {
@@ -224,7 +224,7 @@ const content: GlossaryContent = {
     pilot: {
       term: 'Pilot',
       definition:
-        'A limited run of a working solution in real daily work, with a small group, real cases and agreed measures, before a wider rollout. Measure a baseline first, run it long enough to get past the first weeks of adjustment, and count the time people spend checking AI output. A pilot should end with a clear decision: expand, change or stop.',
+        'A limited run of a working solution in real daily work, with a small group, real cases and agreed measures, before a wider rollout. Measure a baseline first, run it long enough to get past the early adjustment period, and count the time people spend checking AI output. A pilot should end with a clear decision: expand, change or stop.',
       ask: 'Which numbers will we compare before and after the pilot, and who makes the decision at the end?',
     },
     evaluation: {
@@ -272,7 +272,7 @@ const content: GlossaryContent = {
       alternateNames: ['AI Act'],
       definition:
         'Regulation (EU) 2024/1689, the EU law on AI, in force since 1 August 2024 and applied in stages. It bans some practices, sets strict rules for high-risk AI and adds transparency duties for systems such as chatbots; minimal-risk AI, such as spam filters, gets no specific rules beyond AI literacy. After a July 2026 amendment, high-risk rules for Annex III uses apply from 2 December 2027.',
-      ask: 'Which risk category does this use fall into under the AI Act, and are we its provider or its deployer?',
+      ask: 'Which risk category does this use fall into under the AI Act, and are we the provider or the deployer of the AI system?',
     },
     'provider-and-deployer': {
       term: 'Provider and deployer',
@@ -283,7 +283,7 @@ const content: GlossaryContent = {
     'high-risk-ai-system': {
       term: 'High-risk AI system',
       definition:
-        'Under the EU AI Act, mainly AI used in the areas listed in Annex III, such as recruitment and work, education, credit scoring, biometrics and critical infrastructure, and AI that is a safety component of regulated products. Providers must manage risk, data quality, documentation, record-keeping, human oversight, accuracy and security; deployers have duties too. The rules apply from 2 December 2027 (Annex III) and 2 August 2028 (Annex I).',
+        'Under the EU AI Act, mainly AI used for purposes listed in Annex III, such as recruitment, exam grading or credit scoring, and AI that is a safety component of Annex I products needing third-party conformity assessment. Providers must manage risk, data quality, documentation, record-keeping, human oversight, accuracy and security; deployers have duties too. The rules apply from 2 December 2027 (Annex III) and 2 August 2028 (Annex I).',
       ask: 'Could this use fall under Annex III, for example by assessing job applicants or creditworthiness?',
     },
     'ai-literacy': {
@@ -295,7 +295,7 @@ const content: GlossaryContent = {
     'transparency-obligations': {
       term: 'Transparency obligations',
       definition:
-        'AI Act duties under Article 50, applying since 2 August 2026. People must be told when they interact with an AI system, such as a chatbot, unless it is obvious. Providers of generative AI must mark its output as AI-generated in a machine-readable way, and deployers must disclose deepfakes and, in some cases, AI-generated text published to inform the public.',
+        'AI Act duties under Article 50, applying since 2 August 2026. People must be told when they interact with an AI system, such as a chatbot, unless it is obvious. Providers of generative AI must mark its output as AI-generated in a machine-readable way, and deployers must disclose deepfakes and, in some cases, AI-generated or manipulated text published to inform the public.',
       ask: 'Where will users see that they are dealing with AI, and is the generated content marked?',
     },
   },
@@ -323,6 +323,11 @@ const content: GlossaryContent = {
         title:
           'Regulation (EU) 2024/1689 (Artificial Intelligence Act), Articles 3, 4, 6, 14, 26 and 50 and Annexes I and III, Official Journal of the European Union, 12 July 2024',
         url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj',
+      },
+      {
+        title:
+          'Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text as amended by Regulation (EU) 2026/1744, version of 27 July 2026, EUR-Lex',
+        url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27',
       },
       {
         title:
