@@ -94,6 +94,35 @@ describe.each(PAGES)('%s', (_path, page, h1, hasFaq) => {
   });
 });
 
+/** The links of a page as [text, address] */
+const linksOf = (page: string): string[][] =>
+  [...page.matchAll(/<a [^>]*?href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [text(m[2] ?? ''), m[1] ?? '']);
+
+it('links the packages that have their own page to it', () => {
+  expect(linksOf(html(() => <ServicesPackagesPage />, 'en', EN))).toEqual(
+    expect.arrayContaining([
+      ['Code Health Audit', '/services/code-audit'],
+      ['Engineering Partner Retainer', '/services/hire-developer'],
+      ['Fractional CTO', '/services/fractional-cto'],
+    ])
+  );
+});
+
+it('says on the hire-a-developer page where each engagement link leads, in both languages', () => {
+  expect(linksOf(html(() => <HireDeveloperPage />, 'en', EN))).toEqual(
+    expect.arrayContaining([
+      ['Learn more about Sprint-in-a-Box', '/start-a-sprint'],
+      ['Learn more about the Engineering Partner Retainer', '/services/packages'],
+    ])
+  );
+  expect(linksOf(html(() => <HireDeveloperPage />, 'lt', LT))).toEqual(
+    expect.arrayContaining([
+      ['Daugiau apie „Sprint-in-a-Box“', '/start-a-sprint'],
+      ['Daugiau apie inžinerijos partnerio abonementą', '/services/packages'],
+    ])
+  );
+});
+
 it('gives CTO-in-a-Box and Fractional CTO different h1s', () => {
   expect(PAGES[0]?.[2]).not.toBe(PAGES[4]?.[2]);
 });

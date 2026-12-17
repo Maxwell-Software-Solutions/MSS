@@ -39,13 +39,15 @@ export default function HireDeveloperPage(): ReactElement {
       period: ht('hireDev.engagement1.period', 'fixed price'),
       description: ht('hireDev.engagement1.desc', 'A focused 2-week delivery sprint. Ideal for MVPs, proof-of-concepts, or shipping a specific feature fast.'),
       href: '/start-a-sprint',
+      cta: ht('hireDev.engagement1.cta', 'Learn more about Sprint-in-a-Box'),
     },
     {
       name: ht('hireDev.engagement2.name', 'Engineering Partner Retainer'),
       price: ht('hireDev.engagement2.price', 'Price on request'),
       period: ht('hireDev.engagement2.period', 'per month'),
       description: ht('hireDev.engagement2.desc', 'A dedicated senior engineer, 3-5 days per week. Ongoing delivery, code review, architecture guidance, and async access.'),
-      href: '/contact',
+      href: '/services/packages',
+      cta: ht('hireDev.engagement2.cta', 'Learn more about the Engineering Partner Retainer'),
     },
   ];
 
@@ -144,7 +146,7 @@ export default function HireDeveloperPage(): ReactElement {
                 {eng.period && <div className="price-period">{eng.period}</div>}
                 <p className="tier-for measure mb-6 flex-1 text-base">{eng.description}</p>
                 <Link href={eng.href} className="btn" suppressHydrationWarning>
-                  {ht('hireDev.engagements.cta', 'Learn more')}
+                  {eng.cta}
                 </Link>
               </div>
             ))}

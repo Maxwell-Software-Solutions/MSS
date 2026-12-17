@@ -7,6 +7,7 @@ import type { ReactElement } from 'react';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import { AI_BLOG_POSTS, AI_POST_SLUGS, type AiPostSlug } from '@/lib/seo/blog-ai-posts';
 import { localizedHref } from '@/lib/localize';
+import { GLOSSARY_TERM_IDS } from '../../ai-glossary/structure';
 import { AI_POST_ART, AI_POST_CONTENT } from '.';
 import { englishPart } from './AiPost';
 import type { Inline, PostLang } from './types';
@@ -153,6 +154,15 @@ describe('AI post registry entries', () => {
     expect(repeats).toEqual([]);
   });
 
+  it('links glossary terms that exist, the same ones in both languages', () => {
+    const terms = (slug: AiPostSlug, lang: PostLang): string[] =>
+      [...JSON.stringify(AI_POST_CONTENT[slug][lang]).matchAll(/\/ai-glossary#([a-z0-9-]+)/g)].map((match) => match[1]!);
+    for (const slug of AI_POST_SLUGS) {
+      expect(terms(slug, 'lt')).toEqual(terms(slug, 'en'));
+      for (const term of terms(slug, 'en')) expect(GLOSSARY_TERM_IDS).toContain(term);
+    }
+  });
+
   it('gives every version its own title and description', () => {
     const all = AI_POST_SLUGS.flatMap((slug) => [AI_BLOG_POSTS[slug], AI_BLOG_POSTS[slug].lt]);
     const seoTitles = all.map((v) => v.seoTitle);
@@ -179,6 +189,8 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
   const content = AI_POST_CONTENT[slug][lang];
   const url = lang === 'lt' ? `${SITE}/blog/${slug}?lang=lt` : `${SITE}/blog/${slug}`;
   const image = `${SITE}/blog/${slug}/opengraph-image/${lang === 'lt' ? 'og-lt' : 'og'}`;
+  // The markup names the hero art, which has no text in it; only og:image is the title card
+  const art = { '@type': 'ImageObject', url: `${SITE}${AI_POST_ART[slug].src}`, width: 1200, height: 630 };
 
   it('has one h1, the registry title, in an article marked with its language', async () => {
     const { container } = await renderPost(slug, lang);
@@ -272,7 +284,7 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
     expect(container.querySelector('h2#faq')?.textContent).toBe(content.faq.heading);
   });
 
-  it('carries a WebPage that names its language, breadcrumb, main entity, share image and other language version', async () => {
+  it('carries a WebPage that names its language, breadcrumb, main entity, text-free art and other language version', async () => {
     const { container } = await renderPost(slug, lang);
     const webPage = jsonLd(container).find((node) => node['@type'] === 'WebPage');
     const other = lang === 'lt' ? `${SITE}/blog/${slug}` : `${SITE}/blog/${slug}?lang=lt`;
@@ -286,14 +298,14 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       breadcrumb: { '@id': `${url}#breadcrumb` },
       mainEntity: { '@id': `${url}#article` },
       dateModified: `${updated(slug)}T00:00:00.000Z`,
-      primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+      primaryImageOfPage: art,
       ...(lang === 'lt'
         ? { translationOfWork: { '@id': `${other}#webpage` } }
         : { workTranslation: { '@id': `${other}#webpage` } }),
     });
   });
 
-  it('carries BlogPosting with the Person author, its language and its own share image', async () => {
+  it('carries BlogPosting with the Person author, its language and its text-free art', async () => {
     const { container } = await renderPost(slug, lang);
     const nodes = jsonLd(container);
     expect(nodes.map((node) => node['@type'])).toEqual(['BreadcrumbList', 'WebPage', 'BlogPosting', 'FAQPage']);
@@ -310,7 +322,7 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       dateModified: `${updated(slug)}T00:00:00.000Z`,
       author: { '@type': 'Person', '@id': PERSON_ID, name: AUTHOR, url: PERSON_ID },
       publisher: { '@id': `${SITE}/#organization` },
-      image: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+      image: art,
       articleSection: version.category,
       keywords: version.tags,
     });

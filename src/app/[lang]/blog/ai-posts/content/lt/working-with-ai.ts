@@ -149,7 +149,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Tegu DI rengia juodraščius ir teikia pasiūlymus, o viską, ką sunku atšaukti arba kas susiję su pinigais, klientais, sutartimis, asmens duomenimis ar veikiančiomis sistemomis, tvirtina konkretus atsakingas žmogus. Toks principas vadinamas žmogaus dalyvavimu procese. Panašią ribą brėžia ir programuotojai: 2026 m. Stack Overflow apklausoje 48 proc. jų teigė pasitikintys DI rezultatais, kai gali juos lengvai patikrinti, o svarbius darbo sprendimus DI patiki mažiau nei 7 proc. Patvirtinimų turėtų būti nedaug, o kiekvienas jų turi būti prasmingas, kitaip žmonės nustos juos skaityti.',
+        'Tegu DI rengia juodraščius ir teikia pasiūlymus, o viską, ką sunku atšaukti arba kas susiję su pinigais, klientais, sutartimis, asmens duomenimis ar veikiančiomis sistemomis, tvirtina konkretus atsakingas žmogus. Toks principas vadinamas ',
+        { link: 'žmogaus dalyvavimu procese', href: '/ai-glossary#human-in-the-loop' },
+        '. Panašią ribą brėžia ir programuotojai: 2026 m. Stack Overflow apklausoje 48 proc. jų teigė pasitikintys DI rezultatais, kai gali juos lengvai patikrinti, o svarbius darbo sprendimus DI patiki mažiau nei 7 proc. Patvirtinimų turėtų būti nedaug, o kiekvienas jų turi būti prasmingas, kitaip žmonės nustos juos skaityti.',
       ],
     },
     { type: 'h3', id: '5-matuokite-rezultatus', text: '5. Matuokite rezultatus' },

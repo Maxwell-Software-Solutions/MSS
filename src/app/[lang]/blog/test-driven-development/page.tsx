@@ -185,10 +185,10 @@ export default function TDDPost(): ReactElement {
             <h3 className="mb-4 mt-6">What Goes Well</h3>
             <Alert variant="info" icon="✅" title="With TDD in place">
               <ul className="list-none pl-0 space-y-1">
-                <li>• Payment-related bugs are caught before production</li>
-                <li>• A faster development cycle once the tests exist</li>
-                <li>• Easy to add new payment methods</li>
-                <li>• Confident deployment to production</li>
+                <li><span aria-hidden="true">• </span>Payment-related bugs are caught before production</li>
+                <li><span aria-hidden="true">• </span>A faster development cycle once the tests exist</li>
+                <li><span aria-hidden="true">• </span>Easy to add new payment methods</li>
+                <li><span aria-hidden="true">• </span>Confident deployment to production</li>
               </ul>
             </Alert>
           </div>
@@ -262,19 +262,19 @@ export default function TDDPost(): ReactElement {
             <div>
               <h3 className="mb-4">Phase 1: Foundation (Weeks 1-2)</h3>
               <ul className="list-none pl-0 space-y-2">
-                <li>• Train development team on TDD principles</li>
-                <li>• Set up testing frameworks and tools</li>
-                <li>• Start with simple, low-risk features</li>
-                <li>• Establish coding standards and practices</li>
+                <li><span aria-hidden="true">• </span>Train development team on TDD principles</li>
+                <li><span aria-hidden="true">• </span>Set up testing frameworks and tools</li>
+                <li><span aria-hidden="true">• </span>Start with simple, low-risk features</li>
+                <li><span aria-hidden="true">• </span>Establish coding standards and practices</li>
               </ul>
             </div>
             <div>
               <h3 className="mb-4">Phase 2: Expansion (Weeks 3-8)</h3>
               <ul className="list-none pl-0 space-y-2">
-                <li>• Apply TDD to new feature development</li>
-                <li>• Refactor existing code with tests</li>
-                <li>• Measure and track quality metrics</li>
-                <li>• Share success stories and lessons learned</li>
+                <li><span aria-hidden="true">• </span>Apply TDD to new feature development</li>
+                <li><span aria-hidden="true">• </span>Refactor existing code with tests</li>
+                <li><span aria-hidden="true">• </span>Measure and track quality metrics</li>
+                <li><span aria-hidden="true">• </span>Share success stories and lessons learned</li>
               </ul>
             </div>
           </div>
@@ -332,7 +332,7 @@ export default function TDDPost(): ReactElement {
           <h2 className="mb-4">Ready to Transform Your Development Process?</h2>
           <p className="mb-6">
             At Maxwell Software Solutions, we help teams put TDD into practice. Our{' '}
-            <Link href="/services" className="text-accent underline hover:no-underline font-medium">
+            <Link href="/services#engineering" className="text-accent underline hover:no-underline font-medium">
               Testing Strategy &amp; Implementation service
             </Link>{' '}
             gives your team the practices, tools, and confidence to ship reliable software from day one.

@@ -105,7 +105,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Įvesties manipuliacija vyksta tada, kai modelio skaitomas tekstas pakeičia tai, ką modelis daro. Tiesioginės manipuliacijos atveju nurodymus įveda pats naudotojas. Netiesioginės manipuliacijos atveju nurodymai paslepiami išoriniame turinyje, kurį apdoroja DI: tinklalapyje, el. laiške ar jūsų žinių bazės dokumente.',
+        { link: 'Įvesties manipuliacija', href: '/ai-glossary#prompt-injection' },
+        ' vyksta tada, kai modelio skaitomas tekstas pakeičia tai, ką modelis daro. Tiesioginės manipuliacijos atveju nurodymus įveda pats naudotojas. Netiesioginės manipuliacijos atveju nurodymai paslepiami išoriniame turinyje, kurį apdoroja DI: tinklalapyje, el. laiške ar jūsų žinių bazės dokumente.',
       ],
     },
     {
@@ -231,7 +232,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Model Context Protocol (MCP) yra standartas, jungiantis DI asistentus su įrankiais ir duomenimis. Jo specifikacijoje (2026 m. liepos 28 d. versija, naujausia 2026 m. gruodžio duomenimis) yra atskiras saugumo rekomendacijų skyrius. Jame įspėjama apie suklaidinto tarpininko (angl. confused deputy) atakas, prieigos žetonų persiuntimą (angl. token passthrough) ir užvaldytus vietinius serverius. Rekomenduojama prašyti naudotojo sutikimo kiekvienai kliento programai atskirai ir, prieš kliento programai paleidžiant naują vietinį serverį, parodyti naudotojui tikslią komandą. Serverius reikėtų vykdyti izoliuotoje aplinkoje su minimaliomis teisėmis, o prieigos apimtis riboti iki būtiniausių.',
+        { link: 'Model Context Protocol (MCP)', href: '/ai-glossary#mcp' },
+        ' yra standartas, jungiantis DI asistentus su įrankiais ir duomenimis. Jo specifikacijoje (2026 m. liepos 28 d. versija, naujausia 2026 m. gruodžio duomenimis) yra atskiras saugumo rekomendacijų skyrius. Jame įspėjama apie suklaidinto tarpininko (angl. confused deputy) atakas, prieigos žetonų persiuntimą (angl. token passthrough) ir užvaldytus vietinius serverius. Rekomenduojama prašyti naudotojo sutikimo kiekvienai kliento programai atskirai ir, prieš kliento programai paleidžiant naują vietinį serverį, parodyti naudotojui tikslią komandą. Serverius reikėtų vykdyti izoliuotoje aplinkoje su minimaliomis teisėmis, o prieigos apimtis riboti iki būtiniausių.',
       ],
     },
     {

@@ -215,8 +215,11 @@ export default function CodeHealthAuditPost(): ReactElement {
         <div className="callout block-gap">
           <h3 className="mb-3">Ask about a Code Health Audit</h3>
           <p className="mb-6">
-            We conduct a full architecture, security, and performance review and deliver a prioritised remediation
-            plan in 5 business days. Start with a free discovery call.
+            We conduct a{' '}
+            <Link href="/services/code-audit" className="link font-medium">
+              full architecture, security, and performance review
+            </Link>{' '}
+            and deliver a prioritised remediation plan in 5 business days. Start with a free discovery call.
           </p>
           <Link
             href="/contact"

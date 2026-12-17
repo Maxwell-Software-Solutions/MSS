@@ -197,7 +197,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'The AI Act entered into force on 1 Aug 2024. Regulation (EU) 2026/1744 (the Digital Omnibus on AI), in force since 27 Jul 2026, moved several dates and added new bans:',
+        { link: 'The AI Act', href: '/ai-glossary#eu-ai-act' },
+        ' entered into force on 1 Aug 2024. Regulation (EU) 2026/1744 (the Digital Omnibus on AI), in force since 27 Jul 2026, moved several dates and added new bans:',
       ],
     },
     {
@@ -221,7 +222,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'A company that uses AI systems at work is usually a deployer under the AI Act, so the AI literacy duty already applies. As reworded in July 2026, providers and deployers must "take measures to support the development of AI literacy of their staff", without having to guarantee any specific level. Start with a short staff session on which data may go into which tool. If you use AI in employment or another Annex III area, prepare before December 2027.',
+        'A company that uses AI systems at work is usually a ',
+        { link: 'deployer', href: '/ai-glossary#provider-and-deployer' },
+        ' under the AI Act, so the AI literacy duty already applies. As reworded in July 2026, providers and deployers must "take measures to support the development of AI literacy of their staff", without having to guarantee any specific level. Start with a short staff session on which data may go into which tool. If you use AI in employment or another Annex III area, prepare before December 2027.',
       ],
     },
     {

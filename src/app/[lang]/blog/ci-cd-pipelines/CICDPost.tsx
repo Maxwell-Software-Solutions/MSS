@@ -427,7 +427,7 @@ terraform apply`}
           <h3 className="mb-3">Need Help Optimising Your CI/CD Pipeline?</h3>
           <p className="mb-6">
             Our{' '}
-            <Link href="/services" className="link font-medium">
+            <Link href="/services/packages" className="link font-medium">
               CI/CD Pipeline Optimisation service
             </Link>{' '}
             helps teams at Maxwell Software Solutions build faster, safer delivery pipelines with measurable DORA metric

@@ -10,6 +10,7 @@ import {
   type JsonLdNode,
 } from '@/lib/seo/structured-data';
 import { languageAlternates } from '@/lib/seo/utils';
+import { AI_POST_ART } from '.';
 import type { FaqItem, PostLang } from './types';
 
 /** Open Graph locale of each version */
@@ -86,12 +87,13 @@ export function aiPostMetadata(slug: AiPostSlug, lang: PostLang): Metadata {
 
 /**
  * JSON-LD of an AI post version: BreadcrumbList (Lithuanian names and addresses on the Lithuanian version), the
- * WebPage (as on the site's other bilingual pages: its language, breadcrumb, share image and the other language
+ * WebPage (as on the site's other bilingual pages: its language, breadcrumb, main picture and the other language
  * version), BlogPosting with the Person author and the version's language as the page's main entity, and FAQPage from
  * the FAQ items the page shows.
  *
  * BlogPosting comes from the registry's generator; the Lithuanian version swaps in its own address, headline,
- * description, section, keywords, language and share image.
+ * description, section, keywords and language. Both nodes name the post's hero art as their picture, not the share image:
+ * Google advises against pictures with text in them there, and the share image shows the title.
  */
 export function aiPostSchemas(slug: AiPostSlug, lang: PostLang, faq: readonly FaqItem[]): JsonLdNode[] {
   const post = AI_BLOG_POSTS[slug];
@@ -113,7 +115,7 @@ export function aiPostSchemas(slug: AiPostSlug, lang: PostLang, faq: readonly Fa
         ]
   );
 
-  const image = { '@type': 'ImageObject', url: aiPostImageUrl(slug, lang), width: 1200, height: 630 };
+  const art = { url: `${SITE_CONFIG.url}${AI_POST_ART[slug].src}`, width: 1200, height: 630 };
 
   // The posts are not in PAGES, so the generator finds no registry entry: date and translation link are set here
   const webPage: JsonLdNode = {
@@ -124,8 +126,8 @@ export function aiPostSchemas(slug: AiPostSlug, lang: PostLang, faq: readonly Fa
       lang,
       dateModified: post.modifiedTime,
       mainEntity: `${url}#article`,
+      image: art,
     }),
-    primaryImageOfPage: image,
     ...(lang === 'lt'
       ? { translationOfWork: { '@id': `${aiPostUrl(slug, 'en')}#webpage` } }
       : { workTranslation: { '@id': `${aiPostUrl(slug, 'lt')}#webpage` } }),
@@ -141,7 +143,7 @@ export function aiPostSchemas(slug: AiPostSlug, lang: PostLang, faq: readonly Fa
     description,
     articleSection: category,
     keywords: tags,
-    image,
+    image: { '@type': 'ImageObject', ...art },
   };
 
   const faqPage = generateFAQSchema(faq, { id: `${url}#faq`, lang });

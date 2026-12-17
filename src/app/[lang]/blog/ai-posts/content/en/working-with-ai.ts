@@ -142,7 +142,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        "Let AI draft and suggest, and let a named person approve anything hard to undo or touching money, customers, contracts, personal data or live systems. Developers draw a similar line: in Stack Overflow's 2026 survey, 48% trust AI output when they can easily verify it, and fewer than 7% trust it with important work decisions. Keep approvals few and meaningful, or people stop reading them.",
+        'Let AI draft and suggest, and ',
+        { link: 'let a named person approve', href: '/ai-glossary#human-in-the-loop' },
+        " anything hard to undo or touching money, customers, contracts, personal data or live systems. Developers draw a similar line: in Stack Overflow's 2026 survey, 48% trust AI output when they can easily verify it, and fewer than 7% trust it with important work decisions. Keep approvals few and meaningful, or people stop reading them.",
       ],
     },
     { type: 'h3', id: '5-measure-the-results', text: '5. Measure the results' },

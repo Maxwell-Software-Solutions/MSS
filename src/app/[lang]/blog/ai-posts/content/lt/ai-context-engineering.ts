@@ -40,7 +40,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Viskas, ką modelis gauna su užklausa, užima vietą konteksto lange (angl. context window). Tai modelio darbinė atmintis, skirta konkrečiai užklausai. Anthropic dokumentacijoje nurodoma, kad konteksto langą užpildo sisteminės instrukcijos, žinutės (su dokumentais ir įrankių rezultatais) ir įrankių aprašai.',
+        'Viskas, ką modelis gauna su užklausa, užima vietą ',
+        { link: 'konteksto lange (angl. context window)', href: '/ai-glossary#context-window' },
+        '. Tai modelio darbinė atmintis, skirta konkrečiai užklausai. Anthropic dokumentacijoje nurodoma, kad konteksto langą užpildo sisteminės instrukcijos, žinutės (su dokumentais ir įrankių rezultatais) ir įrankių aprašai.',
       ],
     },
     {
@@ -166,7 +168,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Paieška papildytas generavimas (angl. retrieval-augmented generation, RAG) leidžia DI naudotis jūsų dokumentais jo neperkraunant: pirmiausia paieška suranda tinkamiausias ištraukas, o į kontekstą įtraukiamos tik jos. Šis metodas pristatytas 2020 m. moksliniame straipsnyje.',
+        { link: 'Paieška papildytas generavimas (angl. retrieval-augmented generation, RAG)', href: '/ai-glossary#rag' },
+        ' leidžia DI naudotis jūsų dokumentais jo neperkraunant: pirmiausia paieška suranda tinkamiausias ištraukas, o į kontekstą įtraukiamos tik jos. Šis metodas pristatytas 2020 m. moksliniame straipsnyje.',
       ],
     },
     {
@@ -200,7 +203,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Model Context Protocol (MCP) yra atviras standartas, skirtas DI programoms sujungti su sistemomis, kuriose laikomi jūsų duomenys, pavyzdžiui, su CRM ar ERP sistema, užduočių sekimo įrankiu ar kodo saugykla. Anthropic išleido MCP kaip atvirojo kodo projektą 2024 m. lapkritį, o 2025 m. gruodį jį perdavė naujam Linux Foundation globojamam fondui Agentic AI Foundation. Tuo metu Linux Foundation nurodė, kad paskelbta daugiau nei 10 000 MCP serverių, o ChatGPT, Gemini, Microsoft Copilot, VS Code, Claude ir Cursor jau palaikė MCP. Paprastai vienas MCP serveris aptarnauja vieną sistemą ir siūlo įrankius, pavyzdžiui, ',
+        { link: 'Model Context Protocol (MCP)', href: '/ai-glossary#mcp' },
+        ' yra atviras standartas, skirtas DI programoms sujungti su sistemomis, kuriose laikomi jūsų duomenys, pavyzdžiui, su CRM ar ERP sistema, užduočių sekimo įrankiu ar kodo saugykla. Anthropic išleido MCP kaip atvirojo kodo projektą 2024 m. lapkritį, o 2025 m. gruodį jį perdavė naujam Linux Foundation globojamam fondui Agentic AI Foundation. Tuo metu Linux Foundation nurodė, kad paskelbta daugiau nei 10 000 MCP serverių, o ChatGPT, Gemini, Microsoft Copilot, VS Code, Claude ir Cursor jau palaikė MCP. Paprastai vienas MCP serveris aptarnauja vieną sistemą ir siūlo įrankius, pavyzdžiui, ',
         { em: 'rasti užsakymą' },
         ', kuriais gali naudotis su MCP suderinamos DI programos.',
       ],

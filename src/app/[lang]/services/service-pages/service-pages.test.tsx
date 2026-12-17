@@ -1,4 +1,4 @@
-import { existsSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { render } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
@@ -75,11 +75,13 @@ function visibleText(container: HTMLElement): string {
 const plain = (runs: readonly Inline[]): string =>
   runs.map((run) => (typeof run === 'string' ? run : 'strong' in run ? run.strong : run.link)).join('');
 
-/** Every paragraph and list item of a page version, as plain text */
+/** Every paragraph, list item and caption of a page version, as plain text */
 function allText(slug: ServicePageSlug, lang: ServicePageLang): string[] {
   const content = SERVICE_PAGE_CONTENT[slug][lang];
   const blocks = (list: readonly Block[]): string[] =>
-    list.flatMap((block) => (block.type === 'p' ? [plain(block.content)] : block.items.map(plain)));
+    list.flatMap((block) =>
+      block.type === 'p' ? [plain(block.content)] : block.type === 'figure' ? [block.caption.replace(/\s/g, ' ')] : block.items.map(plain)
+    );
   return [
     ...content.intro.map(plain),
     ...content.sections.flatMap((section) => [section.heading, ...blocks(section.blocks)]),
@@ -94,7 +96,7 @@ function copyLinks(slug: ServicePageSlug, lang: ServicePageLang): string[] {
   const runs: Inline[] = [
     ...content.intro.flat(),
     ...[...content.sections.flatMap((section) => section.blocks), ...content.cta.blocks].flatMap((block) =>
-      block.type === 'p' ? block.content : block.items.flat()
+      block.type === 'p' ? block.content : block.type === 'figure' ? [] : block.items.flat()
     ),
   ];
   return runs.flatMap((run) => (typeof run !== 'string' && 'href' in run ? [run.href] : []));
@@ -238,6 +240,8 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
     );
     const page = PAGES[servicePageKey(slug)]!;
     const webPage = nodes.find((node) => node['@type'] === 'WebPage') as Record<string, unknown>;
+    // The page's own picture where it shows one, else the site's share card
+    const figure = content.sections.flatMap((section) => section.blocks).find((block) => block.type === 'figure');
     expect(webPage).toMatchObject({
       '@id': `${url}#webpage`,
       url,
@@ -246,6 +250,9 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
       inLanguage: lang,
       breadcrumb: { '@id': `${url}#breadcrumb` },
       mainEntity: { '@id': `${SITE}/#service-${SERVICE_PAGE_ANCHOR[slug]}` },
+      primaryImageOfPage: figure
+        ? { '@type': 'ImageObject', url: `${SITE}${figure.src}`, width: figure.width, height: figure.height }
+        : { '@type': 'ImageObject', url: `${SITE}/opengraph-image`, width: 1200, height: 630 },
     });
     expect(service).toMatchObject({
       '@id': `${SITE}/#service-${SERVICE_PAGE_ANCHOR[slug]}`,
@@ -282,6 +289,21 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
     expect(visibleText(container)).not.toMatch(/[€$£]|\bEUR\b|\bUSD\b|\d+\s?(eur|usd)\b/i);
     const ids = Array.from(container.querySelectorAll('[id]')).map((node) => node.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('shows pictures at their real proportions, loaded when near the screen, with words for what they show', async () => {
+    const { container } = await renderPage(slug, lang);
+    const images = Array.from(container.querySelectorAll('img'));
+    // the product screen is on the document checking page only
+    expect(images).toHaveLength(slug === 'document-checking' ? 1 : 0);
+    for (const image of images) {
+      // a lossy WebP keeps its width and height (14 bits each) at bytes 26 and 28
+      const file = readFileSync(join(process.cwd(), 'public', image.getAttribute('src')!));
+      expect([file.readUInt16LE(26) & 0x3fff, file.readUInt16LE(28) & 0x3fff]).toEqual([image.width, image.height]);
+      expect(image).toHaveAttribute('loading', 'lazy');
+      expect(image.alt.length).toBeGreaterThan(50);
+      expect(image.closest('figure')!.querySelector('figcaption')!.textContent).toBeTruthy();
+    }
   });
 
   it('has no accessibility violations', async () => {

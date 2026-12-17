@@ -18,8 +18,8 @@ export function servicePagePath(slug: ServicePageSlug, lang: ServicePageLang): s
 
 /**
  * JSON-LD of a page version: BreadcrumbList (Home > Services > the service), the WebPage with the Service as its main
- * entity, the Service node (the same `@id` as in the catalog on the home page and the hub) and the FAQPage built from
- * the questions the page shows.
+ * entity and the page's own picture, if it shows one, as its main image, the Service node (the same `@id` as in the
+ * catalog on the home page and the hub) and the FAQPage built from the questions the page shows.
  */
 export function servicePageSchemas(slug: ServicePageSlug, lang: ServicePageLang): JsonLdNode[] {
   const anchor = SERVICE_PAGE_ANCHOR[slug];
@@ -29,6 +29,7 @@ export function servicePageSchemas(slug: ServicePageSlug, lang: ServicePageLang)
   const text = SERVICE_PAGE_TEXT[lang];
   const path = servicePagePath(slug, lang);
   const service = generateServiceSchema(anchor, lang);
+  const figure = content.sections.flatMap((section) => section.blocks).find((block) => block.type === 'figure');
 
   const breadcrumb = generateBreadcrumbSchema([
     { name: text.home, url: lang === 'lt' ? '/?lang=lt' : '/' },
@@ -41,6 +42,7 @@ export function servicePageSchemas(slug: ServicePageSlug, lang: ServicePageLang)
     description,
     lang,
     mainEntity: serviceId(anchor),
+    image: figure && { url: `${SITE_CONFIG.url}${figure.src}`, width: figure.width, height: figure.height },
   });
   const faq = generateFAQSchema(content.faq.items, { id: `${SITE_CONFIG.url}${path}#faq`, lang });
 

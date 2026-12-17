@@ -215,7 +215,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'DI aktas įsigaliojo 2024 m. rugpjūčio 1 d. Nuo 2026 m. liepos 27 d. galiojantis Reglamentas (ES) 2026/1744 (skaitmeninis omnibusas dėl DI) perkėlė kelis terminus ir įvedė naujų draudimų:',
+        { link: 'DI aktas', href: '/ai-glossary#eu-ai-act' },
+        ' įsigaliojo 2024 m. rugpjūčio 1 d. Nuo 2026 m. liepos 27 d. galiojantis Reglamentas (ES) 2026/1744 (skaitmeninis omnibusas dėl DI) perkėlė kelis terminus ir įvedė naujų draudimų:',
       ],
     },
     {
@@ -239,7 +240,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Įmonė, kuri savo veikloje naudoja DI sistemas, pagal DI aktą paprastai laikoma diegėju, todėl pareiga rūpintis raštingumu DI srityje jai jau taikoma. Pagal 2026 m. liepą pakeistą formuluotę tiekėjai ir diegėjai turi imtis priemonių, kurios padėtų jų darbuotojams ugdyti raštingumą DI srityje, tačiau neprivalo užtikrinti konkretaus lygio. Pradėkite nuo trumpo darbuotojų mokymo apie tai, kokius duomenis į kurį įrankį galima įkelti. Jei DI naudojate užimtumo ar kitoje III priedo srityje, pasirenkite iki 2027 m. gruodžio.',
+        'Įmonė, kuri savo veikloje naudoja DI sistemas, pagal DI aktą paprastai laikoma ',
+        { link: 'diegėju', href: '/ai-glossary#provider-and-deployer' },
+        ', todėl pareiga rūpintis raštingumu DI srityje jai jau taikoma. Pagal 2026 m. liepą pakeistą formuluotę tiekėjai ir diegėjai turi imtis priemonių, kurios padėtų jų darbuotojams ugdyti raštingumą DI srityje, tačiau neprivalo užtikrinti konkretaus lygio. Pradėkite nuo trumpo darbuotojų mokymo apie tai, kokius duomenis į kurį įrankį galima įkelti. Jei DI naudojate užimtumo ar kitoje III priedo srityje, pasirenkite iki 2027 m. gruodžio.',
       ],
     },
     {

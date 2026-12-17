@@ -7,6 +7,8 @@ import { CheckIcon } from '@/app/components/ui/LineIcon';
 
 interface PackageCardProps {
   name: string;
+  /** The package's own page, where it has one: the name links to it */
+  nameHref?: string;
   price: string;
   period: string;
   idealFor: string;
@@ -19,6 +21,7 @@ interface PackageCardProps {
 
 function PackageCard({
   name,
+  nameHref,
   price,
   period,
   idealFor,
@@ -32,7 +35,15 @@ function PackageCard({
     <div className={highlighted ? 'tier tier-featured' : 'tier'}>
       <div className="tier-name">
         {badge && <span className="tier-badge">{badge}</span>}
-        <h2>{name}</h2>
+        <h2>
+          {nameHref ? (
+            <Link href={nameHref} className="link">
+              {name}
+            </Link>
+          ) : (
+            name
+          )}
+        </h2>
       </div>
       <div className="price">{price}</div>
       {period && <div className="price-period">{period}</div>}
@@ -60,6 +71,7 @@ export default function ServicesPackagesPage(): ReactElement {
   const packages: PackageCardProps[] = [
     {
       name: ht('packages.audit.name', 'Code Health Audit'),
+      nameHref: '/services/code-audit',
       price: ht('packages.audit.price', 'Price on request'),
       period: ht('packages.audit.period', 'one-time'),
       idealFor: ht('packages.audit.idealFor', 'Ideal for: teams that need an objective assessment before committing to a larger engagement or ahead of a fundraise.'),
@@ -92,6 +104,7 @@ export default function ServicesPackagesPage(): ReactElement {
     },
     {
       name: ht('packages.retainer.name', 'Engineering Partner Retainer'),
+      nameHref: '/services/hire-developer',
       price: ht('packages.retainer.price', 'Price on request'),
       period: ht('packages.retainer.period', 'per month'),
       idealFor: ht('packages.retainer.idealFor', 'Ideal for: growing companies that need ongoing senior engineering capacity without the overhead of a full-time hire.'),
@@ -126,6 +139,7 @@ export default function ServicesPackagesPage(): ReactElement {
     },
     {
       name: ht('packages.cto.name', 'Fractional CTO'),
+      nameHref: '/services/fractional-cto',
       price: ht('packages.cto.price', 'Price on request'),
       period: ht('packages.cto.period', 'per month'),
       idealFor: ht('packages.cto.idealFor', 'Ideal for: early-stage startups and scale-ups needing strategic technical leadership without a full-time C-suite cost.'),

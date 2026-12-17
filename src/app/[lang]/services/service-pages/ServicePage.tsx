@@ -23,7 +23,7 @@ function renderInline(runs: readonly Inline[]): ReactNode[] {
   });
 }
 
-/** A section block: paragraphs in the body text style, lists with the site's check marks, steps numbered */
+/** A section block: paragraphs in the body text style, lists with the site's check marks, steps numbered, pictures */
 function renderBlock(block: Block, index: number): ReactElement {
   const gap = index === 0 ? '' : 'mt-4 ';
   switch (block.type) {
@@ -58,6 +58,22 @@ function renderBlock(block: Block, index: number): ReactElement {
             </li>
           ))}
         </ol>
+      );
+    case 'figure':
+      return (
+        <figure key={index} className="mt-6">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a plain file address, so image search finds it by its name */}
+          <img
+            src={block.src}
+            alt={block.alt}
+            width={block.width}
+            height={block.height}
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-full rounded-2xl border border-border-strong"
+          />
+          <figcaption className="mt-3 text-sm text-muted">{block.caption}</figcaption>
+        </figure>
       );
   }
 }

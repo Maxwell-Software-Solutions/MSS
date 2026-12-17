@@ -150,6 +150,12 @@ describe('blog posts', () => {
       });
     });
 
+    it('keeps decorative bullets out of the text screen readers get', () => {
+      const { container } = render(<Page />);
+      container.querySelectorAll('[aria-hidden="true"]').forEach((node) => node.remove());
+      expect(container.textContent).not.toContain('•');
+    });
+
     it('shows no en or em dash', () => {
       const { container } = render(<Page />);
       expect(container.innerHTML).not.toMatch(DASHES);
@@ -172,6 +178,19 @@ describe('blog posts', () => {
       expect(readFileSync(join(dir, 'page.tsx'), 'utf8')).not.toMatch(/next\/dynamic|\.\/sections\//);
       expect(existsSync(join(dir, 'sections'))).toBe(false);
     });
+  });
+
+  it.each([
+    ['solid-principles', SolidPage, 'Code Quality Audit service', '/services/code-audit'],
+    ['api-design-best-practices', ApiDesignPage, 'Code Quality Audit service', '/services/code-audit'],
+    ['code-health-audit-business-impact', CodeHealthPage, 'full architecture, security, and performance review', '/services/code-audit'],
+    ['ci-cd-pipelines', CicdPage, 'CI/CD Pipeline Optimisation service', '/services/packages'],
+    ['microservices-architecture', MicroservicesPage, 'Reliability Engineering service', '/services#engineering'],
+    ['refactoring-legacy-code', RefactoringPage, 'Technical Debt Reduction service', '/services#engineering'],
+    ['test-driven-development', TddPage, 'Testing Strategy & Implementation service', '/services#engineering'],
+  ] as const)('%s links the service it names to the page about it', (_slug, Page, name, href) => {
+    render(<Page />);
+    expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
   });
 
   it('ci-cd-pipelines links the report its figures come from', () => {

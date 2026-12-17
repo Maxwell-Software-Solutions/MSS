@@ -10,8 +10,18 @@ export type ServicePageLang = 'en' | 'lt';
 /** A run of inline text: plain, bold, or a link to a site path (every link in the copy is internal) */
 export type Inline = string | { strong: string } | { link: string; href: string };
 
+/** A picture with its caption: a file under /public, its size in pixels, and what it shows in words */
+export interface FigureBlock {
+  type: 'figure';
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
 /** One block of a section, in reading order */
-export type Block = { type: 'p'; content: Inline[] } | { type: 'ul' | 'ol'; items: Inline[][] };
+export type Block = { type: 'p'; content: Inline[] } | { type: 'ul' | 'ol'; items: Inline[][] } | FigureBlock;
 
 /** An H2 section of the page body */
 export interface ServicePageSection {

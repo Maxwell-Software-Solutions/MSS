@@ -281,7 +281,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'individualūs DI sprendimai įmonėms',
     ],
     canonical: '/services/custom-ai-solutions',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-17',
     lt: {
       title: 'Individualūs DI sprendimai įmonėms Lietuvoje',
       description:
@@ -312,7 +312,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'verslo procesų automatizavimas su DI',
     ],
     canonical: '/services/process-automation',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-17',
     lt: {
       title: 'Verslo procesų automatizavimas su DI įmonėms ES',
       description:
@@ -330,7 +330,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dokumentų tikrinimas dirbtiniu intelektu',
     ],
     canonical: '/services/document-checking',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-17',
     lt: {
       title: 'Dokumentų tikrinimas dirbtiniu intelektu',
       description:
@@ -493,7 +493,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Compare our five engineering packages: Code Health Audit, Sprint-in-a-Box, Engineering Partner Retainer, CI/CD Accelerator and Fractional CTO.',
     keywords: ['engineering service packages', 'code audit package', 'software retainer', ...KEYWORD_SETS.core],
     canonical: '/services/packages',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: '2026-12-17',
   },
   advisory: {
     title: 'CTO-in-a-Box: Async Advice for Startup Founders',
@@ -533,7 +533,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Add senior React, Next.js and Node.js engineers from Lithuania to your team without recruitment fees. Start in 1 to 2 weeks, on a sprint or retainer.',
     keywords: ['hire react developer lithuania', 'hire next.js developer', 'outsource development europe', 'hire senior developer', ...KEYWORD_SETS.core],
     canonical: '/services/hire-developer',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: '2026-12-17',
   },
   websiteScanner: {
     title: 'Free Website Scanner: Performance, Security, SEO',

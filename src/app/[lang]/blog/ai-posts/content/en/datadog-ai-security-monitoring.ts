@@ -59,7 +59,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Datadog covers AI security in four layers: tracing, evaluations, runtime protection and cloud security signals. Product names and availability below are as of December 2026.',
+        'Datadog covers AI security in four layers: tracing, ',
+        { link: 'evaluations', href: '/ai-glossary#evaluation' },
+        ', runtime protection and cloud security signals. Product names and availability below are as of December 2026.',
       ],
     },
     {

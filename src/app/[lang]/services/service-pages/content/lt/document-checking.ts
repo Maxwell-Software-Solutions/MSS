@@ -92,6 +92,14 @@ const content: ServicePageContent = {
             'Prieš pradėdami mokamus darbus, raštu pateikiame pasiūlymą su darbų apimtimi ir kaina.',
           ],
         },
+        {
+          type: 'figure',
+          src: '/images/services/ai-shipment-check-invoice-delivery-note-packing-list.webp',
+          width: 1080,
+          height: 810,
+          alt: 'DI siuntos patikros langas: sąskaitos, važtaraščio ir pakavimo lapo duomenys rodomi greta, o bruto svorio eilutė pažymėta raudonai',
+          caption: 'Tikras paleidimas su pavyzdiniais dokumentais. DI palygino sąskaitą, važtaraštį bei pakavimo lapą ir pažymėjo vieną neatitiktį: skiriasi bruto svoris (1\u00a0214\u00a0kg ir 1\u00a0240\u00a0kg). Kiekvieną eilutę patvirtina arba atmeta žmogus.',
+        },
       ],
     },
     {

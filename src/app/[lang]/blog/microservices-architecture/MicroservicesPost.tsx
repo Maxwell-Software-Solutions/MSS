@@ -356,7 +356,7 @@ export default function MicroservicesPost(): ReactElement {
           <h3 className="mb-3">Need Help With Microservices Architecture?</h3>
           <p className="mb-6">
             Our{' '}
-            <Link href="/services" className="link font-medium">
+            <Link href="/services#engineering" className="link font-medium">
               Reliability Engineering service
             </Link>{' '}
             helps teams design observable, resilient distributed systems, with SLOs, distributed tracing, and incident

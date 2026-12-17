@@ -92,6 +92,14 @@ const content: ServicePageContent = {
             'Before any paid work starts, you get a written proposal with the scope and the price.',
           ],
         },
+        {
+          type: 'figure',
+          src: '/images/services/ai-shipment-check-invoice-delivery-note-packing-list.webp',
+          width: 1080,
+          height: 810,
+          alt: 'AI shipment check screen in Lithuanian: invoice, delivery note and packing list side by side, with the gross weight row marked in red',
+          caption: 'A real run on sample documents: the AI compared an invoice, a delivery note and a packing list and flagged one difference, the gross weight (1,214\u00a0kg against 1,240\u00a0kg). A person approves or rejects each line.',
+        },
       ],
     },
     {

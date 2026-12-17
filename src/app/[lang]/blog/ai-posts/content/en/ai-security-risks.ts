@@ -86,7 +86,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Prompt injection happens when text the model reads changes what it does. Direct injection comes from the user. Indirect injection hides instructions in outside content the AI processes, such as a web page, an email or a document in your knowledge base.',
+        { link: 'Prompt injection', href: '/ai-glossary#prompt-injection' },
+        ' happens when text the model reads changes what it does. Direct injection comes from the user. Indirect injection hides instructions in outside content the AI processes, such as a web page, an email or a document in your knowledge base.',
       ],
     },
     {
@@ -208,7 +209,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'The Model Context Protocol (MCP), the standard that connects AI assistants to tools and data, has its own security guidance in its specification (version of 28 July 2026, current as of December 2026). It warns about confused deputy attacks, token passthrough and compromised local servers, and calls for per-client consent, showing users the exact command before a client runs a new local server, sandboxing with minimal privileges, and least-privilege scopes.',
+        'The ',
+        { link: 'Model Context Protocol (MCP)', href: '/ai-glossary#mcp' },
+        ', the standard that connects AI assistants to tools and data, has its own security guidance in its specification (version of 28 July 2026, current as of December 2026). It warns about confused deputy attacks, token passthrough and compromised local servers, and calls for per-client consent, showing users the exact command before a client runs a new local server, sandboxing with minimal privileges, and least-privilege scopes.',
       ],
     },
     {

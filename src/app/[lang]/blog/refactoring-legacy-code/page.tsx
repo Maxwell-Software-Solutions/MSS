@@ -45,44 +45,68 @@ export default function RefactoringLegacyCodePost(): ReactElement {
             <ul className="list-none space-y-2 pl-0">
               <li>
                 <a href="#what-is-legacy-code" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • What is Legacy Code?
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    What is Legacy Code?
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#technical-debt" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Understanding Technical Debt
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Understanding Technical Debt
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#refactoring-strategies" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Refactoring Strategies
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Refactoring Strategies
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#step-by-step-process" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Step-by-Step Process
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Step-by-Step Process
+                  </span>
                 </a>
               </li>
             </ul>
             <ul className="list-none space-y-2 pl-0">
               <li>
                 <a href="#tools-and-techniques" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Tools and Techniques
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Tools and Techniques
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#common-pitfalls" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Common Pitfalls
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Common Pitfalls
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#measuring-success" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Measuring Success
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Measuring Success
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#case-studies" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Worked Example
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Worked Example
+                  </span>
                 </a>
               </li>
             </ul>
@@ -140,18 +164,18 @@ export default function RefactoringLegacyCodePost(): ReactElement {
               <div className="space-y-4">
                 <Alert variant="info" icon="🚨" title="Red Flags">
                   <ul className="list-none pl-0 space-y-1">
-                    <li>• Developers afraid to make changes</li>
-                    <li>• Simple features take weeks to implement</li>
-                    <li>• Frequent production bugs and hotfixes</li>
-                    <li>• High turnover in development team</li>
+                    <li><span aria-hidden="true">• </span>Developers afraid to make changes</li>
+                    <li><span aria-hidden="true">• </span>Simple features take weeks to implement</li>
+                    <li><span aria-hidden="true">• </span>Frequent production bugs and hotfixes</li>
+                    <li><span aria-hidden="true">• </span>High turnover in development team</li>
                   </ul>
                 </Alert>
                 <Alert variant="warning" icon="⚠️" title="Warning Signs">
                   <ul className="list-none pl-0 space-y-1">
-                    <li>• Code reviews take longer than coding</li>
-                    <li>• New team members struggle to onboard</li>
-                    <li>• Deployment frequency decreasing</li>
-                    <li>• Technical debt discussions in every sprint</li>
+                    <li><span aria-hidden="true">• </span>Code reviews take longer than coding</li>
+                    <li><span aria-hidden="true">• </span>New team members struggle to onboard</li>
+                    <li><span aria-hidden="true">• </span>Deployment frequency decreasing</li>
+                    <li><span aria-hidden="true">• </span>Technical debt discussions in every sprint</li>
                   </ul>
                 </Alert>
               </div>
@@ -539,10 +563,10 @@ export default function RefactoringLegacyCodePost(): ReactElement {
                     outages, slow performance, and difficulty adding new features.
                   </p>
                   <ul className="list-none pl-0 text-sm space-y-2">
-                    <li>• Slow page loads during peak traffic</li>
-                    <li>• Production outages every month</li>
-                    <li>• New features take months to implement</li>
-                    <li>• High developer turnover due to frustration</li>
+                    <li><span aria-hidden="true">• </span>Slow page loads during peak traffic</li>
+                    <li><span aria-hidden="true">• </span>Production outages every month</li>
+                    <li><span aria-hidden="true">• </span>New features take months to implement</li>
+                    <li><span aria-hidden="true">• </span>High developer turnover due to frustration</li>
                   </ul>
                 </div>
                 <div>
@@ -551,19 +575,19 @@ export default function RefactoringLegacyCodePost(): ReactElement {
                     A comprehensive refactoring strategy built on the Strangler Fig pattern.
                   </p>
                   <ul className="list-none pl-0 text-sm space-y-2">
-                    <li>• Extract payment processing into a microservice</li>
-                    <li>• Refactor database queries and add caching</li>
-                    <li>• Put a comprehensive testing strategy in place</li>
-                    <li>• Migrate legacy components gradually</li>
+                    <li><span aria-hidden="true">• </span>Extract payment processing into a microservice</li>
+                    <li><span aria-hidden="true">• </span>Refactor database queries and add caching</li>
+                    <li><span aria-hidden="true">• </span>Put a comprehensive testing strategy in place</li>
+                    <li><span aria-hidden="true">• </span>Migrate legacy components gradually</li>
                   </ul>
                 </div>
               </div>
               <Alert variant="success" icon="📊" title="What to Expect Over the Following Year">
                 <ul className="list-none pl-0 text-sm space-y-2">
-                  <li>• Faster page loads, because the hot paths are measured and cached</li>
-                  <li>• Far fewer production outages, because the riskiest code now has tests</li>
-                  <li>• Quicker feature delivery, because new work lands in the extracted services</li>
-                  <li>• Lower running costs, because the platform does less wasted work</li>
+                  <li><span aria-hidden="true">• </span>Faster page loads, because the hot paths are measured and cached</li>
+                  <li><span aria-hidden="true">• </span>Far fewer production outages, because the riskiest code now has tests</li>
+                  <li><span aria-hidden="true">• </span>Quicker feature delivery, because new work lands in the extracted services</li>
+                  <li><span aria-hidden="true">• </span>Lower running costs, because the platform does less wasted work</li>
                 </ul>
               </Alert>
             </div>
@@ -591,7 +615,7 @@ export default function RefactoringLegacyCodePost(): ReactElement {
           <p className="mb-6">
             At Maxwell Software Solutions, we specialize in helping teams modernize legacy systems and build
             maintainable, scalable software architectures. Our{' '}
-            <Link href="/services" className="text-accent underline hover:no-underline font-medium">
+            <Link href="/services#engineering" className="text-accent underline hover:no-underline font-medium">
               Technical Debt Reduction service
             </Link>{' '}
             uses systematic refactoring techniques to transform legacy codebases safely, while keeping your production

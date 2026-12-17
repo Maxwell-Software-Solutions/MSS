@@ -63,7 +63,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Datadog DI saugumo priemones galima suskirstyti į keturis sluoksnius: sekimą, vertinimus, apsaugą vykdymo metu ir debesijos saugumo signalus. Toliau nurodyti produktų pavadinimai ir prieinamumas atitinka 2026 m. gruodžio padėtį.',
+        'Datadog DI saugumo priemones galima suskirstyti į keturis sluoksnius: sekimą, ',
+        { link: 'vertinimus', href: '/ai-glossary#evaluation' },
+        ', apsaugą vykdymo metu ir debesijos saugumo signalus. Toliau nurodyti produktų pavadinimai ir prieinamumas atitinka 2026 m. gruodžio padėtį.',
       ],
     },
     {

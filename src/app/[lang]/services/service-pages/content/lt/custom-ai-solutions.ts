@@ -182,6 +182,8 @@ const content: ServicePageContent = {
             { link: 'susisiekite su mumis', href: '/contact' },
             '. Daugiau skaitykite straipsniuose apie ',
             { link: 'tinkamą kontekstą dirbtiniam intelektui', href: '/blog/ai-context-engineering' },
+            ', ',
+            { link: 'DI naudojimą Lietuvos įmonėse', href: '/blog/ai-adoption-lithuania' },
             ' ir ',
             { link: 'duomenų saugumą naudojant DI', href: '/blog/data-security-for-ai' },
             '.',

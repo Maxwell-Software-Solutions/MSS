@@ -345,7 +345,7 @@ GET /users?limit=20&cursor=abc123
           <h3 className="mb-3">Want Expert API Design Guidance?</h3>
           <p className="mb-6">
             Our{' '}
-            <Link href="/services" className="link font-medium">
+            <Link href="/services/code-audit" className="link font-medium">
               Code Quality Audit service
             </Link>{' '}
             includes API surface reviews, identifying inconsistencies, breaking changes, and missing standards across

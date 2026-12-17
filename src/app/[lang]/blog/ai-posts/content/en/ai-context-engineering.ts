@@ -41,7 +41,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        "Everything in a request counts toward the context window, the model's working memory for that request. Anthropic's documentation lists the system prompt, the messages (including documents and tool results) and the tool definitions.",
+        'Everything in a request counts toward the ',
+        { link: 'context window', href: '/ai-glossary#context-window' },
+        ", the model's working memory for that request. Anthropic's documentation lists the system prompt, the messages (including documents and tool results) and the tool definitions.",
       ],
     },
     {
@@ -169,7 +171,8 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Retrieval-augmented generation (RAG) gives AI your documents without overloading it: a search step finds the most relevant passages and places only those in the context. The approach was introduced in a 2020 research paper.',
+        { link: 'Retrieval-augmented generation (RAG)', href: '/ai-glossary#rag' },
+        ' gives AI your documents without overloading it: a search step finds the most relevant passages and places only those in the context. The approach was introduced in a 2020 research paper.',
       ],
     },
     {
@@ -203,7 +206,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'The Model Context Protocol (MCP) is an open standard for connecting AI applications to the systems that hold your data, such as a CRM, ERP, ticket tracker or code repository. Anthropic released it as open source in November 2024 and in December 2025 donated it to the new Agentic AI Foundation under the Linux Foundation. At that point the Linux Foundation reported more than 10,000 published MCP servers and support in ChatGPT, Gemini, Microsoft Copilot, VS Code, Claude and Cursor. An MCP server typically sits in front of one system and offers tools, such as ',
+        'The ',
+        { link: 'Model Context Protocol (MCP)', href: '/ai-glossary#mcp' },
+        ' is an open standard for connecting AI applications to the systems that hold your data, such as a CRM, ERP, ticket tracker or code repository. Anthropic released it as open source in November 2024 and in December 2025 donated it to the new Agentic AI Foundation under the Linux Foundation. At that point the Linux Foundation reported more than 10,000 published MCP servers and support in ChatGPT, Gemini, Microsoft Copilot, VS Code, Claude and Cursor. An MCP server typically sits in front of one system and offers tools, such as ',
         { em: 'find an order' },
         ', that MCP-compatible AI applications can use.',
       ],

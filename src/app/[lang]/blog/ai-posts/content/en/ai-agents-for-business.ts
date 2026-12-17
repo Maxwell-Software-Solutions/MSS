@@ -88,7 +88,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        "An agent acts through tools: defined actions such as searching orders, reading a PDF or creating a draft email. OpenAI's guide distinguishes data tools, which fetch context (querying a CRM, reading PDF documents, searching the web), from action tools, which change something (sending emails, updating a CRM record, handing a ticket to a person). Each tool connects to one of your systems through an API or through the Model Context Protocol (MCP), an open standard for connecting AI applications to the systems that hold your data. Typical tasks:",
+        "An agent acts through tools: defined actions such as searching orders, reading a PDF or creating a draft email. OpenAI's guide distinguishes data tools, which fetch context (querying a CRM, reading PDF documents, searching the web), from action tools, which change something (sending emails, updating a CRM record, handing a ticket to a person). Each tool connects to one of your systems through an API or through the ",
+        { link: 'Model Context Protocol (MCP)', href: '/ai-glossary#mcp' },
+        ', an open standard for connecting AI applications to the systems that hold your data. Typical tasks:',
       ],
     },
     {
@@ -213,7 +215,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Meta\'s "Agents Rule of Two" adds a simple test. Until prompt injection can be reliably detected, an agent should combine no more than two of these in one session: processing untrusted input, accessing sensitive systems or private data, and changing things or communicating externally. If it needs all three, it should not run autonomously and needs supervision such as human approval. An email agent that reads incoming mail, looks up your CRM and sends replies has all three, which is why its replies should go to a person first.',
+        'Meta\'s "Agents Rule of Two" adds a simple test. Until ',
+        { link: 'prompt injection', href: '/ai-glossary#prompt-injection' },
+        ' can be reliably detected, an agent should combine no more than two of these in one session: processing untrusted input, accessing sensitive systems or private data, and changing things or communicating externally. If it needs all three, it should not run autonomously and needs supervision such as human approval. An email agent that reads incoming mail, looks up your CRM and sends replies has all three, which is why its replies should go to a person first.',
       ],
     },
     {

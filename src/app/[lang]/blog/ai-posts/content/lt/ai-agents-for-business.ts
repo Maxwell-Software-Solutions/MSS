@@ -88,7 +88,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Agentas veikia naudodamasis įrankiais. Įrankis yra apibrėžtas veiksmas, pavyzdžiui, užsakymų paieška, PDF failo skaitymas ar el. laiško juodraščio kūrimas. OpenAI vadove skiriami du įrankių tipai. Duomenų įrankiai gauna kontekstą (užklausa CRM sistemai, PDF dokumentų skaitymas, paieška internete), o veiksmų įrankiai ką nors pakeičia (el. laiškų siuntimas, CRM įrašo atnaujinimas, kreipinio perdavimas žmogui). Kiekvienas įrankis jungiasi prie vienos iš jūsų sistemų per programavimo sąsają (API) arba per Model Context Protocol (MCP). MCP yra atviras standartas, skirtas DI programoms sujungti su sistemomis, kuriose laikomi jūsų duomenys. Tipinės užduotys:',
+        'Agentas veikia naudodamasis įrankiais. Įrankis yra apibrėžtas veiksmas, pavyzdžiui, užsakymų paieška, PDF failo skaitymas ar el. laiško juodraščio kūrimas. OpenAI vadove skiriami du įrankių tipai. Duomenų įrankiai gauna kontekstą (užklausa CRM sistemai, PDF dokumentų skaitymas, paieška internete), o veiksmų įrankiai ką nors pakeičia (el. laiškų siuntimas, CRM įrašo atnaujinimas, kreipinio perdavimas žmogui). Kiekvienas įrankis jungiasi prie vienos iš jūsų sistemų per programavimo sąsają (API) arba per ',
+        { link: 'Model Context Protocol (MCP)', href: '/ai-glossary#mcp' },
+        '. MCP yra atviras standartas, skirtas DI programoms sujungti su sistemomis, kuriose laikomi jūsų duomenys. Tipinės užduotys:',
       ],
     },
     {
@@ -216,7 +218,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Dar vieną paprastą patikrinimą siūlo bendrovės Meta agentų „dviejų taisyklė“ (angl. Agents Rule of Two). Kol įvesties manipuliacijos (angl. prompt injection) nepavyksta patikimai aptikti, vienoje sesijoje agentas turėtų derinti ne daugiau kaip du iš šių trijų dalykų: apdoroti nepatikimą įvestį, pasiekti jautrias sistemas ar privačius duomenis ir atlikti pakeitimus ar bendrauti su išore. Jei agentui reikia visų trijų, jis neturėtų veikti savarankiškai: jam būtina priežiūra, pavyzdžiui, žmogaus patvirtinimas. El. pašto agentas, kuris skaito gaunamus laiškus, ieško informacijos jūsų CRM sistemoje ir atsako siuntėjams, daro visus tris dalykus, todėl jo atsakymus pirmiausia turėtų peržiūrėti žmogus.',
+        'Dar vieną paprastą patikrinimą siūlo bendrovės Meta agentų „dviejų taisyklė“ (angl. Agents Rule of Two). Kol ',
+        { link: 'įvesties manipuliacijos (angl. prompt injection)', href: '/ai-glossary#prompt-injection' },
+        ' nepavyksta patikimai aptikti, vienoje sesijoje agentas turėtų derinti ne daugiau kaip du iš šių trijų dalykų: apdoroti nepatikimą įvestį, pasiekti jautrias sistemas ar privačius duomenis ir atlikti pakeitimus ar bendrauti su išore. Jei agentui reikia visų trijų, jis neturėtų veikti savarankiškai: jam būtina priežiūra, pavyzdžiui, žmogaus patvirtinimas. El. pašto agentas, kuris skaito gaunamus laiškus, ieško informacijos jūsų CRM sistemoje ir atsako siuntėjams, daro visus tris dalykus, todėl jo atsakymus pirmiausia turėtų peržiūrėti žmogus.',
       ],
     },
     {
