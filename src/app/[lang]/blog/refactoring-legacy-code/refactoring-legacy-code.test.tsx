@@ -53,6 +53,12 @@ describe('Refactoring Legacy Code blog post', () => {
     expect(screen.getByRole('link', { name: 'Worked Example' })).toBeInTheDocument();
   });
 
+  it('marks the success metric targets as examples', () => {
+    render(<RefactoringLegacyCodePost />);
+    expect(screen.getByText(/The targets below are examples; set your own/)).toBeInTheDocument();
+    expect(screen.getByText('Target: 50%+ reduction')).toBeInTheDocument();
+  });
+
   it('renders the introduction section', () => {
     render(<RefactoringLegacyCodePost />);
     expect(screen.getByRole('heading', { name: /What is Legacy Code and Why Should You Care\?/i })).toBeInTheDocument();

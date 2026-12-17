@@ -50,4 +50,15 @@ describe('SVG asset integrity', () => {
     });
     expect(failures).toEqual([]);
   });
+
+  it('draws no percentages or multipliers as text (owner rule: no unsourced statistics in the art)', () => {
+    const figure = /\d\s*(?:%|×|x\b)/;
+    const found = svgFiles.flatMap((rel) =>
+      [...fs.readFileSync(path.join(imagesRoot, rel), 'utf8').matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)]
+        .map((match) => (match[1] ?? '').replace(/<[^>]+>/g, '').trim())
+        .filter((text) => figure.test(text))
+        .map((text) => `${rel}: ${text}`)
+    );
+    expect(found).toEqual([]);
+  });
 });

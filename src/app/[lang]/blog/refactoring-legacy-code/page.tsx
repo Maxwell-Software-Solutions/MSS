@@ -498,7 +498,8 @@ export default function RefactoringLegacyCodePost(): ReactElement {
 
           <p className="mb-6">
             To justify continued investment in refactoring, you need to measure and track the impact of your efforts.
-            Here are the key metrics to monitor:
+            Here are the key metrics to monitor. The targets below are examples; set your own from where your team is
+            today.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8">
