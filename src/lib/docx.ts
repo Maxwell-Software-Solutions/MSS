@@ -113,6 +113,7 @@ const CONTENT_TYPES =
   '<Default Extension="xml" ContentType="application/xml"/>' +
   '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
   '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+  '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>' +
   '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>';
 
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
@@ -122,7 +123,14 @@ const PACKAGE_RELS =
   '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>';
 const DOCUMENT_RELS =
   `${XML}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
-  `<Relationship Id="rId1" Type="${REL}/styles" Target="styles.xml"/></Relationships>`;
+  `<Relationship Id="rId1" Type="${REL}/styles" Target="styles.xml"/>` +
+  `<Relationship Id="rId2" Type="${REL}/settings" Target="settings.xml"/></Relationships>`;
+
+/** Word 2013 and later layout, so Word opens the file without Compatibility Mode */
+const SETTINGS =
+  `${XML}<w:settings xmlns:w="${W}"><w:compat>` +
+  '<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>' +
+  '</w:compat></w:settings>';
 
 const coreXml = (doc: DocxDocument): string =>
   `${XML}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" ` +
@@ -193,5 +201,6 @@ export function buildDocx(doc: DocxDocument): Buffer {
     ['word/_rels/document.xml.rels', DOCUMENT_RELS],
     ['word/document.xml', documentXml(doc)],
     ['word/styles.xml', stylesXml(doc.lang)],
+    ['word/settings.xml', SETTINGS],
   ]);
 }

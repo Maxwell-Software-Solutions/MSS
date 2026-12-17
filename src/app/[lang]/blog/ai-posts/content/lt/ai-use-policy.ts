@@ -28,7 +28,7 @@ const content: AiPostContent = {
         'Nacionalinis kibernetinio saugumo centras (NKSC) DI naudojimo politikoje siūlo aptarti bent tris dalykus: leidžiamas sistemas ir informaciją, prieigos teises ir kontrolės priemones.',
       ],
       [
-        'Jei įmonėje vidutiniškai dirba 20 ar daugiau darbuotojų, darbo tarybą informuokite likus ne mažiau kaip 10 darbo dienų iki planuojamo tvirtinimo (Darbo kodekso 206 straipsnis).',
+        'Jei įmonėje vidutiniškai dirba 20 ar daugiau darbuotojų, apie DI naudojimo tvarką darbo tarybą informuokite likus ne mažiau kaip 10 darbo dienų iki planuojamo jos tvirtinimo (Darbo kodekso 206 straipsnis).',
       ],
       [
         'ES DI aktas nenurodo, kaip mokyti darbuotojus, bet įmonė turi imtis priemonių, padedančių ugdyti jų raštingumą DI srityje.',
@@ -130,7 +130,7 @@ const content: AiPostContent = {
         { strong: '8. Klaidos ir incidentai.' },
         ' Jei asmens duomenys ar konfidenciali informacija pateko į netinkamą įrankį arba klaidingas DI rezultatas jau pasiekė klientą, nedelsdami pranešame [pareigos, kontaktas]. ',
         { em: 'Pavyzdys:' },
-        ' darbuotojas per klaidą įkėlė klientų sąrašą į asmeninę paskyrą ir tą pačią valandą parašė atsakingam darbuotojui. Failas ištrinamas, incidentas aprašomas įmonės dokumentuose ir įvertinama, ar reikia pranešti Valstybinei duomenų apsaugos inspekcijai.',
+        ' darbuotojas per klaidą įkėlė klientų sąrašą į asmeninę paskyrą ir tą pačią valandą parašė atsakingam asmeniui. Failas ištrinamas, incidentas aprašomas įmonės dokumentuose ir įvertinama, ar reikia pranešti Valstybinei duomenų apsaugos inspekcijai.',
       ],
     },
     {
@@ -191,7 +191,7 @@ const content: AiPostContent = {
           { strong: 'Ką sprendžia tik žmogus.' },
           ' BDAR 22 straipsnis su keliomis išimtimis suteikia žmogui teisę, kad jam nebūtų taikomas vien automatizuotai priimtas sprendimas, turintis teisinį ar panašiai didelį poveikį. DI, skirtas kandidatams atrinkti ar darbuotojams vertinti, pagal DI aktą paprastai laikomas ',
           { link: 'didelės rizikos sistema', href: '/ai-glossary#high-risk-ai-system' },
-          ', kuriai nuo 2027 m. gruodžio 2 d. bus taikomos griežtesnės taisyklės. Darbe naudoti DI žmonių emocijoms nustatyti draudžiama jau nuo 2025 m. vasario 2 d., nebent to reikia dėl medicininių ar saugos priežasčių (DI akto 5 straipsnis). Europos Komisijos gairėse, kurios nėra privalomos, paaiškinta, kad draudimas apima ir kandidatus ir taikomas, kai emocijos nustatomos pagal balsą, veidą ar kitus biometrinius duomenis.',
+          ', kuriai nuo 2027 m. gruodžio 2 d. bus taikomos griežtesnės taisyklės. Darbe naudoti DI žmonių emocijoms nustatyti draudžiama jau nuo 2025 m. vasario 2 d., nebent to reikia dėl medicininių ar saugos priežasčių (DI akto 5 straipsnis). Europos Komisijos gairėse, kurios nėra privalomos, paaiškinta, kad draudimas apima ir kandidatus. Jis taikomas, kai emocijos nustatomos pagal balsą, veidą ar kitus biometrinius duomenis.',
         ],
         [
           { strong: 'Kada sakome, kad tai DI.' },
@@ -227,7 +227,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Tvarka veikia tik su sąrašu, kurį lengva rasti ir suprasti. Sąrašą laikykite atskirame dokumente, o ne tvarkos priede: tada, mūsų supratimu, įtraukus naują įrankį, pačios tvarkos keisti ir darbo tarybos iš naujo informuoti nereikės, nebent įrankis skirtas darbuotojams stebėti ar vertinti. NKSC 2024 m. gairėse siūlomame registre yra trys skiltys: įrankis, jo savininkas organizacijoje ir ar jis skirtas darbui su konfidencialia informacija. Siūlome pridėti leidžiamus duomenis, paskirtį, sistemas, prie kurių įrankį galima jungti, ir peržiūros datą, pavyzdžiui:',
+        'Tvarka veikia tik su sąrašu, kurį lengva rasti ir suprasti. Sąrašą laikykite atskirame dokumente, o ne tvarkos priede: tada, mūsų supratimu, įtraukus naują įrankį, pačios tvarkos keisti ir darbo tarybos iš naujo informuoti nereikės, nebent įrankis skirtas darbuotojams stebėti ar vertinti arba juos įrašo. NKSC 2024 m. gairėse siūlomame registre yra trys skiltys: įrankis, jo savininkas organizacijoje ir ar jis skirtas darbui su konfidencialia informacija. Siūlome pridėti leidžiamus duomenis, paskirtį, sistemas, prie kurių įrankį galima jungti, ir peržiūros datą, pavyzdžiui:',
       ],
     },
     {
@@ -239,7 +239,7 @@ const content: AiPostContent = {
         [
           'Vertimo programa',
           'Viešus, vidinius, konfidencialius ir asmens duomenis',
-          'Laiškai ir sutartys, jei tai leidžia konfidencialumo sutartys',
+          'Laiškai ir sutartys, jei tai leidžia konfidencialumo susitarimai',
           'Nejungiame',
           'Biuro administratorė',
           '[data]',
@@ -307,11 +307,11 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Naudojimo registravimas.' },
-          ' Jei DI įrankių naudojimo neregistruojate, 9 taisyklėje „Prieiga ir kontrolė“ išbraukite sakinius apie registravimą. Jei registruojate, tai, mūsų supratimu, yra darbuotojų stebėsena. Tada kiekvieną darbuotoją turite informuoti pasirašytinai ar kitu informavimo faktą įrodančiu būdu ir pateikti visą BDAR 13 straipsnyje nurodytą informaciją, pavyzdžiui, registravimo tikslą, teisinį pagrindą, duomenų gavėjus, saugojimo laikotarpį ir tai, kokias teises darbuotojas turi (Asmens duomenų teisinės apsaugos įstatymo 5 straipsnis). Prieš pradėdami registruoti atlikite poveikio duomenų apsaugai vertinimą: pagal Valstybinės duomenų apsaugos inspekcijos sąrašą jis privalomas, kai stebimas darbuotojų elgesys.',
+          ' Jei DI įrankių naudojimo neregistruojate, 9 taisyklėje „Prieiga ir kontrolė“ išbraukite sakinius apie registravimą. Jei registruojate, tai, mūsų supratimu, yra darbuotojų stebėsena. Tada kiekvieną darbuotoją turite informuoti pasirašytinai ar kitu informavimo faktą įrodančiu būdu ir pateikti visą BDAR 13 straipsnyje nurodytą informaciją, pavyzdžiui, registravimo tikslą, teisinį pagrindą, duomenų gavėjus, saugojimo laikotarpį ir tai, kokias teises darbuotojas turi (Asmens duomenų teisinės apsaugos įstatymo 5 straipsnis). Prieš pradėdami registruoti, atlikite poveikio duomenų apsaugai vertinimą: pagal Valstybinės duomenų apsaugos inspekcijos sąrašą jis privalomas, kai stebimas darbuotojų elgesys.',
         ],
         [
           { strong: 'Kalba.' },
-          ' Jei dirba užsieniečių, tvarką jiems pateikite ir kita jiems suprantama kalba (žr. 4 žingsnį toliau). Anglišką šio teksto versiją rasite perjungę puslapio kalbą į EN.',
+          ' Jei jūsų įmonėje dirba užsieniečių, tvarką jiems pateikite ir kita jiems suprantama kalba (žr. 4 žingsnį toliau). Anglišką šio teksto versiją rasite perjungę puslapio kalbą į EN.',
         ],
         [
           { strong: 'Sutartys su klientais.' },
@@ -439,7 +439,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Per kiek laiko galima patvirtinti DI naudojimo tvarką?',
-        answer: 'Jei įmonėje vidutiniškai dirba mažiau kaip 20 darbuotojų, Darbo kodekso 206 straipsnis netaikomas, todėl tvarką galite patvirtinti ir paskelbti iš karto. Kai darbuotojų 20 ar daugiau, darbo tarybą informuokite likus ne mažiau kaip 10 darbo dienų iki tvirtinimo, o jei ji pareikalauja konsultacijų, numatykite apie mėnesį. Jei nėra nei darbo tarybos, nei profesinės sąjungos, pirmiausia reikia darbo tarybos rinkimų: jie turi įvykti ne vėliau kaip per du mėnesius nuo rinkimų komisijos sudarymo (171 straipsnis).',
+        answer: 'Jei įmonėje vidutiniškai dirba mažiau kaip 20 darbuotojų, Darbo kodekso 206 straipsnis netaikomas, todėl tvarką galite patvirtinti ir paskelbti iš karto. Kai darbuotojų 20 ar daugiau, darbo tarybą informuokite likus ne mažiau kaip 10 darbo dienų iki tvirtinimo, o jei ji pareikalauja konsultacijų, numatykite apie mėnesį. Jei nėra nei darbo tarybos, nei profesinės sąjungos, siūlome pirmiausia surengti darbo tarybos rinkimus: pagal kodeksą jie turi įvykti ne vėliau kaip per du mėnesius nuo rinkimų komisijos sudarymo (171 straipsnis).',
       },
       {
         question: 'Ar darbo taryba turi pritarti DI naudojimo tvarkai?',
@@ -451,7 +451,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Ar darbuotojai turi pasirašyti, kad susipažino su tvarka?',
-        answer: 'Naują darbuotoją su darbovietės tvarka darbdavys supažindina pasirašytinai, dar prieš jam pradedant dirbti (Darbo kodekso 42 straipsnis). Kitiems paprastai pakanka tvarką paskelbti įmonėje įprastais būdais (3 straipsnis). Išimtis yra stebėsena ir garso įrašai. Mūsų supratimu, ji taikoma ir tada, kai registruojate, kas naudoja DI įrankius, arba jais įrašote susitikimus: apie tai kiekvieną darbuotoją turite informuoti pasirašytinai ar kitu informavimo faktą įrodančiu būdu, pavyzdžiui, el. laišku, kurio gavimą jis patvirtina (Asmens duomenų teisinės apsaugos įstatymo 5 straipsnis). Todėl mūsų tekste susipažinimą patvirtina visi darbuotojai.',
+        answer: 'Naują darbuotoją su darbovietės tvarka darbdavys supažindina pasirašytinai, dar prieš jam pradedant dirbti (Darbo kodekso 42 straipsnis). Kitiems paprastai pakanka tvarką paskelbti įmonėje įprastais būdais (3 straipsnis). Išimtis yra stebėsena ir garso įrašai. Mūsų supratimu, ji taikoma ir tada, kai registruojate, kas naudoja DI įrankius, arba jais įrašote susitikimus: apie tai kiekvieną darbuotoją turite informuoti pasirašytinai ar kitu informavimo faktą įrodančiu būdu, pavyzdžiui, el. laišku, kurio gavimą jis patvirtina (Asmens duomenų teisinės apsaugos įstatymo 5 straipsnis). Todėl mūsų tekste susipažinimą patvirtina visi darbuotojai. Jei registruojate ar įrašote, kartu su tekstu pateikite ir BDAR 13 straipsnyje nurodytą informaciją apie šį duomenų tvarkymą.',
       },
     ],
   },

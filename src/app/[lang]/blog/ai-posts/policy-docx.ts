@@ -18,10 +18,11 @@ export const POLICY_DOCX: Readonly<Record<PostLang, string>> = {
 /** The file's own words, which the page does not have */
 const TEXT = {
   en: {
-    lang: 'en-GB',
-    note: `Template from ${SITE_CONFIG.url}/blog/ai-use-policy, not legal advice. Adapt it to your company, show it to your lawyer or data protection officer and delete this note.`,
+    lang: 'en-US',
+    note: `Template from ${SITE_CONFIG.url}/blog/ai-use-policy, not legal advice. In Lithuania, the text employees sign must be in Lithuanian; a Lithuanian version is at ${SITE_CONFIG.url}/data/di-naudojimo-tvarka.docx. Adapt it to your company, show it to your lawyer or data protection officer and delete this note.`,
     separate: 'Keep the list as a separate document, not as an annex to the policy.',
-    sheet: 'Acknowledgement of the policy',
+    sheet: 'Signature sheet',
+    sheetNote: 'If you log the use of AI tools (rule 9) or record meetings, give employees the information on that processing required by Article 13 of the GDPR together with this sheet, and delete this note.',
     confirm: 'I have read the policy on the use of artificial intelligence and will follow it.',
     head: ['No.', 'Name', 'Role', 'Date', 'Signature'],
   },
@@ -30,6 +31,7 @@ const TEXT = {
     note: `Pavyzdinis tekstas iš ${SITE_CONFIG.url}/blog/ai-use-policy?lang=lt, o ne teisinė konsultacija. Pritaikykite jį savo įmonei, parodykite teisininkui ar duomenų apsaugos pareigūnui ir šią pastabą ištrinkite.`,
     separate: 'Sąrašą laikykite atskirame dokumente, o ne tvarkos priede.',
     sheet: 'Susipažinimo su tvarka lapas',
+    sheetNote: 'Jei registruojate DI įrankių naudojimą (9 taisyklė) ar įrašote susitikimus, kartu su šiuo lapu darbuotojams pateikite BDAR 13 straipsnyje nurodytą informaciją apie šį duomenų tvarkymą, o šią pastabą ištrinkite.',
     confirm: 'Su Dirbtinio intelekto naudojimo tvarkos aprašu susipažinau ir įsipareigoju jo laikytis.',
     head: ['Nr.', 'Vardas, pavardė', 'Pareigos', 'Data', 'Parašas'],
   },
@@ -61,6 +63,7 @@ export function policyBlocks(lang: PostLang): DocxBlock[] {
     { table: [list.head, ...list.rows], widths: [3, 4, 4, 3, 3, 2] },
     { pageBreak: true },
     { heading: words.sheet },
+    { note: words.sheetNote },
     { paragraph: [words.confirm] },
     { table: [[...words.head], ...signatures], widths: [1, 5, 4, 3, 4], rowHeight: 567 },
   ];

@@ -28,7 +28,7 @@ const content: AiPostContent = {
         "Lithuania's National Cyber Security Centre (NKSC) suggests covering at least three things in an AI use policy: allowed systems and information, access rights and control measures.",
       ],
       [
-        'If your company in Lithuania employs 20 or more people on average, inform the works council at least 10 working days before the planned approval (Labour Code, Article 206).',
+        'If your company in Lithuania employs 20 or more people on average, inform the works council about the policy at least 10 working days before you plan to approve it (Labour Code, Article 206).',
       ],
       [
         'The EU AI Act does not say how to train staff, but a company must take measures that support their AI literacy.',
@@ -45,7 +45,7 @@ const content: AiPostContent = {
       content: [
         'Copy the text into your own document or ',
         { link: 'download it as a Word file', href: '/data/ai-use-policy.docx' },
-        ' together with the sample tool list and an acknowledgement sheet. Fill in the square brackets and delete what does not fit. Policy, rules or guidelines: the name does not matter, as long as everyone who uses AI at work reads the document.',
+        ' together with the sample tool list and a signature sheet. Fill in the square brackets and delete what does not fit. Policy, rules or guidelines: the name does not matter, as long as everyone who uses AI at work reads the document.',
       ],
     },
     { type: 'h3', id: 'policy-on-the-use-of-artificial-intelligence', text: 'Policy on the use of artificial intelligence' },
@@ -77,7 +77,7 @@ const content: AiPostContent = {
         { strong: '3. Data.' },
         ' Public information (published texts, product descriptions) may go into any tool on the list. Internal information (process descriptions, instructions), personal data (customer emails, CVs) and confidential information (contracts, payroll and health data, trade secrets) go only into the tools the list allows for them, and only as much as the task needs. Passwords and access keys never go into an AI tool. ',
         { em: 'Example:' },
-        " before asking AI to summarise a complaint, an employee deletes the customer's name, phone number and address.",
+        " before asking AI to sum up a complaint, an employee deletes the customer's name, phone number and address.",
       ],
     },
     {
@@ -111,7 +111,7 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         { strong: '7. Training.' },
-        ' Before using AI tools, an employee takes a short training session on this policy, typical AI mistakes and the data rules. [Role] organises the training at least once a year and keeps a record of who attended. ',
+        ' Before using AI tools, an employee takes a short training session on this policy, typical AI mistakes and the data rules. [Role] runs the training at least once a year and keeps a record of who attended. ',
         { em: 'Example:' },
         ' a 45-minute session in which the team does one of its own tasks with AI, finds a mistake in the result and goes over the data rules.',
       ],
@@ -216,13 +216,13 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'The policy works only with a list that is easy to find and understand. Keep it as a separate document, not as an annex to the policy: then, as we understand it, adding a tool does not change the policy itself and needs no new round with the works council, unless the tool is meant to monitor or assess employees. The register in the 2024 NKSC guidelines has three columns: the tool, its owner in the organisation and whether it is meant for confidential information. We suggest adding the allowed data, the purpose, the systems it may be connected to and a review date, for example:',
+        'The policy works only with a list that is easy to find and understand. Keep it as a separate document, not as an annex to the policy: then, as we understand it, adding a tool does not change the policy itself and needs no new round with the works council, unless the tool is meant to monitor or assess employees or records them. The register in the 2024 NKSC guidelines has three columns: the tool, its owner in the organisation and whether it is meant for confidential information. We suggest adding the allowed data, the purpose, the systems it may be connected to and a review date, for example:',
       ],
     },
     {
       type: 'table',
       caption: 'Example of a list of approved AI tools',
-      head: ['Tool', 'Which data may go in', 'What we use it for', 'What it may be connected to', 'Who is responsible', 'Reviewed'],
+      head: ['Tool', 'Which data may go in', 'Used for', 'What it may be connected to', 'Who is responsible', 'Reviewed'],
       rows: [
         ['Chat assistant (company account)', 'Public and internal', 'Drafts and summaries', 'Not connected', 'IT manager', '[date]'],
         [
@@ -424,7 +424,7 @@ const content: AiPostContent = {
       },
       {
         question: 'How soon can an AI use policy take effect in Lithuania?',
-        answer: 'If the company employs fewer than 20 people on average, Article 206 of the Labour Code does not apply, so you can approve and publish the policy at once. With 20 or more, inform the works council at least 10 working days before approval, and allow about a month if it demands consultations. If there is neither a works council nor a trade union, a works council election comes first; it must take place within two months of appointing the election commission (Article 171).',
+        answer: 'If the company employs fewer than 20 people on average, Article 206 of the Labour Code does not apply, so you can approve and publish the policy at once. With 20 or more, inform the works council at least 10 working days before approval, and allow about a month if it demands consultations. If there is neither a works council nor a trade union, we suggest holding the works council election first; the Code requires it within two months of appointing the election commission (Article 171).',
       },
       {
         question: 'Does the works council have to agree to the AI use policy?',
@@ -436,7 +436,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Do employees have to sign that they have read the policy?',
-        answer: 'In Lithuania, a new employee confirms by signature that they have read the rules of the workplace before starting work (Labour Code, Article 42). For everyone else it is usually enough to publish the policy in the ways usual in the company (Article 3). The exception is monitoring and audio recording. In our reading, it covers logging who uses AI tools and recording meetings with them: then you must inform every employee with a signature or in another way that proves it, for example by an email they confirm (Law on Legal Protection of Personal Data, Article 5). That is why our text asks every employee to confirm.',
+        answer: 'In Lithuania, a new employee confirms by signature that they have read the rules of the workplace before starting work (Labour Code, Article 42). For everyone else it is usually enough to publish the policy in the ways usual in the company (Article 3). The exception is monitoring and audio recording. In our reading, it covers logging who uses AI tools and recording meetings with them: then you must inform every employee with a signature or in another way that proves it, for example by an email they confirm (Law on Legal Protection of Personal Data, Article 5). That is why our text asks every employee to confirm. If you log or record, hand out the information on that processing required by Article 13 of the GDPR together with the text.',
       },
     ],
   },

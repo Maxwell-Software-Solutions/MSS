@@ -93,10 +93,14 @@ describe.each(langs)('AI use policy Word file (%s)', (lang: PostLang) => {
 
   it('is a Word package with the parts Word needs', () => {
     expect(file.subarray(0, 4)).toEqual(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
-    for (const part of ['[Content_Types].xml', '_rels/.rels', 'word/document.xml', 'word/styles.xml']) {
+    for (const part of ['[Content_Types].xml', '_rels/.rels', 'word/document.xml', 'word/styles.xml', 'word/settings.xml']) {
       expect(xml).toContain(part);
     }
     expect(xml).not.toMatch(/[–—]/);
+    // Word opens it without Compatibility Mode, and in the right language: Lithuanian, or US English (never en-GB)
+    expect(xml).toContain('w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"');
+    expect(xml).toContain(`<w:lang w:val="${lang === 'lt' ? 'lt-LT' : 'en-US'}"/>`);
+    expect(xml).not.toContain('en-GB');
   });
 
   it('holds the page text to copy and the sample list, word for word', () => {
