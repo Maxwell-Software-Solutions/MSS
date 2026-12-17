@@ -10,9 +10,9 @@ import type { PostLang } from './types';
 export const AI_POST_SUMMARIES: Readonly<Record<AiPostSlug, Readonly<Record<PostLang, string>>>> = {
   'ai-use-policy': {
     en:
-      'Ten rules for using AI in a company, as a text to copy and adapt, with a reason and an example for each. It explains what employers in Lithuania must do before the policy takes effect (inform and consult the works council, publish it), what changes on 1 January 2027 for automated monitoring of employees, and how to keep a list of approved AI tools. Not legal advice.',
+      'Ten rules for using AI in a company, as a template to copy or download and adapt, each with an example and a reason. It explains what employers in Lithuania must do before the policy takes effect (inform and consult the works council, publish it), what changes on 1 January 2027 for automated monitoring of employees, and how to keep a list of approved AI tools. Not legal advice.',
     lt:
-      'Paruoštas dešimties DI naudojimo taisyklių tekstas, kurį įmonė gali nusikopijuoti ir pritaikyti; prie kiekvienos taisyklės pateiktas paaiškinimas ir pavyzdys. Straipsnyje aprašoma, ką Lietuvos darbdavys turi padaryti prieš tvarkai įsigaliojant (informuoti darbo tarybą, su ja konsultuotis, tvarką paskelbti), kas nuo 2027 m. sausio 1 d. keičiasi automatizuotai stebint darbuotojus ir kaip tvarkyti leidžiamų DI įrankių sąrašą. Tai pradinis tekstas, o ne teisinė konsultacija.',
+      'Paruoštas dešimties DI naudojimo taisyklių tekstas su pavyzdžiais, kurį įmonė gali nusikopijuoti ar atsisiųsti ir pritaikyti; kiekviena taisyklė paaiškinta. Straipsnyje aprašoma, ką Lietuvos darbdavys turi padaryti prieš tvarkai įsigaliojant (informuoti darbo tarybą, su ja konsultuotis, tvarką paskelbti), kas nuo 2027 m. sausio 1 d. keičiasi automatizuotai stebint darbuotojus ir kaip tvarkyti leidžiamų DI įrankių sąrašą. Tai pavyzdinis tekstas, o ne teisinė konsultacija.',
   },
   'ai-adoption-lithuania': {
     en:

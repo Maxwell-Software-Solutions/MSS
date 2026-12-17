@@ -93,33 +93,34 @@ const common = (slug: AiPostSlug, published: string = AI_POSTS_PUBLISHED) =>
 export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   'ai-use-policy': {
     ...common('ai-use-policy', AI_USE_POLICY_PUBLISHED),
-    title: 'AI Use Policy for a Company: A Text You Can Adapt',
-    seoTitle: 'AI Use Policy for Companies: Text to Adapt',
+    title: 'AI Use Policy for a Company: A Template You Can Adapt',
+    seoTitle: 'AI Use Policy Template for Companies',
     description:
-      'An AI use policy text you can adapt: approved tools, which data may go in, who checks the output, staff training and the works council step in Lithuania.',
+      'An AI use policy template you can adapt: approved tools, which data may go in, who checks the output, staff training and the works council step in Lithuania.',
     excerpt:
-      'Ten rules for using AI at work that a company can copy and adapt: approved tools, data, checking results, decisions that stay with people, training and incidents, each with a reason and an example. Plus the works council step in Lithuania and a checklist for the list of approved tools.',
+      'Ten rules for using AI at work that a company can copy or download as a Word file and adapt: approved tools, data, checking results, decisions only a person makes, training and incidents, each with an example and a reason. Plus the works council step in Lithuania and a checklist for the list of approved tools.',
     keywords: [
       'AI use policy',
       'AI policy for companies',
       'AI policy template',
+      'AI use policy template Word',
       'AI policy for small business',
       'AI policy for employees',
       'list of approved AI tools',
       'works council Lithuania',
     ],
-    readTime: '10 min read',
+    readTime: '15 min read',
     category: 'AI for Business',
     tags: ['AI policy', 'AI adoption', 'AI literacy', 'EU AI Act', 'GDPR', 'Lithuania'],
     lt: {
       title: 'Dirbtinio intelekto naudojimo tvarka įmonėje: tekstas, kurį galite pritaikyti',
       seoTitle: 'DI naudojimo tvarka įmonėje: pavyzdys',
       description:
-        'DI naudojimo tvarka įmonei: tekstas, kurį galite pritaikyti. Leidžiami įrankiai ir duomenys, rezultatų tikrinimas, mokymai ir konsultavimasis su darbo taryba.',
+        'Dešimt DI naudojimo taisyklių, kurias įmonė gali nusikopijuoti: leidžiami įrankiai, duomenys, rezultatų tikrinimas, mokymai. Ir kada informuoti darbo tarybą.',
       excerpt:
-        'Dešimt DI naudojimo taisyklių, kurias įmonė gali nusikopijuoti ir pritaikyti: leidžiami įrankiai, duomenys, rezultatų tikrinimas, žmogui paliekami sprendimai, mokymai ir incidentai. Prie kiekvienos rasite paaiškinimą ir pavyzdį, taip pat darbo tarybos informavimo žingsnius ir leidžiamų įrankių kontrolinį sąrašą.',
+        'Dešimt DI naudojimo taisyklių, kurias įmonė gali nusikopijuoti arba atsisiųsti kaip Word failą ir pritaikyti: leidžiami įrankiai, duomenys, rezultatų tikrinimas, sprendimai, kuriuos priima tik žmogus, mokymai ir incidentai. Prie kiekvienos taisyklės rasite pavyzdį ir paaiškinimą. Taip pat aprašome, kaip informuoti darbo tarybą ir kaip sudaryti leidžiamų įrankių sąrašą.',
       category: 'DI verslui',
-      readTime: '9 min. skaitymo',
+      readTime: '12 min. skaitymo',
       tags: ['DI naudojimo tvarka', 'DI diegimas', 'Raštingumas DI srityje', 'DI aktas', 'BDAR', 'Lietuva'],
       keywords: [
         'DI naudojimo tvarka',
