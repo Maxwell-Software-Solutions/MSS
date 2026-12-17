@@ -89,7 +89,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        "The figures in this section are from Eurostat's tables isoc_e_aits, isoc_e_aips and isoc_e_airnus, published on 15 December 2026. The questions on purposes and barriers were optional, so those EU figures cover only the countries that reported on them. Eurostat's news release shows two of these EU figures 0.1 point higher: 20.0% for 2025 and 20.8% for analysing written language. For more on Lithuania, see our article on ",
+        "The figures in this section are from Eurostat's tables isoc_e_aits, isoc_e_aips and isoc_e_airnus, published on 15 December 2026. The questions on purposes and barriers were optional, so those EU figures cover only the countries that reported on them. Eurostat's news release shows two of these EU figures 0.1 point higher: 20.0% for 2025 and 20.8% for analysing written language in 2026. For more on Lithuania, see our article on ",
         { link: 'AI adoption in Lithuania', href: '/blog/ai-adoption-lithuania' },
         '.',
       ],

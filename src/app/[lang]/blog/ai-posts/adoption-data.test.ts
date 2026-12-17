@@ -198,7 +198,7 @@ describe("leads and lags, against the survey's margin of error", () => {
     const beyond = Object.keys(margins).filter((key) => key.startsWith('sector.') && reads(key) === 'beyond');
     expect(beyond).toEqual(['sector.LT.C.2026', 'sector.LT.F.2026']);
     expect(post('en').s6).toContain('Lithuania is above the EU in manufacturing (34.7% against 29.7%) and construction (31.1% against 22.8%). In the other sectors the gap is within');
-    expect(post('lt').s6).toContain('Lietuvos rodiklis didesnis nei ES apdirbamojoje gamyboje (34,7 proc., ES 29,7 proc.) ir statyboje (31,1 proc., ES 22,8 proc.). Kituose sektoriuose skirtumas neviršija');
+    expect(post('lt').s6).toContain('Apdirbamojoje gamyboje (34,7 proc., ES 29,7 proc.) ir statyboje (31,1 proc., ES 22,8 proc.) Lietuvos rodiklis didesnis nei ES. Kituose sektoriuose skirtumas neviršija');
   });
 
   it('size classes are level with the EU; of the technologies compared in the text, only recognising images is', () => {

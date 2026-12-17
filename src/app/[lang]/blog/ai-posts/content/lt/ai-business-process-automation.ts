@@ -93,7 +93,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Šio skyriaus skaičiai pateikiami pagal 2026 m. gruodžio 15 d. paskelbtas Eurostato lenteles isoc_e_aits, isoc_e_aips ir isoc_e_airnus. Klausimai apie DI paskirtį ir kliūtis buvo neprivalomi, todėl šie ES rodikliai apima tik duomenis pateikusias šalis. Eurostato pranešime du iš šių ES rodiklių yra 0,1 punkto didesni: 2025 m. bendras rodiklis 20,0 proc., o rašytinės kalbos analizės 20,8 proc. Daugiau apie Lietuvą rasite straipsnyje apie ',
+        'Šio skyriaus skaičiai pateikiami pagal 2026 m. gruodžio 15 d. paskelbtas Eurostato lenteles isoc_e_aits, isoc_e_aips ir isoc_e_airnus. Klausimai apie DI paskirtį ir kliūtis buvo neprivalomi, todėl šie ES rodikliai apima tik duomenis pateikusias šalis. Eurostato pranešime du iš šių ES rodiklių yra 0,1 punkto didesni: 2025 m. bendras rodiklis 20,0 proc., o 2026 m. rašytinės kalbos analizės rodiklis 20,8 proc. Daugiau apie Lietuvą rasite straipsnyje apie ',
         { link: 'DI naudojimą Lietuvos įmonėse', href: '/blog/ai-adoption-lithuania' },
         '.',
       ],

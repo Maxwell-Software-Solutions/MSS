@@ -16,7 +16,7 @@ const content: AiPostContent = {
   title: 'AI Adoption in Lithuania 2026: What the Statistics Show',
   intro: [
     [
-      'In 2026, 34.7% of Lithuanian companies with 10 or more employees used AI, against 32.5% in the EU, according to Eurostat. Eurostat published these figures, for every EU country, on 15 December 2026. In 2025 the shares were 21.3% in Lithuania and 19.9% in the EU. Lithuania ranks 11th of the 27 EU countries: level with Estonia (34.1%), well ahead of Latvia (18.5%) and Poland (17.5%), and well behind Finland (55.1%). Its lead over the EU is small: 2.2 points, and in a sample survey a gap of up to about 2 points can be chance.',
+      'In 2026, 34.7% of Lithuanian companies with 10 or more employees used AI, against 32.5% in the EU, according to Eurostat. Eurostat published these figures, for every EU country, on 15 December 2026. In 2025 the shares were 21.3% in Lithuania and 19.9% in the EU. Lithuania ranks 11th of the 27 EU countries: level with Estonia (34.1%), well ahead of Latvia (18.5%) and Poland (17.5%), and well behind Finland (55.1%). Its lead over the EU is small: 2.2 percentage points, and in a sample survey a gap of up to about 2 points can be chance.',
     ],
     [
       'This article shows where Lithuanian companies stand, what they use AI for and what holds the others back, and ends with advice on where to start. The ',

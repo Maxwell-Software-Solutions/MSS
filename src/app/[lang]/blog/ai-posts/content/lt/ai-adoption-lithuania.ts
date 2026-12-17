@@ -13,7 +13,7 @@ const content: AiPostContent = {
   title: 'Dirbtinis intelektas Lietuvos įmonėse 2026 m.: ką rodo statistika',
   intro: [
     [
-      'Eurostato duomenimis, 2026 m. dirbtinį intelektą (DI) naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visos ES rodiklis buvo 32,5 proc. Šiuos visų ES šalių duomenis Eurostatas paskelbė 2026 m. gruodžio 15 d. Lietuvos ir ES rodikliai 2025 m. siekė atitinkamai 21,3 ir 19,9 proc. Tarp 27 ES šalių Lietuva yra vienuolikta: jos rodiklis praktiškai toks pat kaip Estijos (34,1 proc.), gerokai didesnis nei Latvijos (18,5 proc.) ir Lenkijos (17,5 proc.), bet smarkiai atsilieka nuo Suomijos (55,1 proc.). Pranašumas prieš ES nedidelis (2,2 punkto), o atrankiniame tyrime skirtumas iki maždaug 2 punktų gali būti atsitiktinis.',
+      'Eurostato duomenimis, 2026 m. dirbtinį intelektą (DI) naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visos ES rodiklis buvo 32,5 proc. Šiuos visų ES šalių duomenis Eurostatas paskelbė 2026 m. gruodžio 15 d. Lietuvos ir ES rodikliai 2025 m. siekė atitinkamai 21,3 ir 19,9 proc. Tarp 27 ES šalių Lietuva yra vienuolikta: jos rodiklis praktiškai toks pat kaip Estijos (34,1 proc.), gerokai didesnis nei Latvijos (18,5 proc.) ir Lenkijos (17,5 proc.), bet smarkiai atsilieka nuo Suomijos (55,1 proc.). Pranašumas prieš ES nedidelis (2,2 procentinio punkto), o atrankiniame tyrime skirtumas iki maždaug 2 punktų gali būti atsitiktinis.',
     ],
     [
       'Straipsnyje parodome, kaip Lietuvos įmonės atrodo ES kontekste, kam jos naudoja DI ir kas stabdo kitas, o pabaigoje patariame, nuo ko pradėti. ',
@@ -258,7 +258,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Dažniausiai DI naudoja telekomunikacijų ir IT įmonės (Lietuvoje 79,4 proc., visoje ES 78,8 proc.), toliau rikiuojasi leidybos ir transliavimo bei profesinių paslaugų įmonės. Lietuvos rodiklis didesnis nei ES apdirbamojoje gamyboje (34,7 proc., ES 29,7 proc.) ir statyboje (31,1 proc., ES 22,8 proc.). Kituose sektoriuose skirtumas neviršija tyrimo paklaidos, nes Lietuvos sektorių rodikliai remiasi nedidelėmis imtimis.',
+        'Dažniausiai DI naudoja telekomunikacijų ir IT įmonės (Lietuvoje 79,4 proc., visoje ES 78,8 proc.), toliau rikiuojasi leidybos ir transliavimo bei profesinių paslaugų įmonės. Apdirbamojoje gamyboje (34,7 proc., ES 29,7 proc.) ir statyboje (31,1 proc., ES 22,8 proc.) Lietuvos rodiklis didesnis nei ES. Kituose sektoriuose skirtumas neviršija tyrimo paklaidos, nes Lietuvos sektorių rodikliai remiasi nedidelėmis imtimis.',
       ],
     },
     {
@@ -337,7 +337,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Visos ES 2026 m. rodikliuose (jie apima tik duomenis pateikusias šalis) pirmoje vietoje tebėra kompetencijos trūkumas (67,4 proc.), toliau rikiuojasi susirūpinimas dėl duomenų apsaugos ir privatumo (55,0 proc.) ir neaiškios teisinės pasekmės (54,4 proc.). Galimybę naudoti DI yra svarsčiusi maždaug kas penkta jo nenaudojanti Lietuvos įmonė: naujausiais duomenimis (2025 m.), tokių buvo 20,6 proc., o visoje ES 14,2 proc. (22 šalys, be Prancūzijos).',
+        'Visos ES 2026 m. rodikliuose (jie apima tik duomenis pateikusias šalis) pirmoje vietoje tebėra kompetencijos trūkumas (67,4 proc.), toliau rikiuojasi susirūpinimas dėl duomenų apsaugos ir privatumo (55,0 proc.) ir neaiškios teisinės pasekmės (54,4 proc.). Galimybę naudoti DI yra svarsčiusi maždaug kas penkta jo nenaudojanti Lietuvos įmonė: naujausiais duomenimis (2025 m.), tokių buvo 20,6 proc., o ES 14,2 proc. (22 šalys, be Prancūzijos).',
       ],
     },
     {
@@ -400,7 +400,7 @@ const content: AiPostContent = {
           link: 'DI naudojimas Lietuvos ir ES įmonėse 2021-2026 m. (CSV, 1 224 eilutės, anglų kalba)',
           href: '/data/ai-adoption-lithuania-eu.csv',
         },
-        '. Kiekvienoje eilutėje rasite Eurostato reikšmę, žymą, kodus, lentelę ir jos atnaujinimo datą. Žyma e reiškia Eurostato įvertį, žyma b reiškia laiko eilutės lūžį. Stulpeliai atskirti kableliais, o dešimtainė dalis tašku: jei „Excel“ viską rodo viename stulpelyje, atverkite failą per „Duomenys“ > „Iš teksto / CSV“.',
+        '. Kiekvienoje eilutėje rasite Eurostato reikšmę, žymą, kodus, lentelę ir jos atnaujinimo datą. Žyma e reiškia Eurostato įvertį, žyma b reiškia nutrūkusią laiko eilutę (duomenys nepalyginami su ankstesniais). Stulpeliai atskirti kableliais, o dešimtainė dalis tašku: jei „Excel“ viską rodo viename stulpelyje, atverkite failą per „Duomenys“ > „Iš teksto / CSV“.',
       ],
     },
     {
