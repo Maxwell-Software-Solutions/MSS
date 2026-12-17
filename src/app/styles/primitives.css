@@ -99,6 +99,9 @@
   .item h3 + p,
   .item h2 + p { margin-top: var(--space-2); }
   .item p { color: var(--color-text-secondary); }
+  .item h3 a { color: inherit; text-decoration: none; }
+  .item h3 a:hover,
+  .item h3 a:focus-visible { text-decoration: underline; }
   .item-icon {
     display: block;
     width: 1.5rem;

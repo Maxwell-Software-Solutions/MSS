@@ -20,11 +20,11 @@ export default function HomeContent(): ReactElement {
   const { t, language } = useLanguage();
   useReveal();
 
-  const aiServices: Array<{ icon: LineIconName; title: string; description: string }> = [
-    { icon: 'search', title: t('capabilities.adoption.title'), description: t('capabilities.adoption.body') },
-    { icon: 'bolt', title: t('capabilities.agents.title'), description: t('capabilities.agents.body') },
-    { icon: 'chat', title: t('capabilities.products.title'), description: t('capabilities.products.body') },
-    { icon: 'flask', title: t('capabilities.innovation.title'), description: t('capabilities.innovation.body') },
+  const aiServices: Array<{ icon: LineIconName; title: string; description: string; href: string }> = [
+    { icon: 'search', title: t('capabilities.adoption.title'), description: t('capabilities.adoption.body'), href: localizedHref('/services/ai-strategy', language) },
+    { icon: 'bolt', title: t('capabilities.agents.title'), description: t('capabilities.agents.body'), href: localizedHref('/services/ai-agents', language) },
+    { icon: 'chat', title: t('capabilities.products.title'), description: t('capabilities.products.body'), href: localizedHref('/services/ai-product-development', language) },
+    { icon: 'flask', title: t('capabilities.innovation.title'), description: t('capabilities.innovation.body'), href: localizedHref('/services/ai-product-development', language) },
   ];
 
   return (
@@ -53,6 +53,7 @@ export default function HomeContent(): ReactElement {
                 key={card.title}
                 icon={<LineIcon name={card.icon} className="item-icon" />}
                 title={card.title}
+                href={card.href}
                 description={card.description}
               />
             ))}
