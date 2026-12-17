@@ -93,14 +93,12 @@ const content: GlossaryContent = {
     },
     prompt: {
       term: 'Prompt',
-      alternateNames: ['system prompt'],
       definition:
         'The instructions and input you give an AI model for one task: the request itself, plus any role, rules, examples or documents sent with it. Fixed instructions set by the builder are often called a system prompt. Clear prompts state the goal, what good output looks like and what to do when information is missing.',
       ask: 'Can we see the instructions the system uses, track their versions and control who may change them?',
     },
     context: {
       term: 'Context',
-      alternateNames: ['context engineering'],
       definition:
         'Everything a model sees when it handles a task: instructions, examples, retrieved documents, conversation history, tool results and data from your systems. The model knows only its training and this context, so missing context leads to guesses. Context engineering is the work of choosing that information: enough to do the job well, and nothing it does not need.',
       ask: 'What information will the model see for each task, and who keeps that information up to date?',
@@ -203,7 +201,6 @@ const content: GlossaryContent = {
     },
     'document-cross-checking': {
       term: 'Document cross-checking',
-      alternateNames: ['three-way matching'],
       definition:
         'Comparing related documents line by line to find differences, for example an order, a delivery note and an invoice (often called three-way matching), or a certificate against a specification. AI reads the documents and flags mismatches in codes, quantities, prices or dates; a named person approves or rejects each flag, so the decision and the responsibility stay with your team.',
       ask: 'Who approves each flagged difference, and how are approvals recorded for audits?',

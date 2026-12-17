@@ -225,7 +225,7 @@ const content: ServicePageContent = {
       },
       {
         question: 'Ar DI gali suklysti? Kas tvirtina rezultatus?',
-        answer: 'Gali, todėl pats nieko netvirtina. Kiekvieną pažymėtą eilutę patvirtina arba atmeta vardu nurodytas žmogus, o visi veiksmai įrašomi į žurnalą, tad matote, ką DI padarė ir kodėl. Prieš paleidimą patikras išbandome vertinimo rinkiniais, kaip ir bet kurį kitą kodą.',
+        answer: 'Gali, todėl pats nieko netvirtina. Kiekvieną pažymėtą eilutę patvirtina arba atmeta vardu nurodytas žmogus, o visi veiksmai įrašomi į žurnalą, tad matote, ką ir kada DI padarė. Prieš paleidimą patikras išbandome vertinimo rinkiniais, kaip ir bet kurį kitą kodą.',
       },
       {
         question: 'Ką daryti su asmens duomenimis mūsų dokumentuose?',
@@ -250,7 +250,7 @@ const content: ServicePageContent = {
         content: [
           'Parašykite mums ',
           { link: 'kontaktų puslapyje', href: '/contact' },
-          ', kokius dokumentus jūsų komanda tikrina ar perrašo ranka, ir raštu aprašysime, kaip DI patikrintų vieną pavyzdinį rinkinį. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
+          ', kokius dokumentus jūsų komanda tikrina ar perrašo ranka. Pirmiausia pasirašome konfidencialumo sutartį, tada atsiunčiate vieną pavyzdinį rinkinį, o mes raštu aprašome, kaip DI jį patikrintų. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
         ],
       },
     ],

@@ -110,7 +110,7 @@ const content: ServicePageContent = {
               'Evaluation sets for your AI features, so model and prompt changes are checked before release, like any other code.',
             ],
             [
-              'Monitoring of quality, latency and cost, with logs and traces that show what the AI did and why.',
+              'Monitoring of quality, latency and cost, with logs and traces that show each step the AI took.',
             ],
             ['Documentation and training for your team.'],
             ['Maintenance and improvement after launch, if you want them.'],

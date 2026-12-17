@@ -110,7 +110,7 @@ const content: ServicePageContent = {
               'Jūsų DI funkcijų vertinimo rinkiniai: modelio ir užklausų pakeitimus prieš paleidimą tikriname kaip ir bet kurį kitą kodą.',
             ],
             [
-              'Kokybės, delsos ir sąnaudų stebėsena, žurnalai ir sekimo įrašai, iš kurių matyti, ką DI padarė ir kodėl.',
+              'Kokybės, delsos ir sąnaudų stebėsena, žurnalai ir sekimo įrašai, iš kurių matyti kiekvienas DI žingsnis.',
             ],
             ['Dokumentacija ir jūsų komandos mokymai.'],
             ['Priežiūra ir tobulinimas po paleidimo, jei to pageidaujate.'],

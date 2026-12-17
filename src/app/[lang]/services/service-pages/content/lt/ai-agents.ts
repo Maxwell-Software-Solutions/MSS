@@ -103,7 +103,7 @@ const content: ServicePageContent = {
               'Sutartos ribos: ką agentas atlieka savarankiškai ir kuriuos žingsnius tvirtina vardu nurodytas žmogus.',
             ],
             [
-              'Visų agento veiksmų žurnalas: matysite, ką jis padarė ir kodėl.',
+              'Visų agento veiksmų žurnalas: matysite, ką ir kada jis padarė.',
             ],
             [
               'Testavimas vertinimo rinkiniais prieš paleidimą ir po modelio ar instrukcijų pakeitimų.',

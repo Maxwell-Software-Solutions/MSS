@@ -166,7 +166,7 @@
   "about.principles.correctness.title": "Correctness over cleverness:",
   "about.principles.correctness.body": "Simple, maintainable solutions that work reliably, including the parts driven by AI.",
   "about.principles.observability.title": "Observability as a feature:",
-  "about.principles.observability.body": "Systems should reveal their state and behaviour clearly, including what an AI model did and why.",
+  "about.principles.observability.body": "Systems should reveal their state and behaviour clearly, including what an AI model was given and what it did.",
   "about.principles.automation.title": "Automation and reproducibility:",
   "about.principles.automation.body": "Eliminate manual toil and make outcomes repeatable, with people approving the steps that matter.",
   "about.team.eyebrow": "The team",

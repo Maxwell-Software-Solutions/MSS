@@ -103,7 +103,7 @@ const content: ServicePageContent = {
               'Agreed limits: what the agent does alone and which steps a named person approves.',
             ],
             [
-              'A log of every action, so you can see what the agent did and why.',
+              'A log of every action, so you can see what the agent did and when.',
             ],
             [
               'Testing with evaluation sets before release and after model or prompt changes.',

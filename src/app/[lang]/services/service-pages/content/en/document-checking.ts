@@ -218,7 +218,7 @@ const content: ServicePageContent = {
       },
       {
         question: 'Can the AI make mistakes? Who approves the results?',
-        answer: 'It can, so it approves nothing on its own. A named person approves or rejects every flagged line, and every action is logged, so you can see what the AI did and why. Before release we test the checks with evaluation sets, like any other code.',
+        answer: 'It can, so it approves nothing on its own. A named person approves or rejects every flagged line, and every action is logged, so you can see what the AI did and when. Before release we test the checks with evaluation sets, like any other code.',
       },
       {
         question: 'What about personal data in our documents?',
@@ -243,7 +243,7 @@ const content: ServicePageContent = {
         content: [
           'Tell us through the ',
           { link: 'contact page', href: '/contact' },
-          ' which documents your team checks or retypes by hand, and we will describe in writing how AI would check one sample set. The first call and a written note on one sample set are free; the pilot is paid.',
+          ' which documents your team checks or retypes by hand. We sign a non-disclosure agreement, then you send us one sample set and we describe in writing how AI would check it. The first call and a written note on one sample set are free; the pilot is paid.',
         ],
       },
     ],

@@ -237,7 +237,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        "The Seimas adopted the Law on the Implementation of the EU Artificial Intelligence Act on 5 Nov 2026. In Lithuania's set-up, the Communications Regulatory Authority (RRT) is the contact point and coordinates market surveillance, the Innovation Agency is the notifying authority, and the State Data Protection Inspectorate (VDAI) is a market surveillance authority for some Annex III areas, such as biometrics, and also an advisory body. Check the Register of Legal Acts (e-TAR) for the law's entry-into-force date.",
+        "The Seimas adopted the Law on the Implementation of the EU Artificial Intelligence Act (No. XV-1250) on 5 Nov 2026, and it has been in force since 1 Dec 2026. In Lithuania's set-up, the Communications Regulatory Authority (RRT) is the contact point and coordinates market surveillance, and the Innovation Agency is the notifying authority. The State Labour Inspectorate (VDI) is the market surveillance authority for high-risk AI in employment. The State Data Protection Inspectorate (VDAI) has the same role in some other Annex III areas, such as biometrics, and is also an advisory body.",
       ],
     },
     {
@@ -307,7 +307,7 @@ const content: AiPostContent = {
       'An AI tool that ranks job applicants should get a data protection impact assessment; one that drafts routine supplier emails is unlikely to need one.',
       'AI prompt logs, chat transcripts, vector indexes and monitoring traces can contain personal data, so apply the same minimisation and deletion rules to them.',
       "For AI processing in Europe, OpenAI offers Europe projects to eligible organisations and Microsoft offers EU DataZone deployments; OpenAI fixes a project's region at creation.",
-      "On 5 November 2026, Lithuania's Seimas adopted the law implementing the EU AI Act; the Communications Regulatory Authority (RRT) coordinates market surveillance.",
+      "Lithuania's law implementing the EU AI Act has been in force since 1 December 2026; the Communications Regulatory Authority (RRT) coordinates market surveillance.",
     ],
   },
   faq: {
@@ -381,6 +381,10 @@ const content: AiPostContent = {
       {
         title: 'The Digital Omnibus Regulation Proposal, European Parliament Legislative Train, updated 20 November 2026',
         url: 'https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-package',
+      },
+      {
+        title: 'Lietuvos Respublikos įstatymas dėl Europos Sąjungos Dirbtinio intelekto akto įgyvendinimo (No. XV-1250), Register of Legal Acts (e-TAR), No. 2026-18063, 16 November 2026',
+        url: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f',
       },
       {
         title: 'Seimas patvirtino saugesnę ir aiškesnę aplinką DI sprendimams, LRT (BNS), 5 November 2026',

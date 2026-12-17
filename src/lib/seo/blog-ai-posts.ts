@@ -260,6 +260,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   },
   'data-security-for-ai': {
     ...common('data-security-for-ai'),
+    modifiedTime: '2026-12-17',
     title: 'Data Security for AI: A GDPR and AI Act Checklist for EU Companies',
     seoTitle: 'Data Security for AI: GDPR and AI Act Checklist',
     description:

@@ -3,12 +3,12 @@ import { axe } from 'jest-axe';
 import Page, { metadata } from './page';
 import sitemap from '@/app/sitemap';
 import { BOOKING_URL } from '@/lib/booking';
-import { PAGES, PHASE2_UPDATED } from '@/lib/seo/data';
+import { PAGES } from '@/lib/seo/data';
 import { isLithuanianPath } from '@/lib/page-language';
 
 const PATH = '/lt/dokumentu-sutikrinimas';
 const PAGE_URL = `https://www.maxwellsoftwaresolutions.com${PATH}`;
-const CTA = 'Atsiųskite vieną dokumentų rinkinį ir gausite rašytinę pastabą';
+const CTA = 'Parašykite mums ir gausite rašytinę pastabą dėl vieno rinkinio';
 
 /** Parsed JSON-LD nodes in the rendered page */
 function jsonLd(container: HTMLElement): Array<Record<string, unknown>> {
@@ -49,7 +49,7 @@ describe('Lithuanian document cross-check page', () => {
   it('is in the sitemap with the content date', () => {
     const entry = sitemap().find((item) => item.url.endsWith(PATH));
     expect(entry).toBeDefined();
-    expect(entry?.lastModified).toEqual(new Date(PHASE2_UPDATED));
+    expect(entry?.lastModified).toEqual(new Date(PAGES.documentCrossCheckLt!.modifiedTime));
   });
 
   it('names the service in the H1, opens with the mismatch, and shows three examples and a person approving every line', () => {
@@ -77,7 +77,7 @@ describe('Lithuanian document cross-check page', () => {
     expect(document.body.textContent).not.toMatch(/kiekvieną nesutapimą/);
   });
 
-  it('offers the send-a-set mailto to the company address and the booking page, twice each', () => {
+  it('offers the write-to-us mailto to the company address and the booking page, twice each', () => {
     const { container } = render(<Page />);
     const send = screen.getAllByRole('link', { name: CTA });
     expect(send).toHaveLength(2);

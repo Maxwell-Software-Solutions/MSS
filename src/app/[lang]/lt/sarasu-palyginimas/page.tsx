@@ -55,6 +55,7 @@ export default function ListComparePage(): ReactElement {
           <p>
             Sudėtingesniems dokumentams (PDF, skenuoti, užsienio kalbomis) siūlome DI agentą su žmogaus patvirtinimu.
             Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.
+            Prieš gaudami jūsų dokumentus, pasirašome konfidencialumo sutartį.
           </p>
           <div className="band-actions">
             <Link href="/lt/dokumentu-sutikrinimas" className="btn btn-accent btn-lg">

@@ -248,7 +248,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Maxwell software solutions, MB is an AI software company in Vilnius, Lithuania, founded in 2025. Meet the founders and see our company facts.',
     keywords: [...KEYWORD_SETS.ai, 'AI engineers Vilnius', 'AI development team Lithuania', 'software consultancy Vilnius'],
     canonical: '/about',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-17',
     lt: {
       title: 'Dirbtinio intelekto įmonė Vilniuje: apie mus',
       description:
@@ -261,7 +261,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'AI services for companies in Lithuania and the EU: custom AI solutions, AI agents, process automation, document checking, AI strategy and AI products.',
     keywords: [...KEYWORD_SETS.ai, 'AI agents Vilnius', 'AI services Lithuania', ...KEYWORD_SETS.core, 'code quality audit Vilnius'],
     canonical: '/services',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-17',
     lt: {
       title: 'Individualūs DI sprendimai ir diegimas įmonėms',
       description:
@@ -294,7 +294,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Custom AI agents for business in Lithuania and the EU: they sort requests, enter orders and update CRM and ERP records, while people approve key steps.',
     keywords: ['custom AI agents for business', 'AI agent development', 'AI agents Lithuania', 'DI agentų kūrimas verslui'],
     canonical: '/services/ai-agents',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-17',
     lt: {
       title: 'DI agentų kūrimas verslui Lietuvoje ir ES',
       description:
@@ -362,7 +362,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'AI product development for companies in Lithuania and the EU: test your idea with a working prototype in weeks, then go live with people approving key steps.',
     keywords: ['AI product development', 'AI prototyping', 'LLM integration', 'DI produktų kūrimas'],
     canonical: '/services/ai-product-development',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-17',
     lt: {
       title: 'DI produktų kūrimas ir prototipai Lietuvoje ir ES',
       description:
@@ -414,7 +414,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinio intelekto terminai',
     ],
     canonical: '/ai-glossary',
-    modifiedTime: '2026-12-11',
+    modifiedTime: '2026-12-17',
     lt: {
       title: 'Dirbtinio intelekto terminų žodynas verslui',
       description:
@@ -557,7 +557,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinis intelektas verslui',
     ],
     canonical: '/lt/dokumentu-sutikrinimas',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-17',
   },
   // Free in-browser tool, Lithuanian only, same /lt/ rules as the page above
   listCompareLt: {
@@ -572,7 +572,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'nemokamas įrankis',
     ],
     canonical: '/lt/sarasu-palyginimas',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-17',
   },
 };
 

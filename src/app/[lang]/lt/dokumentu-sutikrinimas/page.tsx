@@ -24,9 +24,9 @@ import { generateMetadata as genMeta } from '@/lib/seo/utils';
 const PAGE = PAGES.documentCrossCheckLt!;
 const PAGE_URL = `${SITE_CONFIG.url}${PAGE.canonical}`;
 
-/** Where the "send one set" button writes to, with the subject already filled in. */
-const CHECK_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Dokumentų rinkinys patikrai')}`;
-const CHECK_LABEL = 'Atsiųskite vieną dokumentų rinkinį ir gausite rašytinę pastabą';
+/** Where the main button writes to, subject filled in. No documents yet: the non-disclosure agreement comes first. */
+const CHECK_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Dėl dokumentų sutikrinimo')}`;
+const CHECK_LABEL = 'Parašykite mums ir gausite rašytinę pastabą dėl vieno rinkinio';
 const BOOK_LABEL = 'Rezervuoti 30 min. pokalbį';
 /** The owner's wording of what is free, word for word; the same sentence stands on /lt/sarasu-palyginimas. */
 const FREE_RULE = 'Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.';
@@ -53,14 +53,17 @@ const examples = [
 ];
 
 const steps = [
-  { title: 'Atsiunčiate', body: 'Vieną dokumentų rinkinį el. paštu: PDF arba skenuotus failus.' },
+  {
+    title: 'Atsiunčiate',
+    body: 'Vieną dokumentų rinkinį el. paštu: PDF arba skenuotus failus. Prieš tai pasirašome konfidencialumo sutartį.',
+  },
   {
     title: 'DI palygina',
     body: 'DI sutikrina dokumentus tarpusavyje ir pažymi rastus nesutapimus: kuriuose dokumentuose ir kokios reikšmės skiriasi.',
   },
   {
     title: 'Žmogus tvirtina',
-    body: 'Kiekvieną eilutę patvirtina vardu nurodytas žmogus. Jums grąžiname patikrintą rinkinį.',
+    body: 'Jums grąžiname patikrintą rinkinį, o kiekvieną pažymėtą eilutę patvirtina arba atmeta jūsų paskirtas darbuotojas.',
   },
 ];
 
@@ -87,7 +90,7 @@ const questions: Array<{ question: string; answer: AnswerPart[] }> = [
   {
     question: 'Ką daryti su asmens duomenimis dokumentuose?',
     answer: [
-      'Jei dokumentuose yra asmens duomenų, kurių patikrai nereikia, prieš siųsdami juos užtamsinkite. Kaip tvarkome duomenis, aprašyta ',
+      'Jei dokumentuose yra asmens duomenų, kurių patikrai nereikia, prieš siųsdami juos užtamsinkite. Konfidencialumo sutartį pasirašome prieš gaudami jūsų dokumentus. Kaip tvarkome duomenis, aprašyta ',
       { text: 'Privatumo politikoje', href: '/privacy?lang=lt' },
       '.',
     ],
@@ -136,8 +139,8 @@ export default function DocumentCrossCheckPage(): ReactElement {
               kur jie prieštarauja vienas kitam.
             </p>
             <p>
-              {FREE_RULE} Iš jūsų reikia tik dokumentų: be vizitų, viskas nuotoliu. Jei laiško langas neatsidaro,
-              rašykite adresu {CONTACT_EMAIL}.
+              {FREE_RULE} Pirmiausia pasirašome konfidencialumo sutartį, tada atsiunčiate dokumentus. Viskas vyksta
+              nuotoliu, vizitų nereikia. Jei laiško langas neatsidaro, rašykite adresu {CONTACT_EMAIL}.
             </p>
             <div className="page-actions">
               <a href={CHECK_MAILTO} className="btn btn-accent btn-lg">
@@ -182,8 +185,8 @@ export default function DocumentCrossCheckPage(): ReactElement {
           <div className="section-head section-head-split">
             <h2 id="approval-heading">Kiekvieną eilutę tvirtina žmogus</h2>
             <p className="lead">
-              DI siūlo, sprendžia žmogus. Kiekvieną pažymėtą eilutę peržiūri ir patvirtina arba atmeta vardu nurodytas
-              žmogus, o ne programa.
+              DI siūlo, sprendžia žmogus. Kiekvieną pažymėtą eilutę peržiūri ir patvirtina arba atmeta jūsų paskirtas
+              darbuotojas, o ne programa.
             </p>
           </div>
           <ol className="steps steps-3">
@@ -230,8 +233,9 @@ export default function DocumentCrossCheckPage(): ReactElement {
         <div className="wrap band-split">
           <h2 id="start-heading">Pradėkite nuo vieno rinkinio</h2>
           <p>
-            Atsiųskite vieną dokumentų rinkinį adresu {CONTACT_EMAIL}. Pagal jį aprašysime, kaip DI jį tikrintų ir ką
-            tvirtintų žmogus. {FREE_RULE} Viskas vyksta nuotoliu.
+            Parašykite adresu {CONTACT_EMAIL}. Pirmiausia pasirašome konfidencialumo sutartį, tada atsiunčiate vieną
+            dokumentų rinkinį, o mes raštu aprašome, kaip DI jį tikrintų ir ką tvirtintų žmogus. {FREE_RULE} Viskas
+            vyksta nuotoliu.
           </p>
           <div className="band-actions">
             <a href={CHECK_MAILTO} className="btn btn-accent btn-lg">

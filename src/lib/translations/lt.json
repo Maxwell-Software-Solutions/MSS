@@ -166,7 +166,7 @@
   "about.principles.correctness.title": "Teisingumas prieš gudrybes:",
   "about.principles.correctness.body": "Paprasti, lengvai prižiūrimi sprendimai, kurie veikia patikimai, įskaitant ir DI valdomas dalis.",
   "about.principles.observability.title": "Stebėsena kaip funkcija:",
-  "about.principles.observability.body": "Sistemos turi aiškiai rodyti savo būseną ir elgseną, taip pat tai, ką padarė DI modelis ir kodėl.",
+  "about.principles.observability.body": "Sistemos turi aiškiai rodyti savo būseną ir elgseną, taip pat tai, kokius duomenis gavo DI modelis ir ką jis padarė.",
   "about.principles.automation.title": "Automatizavimas ir atkuriamumas:",
   "about.principles.automation.body": "Automatizuojame pasikartojantį rankinį darbą ir užtikriname pakartojamus rezultatus, o svarbius žingsnius tvirtina žmonės.",
   "about.team.eyebrow": "Komanda",

@@ -3,7 +3,7 @@ import { founders } from '@/app/[lang]/about/founders-data';
 import { CONTACT_EMAIL, CONTACT_PHONE } from '@/app/[lang]/contact/contact.constants';
 import { COMPANY } from '@/lib/legal/company';
 import ltDictionary from '@/lib/translations/lt.json';
-import { BLOG_POSTS, PAGES, PHASE2_UPDATED, SERVICES, SERVICE_ANCHORS } from '../data';
+import { BLOG_POSTS, PAGES, SERVICES, SERVICE_ANCHORS } from '../data';
 import { toSchemaDateTime } from './date';
 import {
   founderAnchor,
@@ -365,7 +365,7 @@ describe('WebPage', () => {
       publisher: ORG,
       primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/opengraph-image`, width: 1200, height: 630 },
       breadcrumb: { '@id': `${SITE}/services?lang=lt#breadcrumb` },
-      dateModified: PHASE2_UPDATED,
+      dateModified: '2026-12-17T00:00:00.000Z',
       translationOfWork: { '@id': `${SITE}/services#webpage` },
     });
   });

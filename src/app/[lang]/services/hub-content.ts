@@ -95,7 +95,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         paragraphs: [
           'Every engagement starts from one business problem, not from a model.',
           'We take a process that costs your team time, or a product idea you want to test, and build the AI around it: the right model, the connection to your systems, the checks and the approval steps. We work with the major model providers, or with open models that run on your own infrastructure when your data must stay in-house. A working prototype on your own data usually takes a few weeks; we test it with the people who will use it, and only then do you decide on the full build.',
-          'From the first release the solution is evaluated and its quality and cost are tracked, so you can see what the AI did and why. Good places to start: incoming e-mails and requests, orders and invoices, documents that must match each other, a knowledge assistant for your team or a new AI feature for your customers. Before any paid work starts, you get a written proposal with the scope and the price, and at the end your team gets documentation and training.',
+          'From the first release the solution is evaluated and its quality and cost are tracked, so you can see how well it works and what it costs to run. Good places to start: incoming e-mails and requests, orders and invoices, documents that must match each other, a knowledge assistant for your team or a new AI feature for your customers. Before any paid work starts, you get a written proposal with the scope and the price, and at the end your team gets documentation and training.',
         ],
         cta: { text: 'Discuss your AI project', href: CONTACT },
         page: { text: 'Learn more about custom AI solutions', href: '/services/custom-ai-solutions' },
@@ -105,7 +105,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         heading: 'Custom AI agents for business',
         paragraphs: [
           'An AI agent reads, decides and acts across your tools.',
-          'We build agents that handle real tasks inside the systems you already use, such as your CRM or ERP, your document storage or your ticketing system, and that leave the decisions that matter to people. An agent can, for example, sort incoming requests and prepare replies, enter orders, update records, or check a document against a list and flag what does not match. Each agent works within clear limits: people approve the steps that matter, and every action it takes is logged, so you can see what it did and why.',
+          'We build agents that handle real tasks inside the systems you already use, such as your CRM or ERP, your document storage or your ticketing system, and that leave the decisions that matter to people. An agent can, for example, sort incoming requests and prepare replies, enter orders, update records, or check a document against a list and flag what does not match. Each agent works within clear limits: people approve the steps that matter, and every action it takes is logged, so you can see what it did and when.',
           'Before release we test the agent with evaluation sets, and in production we track its quality, latency and cost. We start with one task, prove its value on your own data and add the next task once the first one works. Before we get access to your systems or data we sign a non-disclosure agreement, and we ask only for the access the task needs. We build agents for companies in Lithuania, the other Baltic states and across the EU.',
         ],
         cta: { text: 'Discuss an AI agent', href: CONTACT },
@@ -127,9 +127,9 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         heading: 'AI document checking and data extraction',
         paragraphs: [
           'AI reads contracts, invoices, delivery notes, CMR, packing lists, drawings and certificates, checks them against each other or against your lists and rules, and flags the lines that do not match.',
-          'For example, the invoice shows a larger quantity than the delivery note, the drawing names one material and the order another, or a certificate belongs to a different batch. Documents can be in different languages, as PDF files or scans. The AI approves nothing on its own: a named person approves or rejects every flagged line, and you get back the checked set with the differences found, showing in which documents and which values differ. This helps wherever documents from different sources must agree, for example in purchasing, logistics, warehousing or quality control.',
+          'For example, the invoice shows a larger quantity than the delivery note, the drawing names one material and the order another, or a certificate belongs to a different batch. Documents can be in different languages, as PDF files or scans. You get back the checked set with the differences found, showing which documents and values differ. The AI approves nothing on its own: a named person on your team approves or rejects every flagged line. This helps wherever documents from different sources must agree, for example in purchasing, logistics, warehousing or quality control.',
           [
-            'The same reading step can also pull the data out of orders, invoices and other PDF documents and put it into your accounting software, ERP or spreadsheets. To start, send us one set of documents and we describe in writing how AI would check it and what a person would approve. For simple lists there is also a ',
+            'The same reading step can also pull the data out of orders, invoices and other PDF documents and put it into your accounting software, ERP or spreadsheets. To start, we sign a non-disclosure agreement, then you send us one set of documents and we describe in writing how AI would check it and what a person would approve. For simple lists there is also a ',
             { text: 'free list comparison tool', href: '/lt/sarasu-palyginimas' },
             ' that runs in your browser (in Lithuanian).',
           ],
@@ -277,12 +277,12 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         {
           question: 'How do we start?',
           answer:
-            'Book a free 30-minute call or write to admin@maxwellsoftwaresolutions.com. Tell us about one process or product idea. In the call we look at fit, goals and the fastest path to a working result. If you want documents checked, you can send us one set and get a written note on how AI would check it.',
+            'Book a free 30-minute call or write to admin@maxwellsoftwaresolutions.com. Tell us about one process or product idea. In the call we look at fit, goals and the fastest path to a working result. If you want documents checked, we first sign a non-disclosure agreement, then you send us one set and get a written note on how AI would check it.',
         },
         {
           question: 'Which companies and industries do you work with?',
           answer:
-            'Companies of any sector in Lithuania and the EU, small and mid-sized as well as larger ones. What matters is a clear process or product idea. Our pages and case studies show, for example, legal document processing, checking invoices against delivery notes and CMR, checking drawings and certificates, and an AI agent that fixes a live website after a person approves the change.',
+            'Companies of any sector in Lithuania and the EU, small and mid-sized as well as larger ones. What matters is a clear process or product idea. Our case studies show AI that processes legal documents and an AI agent that updates a live website, with a person approving each change before it goes live. Our service pages describe other typical uses, for example checking invoices against delivery notes and CMR, or checking drawings and certificates.',
         },
         {
           question: 'How do you keep our data secure? Do you follow the GDPR?',
@@ -292,7 +292,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         {
           question: 'Where is our data processed?',
           answer:
-            'That depends on your data and your choice. We can build on the major model providers or, when your data must stay in-house, on open models that run on your own infrastructure. Where we handle personal data for you, the processing follows the data processing agreement we sign with you.',
+            'That depends on your data and your choice. We can build on the major model providers: some can keep processing in the EU, others process data in the US or worldwide. When your data must stay in-house, we can build on open models that run on your own infrastructure. Where we handle personal data for you, the processing follows the data processing agreement we sign with you.',
         },
         {
           question: 'Which languages do you work in?',
@@ -312,7 +312,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         {
           question: 'Where are you based? Do we need to meet in person?',
           answer:
-            'We are in Vilnius, Lithuania: Maxwell software solutions, MB, company code 307462076, registered office Gvazdikų Sodų 4-oji g. 4, LT-10240 Vilnius. We work remotely with companies across Lithuania and the EU: calls are online and documents can be sent by e-mail, so no visits are needed.',
+            'We are in Vilnius, Lithuania: Maxwell software solutions, MB, company code 307462076, registered office Gvazdikų Sodų 4-oji g. 4, LT-10240 Vilnius. We work remotely with companies across Lithuania and the EU: calls are online and, once a non-disclosure agreement is signed, documents can be sent by e-mail, so no visits are needed.',
         },
       ],
     },
@@ -342,7 +342,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         paragraphs: [
           'Kiekvienas projektas prasideda nuo verslo problemos, o ne nuo modelio.',
           'Išsirenkame procesą, kuris jūsų komandai atima daug laiko, arba produkto idėją, kurią norite išbandyti, ir sukuriame tam pritaikytą DI sprendimą: parenkame modelį, susiejame jį su jūsų sistemomis, numatome patikras ir patvirtinimo etapus. Dirbame su pagrindinių tiekėjų modeliais, o kai duomenys turi likti jūsų įmonėje, su atviraisiais modeliais, veikiančiais jūsų infrastruktūroje. Veikiantį prototipą su jūsų duomenimis paprastai parengiame per kelias savaites. Jį išbandome su žmonėmis, kurie juo naudosis, ir tik tada nusprendžiate, ar kurti visą sistemą.',
-          'Nuo pirmojo diegimo sprendimą vertiname, stebime jo kokybę ir sąnaudas, todėl matote, ką DI padarė ir kodėl. Nuo ko galima pradėti: gaunami el. laiškai ir užklausos, užsakymai ir sąskaitos, dokumentai, kurie turi sutapti, žinių asistentas komandai arba nauja DI funkcija jūsų klientams. Prieš pradėdami mokamus darbus, raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o projekto pabaigoje perduodame dokumentaciją ir mokome jūsų komandą. Kiekvieno etapo rezultatus aptariame kartu, todėl žinote, kas jau padaryta ir kas bus daroma toliau.',
+          'Nuo pirmojo diegimo sprendimą vertiname, stebime jo kokybę ir sąnaudas, todėl matote, ar jis gerai veikia ir kiek kainuoja jį naudoti. Nuo ko galima pradėti: gaunami el. laiškai ir užklausos, užsakymai ir sąskaitos, dokumentai, kurie turi sutapti, žinių asistentas komandai arba nauja DI funkcija jūsų klientams. Prieš pradėdami mokamus darbus, raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o projekto pabaigoje perduodame dokumentaciją ir mokome jūsų komandą. Kiekvieno etapo rezultatus aptariame kartu, todėl žinote, kas jau padaryta ir kas bus daroma toliau.',
         ],
         cta: { text: 'Aptarti DI projektą', href: CONTACT },
         page: { text: 'Daugiau apie individualius DI sprendimus', href: '/services/custom-ai-solutions' },
@@ -352,7 +352,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         heading: 'DI agentų kūrimas verslui',
         paragraphs: [
           'DI agentas skaito informaciją, priima sprendimus ir atlieka veiksmus jūsų naudojamuose įrankiuose.',
-          'Kuriame agentus, kurie atlieka konkrečias užduotis jūsų jau naudojamose sistemose, pavyzdžiui, CRM ar ERP sistemoje, dokumentų saugykloje ar užklausų valdymo sistemoje, o svarbius sprendimus palieka žmonėms. Toks agentas gali surūšiuoti gaunamas užklausas ir paruošti atsakymus, suvesti užsakymus, atnaujinti įrašus arba sutikrinti dokumentą su sąrašu ir pažymėti, kas nesutampa. Kiekvienas agentas veikia aiškiai nustatytose ribose: svarbius veiksmus tvirtina žmonės, o kiekvienas jo veiksmas įrašomas į žurnalą, todėl matote, ką jis padarė ir kodėl.',
+          'Kuriame agentus, kurie atlieka konkrečias užduotis jūsų jau naudojamose sistemose, pavyzdžiui, CRM ar ERP sistemoje, dokumentų saugykloje ar užklausų valdymo sistemoje, o svarbius sprendimus palieka žmonėms. Toks agentas gali surūšiuoti gaunamas užklausas ir paruošti atsakymus, suvesti užsakymus, atnaujinti įrašus arba sutikrinti dokumentą su sąrašu ir pažymėti, kas nesutampa. Kiekvienas agentas veikia aiškiai nustatytose ribose: svarbius veiksmus tvirtina žmonės, o kiekvienas jo veiksmas įrašomas į žurnalą, todėl matote, ką ir kada jis padarė.',
           'Prieš paleisdami agentą, jį tikriname vertinimo rinkiniais, o veikiančioje sistemoje stebime jo kokybę, delsą ir sąnaudas. Pradedame nuo vienos užduoties, jūsų duomenimis įrodome jos naudą ir tik tada pridedame kitą. Prieš gaudami prieigą prie jūsų sistemų ar duomenų, pasirašome konfidencialumo sutartį ir prašome tik tos prieigos, kurios reikia užduočiai. Agentai gali dirbti lietuvių ir anglų kalbomis, o jų apdorojami dokumentai gali būti ir kitomis kalbomis. DI agentus kuriame įmonėms Lietuvoje, kitose Baltijos šalyse ir visoje ES.',
         ],
         cta: { text: 'Aptarti DI agentą', href: CONTACT },
@@ -374,9 +374,9 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         heading: 'Dokumentų tikrinimas ir duomenų išgavimas su DI',
         paragraphs: [
           'DI perskaito sutartis, sąskaitas, važtaraščius, CMR, pakavimo lapus, brėžinius ir sertifikatus, sutikrina juos tarpusavyje arba su jūsų sąrašais bei taisyklėmis ir pažymi nesutampančias eilutes.',
-          'Pavyzdžiui, sąskaitoje nurodytas didesnis kiekis nei važtaraštyje, brėžinyje nurodyta viena medžiaga, o užsakyme kita, arba sertifikatas išduotas kitai partijai. Dokumentai gali būti įvairiomis kalbomis, PDF formato arba skenuoti. DI pats nieko netvirtina: kiekvieną pažymėtą eilutę patvirtina arba atmeta vardu nurodytas žmogus. Jums grąžiname patikrintą rinkinį, kuriame nurodyti rasti nesutapimai: kuriuose dokumentuose ir kokios reikšmės skiriasi. Tai naudinga visur, kur skirtingų šaltinių dokumentai turi sutapti, pavyzdžiui, pirkimuose, logistikoje, sandėlyje ar kokybės kontrolėje.',
+          'Pavyzdžiui, sąskaitoje nurodytas didesnis kiekis nei važtaraštyje, brėžinyje nurodyta viena medžiaga, o užsakyme kita, arba sertifikatas išduotas kitai partijai. Dokumentai gali būti įvairiomis kalbomis, PDF formato arba skenuoti. Jums grąžiname patikrintą rinkinį, kuriame nurodyti rasti nesutapimai: kuriuose dokumentuose ir kokios reikšmės skiriasi. DI pats nieko netvirtina: kiekvieną pažymėtą eilutę patvirtina arba atmeta jūsų paskirtas darbuotojas. Tai naudinga visur, kur skirtingų šaltinių dokumentai turi sutapti, pavyzdžiui, pirkimuose, logistikoje, sandėlyje ar kokybės kontrolėje.',
           [
-            'Viskas vyksta nuotoliu, vizitų nereikia. DI taip pat gali ištraukti duomenis iš užsakymų, sąskaitų ir kitų PDF dokumentų ir perkelti juos į jūsų apskaitos programą, ERP ar lenteles. Norėdami pradėti, atsiųskite vieną dokumentų rinkinį: raštu aprašysime, kaip DI jį tikrintų ir ką tvirtintų žmogus. Paprastus sąrašus galite palyginti ir patys, naudodami mūsų ',
+            'Viskas vyksta nuotoliu, vizitų nereikia. DI taip pat gali ištraukti duomenis iš užsakymų, sąskaitų ir kitų PDF dokumentų ir perkelti juos į jūsų apskaitos programą, ERP ar lenteles. Pradedame nuo konfidencialumo sutarties: ją pasirašius, atsiunčiate vieną dokumentų rinkinį, o mes raštu aprašome, kaip DI jį tikrintų ir ką tvirtintų žmogus. Paprastus sąrašus galite palyginti ir patys, naudodami mūsų ',
             { text: 'nemokamą sąrašų palyginimo įrankį', href: '/lt/sarasu-palyginimas' },
             ' naršyklėje.',
           ],
@@ -523,12 +523,12 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         {
           question: 'Kaip pradėti?',
           answer:
-            'Rezervuokite nemokamą 30 minučių pokalbį arba parašykite adresu admin@maxwellsoftwaresolutions.com. Papasakokite apie vieną procesą ar produkto idėją. Per pokalbį aptarsime jūsų tikslus, bendradarbiavimo galimybes ir greičiausią kelią iki veikiančio sprendimo. Jei norite patikrinti dokumentus, galite atsiųsti vieną dokumentų rinkinį ir gauti rašytinę pastabą, kaip DI jį tikrintų.',
+            'Rezervuokite nemokamą 30 minučių pokalbį arba parašykite adresu admin@maxwellsoftwaresolutions.com. Papasakokite apie vieną procesą ar produkto idėją. Per pokalbį aptarsime jūsų tikslus, bendradarbiavimo galimybes ir greičiausią kelią iki veikiančio sprendimo. Jei norite patikrinti dokumentus, pirmiausia pasirašome konfidencialumo sutartį, tada atsiunčiate vieną dokumentų rinkinį ir gaunate rašytinę pastabą, kaip DI jį tikrintų.',
         },
         {
           question: 'Su kokiomis įmonėmis ir kokiose srityse dirbate?',
           answer:
-            'Su įvairių sričių įmonėmis Lietuvoje ir ES, tiek mažomis bei vidutinėmis, tiek didesnėmis. Svarbiausia, kad būtų aiškus procesas ar produkto idėja. Mūsų puslapiuose ir atvejų studijose rasite, pavyzdžiui, teisinių dokumentų apdorojimą, sąskaitų sutikrinimą su važtaraščiais ir CMR, brėžinių bei sertifikatų tikrinimą ir DI agentą, kuris pataiso veikiančią svetainę, o pakeitimą prieš paskelbiant patvirtina žmogus.',
+            'Su įvairių sričių įmonėmis Lietuvoje ir ES, tiek mažomis bei vidutinėmis, tiek didesnėmis. Svarbiausia, kad būtų aiškus procesas ar produkto idėja. Atvejų studijose rodome, kaip DI apdoroja teisinius dokumentus ir kaip DI agentas taiso veikiančią svetainę, o kiekvieną pakeitimą prieš paskelbiant patvirtina žmogus. Paslaugų puslapiuose aprašome ir kitus tipinius DI pritaikymus, pavyzdžiui, sąskaitų sutikrinimą su važtaraščiais ir CMR arba brėžinių ir sertifikatų tikrinimą.',
         },
         {
           question: 'Kaip saugote mūsų duomenis? Ar laikotės BDAR?',
@@ -538,7 +538,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         {
           question: 'Kur apdorojami mūsų duomenys?',
           answer:
-            'Tai priklauso nuo jūsų duomenų ir pasirinkimo. Galime naudoti pagrindinių tiekėjų modelius arba, kai duomenys turi likti jūsų įmonėje, atviruosius modelius, veikiančius jūsų infrastruktūroje. Kai tvarkome asmens duomenis jūsų vardu, jie tvarkomi pagal su jumis pasirašytą duomenų tvarkymo sutartį.',
+            'Tai priklauso nuo jūsų duomenų ir pasirinkimo. Galime naudoti pagrindinių tiekėjų modelius: vieni tiekėjai duomenis gali apdoroti ES, kiti juos apdoroja JAV arba visame pasaulyje. Kai duomenys turi likti jūsų įmonėje, galime naudoti atviruosius modelius, veikiančius jūsų infrastruktūroje. Kai tvarkome asmens duomenis jūsų vardu, jie tvarkomi pagal su jumis pasirašytą duomenų tvarkymo sutartį.',
         },
         {
           question: 'Kokiomis kalbomis dirbate?',
@@ -558,7 +558,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         {
           question: 'Kur esate įsikūrę? Ar reikia susitikti gyvai?',
           answer:
-            'Esame Vilniuje: Maxwell software solutions, MB, įmonės kodas 307462076, buveinė Gvazdikų Sodų 4-oji g. 4, LT-10240 Vilnius. Su įmonėmis visoje Lietuvoje ir ES dirbame nuotoliu: pokalbiai vyksta internetu, o dokumentus galite atsiųsti el. paštu, todėl vizitų nereikia.',
+            'Esame Vilniuje: Maxwell software solutions, MB, įmonės kodas 307462076, buveinė Gvazdikų Sodų 4-oji g. 4, LT-10240 Vilnius. Su įmonėmis visoje Lietuvoje ir ES dirbame nuotoliu: pokalbiai vyksta internetu, o pasirašius konfidencialumo sutartį dokumentus galite atsiųsti el. paštu, todėl vizitų nereikia.',
         },
       ],
     },

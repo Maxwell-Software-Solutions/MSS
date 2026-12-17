@@ -98,14 +98,12 @@ const content: GlossaryContent = {
     prompt: {
       term: 'Užklausa',
       english: 'prompt',
-      alternateNames: ['system prompt'],
       definition:
         'Nurodymai ir duomenys, kuriuos pateikiate DI modeliui vienai užduočiai atlikti: pats prašymas ir kartu siunčiamas vaidmuo, taisyklės, pavyzdžiai ar dokumentai. Pastovūs sprendimo kūrėjo nustatyti nurodymai dažnai vadinami sistemine užklausa arba sisteminėmis instrukcijomis (angl. system prompt). Aiškioje užklausoje nurodoma, koks tikslas, kaip atrodo geras rezultatas ir ką daryti, kai trūksta informacijos.',
       ask: 'Ar galime matyti sistemos naudojamas instrukcijas, sekti jų versijas ir valdyti, kas gali jas keisti?',
     },
     context: {
       term: 'Kontekstas',
-      alternateNames: ['konteksto inžinerija'],
       definition:
         'Viskas, ką modelis mato atlikdamas užduotį: instrukcijos, pavyzdžiai, rasti dokumentai, pokalbio istorija, įrankių rezultatai ir duomenys iš jūsų sistemų. Modelis remiasi tik tuo, ką išmoko mokymo metu, ir šiuo kontekstu, todėl kai konteksto trūksta, jis spėja. Konteksto inžinerija (angl. context engineering) yra darbas, kurio metu parenkama ši informacija: tiek, kiek reikia užduočiai gerai atlikti, ir nieko nereikalingo.',
       ask: 'Kokią informaciją modelis matys kiekvienoje užduotyje ir kas ją nuolat atnaujins?',
@@ -164,7 +162,7 @@ const content: GlossaryContent = {
       term: 'Žmogaus dalyvavimas procese',
       english: 'human in the loop',
       definition:
-        'Sprendimo sandara, kai žmogus peržiūri arba patvirtina tam tikrus DI rezultatus ar veiksmus, pavyzdžiui, mokėjimus, pinigų grąžinimą, žinutes klientams ar sprendimus dėl žmonių, dar prieš juos įvykdant. Gerai sukurtoje sistemoje vardu nurodytam žmogui perduodami tik neaiškūs ar didelio poveikio atvejai, rodomi įrodymai ir užfiksuojamas kiekvienas sprendimas, kad tvirtinimas netaptų formalumu. DI aktas didelės rizikos sistemoms atskirai reikalaus žmogaus atliekamos priežiūros.',
+        'Sprendimo sandara, kai žmogus peržiūri arba patvirtina tam tikrus DI rezultatus ar veiksmus, pavyzdžiui, mokėjimus, pinigų grąžinimą, žinutes klientams ar sprendimus dėl žmonių, dar prieš juos įvykdant. Gerai sukurtoje sistemoje vardu nurodytam žmogui perduodami tik neaiškūs ar didelio poveikio atvejai, rodomi įrodymai ir užfiksuojamas kiekvienas sprendimas, kad tvirtinimas netaptų formalumu. Be to, pagal DI aktą didelės rizikos sistemoms bus privaloma žmogaus atliekama priežiūra.',
       ask: 'Kuriems žingsniams reikia patvirtinimo, kas jį duoda ir ką tas žmogus mato prieš priimdamas sprendimą?',
     },
     guardrails: {
@@ -216,7 +214,6 @@ const content: GlossaryContent = {
     },
     'document-cross-checking': {
       term: 'Dokumentų sutikrinimas',
-      alternateNames: ['three-way matching'],
       definition:
         'Susijusių dokumentų palyginimas eilutė po eilutės ieškant nesutapimų, pavyzdžiui, užsakymo, važtaraščio ir sąskaitos faktūros (angl. three-way matching) arba sertifikato ir specifikacijos. DI perskaito dokumentus ir pažymi kodų, kiekių, kainų ar datų nesutapimus, o vardu nurodytas žmogus kiekvieną jų patvirtina arba atmeta. Taip sprendimas ir atsakomybė lieka jūsų komandai.',
       ask: 'Kas tvirtina kiekvieną pažymėtą nesutapimą ir kaip patvirtinimai užfiksuojami auditui?',
@@ -302,7 +299,7 @@ const content: GlossaryContent = {
     'high-risk-ai-system': {
       term: 'Didelės rizikos DI sistema',
       definition:
-        'Pagal DI aktą daugiausia DI, naudojamas III priede išvardytiems tikslams, pavyzdžiui, kandidatams atrinkti, egzaminams vertinti ar kreditingumui įvertinti, ir DI, kuris yra I priedo gaminių, kurių atitiktį vertina trečioji šalis, saugos komponentas. Tiekėjai privalo valdyti riziką, užtikrinti duomenų kokybę, dokumentaciją, įrašų saugojimą, žmogaus atliekamą priežiūrą, tikslumą ir saugumą; pareigų turi ir diegėjai. Taisyklės taikomos nuo 2027 m. gruodžio 2 d. (III priedas) ir 2028 m. rugpjūčio 2 d. (I priedas).',
+        'Pagal DI aktą daugiausia DI, naudojamas III priede išvardytiems tikslams, pavyzdžiui, kandidatams atrinkti, egzaminams vertinti ar kreditingumui įvertinti, ir DI, naudojamas kaip saugos komponentas I priedo gaminiuose, kurių atitiktį vertina trečioji šalis. Tiekėjai privalo valdyti riziką, užtikrinti duomenų kokybę, dokumentaciją, įrašų saugojimą, žmogaus atliekamą priežiūrą, tikslumą ir saugumą; pareigų turi ir diegėjai. Taisyklės taikomos nuo 2027 m. gruodžio 2 d. (III priedas) ir 2028 m. rugpjūčio 2 d. (I priedas).',
       ask: 'Ar šis naudojimas gali patekti į III priedą, pavyzdžiui, jei vertinami kandidatai į darbą ar kreditingumas?',
     },
     'ai-literacy': {

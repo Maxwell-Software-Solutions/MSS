@@ -53,17 +53,21 @@ const PERSON_ID = `${SITE}/about#mantas-maxwell-brasiunas`;
 const DASHES = /[–—]/;
 
 /** Publication day of each AI post: the first eight share 10 December 2026 */
-type PublishedDay = '2026-12-10' | '2026-12-11';
+type PublishedDay = '2026-12-10' | '2026-12-11' | '2026-12-17';
 const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = { 'ai-adoption-lithuania': '2026-12-11' };
 const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-12-10';
-/** Last change of each AI post: the automation post was corrected on 11 December 2026 */
-const UPDATED: Partial<Record<AiPostSlug, PublishedDay>> = { 'ai-business-process-automation': '2026-12-11' };
+/** Last change of each AI post: automation corrected on 11 December 2026, data security brought up to date on 17 December */
+const UPDATED: Partial<Record<AiPostSlug, PublishedDay>> = {
+  'ai-business-process-automation': '2026-12-11',
+  'data-security-for-ai': '2026-12-17',
+};
 const updated = (slug: AiPostSlug): PublishedDay => UPDATED[slug] ?? published(slug);
 
 /** A publication day as readers see it */
 const SHOWN_DATE: Record<PublishedDay, Record<PostLang, string>> = {
   '2026-12-10': { en: 'December 10, 2026', lt: '2026 m. gruodžio 10 d.' },
   '2026-12-11': { en: 'December 11, 2026', lt: '2026 m. gruodžio 11 d.' },
+  '2026-12-17': { en: 'December 17, 2026', lt: '2026 m. gruodžio 17 d.' },
 };
 
 /** The service page each post's "/services" link leads to */

@@ -255,7 +255,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        '2026 m. lapkričio 5 d. Seimas priėmė Europos Sąjungos dirbtinio intelekto akto įgyvendinimo įstatymą. Lietuvoje atsakomybė paskirstyta taip: Ryšių reguliavimo tarnyba (RRT) yra kontaktinis punktas ir koordinuoja rinkos priežiūrą, Inovacijų agentūra yra notifikuojančioji institucija, o Valstybinė duomenų apsaugos inspekcija (VDAI) yra rinkos priežiūros institucija kai kuriose III priedo srityse, tokiose kaip biometrija, ir taip pat konsultuoja asmens duomenų ir privatumo apsaugos klausimais. Įstatymo įsigaliojimo datą pasitikrinkite Teisės aktų registre (TAR).',
+        '2026 m. lapkričio 5 d. Seimas priėmė Europos Sąjungos dirbtinio intelekto akto įgyvendinimo įstatymą (Nr. XV-1250). Jis galioja nuo 2026 m. gruodžio 1 d. ir atsakomybę Lietuvoje paskirsto taip: Ryšių reguliavimo tarnyba (RRT) yra kontaktinis punktas ir koordinuoja rinkos priežiūrą, o Inovacijų agentūra yra notifikuojančioji institucija. Užimtumo srityje didelės rizikos DI sistemų rinkos priežiūrą vykdo Valstybinė darbo inspekcija (VDI). Kai kuriose kitose III priedo srityse, tokiose kaip biometrija, ją vykdo Valstybinė duomenų apsaugos inspekcija (VDAI), kuri taip pat konsultuoja asmens duomenų ir privatumo apsaugos klausimais.',
       ],
     },
     {
@@ -346,7 +346,7 @@ const content: AiPostContent = {
       'DI įrankiui, kuris reitinguoja kandidatus į darbą, reikėtų poveikio duomenų apsaugai vertinimo, o įrankiui, kuris rengia įprastus laiškus tiekėjams, jo greičiausiai nereikės.',
       'DI užklausų žurnaluose, pokalbių įrašuose, vektoriniuose indeksuose ir stebėsenos duomenyse gali būti asmens duomenų, todėl jiems taikykite tas pačias duomenų kiekio mažinimo ir ištrynimo taisykles.',
       'DI užklausoms apdoroti Europoje OpenAI siūlo projektus Europos regione reikalavimus atitinkančioms organizacijoms, o Microsoft siūlo ES „DataZone“ diegimus; OpenAI neleidžia vėliau pakeisti projekto regiono.',
-      '2026 m. lapkričio 5 d. Seimas priėmė Europos Sąjungos dirbtinio intelekto akto įgyvendinimo įstatymą; rinkos priežiūrą koordinuoja Ryšių reguliavimo tarnyba (RRT).',
+      'Nuo 2026 m. gruodžio 1 d. Lietuvoje galioja Europos Sąjungos dirbtinio intelekto akto įgyvendinimo įstatymas; rinkos priežiūrą koordinuoja Ryšių reguliavimo tarnyba (RRT).',
     ],
   },
   faq: {
@@ -420,6 +420,10 @@ const content: AiPostContent = {
       {
         title: 'The Digital Omnibus Regulation Proposal, European Parliament Legislative Train, atnaujinta 2026 m. lapkričio 20 d.',
         url: 'https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-package',
+      },
+      {
+        title: 'Lietuvos Respublikos įstatymas dėl Europos Sąjungos Dirbtinio intelekto akto įgyvendinimo (Nr. XV-1250), Teisės aktų registras (TAR), Nr. 2026-18063, 2026 m. lapkričio 16 d.',
+        url: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f',
       },
       {
         title: 'Seimas patvirtino saugesnę ir aiškesnę aplinką DI sprendimams, LRT (BNS), 2026 m. lapkričio 5 d.',
