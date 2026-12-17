@@ -5,6 +5,8 @@ import type { AiPostContent } from '../../types';
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-business-process-automation/en.md.
  * One change: the link to /services points at /services/process-automation, the matching service page.
  * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * On 17 Dec 2026 the Eurostat figures moved to survey year 2026 (checked by adoption-data.test.ts against the saved
+ * tables); the H2 id of that section stays, so links to it keep working.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -26,7 +28,7 @@ const content: AiPostContent = {
         'Treat incoming emails and documents as untrusted input, and keep the AI step that reads them away from sending, paying or deleting.',
       ],
       [
-        'In 2025, 21.3% of Lithuanian companies with 10 or more employees used AI, slightly above the EU figure of 20.0% (Eurostat).',
+        'In 2026, 34.7% of Lithuanian companies with 10 or more employees used AI, slightly above the EU figure of 32.5% (Eurostat).',
       ],
     ],
   },
@@ -53,12 +55,12 @@ const content: AiPostContent = {
     {
       type: 'h2',
       id: 'where-eu-and-lithuanian-companies-stand-december-2026',
-      text: 'Where EU and Lithuanian companies stand (December 2026)',
+      text: 'Where EU and Lithuanian companies stand in 2026',
     },
     {
       type: 'p',
       content: [
-        'According to Eurostat, 20.0% of EU enterprises with 10 or more employees (non-financial business sectors) used at least one AI technology in 2025, up from 13.5% in 2024. Lithuania reached 21.3%, up from 8.8%: the third-largest increase in the EU, after Denmark and Finland.',
+        'According to Eurostat, 32.5% of EU enterprises with 10 or more employees (non-financial business sectors) used at least one AI technology in 2026, up from 19.9% in 2025. Lithuania reached 34.7%, up from 21.3%: a rise of 13.4 percentage points in one year. It ranks 11th of the 27 EU countries.',
       ],
     },
     {
@@ -66,28 +68,28 @@ const content: AiPostContent = {
       items: [
         [
           { strong: 'By size:' },
-          ' 17.0% of small EU companies (10 to 49 employees), 30.4% of medium-sized ones (50 to 249) and 55.0% of large ones (250 or more) used AI. In Lithuania the figures were 18.1%, 30.4% and 51.8%.',
+          ' 28.8% of small EU companies (10 to 49 employees), 46.4% of medium-sized ones (50 to 249) and 70.8% of large ones (250 or more) used AI. In Lithuania the figures were 30.8%, 46.7% and 71.6%.',
         ],
         [
           { strong: 'By use:' },
-          ' the most common AI technology was analysing written language, used by 11.8% of EU enterprises. Among companies using AI, the most common purposes were marketing or sales (34.7%) and organising business administration processes or management (31.0%).',
+          ' the most common AI technology was analysing written language, used by 20.7% of EU enterprises. Among EU companies using AI, the most common purposes were marketing or sales (41.2%) and organising business administration processes or management (40.0%).',
         ],
         [
           { strong: 'Barriers:' },
-          ' in 2025, among companies that considered AI but did not use it, 70.3% cited a lack of relevant expertise, 53.6% unclear legal consequences and 52.7% data protection or privacy concerns.',
+          ' among EU companies that considered AI but did not use it, 67.4% cited a lack of relevant expertise, 55.0% data protection or privacy concerns and 54.4% unclear legal consequences.',
         ],
       ],
     },
     {
       type: 'p',
       content: [
-        'Analysing text is the most common use, and skills, legal clarity and data protection are the main blockers. A small first project with clear rules for data and approvals lets a team build skills and settle the legal and data questions on one process before it scales. Eurostat plans to update these figures on 15 December 2026, so check for newer data after that date.',
+        'Analysing text is the most common use, and skills, legal clarity and data protection are the main blockers. A small first project with clear rules for data and approvals lets a team build skills and settle the legal and data questions on one process before it scales.',
       ],
     },
     {
       type: 'p',
       content: [
-        "The figures in this section are from Eurostat's table isoc_eb_ai, updated 15 June 2026; where the Statistics Explained article gives different figures, we use the table. For more on Lithuania, including 2026 figures from Statistics Lithuania, see our article on ",
+        "The figures in this section are from Eurostat's tables isoc_e_aits, isoc_e_aips and isoc_e_airnus, published on 15 December 2026. The questions on purposes and barriers were optional, so those EU figures cover only the countries that reported on them. Eurostat's news release rounds the EU figure for 2025 to 20.0%. For more on Lithuania, see our article on ",
         { link: 'AI adoption in Lithuania', href: '/blog/ai-adoption-lithuania' },
         '.',
       ],
@@ -233,7 +235,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Google\'s DORA research team gives software teams similar advice in its 2026 report on the return on AI: know your baseline, expect a "J-curve" (a temporary productivity dip and period of instability early in adoption) and count the "verification tax", the time developers spend reviewing AI output. We apply the same logic to business processes: count checking time as a cost, and run the pilot long enough to get past the first weeks of adjustment.',
+        'Google\'s DORA research team gives software teams similar advice in its 2026 report on the return on AI: know your baseline, expect a "J-curve" (a temporary productivity dip and period of instability early in adoption) and count the "verification tax", the time developers spend reviewing AI output. We apply the same logic to business processes: count checking time as a cost, and run the pilot long enough to get past the early adjustment period.',
       ],
     },
     {
@@ -262,7 +264,9 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Handle personal data properly.' },
-          ' Invoices and emails often contain personal data, so the GDPR applies: you need a lawful basis, should use only the data the task needs, and may need a data protection impact assessment (DPIA) before processing that is likely to be high risk. See ',
+          ' Invoices and emails often contain personal data, so the GDPR applies: you need a lawful basis, should use only the data the task needs, and may need a ',
+          { link: 'data protection impact assessment (DPIA)', href: '/ai-glossary#dpia' },
+          ' before processing that is likely to be high risk. See ',
           { link: 'data security for AI', href: '/blog/data-security-for-ai' },
           '.',
         ],
@@ -348,7 +352,7 @@ const content: AiPostContent = {
       },
       {
         question: 'How many companies in the EU and Lithuania use AI?',
-        answer: 'According to Eurostat, 20.0% of EU enterprises with 10 or more employees used at least one AI technology in 2025, up from 13.5% in 2024. Lithuania was at 21.3%, up from 8.8%, slightly above the EU figure. These were the latest figures in early December 2026; Eurostat plans an update on 15 December 2026.',
+        answer: 'According to Eurostat, 32.5% of EU enterprises with 10 or more employees used at least one AI technology in 2026, up from 19.9% in 2025. Lithuania was at 34.7%, up from 21.3%, slightly above the EU figure.',
       },
     ],
   },
@@ -356,15 +360,23 @@ const content: AiPostContent = {
     heading: 'Sources',
     items: [
       {
-        title: '20% of EU enterprises use AI technologies, Eurostat, 11 December 2025',
-        url: 'https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2',
+        title: '1 in 3 EU businesses used AI in 2026, Eurostat, 15 December 2026',
+        url: 'https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2',
       },
       {
-        title: 'Artificial intelligence by size class of enterprise (isoc_eb_ai), Eurostat, updated 15 June 2026',
-        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table',
+        title: 'Enterprises using AI technologies, by type of AI technology and size class (isoc_e_aits), Eurostat, updated 15 December 2026',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table',
       },
       {
-        title: 'Use of artificial intelligence in enterprises, Eurostat Statistics Explained, data extracted December 2025',
+        title: 'Enterprises using AI technologies, by purpose and size class (isoc_e_aips), Eurostat, updated 15 December 2026',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aips/default/table',
+      },
+      {
+        title: 'Enterprises that have ever considered using AI, by reason of not using it and size class (isoc_e_airnus), Eurostat, updated 15 December 2026',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_e_airnus/default/table',
+      },
+      {
+        title: 'Use of artificial intelligence in enterprises, Eurostat Statistics Explained, data extracted December 2026',
         url: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises',
       },
       {

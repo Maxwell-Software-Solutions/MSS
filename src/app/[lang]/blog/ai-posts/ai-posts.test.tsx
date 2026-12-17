@@ -52,14 +52,19 @@ const AUTHOR = 'Mantas Maxwell Brasiunas';
 const PERSON_ID = `${SITE}/about#mantas-maxwell-brasiunas`;
 const DASHES = /[–—]/;
 
-/** Publication day of each AI post: the first eight share 10 December 2026 */
+/** A day the AI posts were published or changed on */
 type PublishedDay = '2026-12-10' | '2026-12-11' | '2026-12-17';
+/** Publication day of each AI post: the first eight share 10 December 2026 */
 const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = { 'ai-adoption-lithuania': '2026-12-11' };
 const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-12-10';
-/** Last change of each AI post: automation corrected on 11 December 2026, agents and data security brought up to date on 17 December */
+/**
+ * Last change of each AI post, all on 17 December 2026: the data post and automation moved to Eurostat's 2026 figures,
+ * agents and data security were brought up to date
+ */
 const UPDATED: Partial<Record<AiPostSlug, PublishedDay>> = {
+  'ai-adoption-lithuania': '2026-12-17',
   'ai-agents-for-business': '2026-12-17',
-  'ai-business-process-automation': '2026-12-11',
+  'ai-business-process-automation': '2026-12-17',
   'data-security-for-ai': '2026-12-17',
 };
 const updated = (slug: AiPostSlug): PublishedDay => UPDATED[slug] ?? published(slug);
@@ -236,7 +241,9 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
 
   it('shows the opening, the summary, the body, the key points, the FAQ and the sources in full', async () => {
     const { container } = await renderPost(slug, lang);
-    const text = container.querySelector('.prose-flow')?.textContent ?? '';
+    // An outside link inside a sentence carries a hint for screen readers, which is not part of the post's text
+    const hint = lang === 'lt' ? ' (atsidaro naujame skirtuke)' : ' (opens in a new tab)';
+    const text = (container.querySelector('.prose-flow')?.textContent ?? '').replaceAll(hint, '');
     const plain = (runs: readonly Inline[]): string =>
       runs.map((run) => (typeof run === 'string' ? run : 'strong' in run ? run.strong : 'em' in run ? run.em : run.link)).join('');
     for (const paragraph of content.intro) expect(text).toContain(plain(paragraph));
@@ -252,6 +259,17 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
         [block.title, block.unit, ...block.head, ...bars, block.source].forEach((cell) => expect(text).toContain(cell));
         const image = container.querySelector(`figure#${block.id} svg[role="img"]`);
         expect(image?.getAttribute('aria-label')).toContain(block.title);
+      }
+      if (block.type === 'image') {
+        const image = container.querySelector(`figure#${block.id} > a[href="${block.src}"] > img`);
+        expect(image).toHaveAttribute('src', block.src);
+        expect(image).toHaveAttribute('alt', block.alt);
+        // Its size is known before it loads, so the text under it does not jump; it loads when the reader gets near
+        expect(image).toHaveAttribute('width', String(block.width));
+        expect(image).toHaveAttribute('height', String(block.height));
+        expect(image).toHaveAttribute('loading', 'lazy');
+        expect(container.querySelector(`figure#${block.id} > figcaption`)?.textContent).toBe(block.caption);
+        expect(existsSync(join(process.cwd(), 'public', block.src))).toBe(true);
       }
     }
     expect(text).toContain(content.keyPoints.heading);
@@ -313,7 +331,9 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
   it('carries BlogPosting with the Person author, its language and its text-free art', async () => {
     const { container } = await renderPost(slug, lang);
     const nodes = jsonLd(container);
-    expect(nodes.map((node) => node['@type'])).toEqual(['BreadcrumbList', 'WebPage', 'BlogPosting', 'FAQPage']);
+    // The data post also describes its chart and its data file (adoption-data.test.ts)
+    const data = slug === 'ai-adoption-lithuania' ? ['ImageObject', 'Dataset'] : [];
+    expect(nodes.map((node) => node['@type'])).toEqual(['BreadcrumbList', 'WebPage', 'BlogPosting', 'FAQPage', ...data]);
     expect(nodes[0]?.['@id']).toBe(`${url}#breadcrumb`);
     expect(nodes[2]).toMatchObject({
       '@id': `${url}#article`,
@@ -351,9 +371,11 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
     const expected = [
       ...content.intro.flatMap(internalHrefs),
       ...content.summary.items.flatMap(internalHrefs),
-      ...content.body.flatMap((block) =>
-        block.type === 'p' ? internalHrefs(block.content) : block.type === 'ul' || block.type === 'ol' ? block.items.flatMap(internalHrefs) : []
-      ),
+      ...content.body.flatMap((block) => {
+        if (block.type === 'p') return internalHrefs(block.content);
+        if (block.type === 'ul' || block.type === 'ol') return block.items.flatMap(internalHrefs);
+        return block.type === 'image' ? [block.src] : [];
+      }),
     ];
     expect(expected).toContain(SERVICE_PAGE[slug]);
     const rendered = Array.from(container.querySelectorAll('.prose-flow a[href^="/"]'))
@@ -361,6 +383,10 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       .map((link) => link.getAttribute('href'));
     expect(rendered).toEqual(expected.map((href) => localizedHref(href, lang)));
     expect(container.querySelector('.article-back')).toHaveAttribute('href', localizedHref('/blog', lang));
+    // A data file is downloaded, in the same tab; a page never is
+    for (const link of container.querySelectorAll('.prose-flow a[href^="/"]')) {
+      expect(link.hasAttribute('download')).toBe(link.getAttribute('href')!.startsWith('/data/'));
+    }
   });
 
   it('lists its sources as outside links that open in a new tab', async () => {

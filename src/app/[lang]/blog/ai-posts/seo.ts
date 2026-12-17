@@ -11,6 +11,7 @@ import {
 } from '@/lib/seo/structured-data';
 import { languageAlternates } from '@/lib/seo/utils';
 import { AI_POST_ART } from '.';
+import { adoptionDataSchemas } from './adoption-data';
 import type { FaqItem, PostLang } from './types';
 
 /** Open Graph locale of each version */
@@ -89,7 +90,7 @@ export function aiPostMetadata(slug: AiPostSlug, lang: PostLang): Metadata {
  * JSON-LD of an AI post version: BreadcrumbList (Lithuanian names and addresses on the Lithuanian version), the
  * WebPage (as on the site's other bilingual pages: its language, breadcrumb, main picture and the other language
  * version), BlogPosting with the Person author and the version's language as the page's main entity, and FAQPage from
- * the FAQ items the page shows.
+ * the FAQ items the page shows. The data post adds its chart (ImageObject) and its data file (Dataset).
  *
  * BlogPosting comes from the registry's generator; the Lithuanian version swaps in its own address, headline,
  * description, section, keywords and language. Both nodes name the post's hero art as their picture, not the share image:
@@ -148,5 +149,7 @@ export function aiPostSchemas(slug: AiPostSlug, lang: PostLang, faq: readonly Fa
 
   const faqPage = generateFAQSchema(faq, { id: `${url}#faq`, lang });
 
-  return [breadcrumb, webPage, posting, faqPage];
+  const data = slug === 'ai-adoption-lithuania' ? adoptionDataSchemas(lang, url, aiPostUrl(slug, 'en')) : [];
+
+  return [breadcrumb, webPage, posting, faqPage, ...data];
 }

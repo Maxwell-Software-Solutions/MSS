@@ -4,14 +4,15 @@ import type { PostLang } from './types';
 /**
  * A 40 to 70 word description of each AI post, per language, used only in /llms-full.txt (the pages do not show it).
  * It says what the post covers; the claims AI assistants may quote come from the post itself ("In short" and the key
- * points). Written with the key points on 11 Dec 2026; keep it in step when a post's scope changes.
+ * points). Written with the key points on 11 Dec 2026, the two with Eurostat figures updated on 17 Dec 2026; keep it
+ * in step when a post's scope changes.
  */
 export const AI_POST_SUMMARIES: Readonly<Record<AiPostSlug, Readonly<Record<PostLang, string>>>> = {
   'ai-adoption-lithuania': {
     en:
-      'An overview of official statistics on AI use by Lithuanian companies, built from Eurostat and Statistics Lithuania tables downloaded on 11 December 2026. It compares Lithuania with the EU and its neighbours, breaks AI use down by company size, technology, purpose and sector, shows how companies get AI and what holds them back, and ends with practical advice on where to start and a note on sources and method.',
+      'An overview of official statistics on AI use by Lithuanian companies in 2026, built from Eurostat and Statistics Lithuania tables downloaded on 17 December 2026. It compares Lithuania with the EU and the region, shows where it stands out, breaks AI use down by company size, technology, purpose and sector, covers how companies get AI and what holds them back, and ends with advice on where to start.',
     lt:
-      'Oficialiosios statistikos apžvalga apie DI naudojimą Lietuvos įmonėse, parengta pagal Eurostato ir Valstybės duomenų agentūros lenteles, atsisiųstas 2026 m. gruodžio 11 d. Joje Lietuva lyginama su ES ir kaimyninėmis šalimis, DI naudojimas nagrinėjamas pagal įmonių dydį, technologijas, paskirtį ir sektorius, parodoma, kaip įmonės įsigyja DI ir kas jas stabdo, o pabaigoje patariama, nuo ko pradėti, ir aprašomi šaltiniai bei metodika.',
+      'Oficialiosios statistikos apžvalga apie DI naudojimą Lietuvos įmonėse 2026 m., parengta pagal Eurostato ir Valstybės duomenų agentūros lenteles, atsisiųstas 2026 m. gruodžio 17 d. Joje Lietuva lyginama su ES ir regiono šalimis, parodoma, kuo ji išsiskiria, DI naudojimas nagrinėjamas pagal įmonių dydį, technologijas, paskirtį ir sektorius, aptariama, kaip įmonės įsigyja DI ir kas jas stabdo, o pabaigoje patariama, nuo ko pradėti.',
   },
   'ai-context-engineering': {
     en:
@@ -45,9 +46,9 @@ export const AI_POST_SUMMARIES: Readonly<Record<AiPostSlug, Readonly<Record<Post
   },
   'ai-business-process-automation': {
     en:
-      "This guide explains which business processes to automate with AI first: frequent, text-heavy work such as document data extraction, email triage, data entry, customer service drafts and reports. It shows how to pick and measure a first pilot, where people must stay in control, a worked supplier invoice example, and Eurostat's 2025 figures for the EU and Lithuania.",
+      "This guide explains which business processes to automate with AI first: frequent, text-heavy work such as document data extraction, email triage, data entry, customer service drafts and reports. It shows how to pick and measure a first pilot, where people must stay in control, a worked supplier invoice example, and Eurostat's 2026 figures for the EU and Lithuania.",
     lt:
-      'Straipsnyje paaiškinama, kuriuos verslo procesus pirmiausia automatizuoti su DI: dažną darbą su tekstu, pavyzdžiui, duomenų išgavimą iš dokumentų, el. laiškų rūšiavimą, duomenų perkėlimą tarp sistemų, atsakymų klientams juodraščius ir ataskaitas. Aptariama, kaip pasirinkti ir įvertinti pirmąjį bandomąjį projektą ir kur kontrolę turi išlaikyti žmonės. Taip pat rasite tiekėjų sąskaitų faktūrų automatizavimo pavyzdį ir 2025 m. Eurostato duomenis apie ES ir Lietuvą.',
+      'Straipsnyje paaiškinama, kuriuos verslo procesus pirmiausia automatizuoti su DI: dažną darbą su tekstu, pavyzdžiui, duomenų išgavimą iš dokumentų, el. laiškų rūšiavimą, duomenų perkėlimą tarp sistemų, atsakymų klientams juodraščius ir ataskaitas. Aptariama, kaip pasirinkti ir įvertinti pirmąjį bandomąjį projektą ir kur kontrolę turi išlaikyti žmonės. Taip pat rasite tiekėjų sąskaitų faktūrų automatizavimo pavyzdį ir 2026 m. Eurostato duomenis apie ES ir Lietuvą.',
   },
   'ai-agents-for-business': {
     en:

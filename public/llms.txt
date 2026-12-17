@@ -26,7 +26,7 @@ Lietuviškai: Maxwell software solutions, MB (įmonės kodas 307462076) yra dirb
 
 By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version of each article is the same address with ?lang=lt).
 
-- [AI Adoption in Lithuania: What the Statistics Show](https://www.maxwellsoftwaresolutions.com/blog/ai-adoption-lithuania): official Eurostat and Statistics Lithuania figures on AI use by companies, compared with the EU and neighbouring countries, by company size and sector, and where to start.
+- [AI Adoption in Lithuania 2026: What the Statistics Show](https://www.maxwellsoftwaresolutions.com/blog/ai-adoption-lithuania): official Eurostat and Statistics Lithuania figures. In 2026, 34.7% of Lithuanian companies with 10 or more employees used AI, against 32.5% in the EU; by country, company size and sector, and where to start.
 - [Context Engineering: A Practical Guide to AI Context for Business](https://www.maxwellsoftwaresolutions.com/blog/ai-context-engineering): how to get AI context for business tasks right with instructions, examples, documents, RAG and MCP, plus a checklist.
 - [Working With AI: How to Use AI at Work in Business and Software Teams](https://www.maxwellsoftwaresolutions.com/blog/working-with-ai): clear tasks, good context, review matched to risk, human approval and measured results.
 - [AI Security Risks: The 2026 OWASP LLM Top 10 and How to Reduce Them](https://www.maxwellsoftwaresolutions.com/blog/ai-security-risks): the main risks for LLM apps, from prompt injection to excessive agency, and the controls that reduce them.
@@ -52,7 +52,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [Apie mus](https://www.maxwellsoftwaresolutions.com/about?lang=lt): įmonės duomenys ir steigėjai
 - [Kontaktai](https://www.maxwellsoftwaresolutions.com/contact?lang=lt)
 - [Straipsniai apie DI ir programinės įrangos kūrimą](https://www.maxwellsoftwaresolutions.com/blog?lang=lt)
-- [Dirbtinis intelektas Lietuvos įmonėse: ką rodo statistika](https://www.maxwellsoftwaresolutions.com/blog/ai-adoption-lithuania?lang=lt)
+- [Dirbtinis intelektas Lietuvos įmonėse 2026 m.: ką rodo statistika](https://www.maxwellsoftwaresolutions.com/blog/ai-adoption-lithuania?lang=lt): Eurostato duomenimis, 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, visoje ES 32,5 proc.
 - [Dirbtinio intelekto terminų žodynas verslui](https://www.maxwellsoftwaresolutions.com/ai-glossary?lang=lt): paprasti DI terminų paaiškinimai, prie kiekvieno klausimas tiekėjui
 - [Kontekstas dirbtiniam intelektui: praktinis konteksto inžinerijos vadovas](https://www.maxwellsoftwaresolutions.com/blog/ai-context-engineering?lang=lt)
 - [Darbas su dirbtiniu intelektu: kaip naudoti DI darbe verslo ir IT komandose](https://www.maxwellsoftwaresolutions.com/blog/working-with-ai?lang=lt)

@@ -43,8 +43,8 @@ export const AI_POST_ART: Readonly<Record<AiPostSlug, PostArt>> = {
   'ai-adoption-lithuania': {
     src: '/images/blog/ai/ai-adoption-lithuania.svg',
     alt: {
-      en: 'Abstract horizontal bars of different lengths, one in gold, beside a dashed reference line and a rising line, representing AI use by companies in Lithuania compared with the EU',
-      lt: 'Abstraktūs skirtingo ilgio horizontalūs stulpeliai, vienas iš jų auksinis, šalia brūkšninės atskaitos linijos ir kylančios kreivės, simbolizuojantys DI naudojimą Lietuvos įmonėse, palyginti su ES',
+      en: 'Abstract horizontal bars of different lengths, one in gold, beside a dashed reference line and two rising lines, representing AI use by companies in Lithuania compared with the EU and the region',
+      lt: 'Abstraktūs skirtingo ilgio horizontalūs stulpeliai, vienas iš jų auksinis, šalia brūkšninės atskaitos linijos ir dviejų kylančių kreivių, simbolizuojantys DI naudojimą Lietuvos įmonėse, palyginti su ES ir regionu',
     },
   },
   'ai-context-engineering': {

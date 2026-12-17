@@ -5,6 +5,8 @@ import type { AiPostContent } from '../../types';
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-business-process-automation/lt.md.
  * One change: the link to /services points at /services/process-automation, the matching service page.
  * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * On 17 Dec 2026 the Eurostat figures moved to survey year 2026 (checked by adoption-data.test.ts against the saved
+ * tables); the H2 id of that section stays, so links to it keep working.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -30,7 +32,7 @@ const content: AiPostContent = {
         'Gaunamus el. laiškus ir dokumentus laikykite nepatikima įvestimi, o juos skaitančiam DI žingsniui neleiskite siųsti, mokėti ar trinti.',
       ],
       [
-        'Eurostato duomenimis, 2025 m. DI naudojo 21,3 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o tai šiek tiek viršijo visos ES rodiklį (20,0 proc.).',
+        'Eurostato duomenimis, 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o tai šiek tiek viršijo visos ES rodiklį (32,5 proc.).',
       ],
     ],
   },
@@ -57,12 +59,12 @@ const content: AiPostContent = {
     {
       type: 'h2',
       id: 'di-naudojimas-es-ir-lietuvos-imonese-2026-m-gruodzio-duomenimis',
-      text: 'DI naudojimas ES ir Lietuvos įmonėse (2026 m. gruodžio duomenimis)',
+      text: 'DI naudojimas ES ir Lietuvos įmonėse 2026 m.',
     },
     {
       type: 'p',
       content: [
-        'Eurostato duomenimis, 2025 m. bent vieną DI technologiją naudojo 20,0 proc. ES įmonių, turinčių 10 ar daugiau darbuotojų (nefinansiniuose verslo sektoriuose), o 2024 m. tokių buvo 13,5 proc. Lietuvoje šis rodiklis per metus išaugo nuo 8,8 iki 21,3 proc., t. y. 12,5 procentinio punkto. Tai trečias pagal dydį augimas ES po Danijos ir Suomijos.',
+        'Eurostato duomenimis, 2026 m. bent vieną DI technologiją naudojo 32,5 proc. ES įmonių, turinčių 10 ar daugiau darbuotojų (nefinansiniuose verslo sektoriuose), o 2025 m. tokių buvo 19,9 proc. Lietuvoje šis rodiklis per metus išaugo nuo 21,3 iki 34,7 proc., t. y. 13,4 procentinio punkto. Tarp 27 ES šalių Lietuva yra vienuolikta.',
       ],
     },
     {
@@ -70,28 +72,28 @@ const content: AiPostContent = {
       items: [
         [
           { strong: 'Pagal įmonės dydį:' },
-          ' 2025 m. DI naudojo 17,0 proc. mažų ES įmonių (nuo 10 iki 49 darbuotojų), 30,4 proc. vidutinių (nuo 50 iki 249) ir 55,0 proc. didelių (250 ir daugiau). Lietuvoje šie skaičiai buvo atitinkamai 18,1; 30,4 ir 51,8 proc.',
+          ' DI naudojo 28,8 proc. mažų ES įmonių (nuo 10 iki 49 darbuotojų), 46,4 proc. vidutinių (nuo 50 iki 249) ir 70,8 proc. didelių (250 ir daugiau). Lietuvoje šie skaičiai buvo atitinkamai 30,8; 46,7 ir 71,6 proc.',
         ],
         [
           { strong: 'Pagal paskirtį:' },
-          ' dažniausiai naudota DI technologija buvo rašytinės kalbos analizė, kurią taikė 11,8 proc. ES įmonių. DI naudojančios įmonės jį dažniausiai pasitelkė rinkodarai ar pardavimams (34,7 proc.) ir verslo administravimo procesams ar valdymui organizuoti (31,0 proc.).',
+          ' dažniausiai naudota DI technologija buvo rašytinės kalbos analizė, kurią taikė 20,7 proc. ES įmonių. DI naudojančios ES įmonės jį dažniausiai pasitelkė rinkodarai ar pardavimams (41,2 proc.) ir verslo administravimo procesams ar valdymui organizuoti (40,0 proc.).',
         ],
         [
           { strong: 'Kliūtys:' },
-          ' 2025 m. iš įmonių, kurios svarstė galimybę naudoti DI, bet jo nenaudojo, 70,3 proc. nurodė reikiamos kompetencijos trūkumą, 53,6 proc. minėjo neaiškias teisines pasekmes, o 52,7 proc. išsakė susirūpinimą dėl duomenų apsaugos ar privatumo.',
+          ' iš ES įmonių, kurios svarstė galimybę naudoti DI, bet jo nenaudojo, 67,4 proc. nurodė reikiamos kompetencijos trūkumą, 55,0 proc. išsakė susirūpinimą dėl duomenų apsaugos ar privatumo, o 54,4 proc. minėjo neaiškias teisines pasekmes.',
         ],
       ],
     },
     {
       type: 'p',
       content: [
-        'Taigi DI dažniausiai naudojamas tekstui analizuoti, o jo diegimą labiausiai stabdo kompetencijos trūkumas, teisinis neaiškumas ir duomenų apsaugos klausimai. Nedidelis pirmasis projektas su aiškiomis duomenų ir patvirtinimų taisyklėmis leidžia komandai įgyti įgūdžių ir viename procese išspręsti teisinius bei duomenų klausimus, prieš plečiant sprendimą. Eurostatas šiuos duomenis planuoja atnaujinti 2026 m. gruodžio 15 d., todėl po šios datos pasitikrinkite, ar nėra naujesnių.',
+        'Taigi DI dažniausiai naudojamas tekstui analizuoti, o jo diegimą labiausiai stabdo kompetencijos trūkumas, teisinis neaiškumas ir duomenų apsaugos klausimai. Nedidelis pirmasis projektas su aiškiomis duomenų ir patvirtinimų taisyklėmis leidžia komandai įgyti įgūdžių ir viename procese išspręsti teisinius bei duomenų klausimus, prieš plečiant sprendimą.',
       ],
     },
     {
       type: 'p',
       content: [
-        'Šio skyriaus skaičiai pateikiami pagal Eurostato lentelę isoc_eb_ai (atnaujinta 2026 m. birželio 15 d.); kai Statistics Explained straipsnio ir lentelės skaičiai skiriasi, remiamės lentele. Daugiau apie Lietuvą, įskaitant 2026 m. Valstybės duomenų agentūros duomenis, rasite straipsnyje apie ',
+        'Šio skyriaus skaičiai pateikiami pagal 2026 m. gruodžio 15 d. paskelbtas Eurostato lenteles isoc_e_aits, isoc_e_aips ir isoc_e_airnus. Klausimai apie DI paskirtį ir kliūtis buvo neprivalomi, todėl šie ES rodikliai apima tik duomenis pateikusias šalis. Eurostato pranešime 2025 m. ES rodiklis suapvalintas iki 20,0 proc. Daugiau apie Lietuvą rasite straipsnyje apie ',
         { link: 'DI naudojimą Lietuvos įmonėse', href: '/blog/ai-adoption-lithuania' },
         '.',
       ],
@@ -257,7 +259,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Panašų patarimą programinės įrangos kūrimo komandoms pateikia Google DORA tyrėjai savo 2026 m. ataskaitoje apie DI investicijų grąžą: išmatuokite pradinius rodiklius, tikėkitės „J kreivės“ (laikino produktyvumo nuosmukio ir nestabilumo laikotarpio diegimo pradžioje) ir įskaičiuokite „patikros mokestį“ (angl. verification tax), t. y. laiką, kurį programuotojai skiria DI rezultatams peržiūrėti. Tą pačią logiką taikome ir verslo procesams: patikrai skirtą laiką įskaičiuokite į sąnaudas, o bandomąjį projektą vykdykite pakankamai ilgai, kad praeitų pirmosios prisitaikymo savaitės.',
+        'Panašų patarimą programinės įrangos kūrimo komandoms pateikia Google DORA tyrėjai savo 2026 m. ataskaitoje apie DI investicijų grąžą: išmatuokite pradinius rodiklius, tikėkitės „J kreivės“ (laikino produktyvumo nuosmukio ir nestabilumo laikotarpio diegimo pradžioje) ir įskaičiuokite „patikros mokestį“ (angl. verification tax), t. y. laiką, kurį programuotojai skiria DI rezultatams peržiūrėti. Tą pačią logiką taikome ir verslo procesams: patikrai skirtą laiką įskaičiuokite į sąnaudas, o bandomąjį projektą vykdykite pakankamai ilgai, kad praeitų pradinis prisitaikymo laikotarpis.',
       ],
     },
     {
@@ -286,7 +288,9 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Tinkamai tvarkykite asmens duomenis.' },
-          ' Sąskaitose faktūrose ir el. laiškuose dažnai būna asmens duomenų, todėl taikomas BDAR: reikia teisinio pagrindo, tvarkyti galima tik užduočiai būtinus duomenis (duomenų kiekio mažinimo principas), o prieš tvarkymą, kuris greičiausiai keltų didelį pavojų, gali tekti atlikti poveikio duomenų apsaugai vertinimą (angl. DPIA). Daugiau rasite straipsnyje apie ',
+          ' Sąskaitose faktūrose ir el. laiškuose dažnai būna asmens duomenų, todėl taikomas BDAR: reikia teisinio pagrindo, tvarkyti galima tik užduočiai būtinus duomenis (duomenų kiekio mažinimo principas), o prieš tvarkymą, kuris greičiausiai keltų didelį pavojų, gali tekti atlikti ',
+          { link: 'poveikio duomenų apsaugai vertinimą (angl. DPIA)', href: '/ai-glossary#dpia' },
+          '. Daugiau rasite straipsnyje apie ',
           { link: 'duomenų saugumą naudojant DI', href: '/blog/data-security-for-ai' },
           '.',
         ],
@@ -384,7 +388,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Kiek ES ir Lietuvos įmonių naudoja DI?',
-        answer: 'Eurostato duomenimis, 2025 m. bent vieną DI technologiją naudojo 20,0 proc. ES įmonių, turinčių 10 ar daugiau darbuotojų (2024 m. 13,5 proc.). Lietuvoje šis rodiklis siekė 21,3 proc. (2024 m. 8,8 proc.) ir šiek tiek viršijo visos ES rodiklį. Tai buvo naujausi duomenys 2026 m. gruodžio pradžioje: Eurostatas juos planuoja atnaujinti 2026 m. gruodžio 15 d.',
+        answer: 'Eurostato duomenimis, 2026 m. bent vieną DI technologiją naudojo 32,5 proc. ES įmonių, turinčių 10 ar daugiau darbuotojų (2025 m. 19,9 proc.). Lietuvoje šis rodiklis siekė 34,7 proc. (2025 m. 21,3 proc.) ir šiek tiek viršijo visos ES rodiklį.',
       },
     ],
   },
@@ -392,15 +396,23 @@ const content: AiPostContent = {
     heading: 'Šaltiniai',
     items: [
       {
-        title: '20% of EU enterprises use AI technologies, Eurostatas, 2025 m. gruodžio 11 d.',
-        url: 'https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2',
+        title: '1 in 3 EU businesses used AI in 2026, Eurostatas, 2026 m. gruodžio 15 d.',
+        url: 'https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2',
       },
       {
-        title: 'Artificial intelligence by size class of enterprise (isoc_eb_ai), Eurostatas, atnaujinta 2026 m. birželio 15 d.',
-        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table',
+        title: 'Enterprises using AI technologies, by type of AI technology and size class (isoc_e_aits), Eurostatas, atnaujinta 2026 m. gruodžio 15 d.',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table',
       },
       {
-        title: 'Use of artificial intelligence in enterprises, Eurostat Statistics Explained, duomenys išgauti 2025 m. gruodį',
+        title: 'Enterprises using AI technologies, by purpose and size class (isoc_e_aips), Eurostatas, atnaujinta 2026 m. gruodžio 15 d.',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aips/default/table',
+      },
+      {
+        title: 'Enterprises that have ever considered using AI, by reason of not using it and size class (isoc_e_airnus), Eurostatas, atnaujinta 2026 m. gruodžio 15 d.',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_e_airnus/default/table',
+      },
+      {
+        title: 'Use of artificial intelligence in enterprises, Eurostat Statistics Explained, duomenys išgauti 2026 m. gruodį',
         url: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises',
       },
       {

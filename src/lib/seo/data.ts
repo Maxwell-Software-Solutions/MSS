@@ -388,8 +388,8 @@ export const PAGES: Record<string, PageMetadata> = {
       'Practical articles on putting AI to work in a business and on building reliable software: AI agents, data security, testing, refactoring and CI/CD.',
     keywords: ['AI for business', 'AI agents', 'data security for AI', ...KEYWORD_SETS.architecture, ...KEYWORD_SETS.testing, 'software engineering blog'],
     canonical: '/blog',
-    // 11 Dec 2026: the AI adoption data post's card and the line linking the AI glossary
-    modifiedTime: '2026-12-11',
+    // 17 Dec 2026: the AI adoption data post's card, with Eurostat's 2026 figures
+    modifiedTime: '2026-12-17',
     lt: {
       title: 'Straipsniai apie DI ir programinės įrangos kūrimą',
       description:

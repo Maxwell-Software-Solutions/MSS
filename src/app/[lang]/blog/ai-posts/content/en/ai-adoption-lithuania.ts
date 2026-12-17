@@ -1,19 +1,19 @@
 import type { AiPostContent } from '../../types';
 
 /**
- * English text of /blog/ai-adoption-lithuania, an original data post written on 11 Dec 2026 from official tables
- * downloaded the same day: Eurostat isoc_eb_ai (updated 15 June 2026) and isoc_eb_ain2 (updated 10 December 2026),
- * Statistics Lithuania S4R178 and S4R179 (updated 14 October 2026). Every figure, with its table code, filters,
- * unit, year and query address, is listed in marketing/seo-2026-12/innov/data-study/SOURCES.md; the raw responses
- * are in data-study/raw/. Figures are rounded to one decimal place, half up. `keyPoints` (11 Dec 2026): main answers
- * from this text that "In short" does not give.
+ * English text of /blog/ai-adoption-lithuania, an original data post first published on 11 Dec 2026 and rewritten on
+ * 17 Dec 2026 around survey year 2026, which Eurostat published on 15 Dec 2026 in new tables (isoc_e_aits, isoc_e_aitn,
+ * isoc_e_aips, isoc_e_aias, isoc_e_airnus). Figures are the one-decimal values those tables show, earlier years
+ * included; ../ai-adoption-lithuania.data.json holds them and adoption-data.test.ts compares the text with it. Table
+ * codes, queries, raw responses and what changed between survey years: projects/mss-site-seo/data-study/SOURCES.md.
+ * The H2 ids of 11 Dec stay, so links to a section keep working; #stands-out is linked from the press material.
  */
 const content: AiPostContent = {
   lang: 'en',
-  title: 'AI Adoption in Lithuania: What the Statistics Show',
+  title: 'AI Adoption in Lithuania 2026: What the Statistics Show',
   intro: [
     [
-      'More than a third of Lithuanian companies with 10 or more employees now use AI: in 2026, 34.7% used at least one AI technology, up from 21.3% in 2025 and 8.8% in 2024, according to Statistics Lithuania. In 2025, the latest year with figures for every EU country, Lithuania was slightly above the EU as a whole (21.3% against 20.0%), ahead of Latvia and Poland, just behind Estonia and well behind Finland.',
+      'In 2026, 34.7% of Lithuanian companies with 10 or more employees used AI, against 32.5% in the EU, according to Eurostat. Eurostat published these figures, for every EU country, on 15 December 2026. In 2025 the shares were 21.3% in Lithuania and 19.9% in the EU. Lithuania ranks 11th of the 27 EU countries: slightly ahead of Estonia (34.1%), well ahead of Latvia (18.5%) and Poland (17.5%), and well behind Finland (55.1%).',
     ],
     [
       'We downloaded the official tables from Eurostat and Statistics Lithuania to see where Lithuanian companies stand, which companies use AI, what they use it for and what holds the others back. At the end we explain what the numbers suggest for a company deciding where to start, and how we worked with the data.',
@@ -23,19 +23,19 @@ const content: AiPostContent = {
     label: 'In short',
     items: [
       [
-        'In 2026, 34.7% of Lithuanian companies with 10 or more employees used AI, up from 8.8% in 2024, according to Statistics Lithuania.',
+        'More than a third of Lithuanian companies with 10 or more employees use AI: 34.7% in 2026, up from 21.3% in 2025 and 8.8% in 2024 (Eurostat).',
       ],
       [
-        'In 2025, Lithuania (21.3%) was slightly above the EU (20.0%), close to Estonia (23.4%), ahead of Latvia (12.2%) and Poland (8.4%) and behind Finland (37.8%), according to Eurostat.',
+        'In 2026, Lithuania (34.7%) was slightly above the EU (32.5%) and Estonia (34.1%), well ahead of Latvia (18.5%) and Poland (17.5%) and well behind Finland (55.1%). It ranked 11th of the 27 EU countries, according to Eurostat data.',
       ],
       [
         'Size matters: in 2026, AI was used by 30.8% of small Lithuanian companies (10 to 49 employees), 46.7% of medium-sized ones and 71.6% of large ones.',
       ],
       [
-        'Text comes first: analysing written language was the most used AI technology in 2026 (27.6% of companies). In 2025, Lithuanian companies using AI used it most for marketing or sales, business administration and finance.',
+        'Text comes first: analysing written language was the most used AI technology in 2026 (27.6% of companies in Lithuania, 20.7% across the EU).',
       ],
       [
-        'A lack of expertise was the most common reason for not using AI among Lithuanian companies that had considered it (73.6% in 2024), so a first project should build skills as well as results.',
+        'A lack of expertise was the most common reason for not using AI among Lithuanian companies that had considered it (73.6% in 2024, the latest figure), so a first project should build skills as well as results.',
       ],
     ],
   },
@@ -43,88 +43,129 @@ const content: AiPostContent = {
     {
       type: 'h2',
       id: 'lithuania-compared-with-the-eu-and-its-neighbours',
-      text: 'Lithuania compared with the EU and its neighbours',
+      text: 'Lithuania compared with the EU and the region',
     },
     {
       type: 'p',
       content: [
-        "In 2025, 21.3% of Lithuanian companies with 10 or more employees used at least one AI technology, against 20.0% for the EU as a whole. It was the first time in Eurostat's series, which starts in 2021, that Lithuania was above the EU figure. Lithuania's share rose by 12.5 percentage points in one year, the third-largest increase in the EU after Denmark and Finland, and the country moved from 20th to 12th place among the 27 EU countries.",
+        "In 2026, 34.7% of Lithuanian companies with 10 or more employees used at least one AI technology, against 32.5% for the EU as a whole. Lithuania has been above the EU figure since 2025; in the earlier years of Eurostat's series, which starts in 2021, it was below. In one year its share rose by 13.4 percentage points and the EU's by 12.6 points. Among the 27 EU countries, Lithuania moved from 20th place in 2024 to 12th in 2025 and 11th in 2026.",
       ],
     },
     {
       type: 'barChart',
-      id: 'chart-ai-use-2025',
-      title: 'Companies using AI in 2025: Lithuania, the region and the EU',
+      id: 'chart-ai-use-2026',
+      title: 'Companies using AI in 2026: Lithuania, the region and the EU',
       unit: '% of companies with 10 or more employees using at least one AI technology',
       head: ['Country', 'Share of companies (%)'],
       bars: [
-        { label: 'Finland', value: 37.8, display: '37.8' },
-        { label: 'Estonia', value: 23.4, display: '23.4' },
-        { label: 'Lithuania', value: 21.3, display: '21.3', highlight: true },
-        { label: 'EU (27 countries)', value: 20.0, display: '20.0' },
-        { label: 'Latvia', value: 12.2, display: '12.2' },
-        { label: 'Poland', value: 8.4, display: '8.4' },
+        { label: 'Finland', value: 55.1, display: '55.1' },
+        { label: 'Lithuania', value: 34.7, display: '34.7', highlight: true },
+        { label: 'Estonia', value: 34.1, display: '34.1' },
+        { label: 'EU (27 countries)', value: 32.5, display: '32.5' },
+        { label: 'Latvia', value: 18.5, display: '18.5' },
+        { label: 'Poland', value: 17.5, display: '17.5' },
       ],
-      source: 'Source: Eurostat, table isoc_eb_ai (indicator E_AI_TANY, unit PC_ENT), 2025, updated 15 June 2026.',
+      source: 'Source: Eurostat, table isoc_e_aits (any AI technology, unit PC_ENT), 2026, updated 15 December 2026.',
     },
     {
       type: 'p',
       content: [
-        'Among the neighbours, Estonia (23.4%) was slightly ahead of Lithuania, while Latvia (12.2%) and Poland (8.4%) were well behind. Finland (37.8%) was second in the EU after Denmark (42.0%), and the lowest share was in Romania (5.2%). The table shows how quickly the gap closed: the share of companies with 10 or more employees using at least one AI technology, in %.',
+        "In the region, Lithuania is slightly ahead of Estonia (34.1%), which was ahead in 2024 and 2025. The difference is 0.6 percentage points in a sample survey, so treat the two countries as level. Latvia (18.5%) and Poland (17.5%) have about half of Lithuania's share. Finland (55.1%) is third in the EU after Denmark and the Netherlands (both 58.8%), and the lowest share is in Romania (12.0%). The table shows how the shares have changed, in %.",
       ],
     },
     {
       type: 'table',
-      caption: 'Share of companies with 10 or more employees using at least one AI technology, 2023 to 2025 (%)',
-      head: ['Country', '2023', '2024', '2025'],
+      caption: 'Share of companies with 10 or more employees using at least one AI technology, 2024 to 2026 (%)',
+      head: ['Country', '2024', '2025', '2026'],
       rows: [
-        ['Lithuania', '4.9', '8.8', '21.3'],
-        ['EU (27 countries)', '8.1', '13.5', '20.0'],
-        ['Estonia', '5.2', '13.9', '23.4'],
-        ['Latvia', '4.5', '8.8', '12.2'],
-        ['Poland', '3.7', '5.9', '8.4'],
-        ['Finland', '15.1', '24.4', '37.8'],
+        ['Lithuania', '8.8', '21.3', '34.7'],
+        ['EU (27 countries)', '13.5', '19.9', '32.5'],
+        ['Estonia', '13.9', '23.4', '34.1'],
+        ['Latvia', '8.8', '12.2', '18.5'],
+        ['Poland', '5.9', '8.4', '17.5'],
+        ['Finland', '24.4', '37.8', '55.1'],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'The 2026 figures can be compared with 2025: companies answered the same question about the same AI technologies, and Eurostat publishes the years as one series. Read the jump from 2024 to 2025 with more care: in 2025 the survey added AI that generates pictures, video or sound to its list, so part of that rise may come from the longer list.',
+      ],
+    },
+    {
+      type: 'image',
+      id: 'eu-chart',
+      src: '/images/blog/ai/companies-using-ai-2026-eu-countries.webp',
+      width: 1600,
+      height: 900,
+      alt: 'Bar chart of companies using AI in 2026 in the 27 EU countries: Denmark and the Netherlands 58.8%, Finland 55.1%, Lithuania 34.7% in 11th place, EU 32.5%, Romania lowest at 12.0%',
+      caption:
+        'Companies using AI in 2026, by EU country. Source: Eurostat, table isoc_e_aits, updated 15 December 2026. The chart is free to reuse under CC BY 4.0. Credit: Eurostat data, chart by Maxwell Software Solutions. A link is welcome, not required.',
+    },
+    { type: 'h2', id: 'stands-out', text: 'Where Lithuania stands out' },
+    {
+      type: 'p',
+      content: [
+        'For AI use as a whole Lithuania is close to the EU figure, but in 2026 three things set it apart. Among its companies using AI, 47.2% use AI that outside providers developed for them, the third-highest share in the EU after Denmark (58.2%) and the Netherlands (52.3%), and 57.7% use open-source AI software, second only to Czechia (64.2%). Among all companies with 10 or more employees, 14.3% use AI to automate workflows or assist decisions, the fifth-highest share in the EU.',
+      ],
+    },
+    {
+      type: 'table',
+      caption: 'Where Lithuania stands out and where it is below the EU, companies with 10 or more employees, 2026 (%)',
+      head: ['What companies use', 'Lithuania', 'EU', 'Rank in the EU', 'Share of'],
+      rows: [
+        ['AI developed by outside providers', '47.2', '30.8', '3rd', 'companies using AI'],
+        ['Open-source AI software', '57.7', '39.6', '2nd', 'companies using AI'],
+        ['AI that automates workflows or assists decisions', '14.3', '9.1', '5th', 'all companies'],
+        ['Speech recognition', '6.9', '12.1', '19th', 'all companies'],
+        ['AI that generates text, speech or code', '12.4', '15.2', '17th', 'all companies'],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'The weaker spots are speech recognition and generating text, speech or code, where Lithuania is in the lower half of the 27 countries. Companies in accommodation and food services also use AI less often than across the EU (19.2% against 22.4%).',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'What this means for a company buying AI: working with an outside provider is a common route in Lithuania, so agree early who will own, maintain and update what is built. The question on how companies got their AI was asked in a new way in 2026, so these figures cannot be compared with earlier years. Source: Eurostat, tables isoc_e_aias, isoc_e_aits and isoc_e_aitn.',
       ],
     },
     {
       type: 'h2',
       id: 'more-than-a-third-of-lithuanian-companies-used-ai-in-2026',
-      text: 'More than a third of Lithuanian companies used AI in 2026',
+      text: 'More than a third of Lithuanian companies with 10 or more employees used AI in 2026',
     },
     {
       type: 'p',
       content: [
-        "Statistics Lithuania has already published Lithuania's 2026 figures: 34.7% of companies with 10 or more employees used at least one AI technology, and 25.2% used at least two. Eurostat had not yet published 2026 figures for the EU on 11 December 2026, so the comparison above uses 2025.",
-      ],
-    },
-    {
-      type: 'p',
-      content: [
-        'The larger the company, the more likely it is to use AI. The table shows the share of companies in each size class that used at least one AI technology, in %, with the EU for comparison.',
+        'The total hides a wide gap. The larger the company, the more likely it is to use AI: in 2026, fewer than one in three small Lithuanian companies used it (30.8%), against more than seven in ten large ones (71.6%). In every size class Lithuania is level with the EU or slightly above it.',
       ],
     },
     {
       type: 'table',
-      caption: 'Share of companies using at least one AI technology, by company size: Lithuania 2024 to 2026 and EU 2025 (%)',
-      head: ['Company size', '2024', '2025', '2026', 'EU 2025'],
+      caption: 'Share of companies using at least one AI technology, by company size: Lithuania 2024 to 2026 and EU 2026 (%)',
+      head: ['Company size', 'Lithuania 2024', 'Lithuania 2025', 'Lithuania 2026', 'EU 2026'],
       rows: [
-        ['10 to 49 employees', '6.5', '18.1', '30.8', '17.0'],
-        ['50 to 249 employees', '15.1', '30.4', '46.7', '30.4'],
-        ['250 or more employees', '31.2', '51.8', '71.6', '55.0'],
-        ['All companies with 10 or more employees', '8.8', '21.3', '34.7', '20.0'],
+        ['10 to 49 employees', '6.5', '18.1', '30.8', '28.8'],
+        ['50 to 249 employees', '15.1', '30.4', '46.7', '46.4'],
+        ['250 or more employees', '31.2', '51.8', '71.6', '70.8'],
+        ['All companies with 10 or more employees', '8.8', '21.3', '34.7', '32.5'],
       ],
     },
     {
       type: 'p',
       content: [
-        'Lithuania: Statistics Lithuania, indicator S4R178. EU: Eurostat, table isoc_eb_ai. In 2025, small Lithuanian companies were slightly ahead of small companies across the EU (18.1% against 17.0%), medium-sized companies were level (30.4%) and large companies were behind (51.8% against 55.0%). In 2026, fewer than one in three small Lithuanian companies used AI (30.8%), against more than seven in ten large ones (71.6%).',
+        'The share of small companies using AI rose from 18.1% in 2025 to 30.8% in 2026. Many companies use more than one kind of AI: 25.2% of Lithuanian companies with 10 or more employees used at least two AI technologies, against 22.6% across the EU. Statistics Lithuania, which runs the survey in the country, publishes the same Lithuanian figures (indicator S4R178).',
       ],
     },
     { type: 'h2', id: 'which-ai-technologies-companies-use', text: 'Which AI technologies companies use' },
     {
       type: 'p',
       content: [
-        'Work with text leads. In 2026, 27.6% of Lithuanian companies used AI to analyse written language (text mining) and 21.8% used it to generate pictures, video or sound. Generating pictures, video or sound was added to the survey in 2025.',
+        'Work with text leads. In 2026, 27.6% of Lithuanian companies with 10 or more employees used AI to analyse written language (text mining), against 20.7% across the EU, and 21.8% used it to generate pictures, video or sound, against 18.6%.',
       ],
     },
     {
@@ -137,31 +178,31 @@ const content: AiPostContent = {
         { label: 'Analysing written language (text mining)', value: 27.6, display: '27.6', highlight: true },
         { label: 'Generating pictures, video or sound', value: 21.8, display: '21.8' },
         { label: 'Automating workflows', value: 14.3, display: '14.3' },
-        { label: 'Generating written or spoken language', value: 12.4, display: '12.4' },
+        { label: 'Generating text, speech or code', value: 12.4, display: '12.4' },
         { label: 'Recognising objects or people in images', value: 7.0, display: '7.0' },
         { label: 'Speech recognition', value: 6.9, display: '6.9' },
         { label: 'Machine learning for data analysis', value: 6.4, display: '6.4' },
         { label: 'Machines that move on their own (robots, drones)', value: 3.6, display: '3.6' },
       ],
-      source: 'Source: Statistics Lithuania (State Data Agency), indicator S4R178, 2026, updated 14 October 2026.',
+      source: 'Source: Eurostat, table isoc_e_aits (unit PC_ENT), 2026, updated 15 December 2026.',
     },
     {
       type: 'p',
       content: [
-        'Compared with the EU in 2025, Lithuanian companies more often used AI to analyse written language (16.0% against 11.8%), automate workflows or assist decisions (8.7% against 5.4%) and recognise images (5.6% against 3.8%). They less often used it to generate written or spoken language (6.7% against 8.8%) or to recognise speech (4.3% against 7.2%).',
+        'Lithuania is also slightly above the EU in recognising objects or people in images (7.0% against 6.4%) and in machines that move on their own (3.6% against 1.7%), and slightly below it in machine learning for data analysis (6.4% against 7.7%). The section "Where Lithuania stands out" compares workflows, speech recognition and the generation of text, speech or code.',
       ],
     },
     { type: 'h2', id: 'what-companies-use-ai-for', text: 'What companies use AI for' },
     {
       type: 'p',
       content: [
-        'Among Lithuanian companies that used AI in 2025, the most common purposes were marketing or sales, business administration and accounting or finance. Compared with AI users across the EU, they more often used AI for finance, ICT security and logistics. The table shows the share of companies using AI that used it for each purpose in 2025, in %.',
+        'The 2026 survey made this question optional, and no 2026 figures for Lithuania have been published, so the table shows 2025. That year the most common purposes among Lithuanian companies using AI were marketing or sales, business administration and accounting or finance. Compared with AI users across the EU, they more often used AI for finance, ICT security and logistics. The table shows the share of companies using AI that used it for each purpose, in %.',
       ],
     },
     {
       type: 'table',
       caption: 'Share of companies using AI that used it for each purpose, 2025 (%)',
-      head: ['Purpose', 'Lithuania', 'EU'],
+      head: ['Purpose', 'Lithuania 2025', 'EU 2025'],
       rows: [
         ['Marketing or sales', '36.8', '34.7'],
         ['Business administration processes or management', '34.3', '31.0'],
@@ -172,27 +213,44 @@ const content: AiPostContent = {
         ['Logistics', '13.3', '6.1'],
       ],
     },
+    {
+      type: 'p',
+      content: [
+        'In the EU figures for 2026 the same two purposes lead: marketing or sales (41.2%) and business administration (40.0%). They cover fewer countries than the 2025 figures, because only 18 of the 27 have 2026 results.',
+      ],
+    },
     { type: 'h2', id: 'ai-use-by-sector', text: 'AI use by sector' },
     {
       type: 'p',
       content: [
-        'Information and communication companies use AI the most, in Lithuania as across the EU. Lithuania was clearly above the EU in administrative and support services, transport and storage, and construction, and below it in real estate and in accommodation and food services. The table shows the share of companies with 10 or more employees using AI in 2025, in %.',
+        'Telecommunication and IT companies use AI the most, in Lithuania (79.4%) as across the EU (78.8%), followed by publishing and broadcasting and by professional services. Lithuania is above the EU in most sectors, most clearly in construction, administrative services and professional services, and below it in publishing and broadcasting and in accommodation and food services.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'The 2026 survey uses a new classification of sectors, NACE Rev. 2.1, which splits the former information and communication sector in two, so the table shows 2026 only. It gives the share of companies with 10 or more employees using AI, in %.',
       ],
     },
     {
       type: 'table',
-      caption: 'Share of companies with 10 or more employees using AI, by sector, 2025 (%)',
-      head: ['Sector', 'Lithuania', 'EU'],
+      caption: 'Share of companies with 10 or more employees using AI, by sector (NACE Rev. 2.1), 2026 (%)',
+      head: ['Sector (NACE Rev. 2.1 section)', 'Lithuania', 'EU'],
       rows: [
-        ['Information and communication', '60.2', '62.5'],
-        ['Professional, scientific and technical activities', '37.7', '40.4'],
-        ['Administrative and support services', '29.8', '19.9'],
-        ['Transport and storage', '20.0', '11.2'],
-        ['Manufacturing', '19.2', '17.3'],
-        ['Wholesale and retail trade', '19.2', '18.6'],
-        ['Real estate', '19.0', '24.8'],
-        ['Construction', '16.8', '10.8'],
-        ['Accommodation and food services', '8.0', '12.0'],
+        [
+          'Telecommunication, computer programming, consulting, computing infrastructure and other information service activities (K)',
+          '79.4',
+          '78.8',
+        ],
+        ['Publishing, broadcasting, and content production and distribution activities (J)', '64.3', '70.7'],
+        ['Professional, scientific and technical activities (N)', '64.0', '57.3'],
+        ['Real estate activities (M)', '39.8', '37.2'],
+        ['Administrative and support service activities (O)', '38.9', '31.7'],
+        ['Manufacturing (C)', '34.7', '29.7'],
+        ['Wholesale and retail trade (G)', '34.5', '32.1'],
+        ['Construction (F)', '31.1', '22.8'],
+        ['Transportation and storage (H)', '21.9', '21.6'],
+        ['Accommodation and food service activities (I)', '19.2', '22.4'],
       ],
     },
     {
@@ -203,20 +261,31 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Buying a ready-made tool is the most common route. Among Lithuanian companies using AI in 2025, 45.7% used ready-to-use commercial software or systems and 30.0% used AI that outside providers had developed or modified. Fewer adapted software with their own staff: 27.5% modified open-source software and 24.5% modified commercial software, while 20.4% used AI developed by their own employees. A company can use more than one route.',
+        'Ready-made software is the most common route. In 2026, 86.8% of Lithuanian companies using AI used closed-source AI software, such as ChatGPT, or open-source AI software, free of charge or for a fee. Many also use AI built for them: 47.2% had it developed by outside providers. The table shows each route as a share of companies using AI, in %. A company can use more than one.',
+      ],
+    },
+    {
+      type: 'table',
+      caption: 'How companies using AI got it, 2026 (% of companies using AI)',
+      head: ['Way of getting AI', 'Lithuania', 'EU'],
+      rows: [
+        ['Closed-source AI software, free or for a fee', '61.8', '64.1'],
+        ['Open-source AI software, free or for a fee', '57.7', '39.6'],
+        ['AI developed by outside providers', '47.2', '30.8'],
+        ["AI developed by the company's own employees", '14.3', '17.8'],
       ],
     },
     {
       type: 'p',
       content: [
-        'Statistics Lithuania also gives these routes as a share of all companies with 10 or more employees. In 2026, 16.4% of companies used AI that outside providers had developed or modified for them under contract, and 4.9% used AI developed by their own employees. The 2026 survey asked this question in a new way, with no separate answer for ready-made commercial software. For 2026, Statistics Lithuania published only these two routes, and they are not directly comparable with the 2025 figures (6.4% and 4.4%).',
+        'These figures cannot be compared with earlier years, because the 2026 survey asked in a new way. Up to 2025 it asked about ready-made commercial software; now it asks about closed-source and open-source AI software, and separately whether that software was modified.',
       ],
     },
     { type: 'h2', id: 'what-holds-companies-back', text: 'What holds companies back' },
     {
       type: 'p',
       content: [
-        'The survey also asks companies that considered AI but did not use it why not. The latest Lithuanian figures are for 2024, so the EU figures below are for 2024 too. Lithuanian companies named the same main obstacle as companies across the EU, a lack of relevant expertise, but cited legal uncertainty, fit with existing systems and costs more often:',
+        'The survey also asks companies that considered AI but did not use it why not. This question is optional, and the latest Lithuanian figures are for 2024, so the EU figures in the list are for 2024 too. Lithuanian companies named the same main obstacle as companies across the EU, a lack of relevant expertise, but cited legal uncertainty, fit with existing systems and costs more often:',
       ],
     },
     {
@@ -227,13 +296,13 @@ const content: AiPostContent = {
         [{ strong: 'Incompatibility with existing equipment, software or systems:' }, ' 55.3% and 41.4%.'],
         [{ strong: 'Costs that seemed too high:' }, ' 54.9% and 33.3%.'],
         [{ strong: 'Data protection and privacy concerns:' }, ' 54.4% and 48.8%.'],
-        [{ strong: 'Availability or quality of the necessary data:' }, ' 47.6% and 44.4%.'],
+        [{ strong: 'Availability or quality of the necessary data:' }, ' 47.5% and 44.4%.'],
       ],
     },
     {
       type: 'p',
       content: [
-        'Many of the companies that do not use AI have considered it: in 2025, 20.6% of Lithuanian companies without AI had considered using it, against 14.2% in the EU.',
+        'In the EU figures for 2026, which cover only the countries that reported on this question, a lack of expertise still comes first (67.4%), followed by concerns about data protection and privacy (55.0%) and unclear legal consequences (54.4%). About one in five Lithuanian companies without AI had considered using it: 20.6% in 2025, the latest year for Lithuania, against 14.2% in the EU.',
       ],
     },
     {
@@ -258,7 +327,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Company size is not a reason to wait.' },
-          ' The share of small Lithuanian companies (10 to 49 employees) using AI rose from 6.5% in 2024 to 30.8% in 2026, and in 2025 it was slightly above the figure for small companies across the EU. One process with one owner is enough to start.',
+          ' Almost a third of small Lithuanian companies (10 to 49 employees) already use AI: 30.8% in 2026, against 28.8% across the EU. One process with one owner is enough to start.',
         ],
         [
           { strong: 'Plan for skills from day one.' },
@@ -274,13 +343,15 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Buy first, build where it pays.' },
-          ' Ready-made software is the most common way companies get AI. A custom solution makes sense when the work is specific to your company, depends on your own data or has to connect to your systems, for example an ',
+          ' Ready-made software is the most common way companies get AI, and nearly half of the companies using AI in Lithuania have it developed by an outside provider. A custom solution makes sense when the work is specific to your company, depends on your own data or has to connect to your systems, for example an ',
           { link: 'AI agent', href: '/blog/ai-agents-for-business' },
           ' that works in your CRM or ERP.',
         ],
         [
           { strong: 'Keep costs visible.' },
-          ' Lithuanian companies that held back cited costs more often than companies across the EU. Record a baseline, run a small pilot and compare the results before you scale.',
+          ' Lithuanian companies that held back cited costs more often than companies across the EU. Record a baseline, run a ',
+          { link: 'small pilot', href: '/ai-glossary#pilot' },
+          ' and compare the results before you scale.',
         ],
       ],
     },
@@ -288,7 +359,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'All figures are official statistics from the EU survey on ICT usage and e-commerce in enterprises, which national statistical offices run every year with a common model questionnaire. It covers companies with 10 or more employees and self-employed persons in manufacturing, energy and water supply, construction, trade, transport, accommodation and food, information and communication, real estate, professional and administrative services, and computer repair, without mining or the financial sector. The survey usually runs in the first half of the year; in 2025, 157,000 of the 1.53 million enterprises in the EU were surveyed.',
+        'All figures are official statistics from the EU survey on ICT usage and e-commerce in enterprises, which national statistical offices run every year with a common model questionnaire. It covers companies with 10 or more employees and self-employed persons in manufacturing, energy and water supply, construction, trade, transport, accommodation and food, publishing and broadcasting, telecommunication and IT, real estate, professional and administrative services, and computer repair, without mining or the financial sector. Companies with fewer than 10 employees are not included in these figures. The survey usually runs in the first half of the year; in 2026, 173,000 of the 1.55 million EU enterprises of this size were surveyed.',
       ],
     },
     {
@@ -296,32 +367,51 @@ const content: AiPostContent = {
       items: [
         [
           { strong: 'Tables:' },
-          ' Eurostat isoc_eb_ai (AI by size class of enterprise, updated 15 June 2026) and isoc_eb_ain2 (AI by economic activity, updated 10 December 2026), and Statistics Lithuania indicators S4R178 and S4R179 (updated 14 October 2026). We downloaded them through the public data interfaces on 11 December 2026.',
+          ' Eurostat isoc_e_aits (AI technologies by company size), isoc_e_aitn (by sector), isoc_e_aips (purposes), isoc_e_aias (ways of getting AI) and isoc_e_airnus (reasons for not using AI), all published on 15 December 2026, and Statistics Lithuania indicator S4R178 (updated 14 October 2026). We downloaded them through the public data interfaces on 17 December 2026. This article first appeared on 11 December 2026 with 2025 figures for the EU.',
         ],
         [
-          { strong: 'Article and table:' },
-          ' where the Statistics Explained article and the isoc_eb_ai table differ, we use the table (updated 15 June 2026). For example, the article gives the EU reasons for not using AI as 2025 figures, while the table gives the same values for 2024.',
+          { strong: 'Comparing 2026 with earlier years:' },
+          " the total, the size classes and the AI technologies can be compared, and Eurostat does so itself. Sectors follow a new classification (NACE Rev. 2.1): Eurostat's sector figures for 2021 to 2025 are estimates, and a few activities, such as vehicle repair, are no longer in the survey, so we show sectors for 2026 only. The question on ways of getting AI is new in 2026.",
         ],
         [
-          { strong: 'Units:' },
-          ' most figures are a share of all companies with 10 or more employees (Eurostat unit PC_ENT). Purposes and ways of getting AI are a share of companies that use AI (PC_ENT_AI_TANY), reasons for not using AI are a share of companies that considered AI but did not use it (PC_ENT_AI_EC), and the share that considered AI is a share of companies not using it (PC_ENT_AI_TX). Statistics Lithuania figures are a share of all companies with 10 or more employees.',
+          { strong: 'Not published for Lithuania in 2026:' },
+          ' purposes, reasons for not using AI and the share of companies that considered it. These questions were optional, and several other EU countries have no 2026 figures for them either.',
         ],
         [
           { strong: 'EU figure:' },
-          " Eurostat's total for the 27 EU countries (EU27_2020), the share of all EU companies rather than an average of the country figures.",
+          " Eurostat's total for the 27 EU countries, the share of all EU companies rather than an average of the country figures. For 2025 the table shows 19.9%; Eurostat's news release rounds the same figure to 20.0% (19.95% before rounding).",
         ],
         [
-          { strong: 'Years and breaks:' },
-          ' a year is the survey year. Statistics Lithuania marks 2023 as a break in its series, so our trend starts in 2023. From 2025 the list of AI technologies also includes generating pictures, video or sound, so 2025 and 2026 cover one more technology than earlier years. The question on ways of getting AI was worded differently in 2026: its 2026 figures are not directly comparable with earlier years.',
+          { strong: 'Units:' },
+          ' most figures are a share of all companies with 10 or more employees (Eurostat unit PC_ENT). Purposes and ways of getting AI are a share of companies that use AI (PC_ENT_AI_TANY), reasons for not using AI are a share of companies that considered AI but did not use it (PC_ENT_AI_EC), and the share that considered AI is a share of companies not using it (PC_ENT_AI_TX).',
         ],
         [
-          { strong: 'Rounding:' },
-          " figures are rounded to one decimal place. Ranks and the 2024 to 2025 increase are calculated from Eurostat's unrounded values.",
+          { strong: 'Small differences:' },
+          ' the survey is a sample. For shares of about a third, the ',
+          {
+            link: 'quality report for Lithuania',
+            href: 'https://ec.europa.eu/eurostat/cache/metadata/EN/isoc_e_simsie_lt.htm',
+          },
+          ' gives a standard error of about 1 percentage point (2025 survey), so a gap of a point or less says little and a rank can move by a place or two.',
         ],
         [
-          { strong: 'Newer data:' },
-          ' Eurostat had not published 2026 figures for the EU on 11 December 2026. Its article on AI use in enterprises is due for an update on 15 December 2026, so check its tables for newer figures after that date.',
+          { strong: 'Rounding and ranks:' },
+          " figures have one decimal place, as in Eurostat's tables, and changes are calculated from them. Lithuania and Latvia both show 8.8% for 2024, so Lithuania's place that year comes from the archived table isoc_eb_ai, which has two decimals.",
         ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        { strong: 'Data file:' },
+        ' ',
+        {
+          link: 'AI use by companies in Lithuania and the EU, 2021 to 2026 (CSV, 1,224 rows)',
+          href: '/data/ai-adoption-lithuania-eu.csv',
+        },
+        ". Each row gives Eurostat's value, flag, codes, table and update date. The figures are Eurostat's: we chose the rows and named the columns, and did not change the values. Our selection and our chart of the 27 countries are free to reuse under ",
+        { link: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/' },
+        '. Credit: Eurostat data, selection (or chart) by Maxwell Software Solutions. A link is welcome, not required. Eurostat and Statistics Lithuania are not responsible for our selection, translations or wording.',
       ],
     },
     { type: 'h2', id: 'how-we-can-help', text: 'How we can help' },
@@ -339,10 +429,10 @@ const content: AiPostContent = {
   keyPoints: {
     heading: 'Key points',
     items: [
-      "Lithuania's share of companies using AI rose 12.5 percentage points from 2024 to 2025, the third-largest increase in the EU, according to Eurostat.",
-      'By sector, information and communication companies lead: in 2025, 60.2% of them in Lithuania used AI, against 62.5% across the EU (Eurostat).',
-      'Ready-made software is the most common way to get AI: in 2025, 45.7% of Lithuanian companies using AI used ready-to-use commercial software (Eurostat).',
-      'In 2025, 20.6% of Lithuanian companies without AI had at some point considered it, against 14.2% across the EU (Eurostat).',
+      'In one year, AI use among Lithuanian companies with 10+ employees grew 13.4 percentage points, against 12.6 across the EU (Eurostat, 2025 to 2026).',
+      'Telecommunication and IT companies lead: in 2026, 79.4% of those with 10+ employees used AI in Lithuania and 78.8% across the EU (Eurostat).',
+      'In 2026, 47.2% of Lithuanian companies using AI (10+ employees) had AI developed by outside providers, the third-highest share in the EU (Eurostat).',
+      'In 2025, 20.6% of Lithuanian companies without AI (10+ employees) had at some point considered it, against 14.2% across the EU (Eurostat).',
       'A good first AI project is a frequent, text-heavy process whose result a person can check quickly, such as sorting emails.',
     ],
   },
@@ -351,19 +441,19 @@ const content: AiPostContent = {
     items: [
       {
         question: 'How many companies in Lithuania use AI?',
-        answer: 'In 2026, 34.7% of Lithuanian companies with 10 or more employees used at least one AI technology, according to Statistics Lithuania. The share was 21.3% in 2025 and 8.8% in 2024.',
+        answer: 'In 2026, 34.7% of Lithuanian companies with 10 or more employees used at least one AI technology, according to Eurostat and Statistics Lithuania. The share was 21.3% in 2025 and 8.8% in 2024. Companies with fewer than 10 employees are not included in these figures.',
       },
       {
         question: 'Is Lithuania ahead of or behind the EU in AI adoption?',
-        answer: 'Slightly ahead. In 2025, the latest year with figures for all EU countries, 21.3% of Lithuanian companies with 10 or more employees used AI against 20.0% for the EU, which put Lithuania 12th of the 27 EU countries. Denmark (42.0%) and Finland (37.8%) were well ahead, Estonia (23.4%) was close, and Latvia (12.2%) and Poland (8.4%) were behind.',
+        answer: 'Slightly ahead. In 2026, 34.7% of Lithuanian companies with 10 or more employees used AI against 32.5% for the EU, which put Lithuania 11th of the 27 EU countries, according to Eurostat data. Denmark and the Netherlands (both 58.8%) and Finland (55.1%) were well ahead, Estonia (34.1%) was just behind, and Latvia (18.5%) and Poland (17.5%) were well behind.',
       },
       {
         question: 'Which Lithuanian companies use AI the most?',
-        answer: 'Large companies and information and communication companies. In 2026, 71.6% of Lithuanian companies with 250 or more employees used AI, against 30.8% of companies with 10 to 49 employees. In 2025, 60.2% of Lithuanian information and communication companies with 10 or more employees used AI.',
+        answer: 'Large companies, and telecommunication and IT companies. In 2026, 71.6% of Lithuanian companies with 250 or more employees used AI, against 30.8% of companies with 10 to 49 employees. In telecommunication, computer programming and other information services, 79.4% of companies with 10 or more employees used AI.',
       },
       {
         question: 'What do Lithuanian companies use AI for?',
-        answer: 'Mostly for work with text. Analysing written language was the most used AI technology in 2026 (27.6% of companies with 10 or more employees). Among companies using AI in 2025, the most common purposes were marketing or sales (36.8%), business administration processes or management (34.3%) and accounting, controlling or finance management (30.8%).',
+        answer: 'Mostly for work with text. Analysing written language was the most used AI technology in 2026 (27.6% of companies with 10 or more employees). Among companies using AI in 2025, the latest year with Lithuanian figures on purposes, the most common ones were marketing or sales (36.8%), business administration processes or management (34.3%) and accounting, controlling or finance management (30.8%).',
       },
       {
         question: 'Where should a small company start with AI?',
@@ -373,31 +463,51 @@ const content: AiPostContent = {
   },
   sources: {
     heading: 'Sources',
-    note: 'All figures were downloaded from the official tables on 11 December 2026.',
+    note: 'All figures were downloaded from the official tables on 17 December 2026.',
     items: [
       {
-        title: 'Artificial intelligence by size class of enterprise (isoc_eb_ai), Eurostat, updated 15 June 2026',
-        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table',
+        title: 'Enterprises using AI technologies, by type of AI technology and size class (isoc_e_aits), Eurostat, updated 15 December 2026',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table',
       },
       {
-        title: 'Artificial intelligence by NACE Rev. 2 activity (isoc_eb_ain2), Eurostat, updated 10 December 2026',
-        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table',
+        title: 'Enterprises using AI technologies, by type of AI technology and NACE Rev. 2.1 activity (isoc_e_aitn), Eurostat, updated 15 December 2026',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aitn/default/table',
       },
       {
-        title: 'Use of artificial intelligence in enterprises, Eurostat Statistics Explained, data extracted December 2025',
+        title: 'Enterprises using AI technologies, by type of acquisition and size class (isoc_e_aias), Eurostat, updated 15 December 2026',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aias/default/table',
+      },
+      {
+        title: 'Enterprises using AI technologies, by purpose and size class (isoc_e_aips), Eurostat, updated 15 December 2026',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aips/default/table',
+      },
+      {
+        title: 'Enterprises that have ever considered using AI, by reason of not using it and size class (isoc_e_airnus), Eurostat, updated 15 December 2026',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_e_airnus/default/table',
+      },
+      {
+        title: '1 in 3 EU businesses used AI in 2026, Eurostat, 15 December 2026',
+        url: 'https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2',
+      },
+      {
+        title: 'Information note on the new ICT usage and e-commerce datasets, Eurostat, 10 December 2026 (PDF)',
+        url: 'https://ec.europa.eu/eurostat/databrowser-backend/api/public/explanatory-notes/get/Info_note_ISOC_ENT_20261215.pdf',
+      },
+      {
+        title: 'Use of artificial intelligence in enterprises, Eurostat Statistics Explained, data extracted December 2026',
         url: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises',
       },
       {
-        title: 'ICT usage in enterprises (isoc_e), reference metadata, Eurostat, updated 11 December 2025',
+        title: 'ICT usage in enterprises (isoc_e), reference metadata, Eurostat, updated 15 December 2026',
         url: 'https://ec.europa.eu/eurostat/cache/metadata/en/isoc_e_esms.htm',
+      },
+      {
+        title: 'Artificial intelligence by size class of enterprise (isoc_eb_ai), Eurostat, archived table with data up to 2025, updated 15 June 2026',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table',
       },
       {
         title: 'Purposes of artificial intelligence software or systems usage in enterprises (S4R178), Official Statistics Portal, State Data Agency (Statistics Lithuania), updated 14 October 2026',
         url: 'https://osp.stat.gov.lt/en/statistiniu-rodikliu-analize?indicator=S4R178',
-      },
-      {
-        title: 'Enterprises using artificial intelligence software or systems: method of acquisition (S4R179), Official Statistics Portal, State Data Agency (Statistics Lithuania), updated 14 October 2026',
-        url: 'https://osp.stat.gov.lt/en/statistiniu-rodikliu-analize?indicator=S4R179',
       },
       {
         title: 'Commission Implementing Regulation (EU) 2025/1310, technical specifications for ICT usage and e-commerce, reference year 2026, EUR-Lex',

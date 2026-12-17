@@ -89,12 +89,14 @@ const common = (slug: AiPostSlug, published: string = AI_POSTS_PUBLISHED) =>
 export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   'ai-adoption-lithuania': {
     ...common('ai-adoption-lithuania', AI_ADOPTION_LITHUANIA_PUBLISHED),
-    title: 'AI Adoption in Lithuania: What the Statistics Show',
-    seoTitle: 'AI Adoption in Lithuania: Official Data vs the EU',
+    // Rewritten around Eurostat's 2026 figures; the titles name the year, so both change with the next release
+    modifiedTime: '2026-12-17',
+    title: 'AI Adoption in Lithuania 2026: What the Statistics Show',
+    seoTitle: 'AI Adoption in Lithuania 2026: Data vs the EU',
     description:
-      'Official data: 34.7% of Lithuanian companies with 10+ employees used AI in 2026. How Lithuania compares with the EU and its neighbours, and where to start.',
+      'Official data: 34.7% of Lithuanian companies with 10+ employees used AI in 2026, against 32.5% in the EU. By country, size and sector, and where to start.',
     excerpt:
-      'Official Eurostat and Statistics Lithuania data on AI use by Lithuanian companies with 10 or more employees: 34.7% in 2026, the 2025 comparison with the EU, Estonia, Latvia, Poland and Finland, use by company size and sector, the main obstacles and where to start.',
+      'Official Eurostat and Statistics Lithuania data on AI use by companies with 10 or more employees in 2026: 34.7% in Lithuania, 32.5% in the EU. The comparison with Estonia, Latvia, Poland and Finland, where Lithuania stands out, use by company size and sector, the main obstacles and where to start.',
     keywords: [
       'AI adoption in Lithuania',
       'AI use in Lithuanian companies',
@@ -104,18 +106,18 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'AI use by company size',
       'AI in Baltic companies',
     ],
-    readTime: '9 min read',
+    readTime: '12 min read',
     category: 'AI for Business',
     tags: ['AI adoption', 'Lithuania', 'AI statistics', 'Eurostat', 'SMEs', 'AI for business'],
     lt: {
-      title: 'Dirbtinis intelektas Lietuvos įmonėse: ką rodo statistika',
-      seoTitle: 'DI naudojimas Lietuvos įmonėse: palyginimas su ES',
+      title: 'Dirbtinis intelektas Lietuvos įmonėse 2026 m.: ką rodo statistika',
+      seoTitle: 'DI naudojimas įmonėse 2026 m.: Lietuva ir ES',
       description:
-        'Oficiali statistika: 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų. Palyginimas su ES ir kaimynėmis bei nuo ko pradėti.',
+        'Oficiali statistika: 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, visoje ES 32,5 proc. Palyginimas ir nuo ko pradėti.',
       excerpt:
-        'Oficialūs Eurostato ir Valstybės duomenų agentūros duomenys apie DI naudojimą Lietuvos įmonėse: 2026 m. DI naudojo 34,7 proc. įmonių, turinčių 10 ar daugiau darbuotojų. Palyginimas su ES, Estija, Latvija, Lenkija ir Suomija, DI naudojimas pagal įmonės dydį ir sektorių, pagrindinės kliūtys ir nuo ko pradėti.',
+        'Oficialūs Eurostato ir Valstybės duomenų agentūros duomenys apie DI naudojimą Lietuvos įmonėse: 2026 m. DI naudojo 34,7 proc. įmonių, turinčių 10 ar daugiau darbuotojų, visoje ES 32,5 proc. Palyginimas su Estija, Latvija, Lenkija ir Suomija, kuo Lietuva išsiskiria, DI naudojimas pagal įmonės dydį ir sektorių, pagrindinės kliūtys ir nuo ko pradėti.',
       category: 'DI verslui',
-      readTime: '9 min. skaitymo',
+      readTime: '12 min. skaitymo',
       tags: ['DI diegimas', 'Lietuva', 'DI statistika', 'Eurostatas', 'MVĮ', 'DI verslui'],
       keywords: [
         'DI naudojimas Lietuvos įmonėse',
@@ -353,7 +355,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   },
   'ai-business-process-automation': {
     ...common('ai-business-process-automation'),
-    modifiedTime: '2026-12-11',
+    modifiedTime: '2026-12-17',
     title: 'AI Business Process Automation: Which Processes to Automate First',
     seoTitle: 'AI Business Process Automation: Where to Start',
     description:
