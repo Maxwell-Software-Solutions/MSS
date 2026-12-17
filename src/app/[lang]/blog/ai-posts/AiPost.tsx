@@ -7,7 +7,7 @@ import { TableOfContents } from '@/app/components/ui/TableOfContents';
 import { AI_BLOG_POSTS, type AiPostSlug } from '@/lib/seo/blog-ai-posts';
 import { founderAnchor } from '@/lib/seo/structured-data';
 import { AI_POST_ART, AI_POST_CONTENT } from '.';
-import BarChart from './BarChart';
+import BarChart, { DataTable } from './BarChart';
 import { aiPostSchemas } from './seo';
 import type { Block, Inline, PostLang } from './types';
 
@@ -155,6 +155,7 @@ function renderBlock(block: Block, index: number, lang: PostLang): ReactElement 
             <span className="sr-only"> {TEXT[lang].fullSize}</span>
           </a>
           <figcaption className="mt-2 text-sm">{block.caption}</figcaption>
+          <DataTable caption={block.caption} head={block.table.head} rows={block.table.rows} lang={lang} />
         </figure>
       );
   }
@@ -211,6 +212,7 @@ export default function AiPost({ slug, lang }: AiPostProps): ReactElement {
         lang={lang}
         heroImage={art.src}
         heroAlt={art.alt[lang]}
+        wideArt={art.wide}
       >
         {content.intro.map((paragraph, index) => (
           <p key={index}>{renderInline(paragraph, lang)}</p>

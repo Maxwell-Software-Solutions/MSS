@@ -113,9 +113,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       title: 'Dirbtinis intelektas Lietuvos įmonėse 2026 m.: ką rodo statistika',
       seoTitle: 'DI naudojimas įmonėse 2026 m.: Lietuva ir ES',
       description:
-        'Oficiali statistika: 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, visoje ES 32,5 proc. Palyginimas ir nuo ko pradėti.',
+        'Oficiali statistika: 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visoje ES 32,5 proc. Palyginimas ir praktinės išvados.',
       excerpt:
-        'Oficialūs Eurostato ir Valstybės duomenų agentūros duomenys apie DI naudojimą Lietuvos įmonėse: 2026 m. DI naudojo 34,7 proc. įmonių, turinčių 10 ar daugiau darbuotojų, visoje ES 32,5 proc. Palyginimas su Estija, Latvija, Lenkija ir Suomija, kuo Lietuva išsiskiria, DI naudojimas pagal įmonės dydį ir sektorių, pagrindinės kliūtys ir nuo ko pradėti.',
+        'Oficialūs Eurostato ir Valstybės duomenų agentūros duomenys apie DI naudojimą Lietuvos įmonėse: 2026 m. DI naudojo 34,7 proc. įmonių, turinčių 10 ar daugiau darbuotojų, o visoje ES 32,5 proc. Palyginimas su Estija, Latvija, Lenkija ir Suomija, sritys, kuriose Lietuva išsiskiria, DI naudojimas pagal įmonės dydį ir sektorių, pagrindinės kliūtys ir patarimai, nuo ko pradėti.',
       category: 'DI verslui',
       readTime: '12 min. skaitymo',
       tags: ['DI diegimas', 'Lietuva', 'DI statistika', 'Eurostatas', 'MVĮ', 'DI verslui'],

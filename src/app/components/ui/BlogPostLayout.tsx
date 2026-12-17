@@ -138,6 +138,8 @@ export function ArticleHeader({
 interface BlogPostLayoutProps extends ArticleHeaderProps {
   heroImage: string;
   heroAlt: string;
+  /** The hero art as a low band (3 to 1) instead of the full picture */
+  wideArt?: boolean | undefined;
   children: ReactNode;
 }
 
@@ -147,12 +149,12 @@ interface BlogPostLayoutProps extends ArticleHeaderProps {
  * visitor with the Lithuanian cookie gets it inside the Lithuanian menu and footer (<html lang="lt">), so screen
  * readers and translators read it as English; a Lithuanian version says lang="lt".
  */
-export function BlogPostLayout({ heroImage, heroAlt, children, ...header }: BlogPostLayoutProps): ReactElement {
+export function BlogPostLayout({ heroImage, heroAlt, wideArt = false, children, ...header }: BlogPostLayoutProps): ReactElement {
   return (
     <article className="article" lang={header.lang ?? 'en'}>
       <ArticleHeader {...header} />
 
-      <div className="art article-art">
+      <div className={wideArt ? 'art article-art article-art-wide' : 'art article-art'}>
         <ArtImage src={heroImage} alt={heroAlt} priority />
       </div>
 

@@ -5,27 +5,30 @@ import type { AiPostContent } from '../../types';
  * around survey year 2026, like the English version and from the same tables (Eurostat isoc_e_aits, isoc_e_aitn,
  * isoc_e_aips, isoc_e_aias, isoc_e_airnus, published on 15 Dec 2026). Figures: ../ai-adoption-lithuania.data.json,
  * compared with the text by adoption-data.test.ts. Sector names are those of EVRK 2.1 red., the national version of NACE
- * Rev. 2.1. Ranges use a plain hyphen. The H2 ids of 11 Dec stay, so links to a section keep working.
+ * Rev. 2.1. Ranges use a plain hyphen; numbers like 1 224 have a non-breaking space. The H2 ids of 11 Dec stay, so
+ * links to a section keep working. The rule for comparisons is the one in the English file.
  */
 const content: AiPostContent = {
   lang: 'lt',
   title: 'Dirbtinis intelektas Lietuvos įmonėse 2026 m.: ką rodo statistika',
   intro: [
     [
-      'Eurostato duomenimis, 2026 m. dirbtinį intelektą (DI) naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visoje ES tokių įmonių buvo 32,5 proc. Šiuos visų ES šalių duomenis Eurostatas paskelbė 2026 m. gruodžio 15 d. Lietuvos ir ES rodikliai 2025 m. siekė atitinkamai 21,3 ir 19,9 proc. Tarp 27 ES šalių Lietuva yra vienuolikta: ji šiek tiek lenkia Estiją (34,1 proc.), gerokai lenkia Latviją (18,5 proc.) ir Lenkiją (17,5 proc.), bet smarkiai atsilieka nuo Suomijos (55,1 proc.).',
+      'Eurostato duomenimis, 2026 m. dirbtinį intelektą (DI) naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visos ES rodiklis buvo 32,5 proc. Šiuos visų ES šalių duomenis Eurostatas paskelbė 2026 m. gruodžio 15 d. Lietuvos ir ES rodikliai 2025 m. siekė atitinkamai 21,3 ir 19,9 proc. Tarp 27 ES šalių Lietuva yra vienuolikta: jos rodiklis praktiškai toks pat kaip Estijos (34,1 proc.), gerokai didesnis nei Latvijos (18,5 proc.) ir Lenkijos (17,5 proc.), bet smarkiai atsilieka nuo Suomijos (55,1 proc.). Pranašumas prieš ES nedidelis (2,2 punkto), o atrankiniame tyrime skirtumas iki maždaug 2 punktų gali būti atsitiktinis.',
     ],
     [
-      'Atsisiuntėme oficialias Eurostato ir Valstybės duomenų agentūros lenteles ir pažiūrėjome, kaip Lietuvos įmonės atrodo ES kontekste, kurios įmonės naudoja DI, kam jį naudoja ir kas stabdo kitas. Pabaigoje paaiškiname, ką šie skaičiai reiškia įmonei, kuri sprendžia, nuo ko pradėti, ir kaip dirbome su duomenimis.',
+      'Straipsnyje parodome, kaip Lietuvos įmonės atrodo ES kontekste, kam jos naudoja DI ir kas stabdo kitas, o pabaigoje patariame, nuo ko pradėti. ',
+      { link: 'Duomenų failą (CSV, anglų kalba)', href: '/data/ai-adoption-lithuania-eu.csv' },
+      ' ir visų 27 šalių diagramą galima laisvai naudoti.',
     ],
   ],
   summary: {
     label: 'Trumpai',
     items: [
       [
-        'DI naudoja daugiau nei trečdalis Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų: 2026 m. jų buvo 34,7 proc., 2025 m. 21,3 proc., o 2024 m. 8,8 proc. (Eurostato duomenys).',
+        'DI naudoja daugiau nei trečdalis Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų: 2026 m. jų buvo 34,7 proc. (ES 32,5 proc.), 2025 m. 21,3 proc., 2024 m. 8,8 proc. (Eurostato duomenys).',
       ],
       [
-        '2026 m. Lietuva (34,7 proc.) šiek tiek lenkė ES (32,5 proc.) ir Estiją (34,1 proc.), gerokai lenkė Latviją (18,5 proc.) ir Lenkiją (17,5 proc.), bet smarkiai atsiliko nuo Suomijos (55,1 proc.). Eurostato duomenimis, tarp 27 ES šalių ji buvo vienuolikta.',
+        'Lietuva išsiskiria tuo, kaip įmonės įsigyja DI: 2026 m. 47,2 proc. jį naudojančių įmonių turėjo išorės paslaugų teikėjų joms sukurtą DI (trečia vieta ES), o 57,7 proc. naudojo atvirojo kodo DI programinę įrangą (antra vieta ES; Eurostato duomenys).',
       ],
       [
         'Svarbus įmonės dydis: 2026 m. DI naudojo 30,8 proc. mažų Lietuvos įmonių (10-49 darbuotojų), 46,7 proc. vidutinių ir 71,6 proc. didelių įmonių.',
@@ -34,7 +37,7 @@ const content: AiPostContent = {
         'Pirmauja darbas su tekstu: 2026 m. dažniausiai naudota DI technologija buvo rašytinės kalbos analizė (Lietuvoje ją naudojo 27,6 proc., visoje ES 20,7 proc. įmonių).',
       ],
       [
-        'Lietuvos įmonės, kurios svarstė galimybę naudoti DI, bet jo nenaudojo, dažniausiai nurodė kompetencijos trūkumą (73,6 proc.; naujausi duomenys yra 2024 m.). Todėl pirmasis projektas turėtų ugdyti ir komandos įgūdžius, ne tik duoti rezultatų.',
+        'Lietuvos įmonės, kurios svarstė galimybę naudoti DI, bet jo nenaudojo, kaip priežastį dažniausiai nurodė kompetencijos trūkumą (73,6 proc.; naujausi duomenys yra 2024 m.). Todėl pirmasis projektas turėtų ugdyti ir komandos įgūdžius, ne tik duoti rezultatų.',
       ],
     ],
   },
@@ -42,12 +45,12 @@ const content: AiPostContent = {
     {
       type: 'h2',
       id: 'lietuva-palyginti-su-es-ir-kaimyninemis-salimis',
-      text: 'Lietuva, palyginti su ES ir regiono šalimis',
+      text: 'Lietuvos palyginimas su ES ir regiono šalimis',
     },
     {
       type: 'p',
       content: [
-        '2026 m. bent vieną DI technologiją naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visos ES rodiklis siekė 32,5 proc. Lietuva lenkia ES nuo 2025 m., o ankstesniais metais (Eurostato laiko eilutė prasideda 2021 m.) jos rodiklis buvo mažesnis. Per metus Lietuvos rodiklis išaugo 13,4 procentinio punkto, o ES rodiklis 12,6 procentinio punkto. Tarp 27 ES šalių Lietuva iš dvidešimtos vietos 2024 m. pakilo į dvyliktą 2025 m. ir į vienuoliktą 2026 m.',
+        'Iki 2024 m. imtinai Lietuvos rodiklis buvo mažesnis nei ES (Eurostato laiko eilutė prasideda 2021 m.). Nuo 2025 m. jis didesnis: tais metais 1,4 procentinio punkto, o 2026 m. 2,2 punkto. Pirmasis skirtumas neviršija tyrimo paklaidos, antrasis yra ties jos riba. Per metus Lietuvos rodiklis išaugo 13,4 procentinio punkto, o ES rodiklis 12,6 procentinio punkto. Tarp 27 ES šalių Lietuva 2024 m. buvo dvidešimta, 2025 m. pakilo į dvyliktą vietą, o 2026 m. į vienuoliktą.',
       ],
     },
     {
@@ -69,7 +72,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Regione Lietuva šiek tiek lenkia Estiją (34,1 proc.), kuri 2024 ir 2025 m. buvo priekyje. Skirtumas siekia 0,6 procentinio punkto, o tyrimas yra atrankinis, todėl šių dviejų šalių rodiklius vertinkite kaip praktiškai vienodus. Latvijos (18,5 proc.) ir Lenkijos (17,5 proc.) rodikliai yra maždaug perpus mažesni už Lietuvos. Suomija (55,1 proc.) yra trečia ES po Danijos ir Nyderlandų (abiejose po 58,8 proc.), o mažiausia dalis užfiksuota Rumunijoje (12,0 proc.). Lentelėje matyti, kaip šie rodikliai keitėsi (proc.).',
+        'Regione Lietuvos rodiklis praktiškai toks pat kaip Estijos (34,1 proc.): 0,6 procentinio punkto skirtumas gerokai mažesnis už tyrimo paklaidą. 2024 ir 2025 m. didesnis buvo Estijos rodiklis. Latvijos ir Lenkijos rodikliai yra maždaug perpus mažesni už Lietuvos. Suomija yra trečia ES po Danijos ir Nyderlandų (abiejose po 58,8 proc.), o mažiausia dalis užfiksuota Rumunijoje (12,0 proc.). Lentelėje matyti, kaip šie rodikliai keitėsi (proc.).',
       ],
     },
     {
@@ -88,7 +91,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        '2026 m. duomenis galima lyginti su 2025 m. duomenimis: įmonės atsakė į tą patį klausimą apie tas pačias DI technologijas, o Eurostatas visų metų duomenis skelbia kaip vieną laiko eilutę. Šuolį nuo 2024 iki 2025 m. vertinkite atsargiau: 2025 m. į tyrimo technologijų sąrašą įtrauktas paveikslėlių, vaizdo ar garso generavimas, todėl dalį to augimo galėjo lemti ilgesnis sąrašas.',
+        '2026 m. duomenis galima lyginti su 2025 m. duomenimis: įmonės atsakė į tą patį klausimą apie tas pačias DI technologijas, o Eurostatas visų metų duomenis skelbia kaip vieną laiko eilutę. Šuolį nuo 2024 iki 2025 m. vertinkite atsargiau: 2025 m. į tyrimo technologijų sąrašą įtrauktas paveikslėlių, vaizdo ar garso įrašų generavimas, o prie teksto ir šnekos generavimo pridėtas programinis kodas, todėl dalį to augimo galėjo lemti ilgesnis sąrašas.',
       ],
     },
     {
@@ -97,59 +100,92 @@ const content: AiPostContent = {
       src: '/images/blog/ai/di-naudojusios-imones-2026-es-salys.webp',
       width: 1600,
       height: 900,
-      alt: 'Stulpelinė diagrama: DI naudojusių įmonių dalis 27 ES šalyse 2026 m. Danija ir Nyderlandai 58,8 proc., Suomija 55,1 proc., Lietuva 34,7 proc. (11 vieta), ES 32,5 proc., mažiausia dalis Rumunijoje, 12,0 proc.',
+      alt: 'Juostinė diagrama: DI naudojusių įmonių dalis 27 ES šalyse 2026 m. Danija ir Nyderlandai po 58,8 proc., Suomija 55,1 proc., Lietuva 34,7 proc. (11 vieta), ES 32,5 proc., mažiausia dalis Rumunijoje, 12,0 proc.',
       caption:
-        'DI naudojusios įmonės ES šalyse 2026 m. Šaltinis: Eurostatas, lentelė isoc_e_aits, atnaujinta 2026 m. gruodžio 15 d. Diagramą galima naudoti pagal CC BY 4.0 licenciją. Nurodykite: Eurostato duomenys, Maxwell Software Solutions diagrama. Nuoroda pageidautina, bet neprivaloma.',
+        'DI naudojusios įmonės ES šalyse 2026 m. Šaltinis: Eurostatas, lentelė isoc_e_aits, atnaujinta 2026 m. gruodžio 15 d. Diagramą galima naudoti pagal CC BY 4.0 licenciją. Nurodykite šaltinį: Eurostato duomenys, Maxwell Software Solutions diagrama. Interneto nuoroda į šį straipsnį pageidautina, bet neprivaloma.',
+      table: {
+        head: ['Šalis', 'Įmonių dalis, proc.'],
+        rows: [
+          ['Danija', '58,8'],
+          ['Nyderlandai', '58,8'],
+          ['Suomija', '55,1'],
+          ['Belgija', '50,3'],
+          ['Liuksemburgas', '49,8'],
+          ['Švedija', '48,9'],
+          ['Austrija', '48,1'],
+          ['Slovėnija', '37,8'],
+          ['Vokietija', '36,9'],
+          ['Čekija', '35,4'],
+          ['Lietuva', '34,7'],
+          ['Estija', '34,1'],
+          ['Ispanija', '33,0'],
+          ['ES (27 šalys)', '32,5'],
+          ['Malta', '31,9'],
+          ['Prancūzija', '31,3'],
+          ['Italija', '29,5'],
+          ['Airija', '29,4'],
+          ['Slovakija', '28,1'],
+          ['Kroatija', '23,9'],
+          ['Kipras', '20,2'],
+          ['Portugalija', '19,6'],
+          ['Latvija', '18,5'],
+          ['Graikija', '18,4'],
+          ['Vengrija', '17,5'],
+          ['Lenkija', '17,5'],
+          ['Bulgarija', '17,2'],
+          ['Rumunija', '12,0'],
+        ],
+      },
     },
     { type: 'h2', id: 'stands-out', text: 'Kuo Lietuva išsiskiria' },
     {
       type: 'p',
       content: [
-        'Bendras DI naudojimo rodiklis Lietuvoje yra artimas ES rodikliui, tačiau 2026 m. Lietuva išsiskyrė trimis dalykais. Iš DI naudojančių Lietuvos įmonių 47,2 proc. naudoja išorės paslaugų teikėjų joms sukurtą DI: tai trečias pagal dydį rodiklis ES po Danijos (58,2 proc.) ir Nyderlandų (52,3 proc.). Atvirojo kodo DI programinę įrangą naudoja 57,7 proc. DI naudojančių įmonių, daugiau tik Čekijoje (64,2 proc.). Be to, 14,3 proc. visų įmonių, turinčių 10 ar daugiau darbuotojų, naudoja DI darbo procesams automatizuoti ar sprendimų priėmimui palengvinti. Tai penktas pagal dydį rodiklis ES.',
+        'Bendras DI naudojimo rodiklis Lietuvoje yra artimas ES rodikliui, tačiau 2026 m. Lietuva išsiskyrė keliais dalykais. Iš DI naudojančių Lietuvos įmonių 47,2 proc. naudoja išorės paslaugų teikėjų joms sukurtą DI: tai trečias pagal dydį rodiklis ES po Danijos (58,2 proc.) ir Nyderlandų (52,3 proc.). Atvirojo kodo DI programinę įrangą naudoja 57,7 proc. DI naudojančių įmonių, daugiau tik Čekijoje (64,2 proc.). Be to, 14,3 proc. visų įmonių, turinčių 10 ar daugiau darbuotojų, naudoja DI darbo procesams automatizuoti ar sprendimų priėmimui palengvinti. Tai penktas pagal dydį rodiklis ES.',
       ],
     },
     {
       type: 'table',
       caption: 'Kuo Lietuva išsiskiria ir kur atsilieka nuo ES: įmonės, turinčios 10 ar daugiau darbuotojų, 2026 m. (proc.)',
-      head: ['Ką naudoja įmonės', 'Lietuva', 'ES', 'Vieta ES', 'Skaičiuojama nuo'],
+      head: ['Ką naudoja įmonės', 'Lietuva', 'ES', 'Vieta ES'],
       rows: [
-        ['Išorės paslaugų teikėjų sukurtas DI', '47,2', '30,8', '3', 'DI naudojančių įmonių'],
-        ['Atvirojo kodo DI programinė įranga', '57,7', '39,6', '2', 'DI naudojančių įmonių'],
-        ['Darbo procesų automatizavimas ar pagalba priimant sprendimus', '14,3', '9,1', '5', 'visų įmonių'],
-        ['Šnekos atpažinimas', '6,9', '12,1', '19', 'visų įmonių'],
-        ['Teksto, šnekos ar programinio kodo generavimas', '12,4', '15,2', '17', 'visų įmonių'],
+        ['Išorės paslaugų teikėjų sukurtas DI, proc. DI naudojančių įmonių', '47,2', '30,8', '3'],
+        ['Atvirojo kodo DI programinė įranga, proc. DI naudojančių įmonių', '57,7', '39,6', '2'],
+        ['Darbo procesų automatizavimas ar pagalba priimant sprendimus, proc. visų įmonių', '14,3', '9,1', '5'],
+        ['Šnekos atpažinimas, proc. visų įmonių', '6,9', '12,1', '19'],
+        ['Teksto, šnekos ar programinio kodo generavimas, proc. visų įmonių', '12,4', '15,2', '17'],
       ],
     },
     {
       type: 'p',
       content: [
-        'Silpnesnės sritys yra šnekos atpažinimas ir teksto, šnekos ar programinio kodo generavimas: čia Lietuva yra antroje 27 šalių sąrašo pusėje. Apgyvendinimo ir maitinimo paslaugų įmonės Lietuvoje DI taip pat naudoja rečiau nei visoje ES (19,2 proc., palyginti su 22,4 proc.).',
+        'Silpnesnės sritys yra šnekos atpažinimas (19 vieta), mašininis mokymasis duomenų analizei (18 vieta) ir teksto, šnekos ar programinio kodo generavimas (17 vieta): visur Lietuva yra antroje 27 šalių sąrašo pusėje.',
       ],
     },
     {
       type: 'p',
       content: [
-        'Ką tai reiškia DI sprendimą perkančiai įmonei: darbas su išorės teikėju Lietuvoje yra įprasta praktika, todėl iš anksto susitarkite, kam priklausys sukurtas sprendimas ir kas jį prižiūrės bei atnaujins. Klausimas, kaip įmonės įsigijo DI, 2026 m. suformuluotas naujai, todėl šių rodiklių su ankstesnių metų duomenimis lyginti negalima. Šaltinis: Eurostatas, lentelės isoc_e_aias, isoc_e_aits ir isoc_e_aitn.',
+        'Ką tai reiškia DI sprendimą perkančiai įmonei: darbas su išorės teikėju Lietuvoje yra įprasta praktika, todėl iš anksto susitarkite, kam priklausys sukurtas sprendimas ir kas jį prižiūrės bei atnaujins. Šaltinis: Eurostatas, lentelės isoc_e_aias ir isoc_e_aits.',
       ],
     },
     {
       type: 'h2',
       id: 'daugiau-nei-trecdalis-lietuvos-imoniu-2026-m-naudojo-di',
-      text: 'Daugiau nei trečdalis Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, 2026 m. naudojo DI',
+      text: 'DI naudojimas pagal įmonės dydį',
     },
     {
       type: 'p',
       content: [
-        'Už bendro rodiklio slypi dideli skirtumai. Kuo įmonė didesnė, tuo dažniau ji naudoja DI: 2026 m. jį naudojo mažiau nei trečdalis mažų Lietuvos įmonių (30,8 proc.), bet daugiau nei septynios iš dešimties didelių (71,6 proc.). Visose dydžio grupėse Lietuvos rodiklis yra panašus į ES rodiklį arba šiek tiek didesnis.',
+        'Už bendro rodiklio slypi dideli skirtumai. Kuo įmonė didesnė, tuo dažniau ji naudoja DI: 2026 m. jį naudojo mažiau nei trečdalis mažų Lietuvos įmonių (30,8 proc.), bet daugiau nei septynios iš dešimties didelių (71,6 proc.). Visose dydžio grupėse Lietuvos rodiklis praktiškai toks pat kaip ES: skirtumai ne didesni nei 2 punktai ir neviršija tyrimo paklaidos. Lentelėje nurodyta DI naudojančių Lietuvos įmonių dalis kiekvienoje dydžio grupėje (proc.), palyginimui pateiktas ir ES rodiklis.',
       ],
     },
     {
       type: 'table',
       caption: 'Bent vieną DI technologiją naudojusių įmonių dalis pagal įmonės dydį: Lietuva 2024-2026 m. ir ES 2026 m. (proc.)',
-      head: ['Įmonės dydis', 'Lietuva 2024 m.', 'Lietuva 2025 m.', 'Lietuva 2026 m.', 'ES 2026 m.'],
+      head: ['Įmonės dydis', '2024 m.', '2025 m.', '2026 m.', 'ES 2026 m.'],
       rows: [
-        ['10-49 darbuotojai', '6,5', '18,1', '30,8', '28,8'],
-        ['50-249 darbuotojai', '15,1', '30,4', '46,7', '46,4'],
+        ['10-49 darbuotojų', '6,5', '18,1', '30,8', '28,8'],
+        ['50-249 darbuotojų', '15,1', '30,4', '46,7', '46,4'],
         ['250 ir daugiau darbuotojų', '31,2', '51,8', '71,6', '70,8'],
         ['Visos įmonės, turinčios 10 ar daugiau darbuotojų', '8,8', '21,3', '34,7', '32,5'],
       ],
@@ -157,14 +193,14 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'DI naudojančių mažų įmonių dalis išaugo nuo 18,1 proc. 2025 m. iki 30,8 proc. 2026 m. Nemažai įmonių naudoja daugiau nei vienos rūšies DI: bent dvi DI technologijas naudojo 25,2 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visoje ES 22,6 proc. Valstybės duomenų agentūra, kuri atlieka šį tyrimą Lietuvoje, skelbia tokius pačius Lietuvos skaičius (rodiklis S4R178).',
+        'Nemažai įmonių naudoja daugiau nei vienos rūšies DI: bent dvi DI technologijas naudojo 25,2 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visoje ES 22,6 proc. Valstybės duomenų agentūra, kuri atlieka šį tyrimą Lietuvoje, skelbia tokius pačius Lietuvos skaičius (rodiklis S4R178).',
       ],
     },
     { type: 'h2', id: 'kokias-di-technologijas-naudoja-imones', text: 'Kokias DI technologijas naudoja įmonės' },
     {
       type: 'p',
       content: [
-        'Pirmauja darbas su tekstu. 2026 m. rašytinei kalbai analizuoti (angl. text mining) DI naudojo 27,6 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visoje ES 20,7 proc. Paveikslėliams, vaizdo ar garso įrašams generuoti jį naudojo 21,8 proc. Lietuvos įmonių, visoje ES 18,6 proc.',
+        'Pirmauja darbas su tekstu. 2026 m. rašytinei kalbai analizuoti (angl. text mining) DI naudojo 27,6 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visoje ES 20,7 proc. Paveikslėliams, vaizdo ar garso įrašams generuoti jį naudojo 21,8 proc. Lietuvos įmonių, o visoje ES 18,6 proc.',
       ],
     },
     {
@@ -175,8 +211,8 @@ const content: AiPostContent = {
       head: ['DI technologija', 'Įmonių dalis, proc.'],
       bars: [
         { label: 'Rašytinės kalbos analizė', value: 27.6, display: '27,6', highlight: true },
-        { label: 'Paveikslėlių, vaizdo ar garso generavimas', value: 21.8, display: '21,8' },
-        { label: 'Darbo procesų automatizavimas', value: 14.3, display: '14,3' },
+        { label: 'Paveikslėlių, vaizdo ar garso įrašų generavimas', value: 21.8, display: '21,8' },
+        { label: 'Procesų automatizavimas ar pagalba priimant sprendimus', value: 14.3, display: '14,3' },
         { label: 'Teksto, šnekos ar programinio kodo generavimas', value: 12.4, display: '12,4' },
         { label: 'Objektų ar asmenų atpažinimas vaizduose', value: 7.0, display: '7,0' },
         { label: 'Šnekos atpažinimas', value: 6.9, display: '6,9' },
@@ -188,14 +224,14 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Objektams ar asmenims vaizduose atpažinti (7,0 proc.; ES 6,4 proc.) ir savarankiškai judančioms mašinoms valdyti (3,6 proc.; ES 1,7 proc.) Lietuvos įmonės DI taip pat naudoja kiek dažniau nei ES įmonės, o mašininį mokymąsi duomenų analizei taiko kiek rečiau (6,4 proc.; ES 7,7 proc.). Darbo procesų automatizavimą, šnekos atpažinimą ir teksto, šnekos ar programinio kodo generavimą lyginame skyriuje „Kuo Lietuva išsiskiria“.',
+        'Objektams ar asmenims vaizduose atpažinti DI Lietuvoje naudojamas maždaug taip pat dažnai kaip visoje ES (7,0 proc.; ES 6,4 proc.). Savarankiškai judančios mašinos visur naudojamos retai, tačiau Lietuvos rodiklis yra dvigubai didesnis už ES rodiklį (3,6 proc.; ES 1,7 proc.) ir trečias pagal dydį ES. Mašininį mokymąsi duomenų analizei Lietuvos įmonės taiko kiek rečiau nei ES įmonės (6,4 proc.; ES 7,7 proc.).',
       ],
     },
     { type: 'h2', id: 'kam-imones-naudoja-di', text: 'Kam įmonės naudoja DI' },
     {
       type: 'p',
       content: [
-        '2026 m. tyrime šis klausimas buvo neprivalomas, o Lietuvos 2026 m. duomenys nepaskelbti, todėl lentelėje pateikiami 2025 m. duomenys. Tais metais DI naudojusios Lietuvos įmonės jį dažniausiai taikė rinkodarai ar pardavimams, verslo administravimui ir apskaitai ar finansams. Palyginti su DI naudojančiomis įmonėmis visoje ES, jos dažniau naudojo DI finansams, IT saugai ir logistikai. Lentelėje nurodyta, kokia DI naudojusių įmonių dalis (proc.) jį naudojo kiekvienam tikslui.',
+        '2025 m. (naujausi Lietuvos duomenys) DI naudojusios Lietuvos įmonės jį dažniausiai taikė rinkodarai ar pardavimams, verslo administravimui ir apskaitai ar finansams. Palyginti su DI naudojančiomis įmonėmis visoje ES, jos dažniau naudojo DI finansams, IT saugai ir logistikai. 2026 m. šis klausimas buvo neprivalomas, o Lietuvos duomenys nepaskelbti. Lentelėje nurodyta, kokia DI naudojusių įmonių dalis (proc.) jį naudojo kiekvienam tikslui.',
       ],
     },
     {
@@ -222,13 +258,13 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Dažniausiai DI naudoja telekomunikacijų ir IT įmonės (Lietuvoje 79,4 proc., visoje ES 78,8 proc.), toliau rikiuojasi leidybos ir transliavimo bei profesinių paslaugų įmonės. Daugumoje sektorių Lietuvos rodiklis yra didesnis nei ES, labiausiai statyboje, administracinėje ir profesinėje veikloje, o leidybos ir transliavimo bei apgyvendinimo ir maitinimo sektoriuose jis mažesnis.',
+        'Dažniausiai DI naudoja telekomunikacijų ir IT įmonės (Lietuvoje 79,4 proc., visoje ES 78,8 proc.), toliau rikiuojasi leidybos ir transliavimo bei profesinių paslaugų įmonės. Lietuvos rodiklis didesnis nei ES apdirbamojoje gamyboje (34,7 proc., ES 29,7 proc.) ir statyboje (31,1 proc., ES 22,8 proc.). Kituose sektoriuose skirtumas neviršija tyrimo paklaidos, nes Lietuvos sektorių rodikliai remiasi nedidelėmis imtimis.',
       ],
     },
     {
       type: 'p',
       content: [
-        '2026 m. tyrime taikytas naujas ekonominės veiklos rūšių klasifikatorius (NACE 2.1 red., Lietuvoje EVRK 2.1 red.). Jame buvęs informacijos ir ryšių sektorius padalytas į du, todėl lentelėje pateikiami tik 2026 m. duomenys: DI naudojusių įmonių, turinčių 10 ar daugiau darbuotojų, dalis procentais.',
+        '2026 m. tyrime taikytas naujas ekonominės veiklos rūšių klasifikatorius (NACE 2.1 red., Lietuvoje EVRK 2.1 red.). Jame ankstesnis informacijos ir ryšių sektorius padalytas į du, todėl lentelėje pateikiami tik 2026 m. duomenys: DI naudojusių įmonių, turinčių 10 ar daugiau darbuotojų, dalis procentais. Į lentelę neįtraukti energijos ir vandens tiekimas (Lietuvoje 32,2 proc., ES 31,3 proc.) ir kompiuterių taisymas, kurio patikimo Lietuvos rodiklio nėra.',
       ],
     },
     {
@@ -277,14 +313,14 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Su ankstesnių metų duomenimis šių rodiklių lyginti negalima, nes 2026 m. klausimas užduotas kitaip. Iki 2025 m. klausta apie paruoštą komercinę programinę įrangą, o dabar klausiama apie uždarojo ir atvirojo kodo DI programinę įrangą ir atskirai apie tai, ar ji buvo modifikuota.',
+        'Su ankstesnių metų duomenimis šių rodiklių lyginti negalima, nes 2026 m. pasikeitė atsakymų variantai. Iki 2025 m. imtinai klausta apie naudoti parengtą komercinę programinę įrangą, o dabar klausiama apie uždarojo ir atvirojo kodo DI programinę įrangą ir atskirai apie tai, ar ji buvo modifikuota. Valstybės duomenų agentūra išorės teikėjų rodiklį vadina „sukūrė ar pakeitė“, todėl dalį Lietuvos pranašumo gali lemti klausimo formuluotė.',
       ],
     },
     { type: 'h2', id: 'kas-stabdo-imones', text: 'Kas stabdo įmones' },
     {
       type: 'p',
       content: [
-        'Įmonių, kurios svarstė galimybę naudoti DI, bet jo nenaudojo, tyrime taip pat klausiama, kas joms sutrukdė. Šis klausimas neprivalomas, o naujausi Lietuvos duomenys yra 2024 m., todėl sąraše pateikiami ir 2024 m. ES duomenys. Lietuvos įmonės, kaip ir įmonės visoje ES, dažniausiai nurodė kompetencijos trūkumą, tačiau teisinį neaiškumą, nesuderinamumą su turimomis sistemomis ir sąnaudas minėjo dažniau nei ES įmonės:',
+        'Lietuvoje, kaip ir visoje ES, įmonės, kurios svarstė galimybę naudoti DI, bet jo nenaudojo, kaip priežastį dažniausiai nurodė kompetencijos trūkumą. Teisinį neaiškumą, nesuderinamumą su turimomis sistemomis ir sąnaudas Lietuvos įmonės minėjo dažniau nei ES įmonės. Klausimas neprivalomas, todėl sąraše pateikiami 2024 m. rodikliai (naujausi Lietuvos duomenys), o ES rodikliai apima 21 šalį, pateikusią duomenis (be Prancūzijos ir Italijos):',
       ],
     },
     {
@@ -301,7 +337,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Visos ES 2026 m. rodikliuose (jie apima tik duomenis pateikusias šalis) pirmoje vietoje tebėra kompetencijos trūkumas (67,4 proc.), toliau rikiuojasi susirūpinimas dėl duomenų apsaugos ir privatumo (55,0 proc.) ir neaiškios teisinės pasekmės (54,4 proc.). Galimybę naudoti DI yra svarsčiusi maždaug kas penkta jo nenaudojanti Lietuvos įmonė: naujausiais duomenimis (2025 m.), tokių buvo 20,6 proc., o visoje ES 14,2 proc.',
+        'Visos ES 2026 m. rodikliuose (jie apima tik duomenis pateikusias šalis) pirmoje vietoje tebėra kompetencijos trūkumas (67,4 proc.), toliau rikiuojasi susirūpinimas dėl duomenų apsaugos ir privatumo (55,0 proc.) ir neaiškios teisinės pasekmės (54,4 proc.). Galimybę naudoti DI yra svarsčiusi maždaug kas penkta jo nenaudojanti Lietuvos įmonė: naujausiais duomenimis (2025 m.), tokių buvo 20,6 proc., o visoje ES 14,2 proc. (22 šalys, be Prancūzijos).',
       ],
     },
     {
@@ -320,7 +356,7 @@ const content: AiPostContent = {
       items: [
         [
           { strong: 'Pradėkite ten, kur pradeda kitos įmonės.' },
-          ' Darbas su tekstu yra dažniausias DI panaudojimo būdas Lietuvoje. Pirmasis projektas, kuriame DI skaito ir rūšiuoja dokumentus, el. laiškus bei užklausas arba rengia jų juodraščius, eina keliu, kurį jau išbandė daug įmonių. Kaip pasirinkti ir įvertinti pirmąjį procesą, aiškiname ',
+          ' Darbas su tekstu yra dažniausias DI panaudojimo būdas Lietuvoje. Pirmasis projektas, kuriame DI skaito ir rūšiuoja dokumentus, el. laiškus bei užklausas, eina keliu, kurį jau pasirinko daugiau nei ketvirtadalis Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų. Kaip pasirinkti ir įvertinti pirmąjį procesą, aiškiname ',
           { link: 'straipsnyje apie verslo procesų automatizavimą su DI', href: '/blog/ai-business-process-automation' },
           '.',
         ],
@@ -330,7 +366,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Nuo pat pradžių pasirūpinkite įgūdžiais.' },
-          ' Kompetencijos trūkumas yra dažniausiai įmonių nurodoma kliūtis. Išmokykite žmones, kurie naudos sistemą, o pirmąjį projektą darykite tokį nedidelį, kad komanda galėtų jį suprasti. Daugiau rasite straipsnyje apie ',
+          ' Kompetencijos trūkumas yra dažniausiai įmonių nurodoma kliūtis. Išmokykite žmones, kurie naudos sistemą, o pirmąjį projektą rinkitės nedidelį, kad komanda jį gerai suprastų. Daugiau rasite straipsnyje apie ',
           { link: 'darbą su DI', href: '/blog/working-with-ai' },
           '.',
         ],
@@ -358,7 +394,30 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Visi skaičiai yra oficialioji statistika iš ES įmonių informacinių ir ryšių technologijų (IRT) naudojimo ir elektroninės prekybos tyrimo, kurį kasmet pagal bendrą pavyzdinį klausimyną atlieka nacionalinės statistikos institucijos. Tyrimas apima apdirbamosios gamybos, energijos ir vandens tiekimo, statybos, prekybos, transporto, apgyvendinimo ir maitinimo, leidybos ir transliavimo, telekomunikacijų ir IT, nekilnojamojo turto, profesinės ir administracinės veiklos bei kompiuterių taisymo įmones, turinčias 10 ar daugiau darbuotojų ir savarankiškai dirbančių asmenų; kasybos ir finansų sektorių įmonės neįtraukiamos. Įmonės, turinčios mažiau nei 10 darbuotojų, į šiuos rodiklius neįtrauktos. Tyrimas paprastai vyksta pirmąjį metų pusmetį; 2026 m. buvo apklausta 173 000 iš 1,55 mln. tokio dydžio ES įmonių.',
+        { strong: 'Duomenų failas:' },
+        ' ',
+        {
+          link: 'DI naudojimas Lietuvos ir ES įmonėse 2021-2026 m. (CSV, 1 224 eilutės, anglų kalba)',
+          href: '/data/ai-adoption-lithuania-eu.csv',
+        },
+        '. Kiekvienoje eilutėje rasite Eurostato reikšmę, žymą, kodus, lentelę ir jos atnaujinimo datą. Žyma e reiškia Eurostato įvertį, žyma b reiškia laiko eilutės lūžį. Stulpeliai atskirti kableliais, o dešimtainė dalis tašku: jei „Excel“ viską rodo viename stulpelyje, atverkite failą per „Duomenys“ > „Iš teksto / CSV“.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        { strong: 'Naudojimo sąlygos:' },
+        ' skaičiai yra Eurostato, juos galima naudoti nurodžius šaltinį (žr. ',
+        { link: 'Eurostato autorių teisių pranešimą', href: 'https://ec.europa.eu/eurostat/web/main/help/copyright-notice' },
+        '). Mes tik atrinkome eilutes, pavadinome stulpelius ir pridėjome stulpelį „topic“, o reikšmių nekeitėme. Mūsų atrinktas eilutes ir 27 šalių diagramą galima laisvai naudoti pagal ',
+        { link: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/' },
+        ' licenciją. Nurodykite šaltinį: Eurostato duomenys, atrinko Maxwell Software Solutions (arba Maxwell Software Solutions diagrama). Interneto nuoroda į šį straipsnį pageidautina, bet neprivaloma. Eurostatas ir Valstybės duomenų agentūra neatsako už mūsų atrinktas eilutes, vertimus ir formuluotes.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Visi skaičiai yra oficialioji statistika iš ES įmonių informacinių ir ryšių technologijų (IRT) naudojimo ir elektroninės prekybos tyrimo, kurį kasmet pagal bendrą pavyzdinį klausimyną atlieka nacionalinės statistikos institucijos. Tyrimas apima apdirbamosios gamybos, energijos ir vandens tiekimo, statybos, prekybos, transporto, apgyvendinimo ir maitinimo, leidybos ir transliavimo, telekomunikacijų ir IT, nekilnojamojo turto, profesinės ir administracinės veiklos bei kompiuterių taisymo įmones, turinčias 10 ar daugiau darbuotojų ir savarankiškai dirbančių asmenų; kasybos ir finansų sektorių įmonės neįtraukiamos. Įmonės, turinčios mažiau nei 10 darbuotojų, į šiuos rodiklius neįtrauktos. Tyrimas paprastai vyksta pirmąjį metų pusmetį; 2026 m. buvo apklausta 173 000 iš 1,55 mln. tokio dydžio ES įmonių.',
       ],
     },
     {
@@ -366,19 +425,15 @@ const content: AiPostContent = {
       items: [
         [
           { strong: 'Lentelės:' },
-          ' Eurostato isoc_e_aits (DI technologijos pagal įmonės dydį), isoc_e_aitn (pagal sektorių), isoc_e_aips (paskirtis), isoc_e_aias (DI įsigijimo būdai) ir isoc_e_airnus (DI nenaudojimo priežastys), visos paskelbtos 2026 m. gruodžio 15 d., bei Valstybės duomenų agentūros rodiklis S4R178 (atnaujintas 2026 m. spalio 14 d.). Duomenis per viešas duomenų sąsajas atsisiuntėme 2026 m. gruodžio 17 d. Straipsnis pirmą kartą paskelbtas 2026 m. gruodžio 11 d. su 2025 m. ES duomenimis.',
+          ' Eurostato isoc_e_aits (DI technologijos pagal įmonės dydį), isoc_e_aitn (pagal sektorių), isoc_e_aips (paskirtis), isoc_e_aias (DI įsigijimo būdai) ir isoc_e_airnus (DI nenaudojimo priežastys), visos paskelbtos 2026 m. gruodžio 15 d. (duomenų faile dar yra 12 eilučių iš lentelės isoc_e_aims apie įmonės ar išorės teikėjo modifikuotą DI programinę įrangą), bei Valstybės duomenų agentūros rodiklis S4R178 (atnaujintas 2026 m. spalio 14 d.). Duomenis per viešas duomenų sąsajas atsisiuntėme 2026 m. gruodžio 17 d. Straipsnis pirmą kartą paskelbtas 2026 m. gruodžio 11 d. su 2025 m. ES duomenimis.',
         ],
         [
           { strong: '2026 m. ir ankstesnių metų palyginimas:' },
-          ' bendrą rodiklį, įmonių dydžio grupes ir DI technologijas lyginti galima, tai daro ir pats Eurostatas. Sektoriams taikomas naujas klasifikatorius (NACE 2.1 red.): 2021-2025 m. sektorių rodikliai yra Eurostato įverčiai, o kelios veiklos, pavyzdžiui, automobilių remontas, į tyrimą nebepatenka, todėl pateikiame tik 2026 m. sektorių duomenis. Klausimas apie DI įsigijimo būdus 2026 m. yra naujas.',
-        ],
-        [
-          { strong: 'Nepaskelbti Lietuvos 2026 m. duomenys:' },
-          ' DI naudojimo paskirtis, DI nenaudojimo priežastys ir galimybę naudoti DI svarsčiusių įmonių dalis. Šie klausimai buvo neprivalomi, todėl 2026 m. rodiklių neturi ir dalis kitų ES šalių.',
+          ' bendrą rodiklį, įmonių dydžio grupes ir DI technologijas lyginti galima, tai daro ir pats Eurostatas. Yra vienas nedidelis skirtumas: iki 2025 m. imtinai bendras rodiklis apėmė ir automobilių remontą, kuris į tyrimą nebepatenka. Sektoriams taikomas naujas klasifikatorius (NACE 2.1 red.), o 2021-2025 m. sektorių rodikliai yra Eurostato įverčiai, todėl pateikiame tik 2026 m. sektorių duomenis. Klausimo apie DI įsigijimo būdus atsakymų variantai 2026 m. yra nauji.',
         ],
         [
           { strong: 'ES rodiklis:' },
-          ' Eurostato skaičiuojamas 27 ES šalių rodiklis, t. y. visų ES įmonių dalis, o ne šalių rodiklių vidurkis. Lentelėje 2025 m. rodiklis yra 19,9 proc., o Eurostato pranešime tas pats skaičius suapvalintas iki 20,0 proc. (neapvalintas rodiklis yra 19,95 proc.).',
+          ' Eurostato skaičiuojamas 27 ES šalių rodiklis, t. y. visų ES įmonių dalis, o ne šalių rodiklių vidurkis. Neprivalomų klausimų (DI nenaudojimo priežastys, galimybę naudoti DI svarsčiusios įmonės, o 2026 m. ir paskirtis) ES rodiklis apima tik duomenis pateikusias šalis. Lentelėje 2025 m. rodiklis yra 19,9 proc., o Eurostato pranešime tas pats skaičius suapvalintas iki 20,0 proc. (neapvalintas rodiklis yra 19,95 proc.). Taip pat skiriasi 2026 m. rašytinės kalbos analizės rodiklis: pranešime 20,8 proc., lentelėje 20,7 proc.',
         ],
         [
           { strong: 'Vienetai:' },
@@ -388,29 +443,15 @@ const content: AiPostContent = {
           { strong: 'Maži skirtumai:' },
           ' tyrimas yra atrankinis. Kai rodiklis siekia maždaug trečdalį, ',
           {
-            link: 'Lietuvos kokybės ataskaitoje',
+            link: 'Lietuvos tyrimo kokybės ataskaitos',
             href: 'https://ec.europa.eu/eurostat/cache/metadata/EN/isoc_e_simsie_lt.htm',
           },
-          ' nurodyta standartinė paklaida yra apie 1 procentinį punktą (2025 m. tyrimas), todėl vieno punkto ar mažesnis skirtumas mažai ką reiškia, o šalies vieta gali pasikeisti viena ar dviem pozicijomis.',
+          ' III priede nurodyta standartinė paklaida yra apie 1 procentinį punktą (2025 m. tyrimas). Paprastai tariant, maždaug 2 punktų ar mažesnis skirtumas tarp Lietuvos ir ES gali būti atsitiktinis, o lyginant dvi šalis atsitiktinis gali būti ir maždaug 3 punktų skirtumas. Todėl Lietuvos pranašumas prieš ES (2,2 punkto) yra ties paklaidos riba, o šalies vieta gali pasikeisti viena ar dviem pozicijomis. Sektorių rodikliai gerokai mažiau tikslūs: standartinė paklaida apdirbamojoje gamyboje siekia 1-2 punktus, o leidyboje ir transliavime 5-9 punktus.',
         ],
         [
           { strong: 'Apvalinimas ir vietos:' },
           ' skaičiai pateikiami su vienu skaitmeniu po kablelio, kaip Eurostato lentelėse, o pokyčiai apskaičiuoti iš jų. 2024 m. Lietuvos ir Latvijos rodiklis yra vienodas (8,8 proc.), todėl Lietuvos vieta tais metais nustatyta pagal archyvinę lentelę isoc_eb_ai, kurioje pateikiami du skaitmenys po kablelio.',
         ],
-      ],
-    },
-    {
-      type: 'p',
-      content: [
-        { strong: 'Duomenų failas:' },
-        ' ',
-        {
-          link: 'DI naudojimas Lietuvos ir ES įmonėse 2021-2026 m. (CSV, 1 224 eilutės, anglų kalba)',
-          href: '/data/ai-adoption-lithuania-eu.csv',
-        },
-        '. Kiekvienoje eilutėje rasite Eurostato reikšmę, žymą, kodus, lentelę ir jos atnaujinimo datą. Skaičiai yra Eurostato: mes tik atrinkome eilutes ir pavadinome stulpelius, o reikšmių nekeitėme. Mūsų atranką ir 27 šalių diagramą galima laisvai naudoti pagal ',
-        { link: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/' },
-        ' licenciją. Nurodykite: Eurostato duomenys, Maxwell Software Solutions atranka (arba diagrama). Nuoroda pageidautina, bet neprivaloma. Eurostatas ir Valstybės duomenų agentūra neatsako už mūsų atranką, vertimus ir formuluotes.',
       ],
     },
     { type: 'h2', id: 'kaip-galime-padeti', text: 'Kaip galime padėti' },
@@ -428,10 +469,10 @@ const content: AiPostContent = {
   keyPoints: {
     heading: 'Svarbiausia',
     items: [
-      'Nuo 2025 iki 2026 m. DI naudojusių Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, dalis išaugo 13,4 procentinio punkto, visoje ES 12,6 punkto (Eurostatas).',
-      'DI dažniausiai naudoja telekomunikacijų ir IT įmonės: 2026 m. Lietuvoje 79,4 proc., visoje ES 78,8 proc. tokių įmonių, turinčių 10 ar daugiau darbuotojų (Eurostatas).',
-      '2026 m. išorės paslaugų teikėjų sukurtą DI naudojo 47,2 proc. DI naudojančių Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų: tai trečia vieta ES (Eurostatas).',
-      'Galimybę naudoti DI kada nors svarstė 20,6 proc. jo nenaudojusių Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, visoje ES 14,2 proc. (Eurostatas, 2025 m.).',
+      'Per metus DI naudojančių įmonių, turinčių 10 ar daugiau darbuotojų, dalis Lietuvoje išaugo 13,4 procentinio punkto, o visoje ES 12,6 punkto (2025-2026 m., Eurostatas).',
+      'Pirmauja telekomunikacijų ir IT įmonės: 2026 m. Lietuvoje DI naudojo 79,4 proc., o visoje ES 78,8 proc. tokių įmonių, turinčių 10 ar daugiau darbuotojų (Eurostatas).',
+      'Pagal DI naudojimą įmonėse Lietuva 2026 m. buvo vienuolikta ES: praktiškai lygi su Estija, gerokai lenkė Latviją ir Lenkiją, bet smarkiai atsiliko nuo Suomijos (Eurostatas).',
+      'Galimybę naudoti DI svarstė 20,6 proc. jo nenaudojusių Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o 22 ES šalyse 14,2 proc. (Eurostatas, 2025 m.).',
       'Pirmajam DI projektui tinka dažnai pasikartojantis, daug darbo su tekstu reikalaujantis procesas, kurio rezultatą žmogus gali greitai patikrinti, pavyzdžiui, el. laiškų rūšiavimas.',
     ],
   },
@@ -444,7 +485,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Ar Lietuva pagal DI naudojimą lenkia ES, ar atsilieka?',
-        answer: 'Šiek tiek lenkia. Eurostato duomenimis, 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visoje ES tokių įmonių buvo 32,5 proc. Tarp 27 ES šalių Lietuva buvo vienuolikta. Danija ir Nyderlandai (po 58,8 proc.) bei Suomija (55,1 proc.) Lietuvą gerokai lenkė, Estija (34,1 proc.) atsiliko nedaug, o Latvija (18,5 proc.) ir Lenkija (17,5 proc.) atsiliko gerokai.',
+        answer: 'Lietuvos rodiklis šiek tiek didesnis, tačiau skirtumas yra ties tyrimo paklaidos riba. Eurostato duomenimis, 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visos ES rodiklis buvo 32,5 proc. Tarp 27 ES šalių Lietuva buvo vienuolikta. Danija ir Nyderlandai (po 58,8 proc.) bei Suomija (55,1 proc.) Lietuvą gerokai lenkė, Estijos rodiklis (34,1 proc.) buvo praktiškai toks pat, o Latvija (18,5 proc.) ir Lenkija (17,5 proc.) gerokai atsiliko.',
       },
       {
         question: 'Kurios Lietuvos įmonės DI naudoja dažniausiai?',
@@ -507,6 +548,10 @@ const content: AiPostContent = {
       {
         title: 'Įmonės, naudojančios dirbtinio intelekto technologijas ir naudojimo tikslai (S4R178), Oficialiosios statistikos portalas, Valstybės duomenų agentūra, atnaujinta 2026 m. spalio 14 d.',
         url: 'https://osp.stat.gov.lt/statistiniu-rodikliu-analize?indicator=S4R178',
+      },
+      {
+        title: 'Komisijos įgyvendinimo reglamentas (ES) 2024/1883 (tema „Informacinių ir ryšių technologijų naudojimas ir e. prekyba“, 2025 ataskaitiniai metai), EUR-Lex',
+        url: 'https://eur-lex.europa.eu/eli/reg_impl/2024/1883/oj/lit',
       },
       {
         title: 'Komisijos įgyvendinimo reglamentas (ES) 2025/1310 (tema „IRT naudojimas ir e. prekyba“, 2026 ataskaitiniai metai), EUR-Lex',

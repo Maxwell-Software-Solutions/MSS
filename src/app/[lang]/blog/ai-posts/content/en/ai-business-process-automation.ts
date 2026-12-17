@@ -28,7 +28,7 @@ const content: AiPostContent = {
         'Treat incoming emails and documents as untrusted input, and keep the AI step that reads them away from sending, paying or deleting.',
       ],
       [
-        'In 2026, 34.7% of Lithuanian companies with 10 or more employees used AI, slightly above the EU figure of 32.5% (Eurostat).',
+        'In 2026, 34.7% of Lithuanian companies with 10 or more employees used AI, against 32.5% across the EU (Eurostat).',
       ],
     ],
   },
@@ -60,7 +60,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'According to Eurostat, 32.5% of EU enterprises with 10 or more employees (non-financial business sectors) used at least one AI technology in 2026, up from 19.9% in 2025. Lithuania reached 34.7%, up from 21.3%: a rise of 13.4 percentage points in one year. It ranks 11th of the 27 EU countries.',
+        "According to Eurostat, 32.5% of EU enterprises with 10 or more employees (non-financial business sectors) used at least one AI technology in 2026, up from 19.9% in 2025. Lithuania reached 34.7%, up from 21.3%: a rise of 13.4 percentage points in one year. It ranks 11th of the 27 EU countries, and its lead over the EU figure is at the edge of the survey's margin of error.",
       ],
     },
     {
@@ -89,7 +89,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        "The figures in this section are from Eurostat's tables isoc_e_aits, isoc_e_aips and isoc_e_airnus, published on 15 December 2026. The questions on purposes and barriers were optional, so those EU figures cover only the countries that reported on them. Eurostat's news release rounds the EU figure for 2025 to 20.0%. For more on Lithuania, see our article on ",
+        "The figures in this section are from Eurostat's tables isoc_e_aits, isoc_e_aips and isoc_e_airnus, published on 15 December 2026. The questions on purposes and barriers were optional, so those EU figures cover only the countries that reported on them. Eurostat's news release shows two of these EU figures 0.1 point higher: 20.0% for 2025 and 20.8% for analysing written language. For more on Lithuania, see our article on ",
         { link: 'AI adoption in Lithuania', href: '/blog/ai-adoption-lithuania' },
         '.',
       ],
@@ -352,7 +352,7 @@ const content: AiPostContent = {
       },
       {
         question: 'How many companies in the EU and Lithuania use AI?',
-        answer: 'According to Eurostat, 32.5% of EU enterprises with 10 or more employees used at least one AI technology in 2026, up from 19.9% in 2025. Lithuania was at 34.7%, up from 21.3%, slightly above the EU figure.',
+        answer: "According to Eurostat, 32.5% of EU enterprises with 10 or more employees used at least one AI technology in 2026, up from 19.9% in 2025. Lithuania was at 34.7%, up from 21.3%. Its lead over the EU is at the edge of the survey's margin of error.",
       },
     ],
   },

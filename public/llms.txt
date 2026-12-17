@@ -52,7 +52,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [Apie mus](https://www.maxwellsoftwaresolutions.com/about?lang=lt): įmonės duomenys ir steigėjai
 - [Kontaktai](https://www.maxwellsoftwaresolutions.com/contact?lang=lt)
 - [Straipsniai apie DI ir programinės įrangos kūrimą](https://www.maxwellsoftwaresolutions.com/blog?lang=lt)
-- [Dirbtinis intelektas Lietuvos įmonėse 2026 m.: ką rodo statistika](https://www.maxwellsoftwaresolutions.com/blog/ai-adoption-lithuania?lang=lt): Eurostato duomenimis, 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, visoje ES 32,5 proc.
+- [Dirbtinis intelektas Lietuvos įmonėse 2026 m.: ką rodo statistika](https://www.maxwellsoftwaresolutions.com/blog/ai-adoption-lithuania?lang=lt): Eurostato duomenimis, 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visoje ES 32,5 proc.
 - [Dirbtinio intelekto terminų žodynas verslui](https://www.maxwellsoftwaresolutions.com/ai-glossary?lang=lt): paprasti DI terminų paaiškinimai, prie kiekvieno klausimas tiekėjui
 - [Kontekstas dirbtiniam intelektui: praktinis konteksto inžinerijos vadovas](https://www.maxwellsoftwaresolutions.com/blog/ai-context-engineering?lang=lt)
 - [Darbas su dirbtiniu intelektu: kaip naudoti DI darbe verslo ir IT komandose](https://www.maxwellsoftwaresolutions.com/blog/working-with-ai?lang=lt)

@@ -1,5 +1,5 @@
 {
-  "about": "Eurostat figures of /blog/ai-adoption-lithuania and /blog/ai-business-process-automation, fetched on 17 December 2026. \"values\": key and value as published; \"figures\": which value each figure in the text is, by part, in reading order. Written by data-study/scripts/build.py; adoption-data.test.ts compares the posts with it. Not shown to visitors.",
+  "about": "Eurostat figures of /blog/ai-adoption-lithuania and /blog/ai-business-process-automation, fetched on 17 December 2026. \"values\": key and value as published; \"figures\": which value each figure in the text is, by part, in reading order; \"margins\": is the gap to the EU (or Estonia) inside, at the edge of or beyond the survey's margin of error. Written by data-study/scripts/build.py; adoption-data.test.ts compares the posts with it. Not shown to visitors.",
   "updated": {
     "isoc_e_aits_updated": "2026-12-15",
     "isoc_e_aitn_updated": "2026-12-15",
@@ -30,13 +30,17 @@
     "use.LV.2026": "18.5",
     "use.PL.2026": "17.5",
     "use.FI.2026": "55.1",
+    "gap.LT_EU.2026": "2.2",
     "use.LT.2024": "8.8",
+    "sourcing.LT.AI_DEV_EPROV.2026": "47.2",
+    "sourcing.LT.OSAI_USE.2026": "57.7",
     "size.LT.10-49.2026": "30.8",
     "size.LT.50-249.2026": "46.7",
     "size.LT.GE250.2026": "71.6",
     "tech.LT.TM.2026": "27.6",
     "tech.EU27_2020.TM.2026": "20.7",
     "reason.LT.LEXPT_RLV.2024": "73.6",
+    "gap.LT_EU.2025": "1.4",
     "rise.LT.2025_2026": "13.4",
     "rise.EU27_2020.2025_2026": "12.6",
     "gap.LT_EE.2026": "0.6",
@@ -51,10 +55,28 @@
     "use.PL.2025": "8.4",
     "use.FI.2024": "24.4",
     "use.FI.2025": "37.8",
-    "sourcing.LT.AI_DEV_EPROV.2026": "47.2",
+    "use.NL.2026": "58.8",
+    "use.BE.2026": "50.3",
+    "use.LU.2026": "49.8",
+    "use.SE.2026": "48.9",
+    "use.AT.2026": "48.1",
+    "use.SI.2026": "37.8",
+    "use.DE.2026": "36.9",
+    "use.CZ.2026": "35.4",
+    "use.ES.2026": "33.0",
+    "use.MT.2026": "31.9",
+    "use.FR.2026": "31.3",
+    "use.IT.2026": "29.5",
+    "use.IE.2026": "29.4",
+    "use.SK.2026": "28.1",
+    "use.HR.2026": "23.9",
+    "use.CY.2026": "20.2",
+    "use.PT.2026": "19.6",
+    "use.EL.2026": "18.4",
+    "use.HU.2026": "17.5",
+    "use.BG.2026": "17.2",
     "sourcing.DK.AI_DEV_EPROV.2026": "58.2",
     "sourcing.NL.AI_DEV_EPROV.2026": "52.3",
-    "sourcing.LT.OSAI_USE.2026": "57.7",
     "sourcing.CZ.OSAI_USE.2026": "64.2",
     "tech.LT.RPA.2026": "14.3",
     "sourcing.EU27_2020.AI_DEV_EPROV.2026": "30.8",
@@ -64,8 +86,6 @@
     "tech.EU27_2020.ASR.2026": "12.1",
     "tech.LT.NLG.2026": "12.4",
     "tech.EU27_2020.NLG.2026": "15.2",
-    "sector.LT.I.2026": "19.2",
-    "sector.EU27_2020.I.2026": "22.4",
     "size.LT.10-49.2024": "6.5",
     "size.LT.10-49.2025": "18.1",
     "size.EU27_2020.10-49.2026": "28.8",
@@ -107,6 +127,12 @@
     "purpose.EU27_2020.ORG_BAM.2026": "40.0",
     "sector.LT.K.2026": "79.4",
     "sector.EU27_2020.K.2026": "78.8",
+    "sector.LT.C.2026": "34.7",
+    "sector.EU27_2020.C.2026": "29.7",
+    "sector.LT.F.2026": "31.1",
+    "sector.EU27_2020.F.2026": "22.8",
+    "sector.LT.D_E.2026": "32.2",
+    "sector.EU27_2020.D_E.2026": "31.3",
     "sector.LT.J.2026": "64.3",
     "sector.EU27_2020.J.2026": "70.7",
     "sector.LT.N.2026": "64.0",
@@ -115,14 +141,12 @@
     "sector.EU27_2020.M.2026": "37.2",
     "sector.LT.O.2026": "38.9",
     "sector.EU27_2020.O.2026": "31.7",
-    "sector.LT.C.2026": "34.7",
-    "sector.EU27_2020.C.2026": "29.7",
     "sector.LT.G.2026": "34.5",
     "sector.EU27_2020.G.2026": "32.1",
-    "sector.LT.F.2026": "31.1",
-    "sector.EU27_2020.F.2026": "22.8",
     "sector.LT.H.2026": "21.9",
     "sector.EU27_2020.H.2026": "21.6",
+    "sector.LT.I.2026": "19.2",
+    "sector.EU27_2020.I.2026": "22.4",
     "sourcing.LT.OSAI_CSAI_USE.2026": "86.8",
     "sourcing.LT.CSAI_USE.2026": "61.8",
     "sourcing.EU27_2020.CSAI_USE.2026": "64.1",
@@ -147,6 +171,8 @@
     "doc.enterprises_million.2026": "1.55",
     "doc.news_eu.2025": "20.0",
     "archived.use.EU27_2020.2025": "19.95",
+    "doc.news_tm.2026": "20.8",
+    "gap.news_table": "0.1",
     "rank.LT.2024": "20",
     "rank.LT.2025": "12",
     "rank.LT.2026": "11",
@@ -156,7 +182,11 @@
     "rank_tech.LT.RPA.2026": "5",
     "rank_tech.LT.ASR.2026": "19",
     "rank_tech.LT.NLG.2026": "17",
+    "rank_tech.LT.ML.2026": "18",
+    "rank_tech.LT.AR.2026": "3",
     "countries.purpose.2026": "18",
+    "countries.reason.2024": "21",
+    "countries.considered.2025": "22",
     "doc.sample.2026": "173000",
     "use.EU27_2020.2021": "7.6",
     "use.EU27_2020.2023": "8.1",
@@ -164,17 +194,14 @@
     "use.BE.2023": "13.8",
     "use.BE.2024": "24.7",
     "use.BE.2025": "34.5",
-    "use.BE.2026": "50.3",
     "use.BG.2021": "3.3",
     "use.BG.2023": "3.6",
     "use.BG.2024": "6.5",
     "use.BG.2025": "8.5",
-    "use.BG.2026": "17.2",
     "use.CZ.2021": "4.5",
     "use.CZ.2023": "5.9",
     "use.CZ.2024": "11.3",
     "use.CZ.2025": "17.6",
-    "use.CZ.2026": "35.4",
     "use.DK.2021": "23.9",
     "use.DK.2023": "15.2",
     "use.DK.2024": "27.6",
@@ -183,44 +210,36 @@
     "use.DE.2023": "11.6",
     "use.DE.2024": "19.8",
     "use.DE.2025": "26.0",
-    "use.DE.2026": "36.9",
     "use.EE.2021": "2.8",
     "use.EE.2023": "5.2",
     "use.IE.2021": "7.9",
     "use.IE.2023": "8.0",
     "use.IE.2024": "14.9",
     "use.IE.2025": "19.6",
-    "use.IE.2026": "29.4",
     "use.EL.2021": "2.6",
     "use.EL.2023": "4.0",
     "use.EL.2024": "9.8",
     "use.EL.2025": "8.9",
-    "use.EL.2026": "18.4",
     "use.ES.2021": "7.7",
     "use.ES.2023": "9.2",
     "use.ES.2024": "11.3",
     "use.ES.2025": "20.3",
-    "use.ES.2026": "33.0",
     "use.FR.2021": "6.7",
     "use.FR.2023": "5.9",
     "use.FR.2024": "9.9",
     "use.FR.2025": "18.2",
-    "use.FR.2026": "31.3",
     "use.HR.2021": "8.7",
     "use.HR.2023": "7.9",
     "use.HR.2024": "11.8",
     "use.HR.2025": "15.2",
-    "use.HR.2026": "23.9",
     "use.IT.2021": "6.2",
     "use.IT.2023": "5.0",
     "use.IT.2024": "8.2",
     "use.IT.2025": "16.4",
-    "use.IT.2026": "29.5",
     "use.CY.2021": "2.6",
     "use.CY.2023": "4.7",
     "use.CY.2024": "7.9",
     "use.CY.2025": "9.3",
-    "use.CY.2026": "20.2",
     "use.LV.2021": "3.7",
     "use.LV.2023": "4.5",
     "use.LT.2021": "4.5",
@@ -229,34 +248,28 @@
     "use.LU.2023": "14.4",
     "use.LU.2024": "23.7",
     "use.LU.2025": "33.6",
-    "use.LU.2026": "49.8",
     "use.HU.2021": "3.0",
     "use.HU.2023": "3.7",
     "use.HU.2024": "7.4",
     "use.HU.2025": "10.4",
-    "use.HU.2026": "17.5",
     "use.MT.2021": "10.2",
     "use.MT.2023": "13.2",
     "use.MT.2024": "17.3",
     "use.MT.2025": "21.5",
-    "use.MT.2026": "31.9",
     "use.NL.2021": "13.1",
     "use.NL.2023": "14.1",
     "use.NL.2024": "23.1",
     "use.NL.2025": "33.2",
-    "use.NL.2026": "58.8",
     "use.AT.2021": "8.8",
     "use.AT.2023": "10.8",
     "use.AT.2024": "20.3",
     "use.AT.2025": "29.9",
-    "use.AT.2026": "48.1",
     "use.PL.2021": "2.9",
     "use.PL.2023": "3.7",
     "use.PT.2021": "7.2",
     "use.PT.2023": "7.9",
     "use.PT.2024": "8.6",
     "use.PT.2025": "11.5",
-    "use.PT.2026": "19.6",
     "use.RO.2021": "1.4",
     "use.RO.2023": "1.5",
     "use.RO.2024": "3.1",
@@ -265,19 +278,16 @@
     "use.SI.2023": "11.4",
     "use.SI.2024": "20.9",
     "use.SI.2025": "21.6",
-    "use.SI.2026": "37.8",
     "use.SK.2021": "5.2",
     "use.SK.2023": "7.0",
     "use.SK.2024": "10.8",
     "use.SK.2025": "18.0",
-    "use.SK.2026": "28.1",
     "use.FI.2021": "15.8",
     "use.FI.2023": "15.1",
     "use.SE.2021": "9.9",
     "use.SE.2023": "10.4",
     "use.SE.2024": "25.1",
-    "use.SE.2025": "35.0",
-    "use.SE.2026": "48.9"
+    "use.SE.2025": "35.0"
   },
   "figures": {
     "ai-adoption-lithuania": {
@@ -289,18 +299,16 @@
         "use.EE.2026",
         "use.LV.2026",
         "use.PL.2026",
-        "use.FI.2026"
+        "use.FI.2026",
+        "gap.LT_EU.2026"
       ],
       "summary": [
         "use.LT.2026",
+        "use.EU27_2020.2026",
         "use.LT.2025",
         "use.LT.2024",
-        "use.LT.2026",
-        "use.EU27_2020.2026",
-        "use.EE.2026",
-        "use.LV.2026",
-        "use.PL.2026",
-        "use.FI.2026",
+        "sourcing.LT.AI_DEV_EPROV.2026",
+        "sourcing.LT.OSAI_USE.2026",
         "size.LT.10-49.2026",
         "size.LT.50-249.2026",
         "size.LT.GE250.2026",
@@ -309,8 +317,8 @@
         "reason.LT.LEXPT_RLV.2024"
       ],
       "s1": [
-        "use.LT.2026",
-        "use.EU27_2020.2026",
+        "gap.LT_EU.2025",
+        "gap.LT_EU.2026",
         "rise.LT.2025_2026",
         "rise.EU27_2020.2025_2026",
         "use.FI.2026",
@@ -321,9 +329,6 @@
         "use.PL.2026",
         "use.EE.2026",
         "gap.LT_EE.2026",
-        "use.LV.2026",
-        "use.PL.2026",
-        "use.FI.2026",
         "use.DK.2026",
         "use.RO.2026",
         "use.LT.2024",
@@ -348,6 +353,34 @@
         "use.FI.2026",
         "use.LT.2026",
         "use.EU27_2020.2026",
+        "use.RO.2026",
+        "use.DK.2026",
+        "use.NL.2026",
+        "use.FI.2026",
+        "use.BE.2026",
+        "use.LU.2026",
+        "use.SE.2026",
+        "use.AT.2026",
+        "use.SI.2026",
+        "use.DE.2026",
+        "use.CZ.2026",
+        "use.LT.2026",
+        "use.EE.2026",
+        "use.ES.2026",
+        "use.EU27_2020.2026",
+        "use.MT.2026",
+        "use.FR.2026",
+        "use.IT.2026",
+        "use.IE.2026",
+        "use.SK.2026",
+        "use.HR.2026",
+        "use.CY.2026",
+        "use.PT.2026",
+        "use.LV.2026",
+        "use.EL.2026",
+        "use.HU.2026",
+        "use.PL.2026",
+        "use.BG.2026",
         "use.RO.2026"
       ],
       "s2": [
@@ -366,9 +399,7 @@
         "tech.LT.ASR.2026",
         "tech.EU27_2020.ASR.2026",
         "tech.LT.NLG.2026",
-        "tech.EU27_2020.NLG.2026",
-        "sector.LT.I.2026",
-        "sector.EU27_2020.I.2026"
+        "tech.EU27_2020.NLG.2026"
       ],
       "s3": [
         "size.LT.10-49.2026",
@@ -389,8 +420,6 @@
         "size.LT.GE10.2025",
         "size.LT.GE10.2026",
         "size.EU27_2020.GE10.2026",
-        "size.LT.10-49.2025",
-        "size.LT.10-49.2026",
         "tech.LT.GE2.2026",
         "tech.EU27_2020.GE2.2026"
       ],
@@ -435,6 +464,12 @@
       "s6": [
         "sector.LT.K.2026",
         "sector.EU27_2020.K.2026",
+        "sector.LT.C.2026",
+        "sector.EU27_2020.C.2026",
+        "sector.LT.F.2026",
+        "sector.EU27_2020.F.2026",
+        "sector.LT.D_E.2026",
+        "sector.EU27_2020.D_E.2026",
         "sector.LT.K.2026",
         "sector.EU27_2020.K.2026",
         "sector.LT.J.2026",
@@ -496,6 +531,9 @@
         "use.EU27_2020.2025",
         "doc.news_eu.2025",
         "archived.use.EU27_2020.2025",
+        "doc.news_tm.2026",
+        "tech.EU27_2020.TM.2026",
+        "gap.LT_EU.2026",
         "use.LT.2024"
       ],
       "keyPoints": [
@@ -503,7 +541,6 @@
         "rise.EU27_2020.2025_2026",
         "sector.LT.K.2026",
         "sector.EU27_2020.K.2026",
-        "sourcing.LT.AI_DEV_EPROV.2026",
         "considered.LT.2025",
         "considered.EU27_2020.2025"
       ],
@@ -550,7 +587,9 @@
         "reason.EU27_2020.LEXPT_RLV.2026",
         "reason.EU27_2020.CNC_VL_DPR.2026",
         "reason.EU27_2020.LCLRY_LEG.2026",
-        "doc.news_eu.2025"
+        "gap.news_table",
+        "doc.news_eu.2025",
+        "doc.news_tm.2026"
       ],
       "faq": [
         "use.EU27_2020.2026",
@@ -576,8 +615,157 @@
         "reason.EU27_2020.LEXPT_RLV.2026",
         "reason.EU27_2020.CNC_VL_DPR.2026",
         "reason.EU27_2020.LCLRY_LEG.2026",
-        "doc.news_eu.2025"
+        "gap.news_table",
+        "doc.news_eu.2025",
+        "doc.news_tm.2026"
       ]
+    }
+  },
+  "margins": {
+    "use.LT.2024": {
+      "gap": -4.7,
+      "margin": 1.2,
+      "reads": "beyond"
+    },
+    "use.LT_EE.2024": {
+      "gap": -5.1,
+      "margin": 2.0,
+      "reads": "beyond"
+    },
+    "use.LT.2025": {
+      "gap": 1.4,
+      "margin": 1.7,
+      "reads": "inside"
+    },
+    "use.LT_EE.2025": {
+      "gap": -2.1,
+      "margin": 2.4,
+      "reads": "inside"
+    },
+    "use.LT.2026": {
+      "gap": 2.2,
+      "margin": 2.2,
+      "reads": "edge"
+    },
+    "use.LT_EE.2026": {
+      "gap": 0.6,
+      "margin": 2.9,
+      "reads": "inside"
+    },
+    "size.LT.10-49.2026": {
+      "gap": 2.0,
+      "margin": 2.7,
+      "reads": "inside"
+    },
+    "size.LT.50-249.2026": {
+      "gap": 0.3,
+      "margin": 3.1,
+      "reads": "inside"
+    },
+    "size.LT.GE250.2026": {
+      "gap": 0.8,
+      "margin": 1.9,
+      "reads": "inside"
+    },
+    "tech.LT.TM.2026": {
+      "gap": 6.9,
+      "margin": 2.1,
+      "reads": "beyond"
+    },
+    "tech.LT.PVSG.2026": {
+      "gap": 3.2,
+      "margin": 1.8,
+      "reads": "beyond"
+    },
+    "tech.LT.RPA.2026": {
+      "gap": 5.2,
+      "margin": 1.6,
+      "reads": "beyond"
+    },
+    "tech.LT.NLG.2026": {
+      "gap": -2.8,
+      "margin": 1.5,
+      "reads": "beyond"
+    },
+    "tech.LT.IR.2026": {
+      "gap": 0.6,
+      "margin": 1.1,
+      "reads": "inside"
+    },
+    "tech.LT.ASR.2026": {
+      "gap": -5.2,
+      "margin": 1.1,
+      "reads": "beyond"
+    },
+    "tech.LT.ML.2026": {
+      "gap": -1.3,
+      "margin": 1.0,
+      "reads": "beyond"
+    },
+    "tech.LT.AR.2026": {
+      "gap": 1.9,
+      "margin": 0.8,
+      "reads": "beyond"
+    },
+    "tech.LT.GE2.2026": {
+      "gap": 2.6,
+      "margin": 2.0,
+      "reads": "beyond"
+    },
+    "sector.LT.C.2026": {
+      "gap": 5.0,
+      "margin": 2.5,
+      "reads": "beyond"
+    },
+    "sector.LT.D_E.2026": {
+      "gap": 0.9,
+      "margin": 7.2,
+      "reads": "inside"
+    },
+    "sector.LT.F.2026": {
+      "gap": 8.3,
+      "margin": 7.3,
+      "reads": "beyond"
+    },
+    "sector.LT.G.2026": {
+      "gap": 2.4,
+      "margin": 4.6,
+      "reads": "inside"
+    },
+    "sector.LT.H.2026": {
+      "gap": 0.3,
+      "margin": 6.2,
+      "reads": "inside"
+    },
+    "sector.LT.I.2026": {
+      "gap": -3.2,
+      "margin": 6.8,
+      "reads": "inside"
+    },
+    "sector.LT.J.2026": {
+      "gap": -6.4,
+      "margin": 17.8,
+      "reads": "inside"
+    },
+    "sector.LT.K.2026": {
+      "gap": 0.6,
+      "margin": 5.7,
+      "reads": "inside"
+    },
+    "sector.LT.M.2026": {
+      "gap": 2.6,
+      "margin": 8.1,
+      "reads": "inside"
+    },
+    "sector.LT.N.2026": {
+      "gap": 6.7,
+      "margin": 8.8,
+      "reads": "inside"
+    },
+    "sector.LT.O.2026": {
+      "gap": 7.2,
+      "margin": 11.1,
+      "reads": "inside"
     }
   }
 }

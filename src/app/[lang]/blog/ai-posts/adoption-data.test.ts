@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { AI_BLOG_POSTS } from '@/lib/seo/blog-ai-posts';
 import { AI_POST_CONTENT } from '.';
+import { AI_POST_SUMMARIES } from './summaries';
 import { ADOPTION_CSV, adoptionDataSchemas } from './adoption-data';
 import data from './content/ai-adoption-lithuania.data.json';
 import { aiPostUrl } from './seo';
@@ -11,8 +12,10 @@ import type { AiPostContent, Block, Inline, PostLang } from './types';
 /**
  * The figures of the two posts that cite Eurostat, against the figures as published. The JSON file holds each value
  * under a key (table part, area, code, survey year) and, for each part of a post, the keys of its figures in reading
- * order, so a wrong digit, a swapped pair or a value from another year fails here. It comes from the saved Eurostat
- * responses (data-study/scripts/build.py); next year's update starts by replacing it.
+ * order, so a wrong digit, a swapped pair or a value from another year fails here. It also says for each gap to the EU
+ * (or Estonia) whether it is larger than the survey's margin of error, so the text names a lead only where there is
+ * one. It comes from the saved Eurostat responses (data-study/scripts/build.py); next year's update starts by
+ * replacing it.
  */
 
 const SLUG = 'ai-adoption-lithuania';
@@ -45,7 +48,7 @@ function blockText(block: Block): string {
     case 'barChart':
       return [block.title, block.unit, ...block.bars.flatMap((bar) => [bar.label, bar.display]), block.source].join('\n');
     case 'image':
-      return `${block.alt}\n${block.caption}`;
+      return [block.alt, block.caption, ...block.table.head, ...block.table.rows.flat()].join('\n');
   }
 }
 
@@ -119,9 +122,15 @@ describe('places and comparisons in words', () => {
   const use = (geo: string, year = 2026): number => Number(value(`use.${geo}.${year}`));
 
   it.each([
-    ['rank.LT.2024', 20, '20th place in 2024', 'iš dvidešimtos vietos 2024 m.'],
-    ['rank.LT.2025', 12, '12th in 2025', 'į dvyliktą 2025 m.'],
-    ['rank.LT.2026', 11, '11th in 2026', 'į vienuoliktą 2026 m.'],
+    ['rank.LT.2024', 20, '20th place in 2024', 'Lietuva 2024 m. buvo dvidešimta'],
+    ['rank.LT.2025', 12, '12th in 2025', '2025 m. pakilo į dvyliktą vietą'],
+    ['rank.LT.2026', 11, '11th in 2026', 'o 2026 m. į vienuoliktą'],
+    ['rank_tech.LT.ASR.2026', 19, 'speech recognition (19th)', 'šnekos atpažinimas (19 vieta)'],
+    ['rank_tech.LT.ML.2026', 18, 'machine learning for data analysis (18th)', 'mašininis mokymasis duomenų analizei (18 vieta)'],
+    ['rank_tech.LT.NLG.2026', 17, 'generating text, speech or code (17th)', 'teksto, šnekos ar programinio kodo generavimas (17 vieta)'],
+    ['rank_tech.LT.AR.2026', 3, '(3.6% against 1.7%) and the third-highest in the EU', '(3,6 proc.; ES 1,7 proc.) ir trečias pagal dydį ES'],
+    ['countries.reason.2024', 21, 'the 21 countries that reported, without France and Italy', '21 šalį, pateikusią duomenis (be Prancūzijos ir Italijos)'],
+    ['countries.considered.2025', 22, '14.2% in the EU (22 countries, without France)', '14,2 proc. (22 šalys, be Prancūzijos)'],
     ['rank_sourcing.LT.AI_DEV_EPROV.2026', 3, 'the third-highest share in the EU after Denmark', 'trečias pagal dydį rodiklis ES po Danijos'],
     ['rank_sourcing.LT.OSAI_USE.2026', 2, 'second only to Czechia', 'daugiau tik Čekijoje'],
     ['rank_tech.LT.RPA.2026', 5, 'the fifth-highest share in the EU', 'penktas pagal dydį rodiklis ES'],
@@ -133,7 +142,8 @@ describe('places and comparisons in words', () => {
   });
 
   it.each(LANGS)('the table of places (%s) has the places of its five rows', (lang) => {
-    const table = AI_POST_CONTENT[SLUG][lang].body.flatMap((block) => (block.type === 'table' && block.head.length === 5 ? [block] : []))[0]!;
+    const caption = lang === 'lt' ? 'Kuo Lietuva išsiskiria' : 'Where Lithuania stands out';
+    const table = AI_POST_CONTENT[SLUG][lang].body.flatMap((block) => (block.type === 'table' && block.caption?.startsWith(caption) ? [block] : []))[0]!;
     const keys = ['sourcing.LT.AI_DEV_EPROV', 'sourcing.LT.OSAI_USE', 'tech.LT.RPA', 'tech.LT.ASR', 'tech.LT.NLG'];
     expect(table.rows.map((row) => parseInt(row[3]!, 10))).toEqual(keys.map((key) => Number(value(`rank_${key}.2026`))));
   });
@@ -153,13 +163,66 @@ describe('places and comparisons in words', () => {
   it('says where years or countries cannot be compared like for like', () => {
     const [en, lt] = [parts(AI_POST_CONTENT[SLUG].en), parts(AI_POST_CONTENT[SLUG].lt)];
     expect(en.s1).toContain('in 2025 the survey added AI that generates pictures, video or sound to its list');
-    expect(lt.s1).toContain('2025 m. į tyrimo technologijų sąrašą įtrauktas paveikslėlių, vaizdo ar garso generavimas');
+    expect(lt.s1).toContain('2025 m. į tyrimo technologijų sąrašą įtrauktas paveikslėlių, vaizdo ar garso įrašų generavimas');
+    for (const post of [en, lt]) expect(post.s10).toMatch(/vehicle repair|automobilių remontą/);
     expect(en.s6).toContain('so the table shows 2026 only');
     expect(lt.s6).toContain('tik 2026 m. duomenys');
     expect(en.s7).toContain('These figures cannot be compared with earlier years');
     expect(lt.s7).toContain('Su ankstesnių metų duomenimis šių rodiklių lyginti negalima');
     expect(en.s10).toContain("Eurostat's news release rounds the same figure to 20.0%");
     expect(lt.s10).toContain('Eurostato pranešime tas pats skaičius suapvalintas iki 20,0 proc.');
+  });
+});
+
+describe("leads and lags, against the survey's margin of error", () => {
+  const margins: Readonly<Record<string, { gap: number; margin: number; reads: string }>> = data.margins;
+  const reads = (key: string): string => margins[key]!.reads;
+  const post = (lang: PostLang): Record<string, string> => parts(AI_POST_CONTENT[SLUG][lang]);
+
+  it('Lithuania is level with Estonia and at the edge of a real lead over the EU, wherever the site compares them', () => {
+    expect([reads('use.LT_EE.2026'), reads('use.LT.2026'), reads('use.LT.2025')]).toEqual(['inside', 'edge', 'inside']);
+    const { en, lt } = { en: post('en'), lt: post('lt') };
+    for (const part of ['intro', 's1', 'keyPoints', 'faq']) expect(en[part]).toMatch(/level with (Estonia|Lithuania)/);
+    for (const part of ['intro', 's1', 'keyPoints', 'faq']) expect(lt[part]).toMatch(/praktiškai (toks pat|lygi su Estija)/);
+    const automation = { en: parts(AI_POST_CONTENT['ai-business-process-automation'].en), lt: parts(AI_POST_CONTENT['ai-business-process-automation'].lt) };
+    for (const text of [en.s1, en.s10, en.faq, automation.en.s2, automation.en.faq, AI_POST_SUMMARIES[SLUG].en]) expect(text).toMatch(/at (its|the) edge/);
+    for (const text of [lt.s1, lt.s10, lt.faq, automation.lt.s2, automation.lt.faq, AI_POST_SUMMARIES[SLUG].lt]) expect(text).toMatch(/ties (jos|tyrimo paklaidos|paklaidos) riba/);
+  });
+
+  it('no text claims a lead the survey does not show', () => {
+    const everything = JSON.stringify([AI_POST_CONTENT[SLUG], AI_POST_CONTENT['ai-business-process-automation'], AI_POST_SUMMARIES, AI_BLOG_POSTS[SLUG]]) + file('public/llms.txt');
+    expect(everything).not.toMatch(/slightly (ahead|above)|ahead of Estonia|just behind|overt(ake|ook)|lenk(ia|ė) Estij|šiek tiek (lenk|viršij)/i);
+  });
+
+  it('names as above the EU exactly the sectors whose gap is larger than the margin', () => {
+    const beyond = Object.keys(margins).filter((key) => key.startsWith('sector.') && reads(key) === 'beyond');
+    expect(beyond).toEqual(['sector.LT.C.2026', 'sector.LT.F.2026']);
+    expect(post('en').s6).toContain('Lithuania is above the EU in manufacturing (34.7% against 29.7%) and construction (31.1% against 22.8%). In the other sectors the gap is within');
+    expect(post('lt').s6).toContain('Lietuvos rodiklis didesnis nei ES apdirbamojoje gamyboje (34,7 proc., ES 29,7 proc.) ir statyboje (31,1 proc., ES 22,8 proc.). Kituose sektoriuose skirtumas neviršija');
+  });
+
+  it('size classes are level with the EU; of the technologies compared in the text, only recognising images is', () => {
+    const sizes = Object.keys(margins).filter((key) => key.startsWith('size.'));
+    expect(sizes.map((key) => [reads(key), margins[key]!.gap <= 2])).toEqual(sizes.map(() => ['inside', true]));
+    const technologies = Object.keys(margins).filter((key) => key.startsWith('tech.') && reads(key) !== 'beyond');
+    expect(technologies).toEqual(['tech.LT.IR.2026']);
+    expect(post('en').s4).toContain('Lithuania is level with the EU in recognising objects or people in images');
+    expect(post('lt').s4).toContain('maždaug taip pat dažnai kaip visoje ES (7,0 proc.');
+  });
+});
+
+describe('chart of the 27 countries', () => {
+  /** Eurostat's codes; ISO, which the country names come from, writes Greece GR */
+  const codes = ['DK', 'NL', 'FI', 'BE', 'LU', 'SE', 'AT', 'SI', 'DE', 'CZ', 'LT', 'EE', 'ES', EU, 'MT', 'FR', 'IT', 'IE', 'SK', 'HR', 'CY', 'PT', 'LV', 'EL', 'HU', 'PL', 'BG', 'RO'];
+
+  it.each(LANGS)('its data table (%s) has every country by name, with its value, from the highest share to the lowest', (lang) => {
+    const { table } = AI_POST_CONTENT[SLUG][lang].body.find((block) => block.type === 'image')!;
+    const names = new Intl.DisplayNames([lang], { type: 'region' });
+    const name = (code: string): string => (code === EU ? (lang === 'lt' ? 'ES (27 šalys)' : 'EU (27 countries)') : names.of(code === 'EL' ? 'GR' : code)!);
+    expect(table.rows.map(([label]) => label)).toEqual(codes.map(name));
+    expect(table.rows.map(([, share]) => share.replace(',', '.'))).toEqual(codes.map((code) => value(`use.${code}.2026`)));
+    const shares = table.rows.map(([, share]) => Number(share.replace(',', '.')));
+    expect(shares).toEqual([...shares].sort((a, b) => b - a));
   });
 });
 
@@ -180,8 +243,21 @@ describe('data file and its markup', () => {
   it('has the rows the text counts, and no en or em dash', () => {
     expect(rows).toHaveLength(1224);
     expect(parts(AI_POST_CONTENT[SLUG].en).s10).toContain('1,224 rows');
-    expect(parts(AI_POST_CONTENT[SLUG].lt).s10).toContain('1 224 eilutės');
+    // Lithuanian numbers keep together across a line end
+    expect(parts(AI_POST_CONTENT[SLUG].lt).s10).toContain('1\u00a0224 eilutės');
+    expect(parts(AI_POST_CONTENT[SLUG].lt).s10).toContain('173\u00a0000');
     expect(csv).not.toMatch(/[–—]/);
+  });
+
+  it('has the 12 rows on modified software and only the two flags the text explains', () => {
+    const modified = rows.filter((row) => row.includes(',isoc_e_aims,'));
+    expect(modified).toHaveLength(12);
+    for (const row of modified) expect(row.startsWith('AI software modified,')).toBe(true);
+    expect(parts(AI_POST_CONTENT[SLUG].en).s10).toContain('12 rows from isoc_e_aims');
+    expect(parts(AI_POST_CONTENT[SLUG].lt).s10).toContain('12 eilučių iš lentelės isoc_e_aims');
+    const flags = new Set(rows.map((row) => /,(\d{4}),[\d.]+,([a-z]*),PC_ENT/.exec(row)![2]));
+    expect([...flags].sort()).toEqual(['', 'b', 'e']);
+    expect(parts(AI_POST_CONTENT[SLUG].en).s10).toContain('Flag e means estimated by Eurostat, flag b a break in the time series.');
   });
 
   it('gives the totals of all 27 countries and the EU that the post uses', () => {
@@ -221,7 +297,7 @@ describe('data file and its markup', () => {
       url,
       license,
       creditText:
-        lang === 'lt' ? 'Eurostato duomenys, Maxwell Software Solutions atranka' : 'Eurostat data, selection by Maxwell Software Solutions',
+        lang === 'lt' ? 'Eurostato duomenys, atrinko Maxwell Software Solutions' : 'Eurostat data, selection by Maxwell Software Solutions',
       distribution: [{ '@type': 'DataDownload', contentUrl: `${site}${ADOPTION_CSV}`, encodingFormat: 'text/csv' }],
     });
     expect(dataset['sameAs']).toBe(lang === 'lt' ? aiPostUrl(SLUG, 'en') : undefined);
@@ -231,7 +307,7 @@ describe('data file and its markup', () => {
     expect(JSON.stringify([image, dataset])).not.toMatch(/[–—]/);
 
     // Credit is the condition; a link is welcome, never required
-    const welcome = lang === 'lt' ? 'Nuoroda pageidautina, bet neprivaloma.' : 'A link is welcome, not required.';
+    const welcome = lang === 'lt' ? 'Interneto nuoroda į šį straipsnį pageidautina, bet neprivaloma.' : 'A link is welcome, not required.';
     expect(chart.caption).toContain(welcome);
     expect(parts(content).s10).toContain(welcome);
     expect(parts(content).s10).toContain(lang === 'lt' ? 'Eurostatas ir Valstybės duomenų agentūra neatsako už' : 'Eurostat and Statistics Lithuania are not responsible for');

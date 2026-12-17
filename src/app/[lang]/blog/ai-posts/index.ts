@@ -36,15 +36,18 @@ export interface PostArt {
   /** SVG under /public/images/blog/ai/, 1200 x 630, no text in the image */
   src: string;
   alt: Record<PostLang, string>;
+  /** Shown as a low band, so the first paragraph is on the first screen of a laptop: the data post leads with figures */
+  wide?: boolean;
 }
 
 /** Hero and card art of the AI posts */
 export const AI_POST_ART: Readonly<Record<AiPostSlug, PostArt>> = {
   'ai-adoption-lithuania': {
     src: '/images/blog/ai/ai-adoption-lithuania.svg',
+    wide: true,
     alt: {
       en: 'Abstract horizontal bars of different lengths, one in gold, beside a dashed reference line and two rising lines, representing AI use by companies in Lithuania compared with the EU and the region',
-      lt: 'Abstraktūs skirtingo ilgio horizontalūs stulpeliai, vienas iš jų auksinis, šalia brūkšninės atskaitos linijos ir dviejų kylančių kreivių, simbolizuojantys DI naudojimą Lietuvos įmonėse, palyginti su ES ir regionu',
+      lt: 'Abstrakčios skirtingo ilgio horizontalios juostos, viena iš jų auksinė, šalia brūkšninės atskaitos linijos ir dviejų kylančių kreivių, simbolizuojančios DI naudojimą Lietuvos įmonėse, palyginti su ES ir regionu',
     },
   },
   'ai-context-engineering': {

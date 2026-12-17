@@ -26,7 +26,7 @@ const TEXT = {
     method: 'source-and-method',
     name: 'AI use by companies in Lithuania, the region and the EU, 2021 to 2026',
     description:
-      "Share of companies with 10 or more employees that use artificial intelligence, in percent, for survey years 2021 and 2023 to 2026. Total for all 27 EU countries; for Lithuania, Estonia, Latvia, Poland, Finland and the EU also by company size, type of AI technology, sector (NACE Rev. 2.1), purpose, way of getting AI and reason for not using it. Rows selected on 17 December 2026 from Eurostat tables isoc_e_aits, isoc_e_aitn, isoc_e_aips, isoc_e_aias, isoc_e_aims and isoc_e_airnus (updated 15 December 2026). Values, flags and labels are Eurostat's, unchanged; we chose the rows and named the columns, and the licence covers that selection. Eurostat is not responsible for it.",
+      "Share of companies with 10 or more employees that use artificial intelligence, in percent, for survey years 2021 and 2023 to 2026. Total for all 27 EU countries; for Lithuania, Estonia, Latvia, Poland, Finland and the EU also by company size, type of AI technology, sector (NACE Rev. 2.1), purpose, way of getting AI and reason for not using it. Rows selected on 17 December 2026 from Eurostat tables isoc_e_aits, isoc_e_aitn, isoc_e_aips, isoc_e_aias, isoc_e_aims and isoc_e_airnus (updated 15 December 2026). Values, flags and indicator labels are Eurostat's, unchanged; we chose the rows, named the columns and added the topic column, and the licence covers that selection. Eurostat is not responsible for it.",
     datasetCredit: `Eurostat data, selection by ${SITE_CONFIG.name}`,
     chartCredit: `Eurostat data, chart by ${SITE_CONFIG.name}`,
     places: ['Lithuania', 'European Union'],
@@ -36,8 +36,8 @@ const TEXT = {
     method: 'saltinis-ir-metodika',
     name: 'DI naudojimas Lietuvos, regiono šalių ir ES įmonėse 2021-2026 m.',
     description:
-      'Dirbtinį intelektą naudojančių įmonių, turinčių 10 ar daugiau darbuotojų, dalis procentais 2021 ir 2023-2026 tyrimo metais. Bendras rodiklis pateikiamas visoms 27 ES šalims, o Lietuvos, Estijos, Latvijos, Lenkijos, Suomijos ir ES duomenys pateikiami ir pagal įmonės dydį, DI technologiją, sektorių (NACE 2.1 red.), naudojimo tikslą, DI įsigijimo būdą ir nenaudojimo priežastį. Eilutės 2026 m. gruodžio 17 d. atrinktos iš Eurostato lentelių isoc_e_aits, isoc_e_aitn, isoc_e_aips, isoc_e_aias, isoc_e_aims ir isoc_e_airnus (atnaujintos 2026 m. gruodžio 15 d.). Reikšmės, žymos ir angliški pavadinimai yra Eurostato, jų nekeitėme: mes tik atrinkome eilutes ir pavadinome stulpelius, o licencija taikoma šiai atrankai. Eurostatas už ją neatsako.',
-    datasetCredit: `Eurostato duomenys, ${SITE_CONFIG.name} atranka`,
+      'Dirbtinį intelektą naudojančių įmonių, turinčių 10 ar daugiau darbuotojų, dalis procentais 2021 ir 2023-2026 tyrimo metais. Pateikiamas kiekvienos iš 27 ES šalių bendras rodiklis, o Lietuvos, Estijos, Latvijos, Lenkijos, Suomijos ir ES duomenys pateikiami ir pagal įmonės dydį, DI technologiją, sektorių (NACE 2.1 red.), naudojimo tikslą, DI įsigijimo būdą ir nenaudojimo priežastį. Eilutės 2026 m. gruodžio 17 d. atrinktos iš Eurostato lentelių isoc_e_aits, isoc_e_aitn, isoc_e_aips, isoc_e_aias, isoc_e_aims ir isoc_e_airnus (atnaujintų 2026 m. gruodžio 15 d.). Reikšmės, žymos ir angliški rodiklių pavadinimai yra Eurostato, jų nekeitėme: mes tik atrinkome eilutes, pavadinome stulpelius ir pridėjome stulpelį „topic“, o licencija taikoma mūsų atrinktoms eilutėms. Eurostatas už jas neatsako.',
+    datasetCredit: `Eurostato duomenys, atrinko ${SITE_CONFIG.name}`,
     chartCredit: `Eurostato duomenys, ${SITE_CONFIG.name} diagrama`,
     places: ['Lietuva', 'Europos Sąjunga'],
     file: 'DI naudojimas Lietuvos ir ES įmonėse (CSV, anglų kalba)',
@@ -49,7 +49,9 @@ const VARIABLES = [
   ['Share of companies using at least one AI technology', 'percent of companies'],
   ['Share of companies using each type of AI technology', 'percent of companies'],
   ['Share of companies using AI for each purpose', 'percent of companies using AI'],
-  ['Share of companies getting AI in each way', 'percent of companies using AI'],
+  ['Share of companies getting AI in each way', 'percent of companies using AI, and of all companies'],
+  ['Share of companies whose AI software was modified', 'percent of companies using AI, and of all companies'],
+  ['Share of companies without AI that have considered using it', 'percent of companies not using AI'],
   ['Share of companies naming each reason for not using AI', 'percent of companies that considered AI'],
 ] as const;
 

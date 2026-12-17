@@ -10,9 +10,9 @@ import type { PostLang } from './types';
 export const AI_POST_SUMMARIES: Readonly<Record<AiPostSlug, Readonly<Record<PostLang, string>>>> = {
   'ai-adoption-lithuania': {
     en:
-      'An overview of official statistics on AI use by Lithuanian companies in 2026, built from Eurostat and Statistics Lithuania tables downloaded on 17 December 2026. It compares Lithuania with the EU and the region, shows where it stands out, breaks AI use down by company size, technology, purpose and sector, covers how companies get AI and what holds them back, and ends with advice on where to start.',
+      'An overview of official statistics on AI use by Lithuanian companies in 2026, from Eurostat and Statistics Lithuania tables downloaded on 17 December 2026. It finds Lithuania level with Estonia, with a lead over the EU at the edge of the margin of error, shows what sets it apart, covers company size, technology, purpose, sector, ways of getting AI and obstacles, and ends with advice on where to start.',
     lt:
-      'Oficialiosios statistikos apžvalga apie DI naudojimą Lietuvos įmonėse 2026 m., parengta pagal Eurostato ir Valstybės duomenų agentūros lenteles, atsisiųstas 2026 m. gruodžio 17 d. Joje Lietuva lyginama su ES ir regiono šalimis, parodoma, kuo ji išsiskiria, DI naudojimas nagrinėjamas pagal įmonių dydį, technologijas, paskirtį ir sektorius, aptariama, kaip įmonės įsigyja DI ir kas jas stabdo, o pabaigoje patariama, nuo ko pradėti.',
+      'Oficialiosios statistikos apžvalga apie DI naudojimą Lietuvos įmonėse 2026 m., parengta pagal Eurostato ir Valstybės duomenų agentūros lenteles, atsisiųstas 2026 m. gruodžio 17 d. Lietuvos rodiklis praktiškai toks pat kaip Estijos, o pranašumas prieš ES yra ties paklaidos riba. Straipsnyje parodoma, kuo Lietuva išsiskiria, aptariamas įmonių dydis, technologijos, paskirtis, sektoriai, DI įsigijimo būdai ir kliūtys, o pabaigoje patariama, nuo ko pradėti.',
   },
   'ai-context-engineering': {
     en:

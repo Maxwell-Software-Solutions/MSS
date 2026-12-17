@@ -32,7 +32,7 @@ const content: AiPostContent = {
         'Gaunamus el. laiškus ir dokumentus laikykite nepatikima įvestimi, o juos skaitančiam DI žingsniui neleiskite siųsti, mokėti ar trinti.',
       ],
       [
-        'Eurostato duomenimis, 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o tai šiek tiek viršijo visos ES rodiklį (32,5 proc.).',
+        'Eurostato duomenimis, 2026 m. DI naudojo 34,7 proc. Lietuvos įmonių, turinčių 10 ar daugiau darbuotojų, o visos ES rodiklis buvo 32,5 proc.',
       ],
     ],
   },
@@ -64,7 +64,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Eurostato duomenimis, 2026 m. bent vieną DI technologiją naudojo 32,5 proc. ES įmonių, turinčių 10 ar daugiau darbuotojų (nefinansiniuose verslo sektoriuose), o 2025 m. tokių buvo 19,9 proc. Lietuvoje šis rodiklis per metus išaugo nuo 21,3 iki 34,7 proc., t. y. 13,4 procentinio punkto. Tarp 27 ES šalių Lietuva yra vienuolikta.',
+        'Eurostato duomenimis, 2026 m. bent vieną DI technologiją naudojo 32,5 proc. ES įmonių, turinčių 10 ar daugiau darbuotojų (nefinansiniuose verslo sektoriuose), o 2025 m. tokių buvo 19,9 proc. Lietuvoje šis rodiklis per metus išaugo nuo 21,3 iki 34,7 proc., t. y. 13,4 procentinio punkto. Tarp 27 ES šalių Lietuva yra vienuolikta, o jos pranašumas prieš ES yra ties tyrimo paklaidos riba.',
       ],
     },
     {
@@ -93,7 +93,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Šio skyriaus skaičiai pateikiami pagal 2026 m. gruodžio 15 d. paskelbtas Eurostato lenteles isoc_e_aits, isoc_e_aips ir isoc_e_airnus. Klausimai apie DI paskirtį ir kliūtis buvo neprivalomi, todėl šie ES rodikliai apima tik duomenis pateikusias šalis. Eurostato pranešime 2025 m. ES rodiklis suapvalintas iki 20,0 proc. Daugiau apie Lietuvą rasite straipsnyje apie ',
+        'Šio skyriaus skaičiai pateikiami pagal 2026 m. gruodžio 15 d. paskelbtas Eurostato lenteles isoc_e_aits, isoc_e_aips ir isoc_e_airnus. Klausimai apie DI paskirtį ir kliūtis buvo neprivalomi, todėl šie ES rodikliai apima tik duomenis pateikusias šalis. Eurostato pranešime du iš šių ES rodiklių yra 0,1 punkto didesni: 2025 m. bendras rodiklis 20,0 proc., o rašytinės kalbos analizės 20,8 proc. Daugiau apie Lietuvą rasite straipsnyje apie ',
         { link: 'DI naudojimą Lietuvos įmonėse', href: '/blog/ai-adoption-lithuania' },
         '.',
       ],
@@ -388,7 +388,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Kiek ES ir Lietuvos įmonių naudoja DI?',
-        answer: 'Eurostato duomenimis, 2026 m. bent vieną DI technologiją naudojo 32,5 proc. ES įmonių, turinčių 10 ar daugiau darbuotojų (2025 m. 19,9 proc.). Lietuvoje šis rodiklis siekė 34,7 proc. (2025 m. 21,3 proc.) ir šiek tiek viršijo visos ES rodiklį.',
+        answer: 'Eurostato duomenimis, 2026 m. bent vieną DI technologiją naudojo 32,5 proc. ES įmonių, turinčių 10 ar daugiau darbuotojų (2025 m. 19,9 proc.). Lietuvoje šis rodiklis siekė 34,7 proc. (2025 m. 21,3 proc.), o pranašumas prieš ES yra ties tyrimo paklaidos riba.',
       },
     ],
   },

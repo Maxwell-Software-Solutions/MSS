@@ -269,6 +269,9 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
         expect(image).toHaveAttribute('height', String(block.height));
         expect(image).toHaveAttribute('loading', 'lazy');
         expect(container.querySelector(`figure#${block.id} > figcaption`)?.textContent).toBe(block.caption);
+        // Its figures as text, folded under it like those of the drawn charts
+        const rows = container.querySelectorAll(`figure#${block.id} > details tbody tr`);
+        expect(Array.from(rows, (row) => Array.from(row.children, (cell) => cell.textContent))).toEqual(block.table.rows);
         expect(existsSync(join(process.cwd(), 'public', block.src))).toBe(true);
       }
     }
@@ -278,6 +281,8 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
     expect(container.querySelector('.article-art img')).toHaveAttribute('src', AI_POST_ART[slug].src);
     expect(container.querySelector('.article-art img')).toHaveAttribute('alt', AI_POST_ART[slug].alt[lang]);
     expect(container.querySelector('.article-art img')).toHaveAttribute('fetchpriority', 'high');
+    // The data post leads with figures: its art is a low band, so they are on the first screen of a laptop
+    expect(container.querySelectorAll('.article-art-wide')).toHaveLength(slug === 'ai-adoption-lithuania' ? 1 : 0);
   });
 
   it('shows the key points as an H2 box right before "How we can help", listed in the contents', async () => {

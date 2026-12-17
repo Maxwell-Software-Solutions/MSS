@@ -48,6 +48,8 @@ export interface ImageBlock {
   alt: string;
   /** What it shows, the source and the terms of reuse */
   caption: string;
+  /** The figures in the picture as a table under it: the labels are too small on a phone, and machines read text */
+  table: { head: [string, string]; rows: Array<[string, string]> };
 }
 
 /** One block of the article body, in reading order */

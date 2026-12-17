@@ -7,6 +7,41 @@ const TEXT: Record<PostLang, { table: string }> = {
   lt: { table: 'Duomenų lentelė' },
 };
 
+interface DataTableProps {
+  caption: string;
+  head: readonly [string, string];
+  rows: ReadonlyArray<readonly [string, string]>;
+  lang: PostLang;
+}
+
+/** The figures of a chart or a chart picture as text, folded under it */
+export function DataTable({ caption, head, rows, lang }: DataTableProps): ReactElement {
+  return (
+    <details className="mt-3">
+      <summary>{TEXT[lang].table}</summary>
+      <div className="table-scroll" tabIndex={0}>
+        <table className="table">
+          <caption className="sr-only">{caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{head[0]}</th>
+              <th scope="col">{head[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, value]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td>{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
+}
+
 /**
  * Drawing width in SVG units. The chart fills the column up to MAX_WIDTH pixels, so labels stay about 12px on a
  * phone and about 17px on a desktop.
@@ -82,28 +117,7 @@ export default function BarChart({ chart, lang }: BarChartProps): ReactElement {
           );
         })}
       </svg>
-      <details className="mt-3">
-        <summary>{TEXT[lang].table}</summary>
-        <div className="table-scroll" tabIndex={0}>
-          <table className="table">
-            <caption className="sr-only">{chart.title}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{chart.head[0]}</th>
-                <th scope="col">{chart.head[1]}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {chart.bars.map((bar) => (
-                <tr key={bar.label}>
-                  <th scope="row">{bar.label}</th>
-                  <td>{bar.display}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </details>
+      <DataTable caption={chart.title} head={chart.head} rows={chart.bars.map((bar) => [bar.label, bar.display])} lang={lang} />
       <p className="mt-2 text-sm">{chart.source}</p>
     </figure>
   );
