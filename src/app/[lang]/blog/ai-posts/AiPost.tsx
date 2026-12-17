@@ -12,9 +12,9 @@ import { aiPostSchemas } from './seo';
 import type { Block, Inline, PostLang } from './types';
 
 /** Fixed words around the post text, per language */
-const TEXT: Record<PostLang, { contents: string; newTab: string }> = {
-  en: { contents: 'Table of Contents', newTab: '(opens in a new tab)' },
-  lt: { contents: 'Turinys', newTab: '(atsidaro naujame skirtuke)' },
+const TEXT: Record<PostLang, { contents: string; newTab: string; fullSize: string }> = {
+  en: { contents: 'Table of Contents', newTab: '(opens in a new tab)', fullSize: '(opens the full-size image)' },
+  lt: { contents: 'Turinys', newTab: '(atsidaro naujame skirtuke)', fullSize: '(atidaro viso dydžio paveikslėlį)' },
 };
 
 /** Lithuanian letters: words that have them are Lithuanian, whatever the English post cites */
@@ -49,12 +49,22 @@ function OutsideLink({ href, lang, children }: { href: string; lang: PostLang; c
   );
 }
 
-/** Inline runs to React: internal links go through LocalLink, so the Lithuanian version links Lithuanian pages */
+/**
+ * Inline runs to React: internal links go through LocalLink, so the Lithuanian version links Lithuanian pages. A data
+ * file (public/data) is a plain download link: it is not a page the router could open or prefetch.
+ */
 function renderInline(runs: readonly Inline[], lang: PostLang): ReactNode[] {
   return runs.map((run, index) => {
     if (typeof run === 'string') return run;
     if ('strong' in run) return <strong key={index}>{run.strong}</strong>;
     if ('em' in run) return <em key={index}>{run.em}</em>;
+    if (run.href.startsWith('/data/')) {
+      return (
+        <a key={index} href={run.href} download>
+          {run.link}
+        </a>
+      );
+    }
     return run.href.startsWith('/') ? (
       <LocalLink key={index} href={run.href}>
         {run.link}
@@ -128,6 +138,25 @@ function renderBlock(block: Block, index: number, lang: PostLang): ReactElement 
       );
     case 'barChart':
       return <BarChart key={index} chart={block} lang={lang} />;
+    case 'image':
+      return (
+        <figure key={index} id={block.id} className="my-8">
+          <a href={block.src} className="block">
+            {/* eslint-disable-next-line @next/next/no-img-element -- search engines and readers get the file itself, under its own name */}
+            <img
+              src={block.src}
+              alt={block.alt}
+              width={block.width}
+              height={block.height}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full rounded-2xl"
+            />
+            <span className="sr-only"> {TEXT[lang].fullSize}</span>
+          </a>
+          <figcaption className="mt-2 text-sm">{block.caption}</figcaption>
+        </figure>
+      );
   }
 }
 
@@ -145,7 +174,7 @@ function headings(blocks: readonly Block[]): Array<{ href: string; label: string
  * An AI post in one language, rendered on the server: H1, byline linked to the author's card on /about, published and
  * updated dates, the opening paragraphs, the "In short" points, contents, the body with the "Key points" box right
  * before "How we can help", the FAQ (also FAQPage JSON-LD from the same items), the sources and related posts. JSON-LD:
- * BreadcrumbList, BlogPosting (Person author), FAQPage.
+ * see aiPostSchemas in seo.ts.
  */
 export default function AiPost({ slug, lang }: AiPostProps): ReactElement {
   const post = AI_BLOG_POSTS[slug];

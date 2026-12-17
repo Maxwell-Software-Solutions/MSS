@@ -6,7 +6,10 @@
 /** Language of a post version: English at /blog/<slug>, Lithuanian at /blog/<slug>?lang=lt */
 export type PostLang = 'en' | 'lt';
 
-/** A run of inline text: plain, bold, italic, or a link (internal links start with "/", outside links with https) */
+/**
+ * A run of inline text: plain, bold, italic, or a link. Internal links start with "/" ("/data/..." is a file to
+ * download), outside links with https.
+ */
 export type Inline = string | { strong: string } | { em: string } | { link: string; href: string };
 
 /** One bar of a bar chart: `value` sets its length, `display` is the figure as the text writes it */
@@ -34,13 +37,27 @@ export interface BarChartBlock {
   source: string;
 }
 
+/** A picture file under public/images, shown in the text with its caption; it links to the file itself */
+export interface ImageBlock {
+  type: 'image';
+  /** Unique on the page: the figure's id */
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** What it shows, the source and the terms of reuse */
+  caption: string;
+}
+
 /** One block of the article body, in reading order */
 export type Block =
   | { type: 'h2' | 'h3'; id: string; text: string }
   | { type: 'p'; content: Inline[] }
   | { type: 'ul' | 'ol'; items: Inline[][] }
   | { type: 'table'; head: string[]; rows: string[][]; caption?: string }
-  | BarChartBlock;
+  | BarChartBlock
+  | ImageBlock;
 
 export interface FaqItem {
   question: string;
