@@ -18,9 +18,12 @@ import datadogEn from './content/en/datadog-ai-security-monitoring';
 import datadogLt from './content/lt/datadog-ai-security-monitoring';
 import workingEn from './content/en/working-with-ai';
 import workingLt from './content/lt/working-with-ai';
+import policyEn from './content/en/ai-use-policy';
+import policyLt from './content/lt/ai-use-policy';
 
 /** The text of every AI post, both languages */
 export const AI_POST_CONTENT: Readonly<Record<AiPostSlug, Readonly<Record<PostLang, AiPostContent>>>> = {
+  'ai-use-policy': { en: policyEn, lt: policyLt },
   'ai-adoption-lithuania': { en: adoptionEn, lt: adoptionLt },
   'ai-context-engineering': { en: contextEn, lt: contextLt },
   'working-with-ai': { en: workingEn, lt: workingLt },
@@ -42,6 +45,13 @@ export interface PostArt {
 
 /** Hero and card art of the AI posts */
 export const AI_POST_ART: Readonly<Record<AiPostSlug, PostArt>> = {
+  'ai-use-policy': {
+    src: '/images/blog/ai/ai-use-policy.svg',
+    alt: {
+      en: 'Abstract sheet of rules with gold check marks, linked to two approved tools while a third one is held back, representing an AI use policy',
+      lt: 'Abstraktus taisyklių lapas su auksinėmis varnelėmis, sujungtas su dviem leidžiamais įrankiais, o trečiasis sustabdytas; simbolizuoja DI naudojimo tvarką',
+    },
+  },
   'ai-adoption-lithuania': {
     src: '/images/blog/ai/ai-adoption-lithuania.svg',
     wide: true,

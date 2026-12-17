@@ -20,6 +20,7 @@ import SecurityPage, { generateMetadata as securityMetadata } from '../ai-securi
 import DataPage, { generateMetadata as dataMetadata } from '../data-security-for-ai/page';
 import DatadogPage, { generateMetadata as datadogMetadata } from '../datadog-ai-security-monitoring/page';
 import WorkingPage, { generateMetadata as workingMetadata } from '../working-with-ai/page';
+import PolicyPage, { generateMetadata as policyMetadata } from '../ai-use-policy/page';
 
 expect.extend(toHaveNoViolations);
 
@@ -36,6 +37,7 @@ jest.mock('@/lib/seo/data', () => {
 type PageProps = { params: Promise<{ lang: string }> };
 
 const pages: Record<AiPostSlug, [(props: PageProps) => Promise<ReactElement>, (props: PageProps) => Promise<Metadata>]> = {
+  'ai-use-policy': [PolicyPage, policyMetadata],
   'ai-adoption-lithuania': [AdoptionPage, adoptionMetadata],
   'ai-agents-for-business': [AgentsPage, agentsMetadata],
   'ai-business-process-automation': [AutomationPage, automationMetadata],
@@ -55,7 +57,10 @@ const DASHES = /[–—]/;
 /** A day the AI posts were published or changed on */
 type PublishedDay = '2026-12-10' | '2026-12-11' | '2026-12-17';
 /** Publication day of each AI post: the first eight share 10 December 2026 */
-const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = { 'ai-adoption-lithuania': '2026-12-11' };
+const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = {
+  'ai-adoption-lithuania': '2026-12-11',
+  'ai-use-policy': '2026-12-17',
+};
 const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-12-10';
 /**
  * Last change of each AI post, all on 17 December 2026: the data post and automation moved to Eurostat's 2026 figures,
@@ -78,6 +83,7 @@ const SHOWN_DATE: Record<PublishedDay, Record<PostLang, string>> = {
 
 /** The service page each post's "/services" link leads to */
 const SERVICE_PAGE: Record<AiPostSlug, string> = {
+  'ai-use-policy': '/services/ai-strategy',
   'ai-adoption-lithuania': '/services/ai-strategy',
   'ai-agents-for-business': '/services/ai-agents',
   'ai-business-process-automation': '/services/process-automation',

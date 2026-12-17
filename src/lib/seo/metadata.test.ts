@@ -55,9 +55,9 @@ const rendered: Rendered[] = [
 ];
 
 describe('rendered titles and descriptions', () => {
-  it('cover all 68 indexable URLs', () => {
-    // 26 pages (16 of them also in Lithuanian) and 17 posts (the 9 AI posts also in Lithuanian)
-    expect(rendered).toHaveLength(68);
+  it('cover all 70 indexable URLs', () => {
+    // 26 pages (16 of them also in Lithuanian) and 18 posts (the 10 AI posts also in Lithuanian)
+    expect(rendered).toHaveLength(70);
   });
 
   it.each(rendered.map((r) => [r.page, r] as const))('%s: title 30 to 60 characters', (_, r) => {
@@ -115,6 +115,7 @@ describe('registry', () => {
       'what-to-expect-2-week-sprint': '2026-03-28',
       ...Object.fromEntries(AI_POST_SLUGS.map((slug) => [slug, '2026-12-10'])),
       'ai-adoption-lithuania': '2026-12-11',
+      'ai-use-policy': '2026-12-17',
     };
     expect(Object.keys(BLOG_POSTS).sort()).toEqual(Object.keys(shown).sort());
     for (const [slug, post] of Object.entries(BLOG_POSTS)) {

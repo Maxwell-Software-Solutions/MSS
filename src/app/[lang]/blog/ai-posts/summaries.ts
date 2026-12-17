@@ -8,6 +8,12 @@ import type { PostLang } from './types';
  * in step when a post's scope changes.
  */
 export const AI_POST_SUMMARIES: Readonly<Record<AiPostSlug, Readonly<Record<PostLang, string>>>> = {
+  'ai-use-policy': {
+    en:
+      'Ten rules for using AI in a company, as a text to copy and adapt, with a reason and an example for each. It explains what employers in Lithuania must do before the policy takes effect (inform and consult the works council, publish it), what changes on 1 January 2027 for automated monitoring of employees, and how to keep a list of approved AI tools. Not legal advice.',
+    lt:
+      'Paruoštas dešimties DI naudojimo taisyklių tekstas, kurį įmonė gali nusikopijuoti ir pritaikyti; prie kiekvienos taisyklės pateiktas paaiškinimas ir pavyzdys. Straipsnyje aprašoma, ką Lietuvos darbdavys turi padaryti prieš tvarkai įsigaliojant (informuoti darbo tarybą, su ja konsultuotis, tvarką paskelbti), kas nuo 2027 m. sausio 1 d. keičiasi automatizuotai stebint darbuotojus ir kaip tvarkyti leidžiamų DI įrankių sąrašą. Tai pradinis tekstas, o ne teisinė konsultacija.',
+  },
   'ai-adoption-lithuania': {
     en:
       'An overview of official statistics on AI use by Lithuanian companies in 2026, from Eurostat and Statistics Lithuania tables downloaded on 17 December 2026. It finds Lithuania level with Estonia, with a lead over the EU at the edge of the margin of error, shows what sets it apart, covers company size, technology, purpose, sector, ways of getting AI and obstacles, and ends with advice on where to start.',

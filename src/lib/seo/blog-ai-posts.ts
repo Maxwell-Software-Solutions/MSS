@@ -25,11 +25,15 @@ export const AI_POSTS_PUBLISHED = '2026-12-10';
 /** Publication day of the data post on AI adoption in Lithuania: the day it goes live (never a future day). */
 export const AI_ADOPTION_LITHUANIA_PUBLISHED = '2026-12-11';
 
+/** Publication day of the AI use policy post: the day it goes live (never a future day). */
+export const AI_USE_POLICY_PUBLISHED = '2026-12-17';
+
 /** Author of the AI posts: his Person node and card are on /about (#mantas-maxwell-brasiunas). */
 export const AI_POSTS_AUTHOR = 'Mantas Maxwell Brasiunas';
 
 /** Slugs of the AI posts, newest first (this is the blog index order). */
 export const AI_POST_SLUGS = [
+  'ai-use-policy',
   'ai-adoption-lithuania',
   'ai-context-engineering',
   'working-with-ai',
@@ -83,10 +87,51 @@ const common = (slug: AiPostSlug, published: string = AI_POSTS_PUBLISHED) =>
   }) as const;
 
 /**
- * The 9 AI posts, keyed by slug. Assignable to `Record<string, BlogPostMeta>`; data.ts spreads it into BLOG_POSTS.
+ * The AI posts, keyed by slug. Assignable to `Record<string, BlogPostMeta>`; data.ts spreads it into BLOG_POSTS.
  * @constant
  */
 export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
+  'ai-use-policy': {
+    ...common('ai-use-policy', AI_USE_POLICY_PUBLISHED),
+    title: 'AI Use Policy for a Company: A Text You Can Adapt',
+    seoTitle: 'AI Use Policy for Companies: Text to Adapt',
+    description:
+      'An AI use policy text you can adapt: approved tools, which data may go in, who checks the output, staff training and the works council step in Lithuania.',
+    excerpt:
+      'Ten rules for using AI at work that a company can copy and adapt: approved tools, data, checking results, decisions that stay with people, training and incidents, each with a reason and an example. Plus the works council step in Lithuania and a checklist for the list of approved tools.',
+    keywords: [
+      'AI use policy',
+      'AI policy for companies',
+      'AI policy template',
+      'AI policy for small business',
+      'AI policy for employees',
+      'list of approved AI tools',
+      'works council Lithuania',
+    ],
+    readTime: '10 min read',
+    category: 'AI for Business',
+    tags: ['AI policy', 'AI adoption', 'AI literacy', 'EU AI Act', 'GDPR', 'Lithuania'],
+    lt: {
+      title: 'Dirbtinio intelekto naudojimo tvarka įmonėje: tekstas, kurį galite pritaikyti',
+      seoTitle: 'DI naudojimo tvarka įmonėje: pavyzdys',
+      description:
+        'DI naudojimo tvarka įmonei: tekstas, kurį galite pritaikyti. Leidžiami įrankiai ir duomenys, rezultatų tikrinimas, mokymai ir konsultavimasis su darbo taryba.',
+      excerpt:
+        'Dešimt DI naudojimo taisyklių, kurias įmonė gali nusikopijuoti ir pritaikyti: leidžiami įrankiai, duomenys, rezultatų tikrinimas, žmogui paliekami sprendimai, mokymai ir incidentai. Prie kiekvienos rasite paaiškinimą ir pavyzdį, taip pat darbo tarybos informavimo žingsnius ir leidžiamų įrankių kontrolinį sąrašą.',
+      category: 'DI verslui',
+      readTime: '9 min. skaitymo',
+      tags: ['DI naudojimo tvarka', 'DI diegimas', 'Raštingumas DI srityje', 'DI aktas', 'BDAR', 'Lietuva'],
+      keywords: [
+        'DI naudojimo tvarka',
+        'dirbtinio intelekto naudojimo tvarkos aprašas',
+        'DI naudojimo politika',
+        'DI naudojimo taisyklės',
+        'DI naudojimo tvarka pavyzdys',
+        'leidžiamų DI įrankių sąrašas',
+        'darbo tarybos informavimas',
+      ],
+    },
+  },
   'ai-adoption-lithuania': {
     ...common('ai-adoption-lithuania', AI_ADOPTION_LITHUANIA_PUBLISHED),
     // Rewritten around Eurostat's 2026 figures; the titles name the year, so both change with the next release
