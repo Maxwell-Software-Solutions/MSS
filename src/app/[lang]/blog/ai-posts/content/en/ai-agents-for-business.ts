@@ -184,7 +184,7 @@ const content: AiPostContent = {
     {
       type: 'h2',
       id: 'human-in-the-loop-what-the-agent-may-do-alone',
-      text: 'Human in the loop: what the agent may do alone',
+      text: 'Human in the loop: which agent actions need approval',
     },
     {
       type: 'p',
@@ -224,6 +224,48 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         "Design the approval step itself with care. In June 2026, after twelve months of testing deployed agent systems, Microsoft's AI Red Team reported that bypassing human approval, through methods such as consent fatigue and step-by-step escalation, was the most consistently exploited failure mode. It recommends splitting compound actions before they are shown for approval, and building approval prompts from the agent's actual tool calls, not from its own description of them. Keep approvals few and specific, so people still read them.",
+      ],
+    },
+    { type: 'h3', id: 'platforms-that-support-approval-steps', text: 'AI agent platforms that support approval steps' },
+    {
+      type: 'p',
+      content: [
+        "Several agent platforms and frameworks can stop an agent before an action and wait for a person's decision. This is what their documentation says (in alphabetical order, checked on 17 December 2026; not a full list and not a recommendation):",
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Amazon Bedrock AgentCore:' },
+          ' a tool can be set up as an inline function; when the agent calls it, the run pauses and hands the call to your own code, which can ask a person first.',
+        ],
+        [
+          { strong: 'LangChain:' },
+          ' its human-in-the-loop middleware holds a tool call so that a person can approve, edit or reject it.',
+        ],
+        [
+          { strong: 'Microsoft Copilot Studio:' },
+          ' a workflow can pause at a point you choose until a person answers in Teams or Outlook, and an agent can ask for help when it is unsure.',
+        ],
+        [
+          { strong: 'n8n:' },
+          ' a tool can require human review through a channel such as Slack, Microsoft Teams or Gmail; a denied action does not run.',
+        ],
+        [
+          { strong: 'OpenAI Agents SDK:' },
+          ' a tool can be marked as needing approval, always or case by case; the run pauses until a person approves or rejects the call.',
+        ],
+        [
+          { strong: 'Zapier:' },
+          ' in AI by Zapier, which is replacing Zapier Agents, you can require approval for a tool; the run then pauses and asks for your approval before the tool is used.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        "Switching approval on is only the start. Choose a stop that the platform enforces, not one that exists only in the agent's instructions. Then decide which actions need approval, who gives it, what that person sees and what happens if nobody answers.",
       ],
     },
     { type: 'h2', id: 'failure-modes-and-current-limits', text: 'Failure modes and current limits' },
@@ -292,6 +334,10 @@ const content: AiPostContent = {
         [
           { strong: 'The AI Act.' },
           ' It does not define AI agents. An agent fits its definition of an "AI system": a machine-based system designed to operate with varying levels of autonomy that generates outputs such as content, recommendations or decisions that can influence physical or virtual environments. A company that uses an AI system under its authority is a "deployer".',
+        ],
+        [
+          { strong: 'Telling people it is AI.' },
+          ' Since 2 August 2026, people must be told when they are dealing directly with an AI system, unless that is obvious (Article 50). The European Commission\'s guidelines of November 2026, which are not binding, apply this to agents that deal with people, for example when making bookings or handling correspondence: an agent must disclose both that it is AI and on whose behalf it acts. A reply that a person has properly reviewed and sent does not need this. The duty falls on the "provider": the company that develops the agent, or has it developed, and puts it on the market or into service under its own name. That can be your own company.',
         ],
         [
           { strong: 'AI literacy.' },
@@ -365,7 +411,7 @@ const content: AiPostContent = {
       'A good first AI agent has few possible actions, results checkable against past cases, and mistakes that are caught early or cheap to undo.',
       'An AI agent may read and draft alone; its reversible internal changes are logged and spot-checked, and a person approves each irreversible or external action.',
       "In Salesforce's CRMArena-Pro preprint (May 2025), leading AI agents succeeded about 58% of the time on single-turn tasks and 35% in multi-turn conversations.",
-      "Under the AI Act, as amended in July 2026, a company using an AI agent must take measures to support its staff's AI literacy.",
+      'Since 2 August 2026, an AI agent that writes to people itself must say it is AI, unless that is obvious (AI Act, Article 50).',
     ],
   },
   faq: {
@@ -384,8 +430,12 @@ const content: AiPostContent = {
         answer: "For sensitive or hard-to-undo actions, yes. OpenAI's agent guide recommends human oversight for actions such as cancelling orders, authorising large refunds or making payments until confidence in the agent grows. Low-risk steps such as searching and drafting can run alone, with logging and spot checks.",
       },
       {
+        question: 'Which AI agent platforms support approval steps?',
+        answer: 'Amazon Bedrock AgentCore, LangChain, Microsoft Copilot Studio, n8n, the OpenAI Agents SDK and AI by Zapier all document a way to pause before an action until a person approves it (checked on 17 December 2026; other platforms may offer it too). Whichever you use, first decide which actions need approval, who gives it and what that person sees.',
+      },
+      {
         question: 'Are AI agents regulated in the EU?',
-        answer: "There is no separate EU law for AI agents, as of December 2026. An agent fits the AI Act's definition of an AI system, so a company using one must take measures to support its staff's AI literacy, and stricter rules apply in high-risk areas such as recruitment from 2 December 2027. If the agent handles personal data, the GDPR applies too.",
+        answer: "There is no separate EU law for AI agents, as of December 2026. An agent fits the AI Act's definition of an AI system, so a company using one must take measures to support its staff's AI literacy. Since 2 August 2026, people must also be told when they are dealing directly with an AI agent, unless that is obvious. From 2 December 2027, stricter rules apply in high-risk areas such as recruitment. If the agent handles personal data, the GDPR applies too.",
       },
       {
         question: 'How should a small company start with AI agents?',
@@ -433,6 +483,30 @@ const content: AiPostContent = {
         url: 'https://ai.meta.com/blog/practical-ai-agent-security/',
       },
       {
+        title: 'Tools, Amazon Bedrock AgentCore Developer Guide, AWS, accessed 17 Dec 2026',
+        url: 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html',
+      },
+      {
+        title: 'Human-in-the-loop, LangChain documentation, accessed 17 Dec 2026',
+        url: 'https://docs.langchain.com/oss/python/langchain/human-in-the-loop',
+      },
+      {
+        title: 'Add human-in-the-loop gates to workflows, Microsoft Copilot Studio, Microsoft Learn, 24 Nov 2026',
+        url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/workflows-human-in-the-loop',
+      },
+      {
+        title: 'Human-in-the-loop for tools, n8n Docs, accessed 17 Dec 2026',
+        url: 'https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools',
+      },
+      {
+        title: 'Human-in-the-loop, OpenAI Agents SDK documentation, accessed 17 Dec 2026',
+        url: 'https://openai.github.io/openai-agents-python/human_in_the_loop/',
+      },
+      {
+        title: 'Migrating from Agents to AI by Zapier, Zapier Help Center, 1 Oct 2026',
+        url: 'https://help.zapier.com/hc/en-us/articles/47402591569805-Migrating-from-Agents-to-AI-by-Zapier',
+      },
+      {
         title: 'CRMArena-Pro: Holistic Assessment of LLM Agents Across Diverse Business Scenarios and Interactions, arXiv preprint, 24 May 2025',
         url: 'https://arxiv.org/abs/2505.18878',
       },
@@ -453,12 +527,16 @@ const content: AiPostContent = {
         url: 'https://genai.owasp.org/llmrisk/llm062025-excessive-agency/',
       },
       {
-        title: 'Regulation (EU) 2024/1689 (AI Act), Art. 3, Official Journal of the EU, 12 Jul 2024',
+        title: 'Regulation (EU) 2024/1689 (AI Act), Art. 3 and 50, Official Journal of the EU, 12 Jul 2024',
         url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj',
       },
       {
         title: 'Regulation (EU) 2026/1744 (Digital Omnibus on AI), Official Journal of the EU, 24 Jul 2026',
         url: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj',
+      },
+      {
+        title: 'Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of Regulation (EU) 2024/1689 (C/2026/6005), European Commission, 12 Nov 2026',
+        url: 'https://eur-lex.europa.eu/eli/C/2026/6005/oj',
       },
       {
         title: 'AI Literacy: Questions & Answers, European Commission, updated 26 Nov 2026',

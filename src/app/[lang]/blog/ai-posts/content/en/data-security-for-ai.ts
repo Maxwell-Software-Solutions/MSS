@@ -190,6 +190,60 @@ const content: AiPostContent = {
       ],
     },
     {
+      type: 'h3',
+      id: 'what-to-check-in-the-data-processing-agreement',
+      text: 'What to check in the data processing agreement',
+    },
+    {
+      type: 'p',
+      content: [
+        'If an AI vendor processes personal data on your behalf, Article 28 of the GDPR requires a contract with it. Before you sign, check that it answers these questions:',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Purpose and time:' },
+          ' which data does the vendor process, for what purpose and for how long, and does it act only on your documented instructions?',
+        ],
+        [
+          { strong: 'Model training:' },
+          ' is your data used to train models? If you do not agree to that, make sure the contract rules it out.',
+        ],
+        [
+          { strong: 'Other companies:' },
+          ' which other processors does the vendor use, such as a model or cloud provider, and will it tell you about changes in advance so that you can object?',
+        ],
+        [
+          { strong: 'Place:' },
+          ' does personal data leave the European Economic Area and, if so, on what GDPR basis, such as an adequacy decision?',
+        ],
+        [
+          { strong: 'Security:' },
+          ' which measures protect the data, and are the people with access bound to confidentiality?',
+        ],
+        [
+          { strong: 'Help:' },
+          " will the vendor help you answer people's requests about their data, handle data breaches and carry out a DPIA?",
+        ],
+        [
+          { strong: 'The end:' },
+          ' when the service ends, will the data be deleted or returned, as you choose?',
+        ],
+        [
+          { strong: 'Proof:' },
+          ' will you get the information that shows compliance, and can you carry out an audit?',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        "The European Commission has published standard contractual clauses that meet the requirements of Article 28 (Implementing Decision (EU) 2021/915). You can propose them if the vendor has no agreement of its own, but for transfers outside the European Economic Area they are not enough by themselves. Lithuania's National Cyber Security Centre (NKSC) also lists a data processing agreement and data storage in the EU among its minimum criteria for choosing an AI vendor.",
+      ],
+    },
+    {
       type: 'h2',
       id: 'the-eu-ai-act-timeline-as-of-december-2026',
       text: 'The EU AI Act timeline as of December 2026',
@@ -329,14 +383,22 @@ const content: AiPostContent = {
         question: 'When do the EU AI Act high-risk rules start?',
         answer: 'After the July 2026 amendment, Regulation (EU) 2026/1744, they start on 2 Dec 2027 for Annex III uses in areas such as employment, and on 2 Aug 2028 for AI built into Annex I products. The bans, the AI literacy duty, the rules for general-purpose AI models and the Article 50 transparency rules already apply.',
       },
+      {
+        question: 'What should a data processing agreement with an AI vendor cover?',
+        answer: "Article 28 of the GDPR sets the list: what data is processed, why and for how long; work only on your documented instructions; confidentiality and security; the use of other processors; help with people's requests and data breaches; deletion or return of the data at the end; and proof of compliance, audits included. Ask separately whether your data is used to train models.",
+      },
     ],
   },
   sources: {
     heading: 'Sources',
     items: [
       {
-        title: 'Regulation (EU) 2016/679 (General Data Protection Regulation), Articles 5, 6 and 35, Official Journal of the European Union, 4 May 2016',
+        title: 'Regulation (EU) 2016/679 (General Data Protection Regulation), Articles 5, 6, 28 and 35, Official Journal of the European Union, 4 May 2016',
         url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj',
+      },
+      {
+        title: 'Commission Implementing Decision (EU) 2021/915 on standard contractual clauses between controllers and processors, Official Journal of the European Union, 7 June 2021',
+        url: 'https://eur-lex.europa.eu/eli/dec_impl/2021/915/oj',
       },
       {
         title: 'EDPB opinion on AI models: GDPR principles support responsible AI (Opinion 28/2024), European Data Protection Board, 18 December 2024',

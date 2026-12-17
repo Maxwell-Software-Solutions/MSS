@@ -13,7 +13,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'AI business process automation',
   intro: [
     [
-      'With AI business process automation, AI prepares the office work your team repeats every day, inside the tools you already use: reading e-mails, entering orders, matching invoices with delivery notes and answering the same requests. We build it for small, mid-sized and larger companies in Lithuania and across the EU, in Lithuanian and English. The goal is less routine work for your team, while a named person still approves the steps that matter.',
+      'With AI business process automation, AI prepares the office work your team repeats every day, inside the tools you already use: reading e-mails, entering orders, matching invoices with delivery notes and answering the same requests. Maxwell Software Solutions, based in Vilnius, builds it for small, mid-sized and larger companies in Lithuania and across the EU, and works in Lithuanian and English. The goal is less routine work for your team, while a named person still approves the steps that matter.',
     ],
   ],
   sections: [

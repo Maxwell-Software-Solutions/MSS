@@ -298,7 +298,9 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Record a baseline' },
-          " before the pilot: lead time for changes and change failure rate (two of DORA's delivery metrics), plus review time and defects found after release.",
+          ' before the ',
+          { link: 'pilot', href: '/ai-glossary#pilot' },
+          ": lead time for changes and change failure rate (two of DORA's delivery metrics), plus review time and defects found after release.",
         ],
         [
           { strong: 'Pilot for a few weeks' },

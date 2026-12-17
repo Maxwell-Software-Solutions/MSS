@@ -13,7 +13,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'custom AI agents for business',
   intro: [
     [
-      'We build custom AI agents for business: software that reads, decides and acts inside the tools your team already uses, such as your CRM or ERP, e-mail, document storage or ticketing system. We are in Vilnius and work with companies across Lithuania and the EU, small and mid-sized as well as larger ones. The result is routine work done inside your systems, while a named person approves the steps that matter.',
+      'We build custom AI agents for business: software that reads, decides and acts inside the tools your team already uses, such as your CRM or ERP, e-mail, document storage or ticketing system. Maxwell Software Solutions is based in Vilnius and works with companies across Lithuania and the EU, small and mid-sized as well as larger ones. The result is routine work done inside your systems, while a named person approves the steps that matter.',
     ],
   ],
   sections: [
@@ -238,6 +238,10 @@ const content: ServicePageContent = {
       {
         question: 'How do you handle our data and the GDPR?',
         answer: 'We sign a non-disclosure agreement before we get access to your systems or data, and we ask only for the access the task needs. Where we handle personal data for you, we act as your processor under a data processing agreement (GDPR Article 28). When the project ends, we delete or return your material, as you choose, except what the law requires us to keep.',
+      },
+      {
+        question: 'Does an AI agent have to say that it is AI?',
+        answer: 'Yes, if the agent itself writes to or speaks with people, unless it is obvious that they are dealing with AI. Article 50 of the EU AI Act has required this since 2 August 2026. If a person properly reviews the reply and sends it, this is not needed.',
       },
     ],
   },

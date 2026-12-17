@@ -13,7 +13,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'DI agentų kūrimas verslui',
   intro: [
     [
-      'Kuriame individualius dirbtinio intelekto (DI) agentus, kurie skaito informaciją, priima sprendimus ir atlieka veiksmus jūsų komandos jau naudojamuose įrankiuose, pavyzdžiui, CRM ar ERP sistemoje, el. pašte, dokumentų saugykloje ar užklausų valdymo sistemoje. Esame Vilniuje ir dirbame su įmonėmis visoje Lietuvoje ir ES, tiek mažomis bei vidutinėmis, tiek didesnėmis. Toks DI agentų kūrimas verslui reiškia, kad rutininį darbą jūsų sistemose atlieka agentas, o svarbius žingsnius tvirtina vardu nurodytas žmogus.',
+      'Kuriame individualius dirbtinio intelekto (DI) agentus, kurie skaito informaciją, priima sprendimus ir atlieka veiksmus jūsų komandos jau naudojamuose įrankiuose, pavyzdžiui, CRM ar ERP sistemoje, el. pašte, dokumentų saugykloje ar užklausų valdymo sistemoje. Maxwell Software Solutions yra įsikūrusi Vilniuje ir dirba su mažomis, vidutinėmis ir didesnėmis įmonėmis visoje Lietuvoje ir ES. Toks DI agentų kūrimas verslui reiškia, kad rutininį darbą jūsų sistemose atlieka agentas, o svarbius žingsnius tvirtina vardu nurodytas žmogus.',
     ],
   ],
   sections: [
@@ -245,6 +245,10 @@ const content: ServicePageContent = {
       {
         question: 'Kaip tvarkote mūsų duomenis ir kaip laikotės BDAR?',
         answer: 'Prieš gaudami prieigą prie jūsų sistemų ar duomenų, pasirašome konfidencialumo sutartį ir prašome tik tos prieigos, kurios reikia užduočiai. Kai tvarkome asmens duomenis jūsų vardu, veikiame kaip duomenų tvarkytojas pagal duomenų tvarkymo sutartį (BDAR 28 straipsnis). Projektui pasibaigus jūsų medžiagą ištriname arba grąžiname, kaip pasirinksite, išskyrus tai, ką privalome saugoti pagal teisės aktus.',
+      },
+      {
+        question: 'Ar DI agentas turi informuoti, kad yra DI?',
+        answer: 'Taip, jei agentas pats rašo žmonėms ar su jais kalbasi, nebent akivaizdu, kad jie bendrauja su DI. To nuo 2026 m. rugpjūčio 2 d. reikalauja ES dirbtinio intelekto akto 50 straipsnis. Jei atsakymą tinkamai peržiūri ir išsiunčia žmogus, to daryti nereikia.',
       },
     ],
   },

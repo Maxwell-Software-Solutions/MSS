@@ -13,7 +13,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'AI document checking',
   intro: [
     [
-      'AI document checking compares your invoices, delivery notes, CMR, contracts, drawings and certificates with each other or with your lists and rules, and flags the differences it finds. We build it for companies in Lithuania and across the EU, together with data extraction into your accounting software, ERP or spreadsheets. Your team gets each checked set back with the differences found, and a named person approves or rejects every flagged line.',
+      'AI document checking compares your invoices, delivery notes, CMR, contracts, drawings and certificates with each other or with your lists and rules, and flags the differences it finds. Maxwell Software Solutions, based in Vilnius, builds it for companies in Lithuania and across the EU, together with data extraction into your accounting software, ERP or spreadsheets. Your team gets each checked set back with the differences found, and a named person approves or rejects every flagged line.',
     ],
   ],
   sections: [
@@ -225,12 +225,16 @@ const content: ServicePageContent = {
         answer: 'If the documents contain personal data that the check does not need, black it out before you send them. We sign a non-disclosure agreement before we receive your documents. Where we handle personal data for you, we act as your processor under a data processing agreement (GDPR Article 28).',
       },
       {
-        question: 'How long does it take?',
+        question: 'How long does it take to build a document checking solution?',
         answer: 'A first working prototype on your own documents usually takes a few weeks. How long the full build takes depends on how many systems it connects to, and we agree the stages and dates in the written proposal.',
       },
       {
-        question: 'How much does it cost?',
+        question: 'How much does a document checking solution cost?',
         answer: 'It depends on the scope: how many systems the solution connects to, what kinds of documents it handles and how much has to be built new. The first call and a written note on one sample set are free; the pilot is paid. Before any paid work starts, you get a written proposal with the scope and the price.',
+      },
+      {
+        question: 'Is AI document checking useful for accounting?',
+        answer: 'Yes. The AI compares invoices with delivery notes, contracts or your own lists, extracts the invoice data and enters it into your accounting software. A named person approves or rejects every flagged line.',
       },
     ],
   },

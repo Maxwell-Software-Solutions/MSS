@@ -270,7 +270,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
             'It depends on the scope: how many systems the solution connects to, how much and what kind of data it handles, and how much has to be built new. That is why we do not publish a price list. After the first 30-minute call you get a written proposal with the scope and the price, and paid work starts only when you agree to it. The first call and a written note on one sample set are free; the pilot is paid.',
         },
         {
-          question: 'How long does it take?',
+          question: 'How long does an AI project take?',
           answer:
             'A first working prototype on your own data usually takes a few weeks. How long the full build takes depends on how many systems it connects to; we agree the stages and dates in the written proposal. A small, clearly scoped piece of work can also run as a fixed 2-week sprint.',
         },
@@ -516,7 +516,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
             'Kaina priklauso nuo darbų apimties: kiek sistemų reikės susieti, kiek ir kokių duomenų sprendimas apdoros ir kiek naujo reikės sukurti. Todėl kainoraščio neskelbiame. Po pirmojo 30 minučių pokalbio raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o mokamus darbus pradedame tik jums sutikus. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
         },
         {
-          question: 'Kiek laiko užtrunka?',
+          question: 'Kiek laiko trunka DI projektas?',
           answer:
             'Pirmąjį veikiantį prototipą su jūsų duomenimis paprastai parengiame per kelias savaites. Kiek truks visas diegimas, priklauso nuo to, su kiek sistemų sprendimas bus susietas. Etapus ir terminus suderiname rašytiniame pasiūlyme. Nedidelę, aiškiai apibrėžtą užduotį galima atlikti per fiksuotą dviejų savaičių sprintą.',
         },

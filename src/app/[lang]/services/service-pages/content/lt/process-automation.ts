@@ -8,12 +8,12 @@ const content: ServicePageContent = {
   slug: 'process-automation',
   lang: 'lt',
   h1: 'Verslo procesų automatizavimas su DI įmonėms Lietuvoje ir ES',
-  metaTitle: 'Verslo procesų automatizavimas su DI įmonėms ES',
+  metaTitle: 'Verslo procesų automatizavimas su DI Lietuvoje',
   metaDescription: 'Verslo procesų automatizavimas su DI įmonėms Lietuvoje ir ES: mažiau rankinio el. laiškų, užsakymų ir sąskaitų tvarkymo, o svarbius žingsnius tvirtina žmonės.',
   primaryKeyword: 'verslo procesų automatizavimas su DI',
   intro: [
     [
-      'Dirbtinis intelektas (DI) gali paruošti kasdien pasikartojančius biuro darbus jūsų jau naudojamuose įrankiuose: perskaityti el. laiškus, suvesti užsakymus, sutikrinti sąskaitas su važtaraščiais ir parengti atsakymus į vis tas pačias užklausas. Toks verslo procesų automatizavimas su DI skirtas mažoms, vidutinėms ir didesnėms įmonėms Lietuvoje ir visoje ES; dirbame lietuvių bei anglų kalbomis. Siekiame, kad jūsų komandai liktų mažiau rutininio darbo, o svarbius žingsnius ir toliau tvirtintų vardu nurodytas žmogus.',
+      'Dirbtinis intelektas (DI) gali paruošti kasdien pasikartojančius biuro darbus jūsų jau naudojamuose įrankiuose: perskaityti el. laiškus, suvesti užsakymus, sutikrinti sąskaitas su važtaraščiais ir parengti atsakymus į vis tas pačias užklausas. Tokias verslo procesų automatizavimo su DI paslaugas teikia Maxwell Software Solutions, DI programinės įrangos kūrimo įmonė Vilniuje. Lietuvių ir anglų kalbomis dirbame su mažomis, vidutinėmis ir didesnėmis įmonėmis Lietuvoje ir visoje ES. Siekiame, kad jūsų komandai liktų mažiau rutininio darbo, o svarbius žingsnius ir toliau tvirtintų vardu nurodytas žmogus.',
     ],
   ],
   sections: [

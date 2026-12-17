@@ -274,7 +274,7 @@ const content: GlossaryContent = {
     'provider-and-deployer': {
       term: 'Provider and deployer',
       definition:
-        'The two main roles in the EU AI Act. The provider develops an AI system or general-purpose AI model, or has one developed, and places it on the market or puts it into service under its own name. The deployer uses an AI system under its authority in professional work. A company using AI at work is usually a deployer; most obligations fall on providers.',
+        'The two main roles in the EU AI Act. The provider develops an AI system or general-purpose AI model, or has one developed, and puts it on the market or into service under its own name. The deployer uses an AI system under its authority in professional work. A company using AI is usually a deployer but can be the provider of its own system. Most obligations fall on providers.',
       ask: 'If you build a custom AI system for us, who will be its provider under the AI Act?',
     },
     'high-risk-ai-system': {

@@ -314,7 +314,7 @@ export const PAGES: Record<string, PageMetadata> = {
     canonical: '/services/process-automation',
     modifiedTime: '2026-12-17',
     lt: {
-      title: 'Verslo procesų automatizavimas su DI įmonėms ES',
+      title: 'Verslo procesų automatizavimas su DI Lietuvoje',
       description:
         'Verslo procesų automatizavimas su DI įmonėms Lietuvoje ir ES: mažiau rankinio el. laiškų, užsakymų ir sąskaitų tvarkymo, o svarbius žingsnius tvirtina žmonės.',
     },
@@ -338,7 +338,7 @@ export const PAGES: Record<string, PageMetadata> = {
     },
   },
   aiStrategy: {
-    title: 'AI Adoption Strategy for Companies in Lithuania',
+    title: 'AI Consulting and Adoption Strategy in Lithuania',
     description:
       'AI adoption strategy for companies in Lithuania and the EU, SMEs included: find where AI pays off, check your data, plan a roadmap and train your team.',
     keywords: [
@@ -348,8 +348,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinio intelekto diegimas įmonėje',
     ],
     canonical: '/services/ai-strategy',
-    // 11 Dec 2026: further reading links the AI adoption data post and the AI glossary
-    modifiedTime: '2026-12-11',
+    modifiedTime: '2026-12-17',
     lt: {
       title: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje',
       description:

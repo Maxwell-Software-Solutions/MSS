@@ -13,7 +13,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'individualūs DI sprendimai įmonėms',
   intro: [
     [
-      'Kuriame dirbtinio intelekto (DI, angl. AI) sprendimus pagal jūsų procesą ar produkto idėją. Mūsų individualūs DI sprendimai įmonėms susiejami su sistemomis, kuriomis jūsų komanda jau naudojasi, o svarbius žingsnius tvirtina vardu nurodytas žmogus. Esame DI programinės įrangos kūrimo įmonė Vilniuje ir lietuvių bei anglų kalbomis dirbame su mažomis, vidutinėmis ir didesnėmis įmonėmis visoje Lietuvoje ir ES. Siekiame sukurti sistemą, kuria jūsų komanda pasikliaus kasdien, todėl pirmiausia ją išbandome jūsų pačių duomenimis.',
+      'Kuriame dirbtinio intelekto (DI, angl. AI) sprendimus pagal jūsų procesą ar produkto idėją. Mūsų individualūs DI sprendimai įmonėms susiejami su sistemomis, kuriomis jūsų komanda jau naudojasi, o svarbius žingsnius tvirtina vardu nurodytas žmogus. Maxwell Software Solutions yra DI programinės įrangos kūrimo įmonė Vilniuje. Lietuvių ir anglų kalbomis dirbame su mažomis, vidutinėmis ir didesnėmis įmonėmis visoje Lietuvoje ir ES. Siekiame sukurti sistemą, kuria jūsų komanda pasikliaus kasdien, todėl pirmiausia ją išbandome jūsų pačių duomenimis.',
     ],
   ],
   sections: [

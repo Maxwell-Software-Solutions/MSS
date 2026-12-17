@@ -314,7 +314,9 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Užfiksuokite pradinius rodiklius' },
-          ' prieš bandomąjį projektą: pakeitimų pristatymo laiką ir nesėkmingų pakeitimų dalį (du iš DORA pristatymo rodiklių), taip pat peržiūros trukmę ir po išleidimo rastus defektus.',
+          ' prieš ',
+          { link: 'bandomąjį projektą', href: '/ai-glossary#pilot' },
+          ': pakeitimų pristatymo laiką ir nesėkmingų pakeitimų dalį (du iš DORA pristatymo rodiklių), taip pat peržiūros trukmę ir po išleidimo rastus defektus.',
         ],
         [
           { strong: 'Kelias savaites vykdykite bandomąjį projektą' },

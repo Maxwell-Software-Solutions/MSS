@@ -184,7 +184,7 @@ const content: AiPostContent = {
     {
       type: 'h2',
       id: 'zmogaus-dalyvavimas-procese-ka-agentas-gali-daryti-savarankiskai',
-      text: 'Žmogaus dalyvavimas procese: ką agentas gali daryti savarankiškai',
+      text: 'Žmogaus dalyvavimas procese: kuriems agento veiksmams reikia patvirtinimo',
     },
     {
       type: 'p',
@@ -227,6 +227,52 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'Patį patvirtinimo žingsnį taip pat reikia gerai apgalvoti. 2026 m. birželį ta pati Microsoft komanda, dvylika mėnesių testavusi jau veikiančias agentines sistemas, paskelbė, kad nuosekliausiai išnaudojama silpnoji vieta buvo žmogaus patvirtinimo apėjimas, pavyzdžiui, pasitelkiant patvirtinimų nuovargį (kai prašymų tiek daug, kad žmonės juos tvirtina neskaitę) ar palaipsnį eskalavimą. Komanda rekomenduoja sudėtinius veiksmus išskaidyti į atskirus žingsnius dar prieš pateikiant juos tvirtinti. Patvirtinimo prašymą ji siūlo formuoti pagal tikrus agento įrankių iškvietimus, o ne pagal tai, kaip juos aprašo pats agentas. Prašymų patvirtinti turėtų būti nedaug, o kiekvienas jų turi būti konkretus, kad žmonės juos iš tiesų skaitytų.',
+      ],
+    },
+    {
+      type: 'h3',
+      id: 'platformos-su-patvirtinimo-zingsniu',
+      text: 'DI agentų platformos, kuriose yra patvirtinimo žingsnis',
+    },
+    {
+      type: 'p',
+      content: [
+        'Kai kuriose DI agentų platformose ir kūrimo įrankiuose agentą galima sustabdyti prieš veiksmą, kol nuspręs žmogus. Štai kas rašoma jų dokumentacijoje (abėcėlės tvarka, tikrinta 2026 m. gruodžio 17 d.; sąrašas neišsamus ir nėra rekomendacija):',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Amazon Bedrock AgentCore:' },
+          ' įrankį galima sukurti kaip įterptinę funkciją (angl. inline function). Kai agentas ją iškviečia, vykdymas sustoja, o iškvietimas perduodamas jūsų kodui, kuris pirmiausia gali atsiklausti žmogaus.',
+        ],
+        [
+          { strong: 'LangChain:' },
+          ' tam skirtas komponentas (angl. human-in-the-loop middleware) sulaiko įrankio iškvietimą, o žmogus gali jį patvirtinti, pataisyti arba atmesti.',
+        ],
+        [
+          { strong: 'Microsoft Copilot Studio:' },
+          ' darbo eigą galima sustabdyti pasirinktoje vietoje, kol žmogus atsakys per Teams ar Outlook, o agentas gali ir pats paprašyti pagalbos, kai nėra tikras, kaip tęsti.',
+        ],
+        [
+          { strong: 'n8n:' },
+          ' galima nustatyti, kad įrankio iškvietimą pirmiausia peržiūrėtų žmogus, pavyzdžiui, per Slack, Microsoft Teams ar Gmail. Atmestas veiksmas neatliekamas.',
+        ],
+        [
+          { strong: 'OpenAI Agents SDK:' },
+          ' galima nurodyti, kad įrankiui patvirtinimo reikia visada arba tik tam tikrais atvejais. Vykdymas sustoja, kol žmogus iškvietimą patvirtins arba atmes.',
+        ],
+        [
+          { strong: 'Zapier:' },
+          ' sprendime AI by Zapier, kuris keičia Zapier Agents, galima nustatyti, kad prieš naudojant konkretų įrankį reikia patvirtinimo. Tada vykdymas sustoja ir jūsų paprašoma patvirtinti veiksmą.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Vien įjungti patvirtinimą nepakanka. Rinkitės sprendimą, kuriame agentą sustabdo pati platforma, o ne vien jam surašytos instrukcijos. Tada nuspręskite, kuriems veiksmams reikia patvirtinimo, kas jį suteikia, ką tas žmogus mato ir kas vyksta, jei niekas neatsako.',
       ],
     },
     {
@@ -306,6 +352,10 @@ const content: AiPostContent = {
           ' Jame DI agentai neapibrėžti. Agentas atitinka DI akto „DI sistemos“ apibrėžtį: tai mašina grindžiama sistema, suprojektuota veikti įvairiais autonomijos lygiais ir generuojanti išvedinius (pavyzdžiui, turinį, rekomendacijas ar sprendimus), kurie gali turėti įtakos fizinei ar virtualiai aplinkai. Įmonė, kuri naudoja DI sistemą pagal savo įgaliojimus, laikoma jos „diegėju“.',
         ],
         [
+          { strong: 'Pareiga informuoti, kad tai DI.' },
+          ' Nuo 2026 m. rugpjūčio 2 d. žmonės turi būti informuojami, kad tiesiogiai bendrauja su DI sistema, nebent tai akivaizdu (50 straipsnis). Europos Komisijos 2026 m. lapkričio gairėse, kurios nėra privalomos, nurodyta, kad tai taikoma ir agentams, kurie bendrauja su žmonėmis, pavyzdžiui, atlikdami rezervacijas ar tvarkydami korespondenciją: agentas turi atskleisti ir tai, kad yra DI, ir tai, kieno vardu veikia. Jei atsakymą tinkamai peržiūri ir išsiunčia žmogus, to daryti nereikia. Pareiga tenka „tiekėjui“: įmonei, kuri agentą kuria arba užsako jo kūrimą ir pateikia jį rinkai ar pradeda naudoti savo vardu. Tai gali būti ir jūsų įmonė.',
+        ],
+        [
           { strong: 'Raštingumas DI srityje.' },
           ' Nuo 2025 m. vasario 2 d. DI sistemų tiekėjai ir diegėjai turi pareigą rūpintis savo darbuotojų raštingumu DI srityje. Reglamentu (ES) 2026/1744, kuriuo 2026 m. liepą iš dalies pakeistas DI aktas, ši pareiga performuluota: reikia imtis priemonių, padedančių ugdyti darbuotojų ir kitų asmenų, kurie jūsų vardu naudoja DI sistemas, raštingumą DI srityje, tačiau konkretaus lygio užtikrinti neprivaloma. Europos Komisija nurodo, kad sertifikato nereikia, o nuo 2026 m. rugpjūčio 2 d. šios pareigos vykdymą prižiūri ir užtikrina nacionalinės rinkos priežiūros institucijos. Pasirūpinkite, kad agentą prižiūrintys žmonės žinotų, ką jis daro ir kur gali suklysti.',
         ],
@@ -380,7 +430,7 @@ const content: AiPostContent = {
       'Geras pirmasis DI agentas turi nedaug galimų veiksmų, jo rezultatus galima patikrinti pagal ankstesnius atvejus, o klaidos pastebimos laiku arba pigiai ištaisomos.',
       'DI agentas gali savarankiškai skaityti ir rengti juodraščius, jo atšaukiami vidiniai pakeitimai registruojami ir atrankiniu būdu tikrinami, o kiekvieną negrįžtamą ar išorinį veiksmą tvirtina žmogus.',
       'Salesforce lyginamajame teste CRMArena-Pro (išankstinė publikacija, 2025 m. gegužė) pažangiausi DI agentai atliko maždaug 58 proc. vienos žinutės užduočių, o kelių žinučių pokalbiuose 35 proc.',
-      'Pagal DI aktą, iš dalies pakeistą 2026 m. liepą, įmonė, kuri naudoja DI agentą, turi imtis priemonių, padedančių ugdyti darbuotojų raštingumą DI srityje.',
+      'Nuo 2026 m. rugpjūčio 2 d. DI agentas, kuris pats rašo žmonėms, turi nurodyti, kad yra DI, nebent tai akivaizdu (DI akto 50 straipsnis).',
     ],
   },
   faq: {
@@ -399,8 +449,12 @@ const content: AiPostContent = {
         answer: 'Taip, jei veiksmai jautrūs arba juos sunku atšaukti. OpenAI agentų kūrimo vadove rekomenduojama, kad jautrius veiksmus, pavyzdžiui, užsakymų atšaukimą, didelių sumų grąžinimo tvirtinimą ar mokėjimus, prižiūrėtų žmogus, kol pasitikėjimas agentu išaugs. Mažos rizikos žingsnius, pavyzdžiui, paiešką ir juodraščių rengimą, agentas gali atlikti savarankiškai, jei jo veiksmai registruojami ir atrankiniu būdu tikrinami.',
       },
       {
+        question: 'Kuriose DI agentų platformose yra patvirtinimo žingsnis?',
+        answer: 'Kaip sustabdyti agentą, kol žmogus patvirtins veiksmą, aprašyta Amazon Bedrock AgentCore, LangChain, Microsoft Copilot Studio, n8n, OpenAI Agents SDK ir AI by Zapier dokumentacijoje (tikrinta 2026 m. gruodžio 17 d.; tokią galimybę gali turėti ir kitos platformos). Kad ir kurią pasirinktumėte, pirmiausia nuspręskite, kuriems veiksmams reikia patvirtinimo, kas jį suteikia ir ką tas žmogus mato.',
+      },
+      {
         question: 'Ar DI agentai ES reguliuojami?',
-        answer: '2026 m. gruodžio duomenimis, atskiro ES teisės akto DI agentams nėra. Agentas atitinka DI sistemos apibrėžtį, pateiktą ES DI akte, todėl jį naudojanti įmonė turi imtis priemonių, padedančių ugdyti darbuotojų raštingumą DI srityje, o didelės rizikos srityse, pavyzdžiui, darbuotojų atrankoje, nuo 2027 m. gruodžio 2 d. bus taikomos griežtesnės taisyklės. Jei agentas tvarko asmens duomenis, taikomas ir Bendrasis duomenų apsaugos reglamentas (BDAR).',
+        answer: '2026 m. gruodžio duomenimis, atskiro ES teisės akto DI agentams nėra. Agentas atitinka DI sistemos apibrėžtį, pateiktą ES DI akte, todėl jį naudojanti įmonė turi imtis priemonių, padedančių ugdyti darbuotojų raštingumą DI srityje. Be to, nuo 2026 m. rugpjūčio 2 d. žmonės turi būti informuojami, kad tiesiogiai bendrauja su DI agentu, nebent tai akivaizdu. Nuo 2027 m. gruodžio 2 d. didelės rizikos srityse, pavyzdžiui, darbuotojų atrankoje, bus taikomos griežtesnės taisyklės. Jei agentas tvarko asmens duomenis, taikomas ir Bendrasis duomenų apsaugos reglamentas (BDAR).',
       },
       {
         question: 'Nuo ko mažai įmonei pradėti diegti DI agentus?',
@@ -448,6 +502,30 @@ const content: AiPostContent = {
         url: 'https://ai.meta.com/blog/practical-ai-agent-security/',
       },
       {
+        title: 'Tools, Amazon Bedrock AgentCore Developer Guide, AWS, žiūrėta 2026-12-17',
+        url: 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html',
+      },
+      {
+        title: 'Human-in-the-loop, LangChain dokumentacija, žiūrėta 2026-12-17',
+        url: 'https://docs.langchain.com/oss/python/langchain/human-in-the-loop',
+      },
+      {
+        title: 'Add human-in-the-loop gates to workflows, Microsoft Copilot Studio, Microsoft Learn, 2026-11-24',
+        url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/workflows-human-in-the-loop',
+      },
+      {
+        title: 'Human-in-the-loop for tools, n8n Docs, žiūrėta 2026-12-17',
+        url: 'https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools',
+      },
+      {
+        title: 'Human-in-the-loop, OpenAI Agents SDK dokumentacija, žiūrėta 2026-12-17',
+        url: 'https://openai.github.io/openai-agents-python/human_in_the_loop/',
+      },
+      {
+        title: 'Migrating from Agents to AI by Zapier, Zapier pagalbos centras, 2026-10-01',
+        url: 'https://help.zapier.com/hc/en-us/articles/47402591569805-Migrating-from-Agents-to-AI-by-Zapier',
+      },
+      {
         title: 'CRMArena-Pro: Holistic Assessment of LLM Agents Across Diverse Business Scenarios and Interactions, arXiv išankstinė publikacija, 2025-05-24',
         url: 'https://arxiv.org/abs/2505.18878',
       },
@@ -468,12 +546,16 @@ const content: AiPostContent = {
         url: 'https://genai.owasp.org/llmrisk/llm062025-excessive-agency/',
       },
       {
-        title: 'Reglamentas (ES) 2024/1689 (Dirbtinio intelekto aktas), 3 straipsnis, Europos Sąjungos oficialusis leidinys, 2024-07-12',
+        title: 'Reglamentas (ES) 2024/1689 (Dirbtinio intelekto aktas), 3 ir 50 straipsniai, Europos Sąjungos oficialusis leidinys, 2024-07-12',
         url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj',
       },
       {
         title: 'Reglamentas (ES) 2026/1744 (skaitmeninis omnibusas dėl DI), Europos Sąjungos oficialusis leidinys, 2026-07-24',
         url: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj',
+      },
+      {
+        title: 'Su tam tikromis DI sistemomis susijusių skaidrumo pareigų įgyvendinimo pagal Reglamento (ES) 2024/1689 50 straipsnį gairės (C/2026/6005), Europos Komisija, 2026-11-12',
+        url: 'https://eur-lex.europa.eu/eli/C/2026/6005/oj',
       },
       {
         title: 'AI Literacy: Questions & Answers, Europos Komisija, atnaujinta 2026-11-26',

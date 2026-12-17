@@ -13,7 +13,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'dokumentų tikrinimas dirbtiniu intelektu',
   intro: [
     [
-      'Dokumentų tikrinimas dirbtiniu intelektu (DI) parodo, kur jūsų sąskaitos, važtaraščiai, CMR, sutartys, brėžiniai ir sertifikatai nesutampa tarpusavyje arba neatitinka jūsų sąrašų ir taisyklių. Tokius sprendimus kuriame įmonėms Lietuvoje ir visoje ES, kartu su duomenų išgavimu ir perkėlimu į jūsų apskaitos programą, ERP ar lenteles. Jūsų komanda kiekvieną patikrintą rinkinį gauna atgal su rastais nesutapimais, o kiekvieną pažymėtą eilutę patvirtina arba atmeta vardu nurodytas žmogus.',
+      'Dokumentų tikrinimas dirbtiniu intelektu (DI) parodo, kur jūsų sąskaitos, važtaraščiai, CMR, sutartys, brėžiniai ir sertifikatai nesutampa tarpusavyje arba neatitinka jūsų sąrašų ir taisyklių. Vilniuje įsikūrusi Maxwell Software Solutions tokius sprendimus kuria įmonėms Lietuvoje ir visoje ES. Jie gali ir išgauti duomenis iš dokumentų bei perkelti juos į jūsų apskaitos programą, ERP ar lenteles. Jūsų komanda kiekvieną patikrintą rinkinį gauna atgal su rastais nesutapimais, o kiekvieną pažymėtą eilutę patvirtina arba atmeta vardu nurodytas žmogus.',
     ],
   ],
   sections: [
@@ -238,6 +238,10 @@ const content: ServicePageContent = {
       {
         question: 'Kiek kainuoja dokumentų tikrinimo sprendimas?',
         answer: 'Kaina priklauso nuo darbų apimties: su kiek sistemų sprendimas bus susietas, kokius dokumentus jis apdoros ir kiek naujo reikės sukurti. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas. Prieš pradėdami mokamus darbus, raštu pateikiame pasiūlymą su darbų apimtimi ir kaina.',
+      },
+      {
+        question: 'Ar dokumentų tikrinimas dirbtiniu intelektu tinka buhalterijai?',
+        answer: 'Taip. DI sutikrina sąskaitas su važtaraščiais, sutartimis ar jūsų sąrašais, išgauna sąskaitų duomenis ir suveda juos į jūsų apskaitos programą. Kiekvieną pažymėtą eilutę patvirtina arba atmeta vardu nurodytas žmogus.',
       },
     ],
   },

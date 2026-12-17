@@ -13,7 +13,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'DI produktų kūrimas',
   intro: [
     [
-      'Dirbtinio intelekto (DI) produktų kūrimas paverčia produkto idėją veikiančia programine įranga: didžiaisiais kalbos modeliais (LLM) pagrįstomis funkcijomis, žinių asistentais ir DI integracijomis jūsų komandai arba klientams. Tokius sprendimus kuriame mažoms, vidutinėms ir didesnėms įmonėms Lietuvoje ir visoje ES; dirbame lietuvių bei anglų kalbomis. Pirmiausia veikiantį prototipą išbandote savo duomenimis, paprastai per kelias savaites, o kai idėja pasiteisina, produktą paruošiame realiam darbui. Paleistame produkte svarbius žingsnius tvirtina vardu nurodytas žmogus.',
+      'Dirbtinio intelekto (DI) produktų kūrimas paverčia produkto idėją veikiančia programine įranga: didžiaisiais kalbos modeliais (LLM) pagrįstomis funkcijomis, žinių asistentais ir DI integracijomis jūsų komandai arba klientams. Vilniuje įsikūrusi Maxwell Software Solutions tokius sprendimus kuria mažoms, vidutinėms ir didesnėms įmonėms Lietuvoje ir visoje ES. Dirbame lietuvių ir anglų kalbomis. Pirmiausia veikiantį prototipą išbandote savo duomenimis, paprastai per kelias savaites, o kai idėja pasiteisina, produktą paruošiame realiam darbui. Paleistame produkte svarbius žingsnius tvirtina vardu nurodytas žmogus.',
     ],
   ],
   sections: [

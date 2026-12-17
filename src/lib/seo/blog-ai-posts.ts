@@ -276,7 +276,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'AI training opt-out',
       'EU AI Act timeline',
     ],
-    readTime: '8 min read',
+    readTime: '9 min read',
     category: 'AI Security',
     tags: ['Data security', 'GDPR', 'EU AI Act', 'DPIA', 'Data residency', 'Lithuania'],
     lt: {
@@ -287,7 +287,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Kaip apsaugoti įmonės duomenis ir laikytis reikalavimų naudojant DI: ko reikalauja BDAR, kuriuos tiekėjų nustatymus patikrinti ir kokia ES DI akto padėtis 2026 m. gruodį. Pabaigoje rasite kontrolinį sąrašą.',
       category: 'DI saugumas',
-      readTime: '9 min. skaitymo',
+      readTime: '10 min. skaitymo',
       tags: [
         'Duomenų saugumas',
         'BDAR',
@@ -403,6 +403,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   },
   'ai-agents-for-business': {
     ...common('ai-agents-for-business'),
+    modifiedTime: '2026-12-17',
     title: 'AI Agents for Business: What They Can Do and How to Start',
     seoTitle: 'AI Agents for Business: Uses, Limits, First Steps',
     description:
@@ -419,7 +420,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'AI agent limitations',
       'agent washing',
     ],
-    readTime: '11 min read',
+    readTime: '13 min read',
     category: 'AI for Business',
     tags: ['AI agents', 'custom AI agents', 'AI for business', 'human in the loop', 'business automation', 'EU AI Act'],
     lt: {
@@ -430,7 +431,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Kas yra DI agentas, kuo jis skiriasi nuo pokalbių roboto ir įprasto automatizavimo, ką jis gali atlikti jūsų CRM ir ERP sistemose, el. pašte ir dokumentuose, kur klysta, kokios ES taisyklės taikomos ir kaip pradėti nuo vieno agento.',
       category: 'DI verslui',
-      readTime: '11 min. skaitymo',
+      readTime: '13 min. skaitymo',
       tags: [
         'DI agentai',
         'individualūs DI agentai',

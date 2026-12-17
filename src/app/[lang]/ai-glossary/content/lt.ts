@@ -293,7 +293,7 @@ const content: GlossaryContent = {
       term: 'Tiekėjas ir diegėjas',
       english: 'provider and deployer',
       definition:
-        'Du pagrindiniai DI akto vaidmenys. Tiekėjas kuria DI sistemą ar bendrosios paskirties DI modelį arba užsako jų kūrimą ir pateikia juos rinkai ar pradeda naudoti savo vardu. Diegėjas naudoja DI sistemą pagal savo įgaliojimus profesinėje veikloje. Įmonė, kuri DI naudoja savo veikloje, paprastai laikoma diegėju, o daugumą pareigų turi tiekėjai.',
+        'Du pagrindiniai DI akto vaidmenys. Tiekėjas kuria DI sistemą ar bendrosios paskirties DI modelį arba užsako jų kūrimą ir pateikia juos rinkai ar pradeda naudoti savo vardu. Diegėjas naudoja DI sistemą pagal savo įgaliojimus profesinėje veikloje. DI naudojanti įmonė paprastai laikoma diegėju, tačiau jei ji užsako individualią sistemą ir pradeda ją naudoti savo vardu, gali būti laikoma tiekėju. Daugumą pareigų turi tiekėjai.',
       ask: 'Jei kuriate mums individualią DI sistemą, kas pagal DI aktą bus jos tiekėjas?',
     },
     'high-risk-ai-system': {

@@ -207,6 +207,56 @@ const content: AiPostContent = {
       type: 'p',
       content: ['Tiekėjo nustatymai apima tik tai, ką saugo tiekėjas. Už kopijas jūsų pačių sistemose atsakote jūs.'],
     },
+    { type: 'h3', id: 'ka-patikrinti-duomenu-tvarkymo-sutartyje', text: 'Ką patikrinti duomenų tvarkymo sutartyje' },
+    {
+      type: 'p',
+      content: [
+        'Jei DI tiekėjas asmens duomenis tvarko jūsų vardu, pagal BDAR 28 straipsnį su juo reikia sudaryti sutartį. Prieš pasirašydami patikrinkite, ar joje atsakyta į šiuos klausimus:',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Tikslas ir trukmė:' },
+          ' kokius duomenis, kokiu tikslu ir kiek laiko tiekėjas tvarkys ir ar tai darys tik pagal jūsų dokumentais įformintus nurodymus?',
+        ],
+        [
+          { strong: 'Modelių mokymas:' },
+          ' ar jūsų duomenys bus naudojami modeliams mokyti? Jei su tuo nesutinkate, pasirūpinkite, kad sutartyje tai būtų uždrausta.',
+        ],
+        [
+          { strong: 'Kiti duomenų tvarkytojai:' },
+          ' ką dar tiekėjas pasitelkia, pavyzdžiui, modelio ar debesijos paslaugų teikėją, ir ar apie pakeitimus praneš iš anksto, kad galėtumėte nesutikti?',
+        ],
+        [
+          { strong: 'Vieta:' },
+          ' ar asmens duomenys perduodami už Europos ekonominės erdvės ribų, o jei taip, kokiu BDAR numatytu pagrindu, pavyzdžiui, sprendimu dėl tinkamumo?',
+        ],
+        [
+          { strong: 'Saugumas:' },
+          ' kokiomis priemonėmis duomenys saugomi ir ar prieigą prie jų turintys žmonės įsipareigoję užtikrinti konfidencialumą?',
+        ],
+        [
+          { strong: 'Pagalba:' },
+          ' ar tiekėjas padės atsakyti į žmonių prašymus dėl jų duomenų, suvaldyti duomenų saugumo pažeidimus ir atlikti poveikio duomenų apsaugai vertinimą?',
+        ],
+        [
+          { strong: 'Paslaugos pabaiga:' },
+          ' ar, pasibaigus paslaugai, duomenys bus ištrinti arba grąžinti, kaip pasirinksite?',
+        ],
+        [
+          { strong: 'Įrodymai:' },
+          ' ar gausite informaciją, įrodančią, kad reikalavimų laikomasi, ir ar galėsite atlikti auditą?',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Europos Komisija yra paskelbusi 28 straipsnio reikalavimus atitinkančias standartines sutarčių sąlygas (Įgyvendinimo sprendimas (ES) 2021/915). Jas galite pasiūlyti, jei tiekėjas neturi savo sutarties, tačiau duomenims perduoti už Europos ekonominės erdvės ribų vien jų nepakanka. Nacionalinis kibernetinio saugumo centras (NKSC) duomenų tvarkymo sutartį ir duomenų saugojimą ES taip pat mini tarp minimalių DI tiekėjo pasirinkimo kriterijų.',
+      ],
+    },
     {
       type: 'h2',
       id: 'es-di-akto-terminai-padetis-2026-m-gruodi',
@@ -368,14 +418,22 @@ const content: AiPostContent = {
         question: 'Kada pradedamos taikyti ES DI akto didelės rizikos taisyklės?',
         answer: 'Pagal 2026 m. liepos 8 d. Reglamentą (ES) 2026/1744, kuriuo iš dalies pakeistas DI aktas, jos bus taikomos nuo 2027 m. gruodžio 2 d. III priede nurodytiems naudojimo atvejams tokiose srityse kaip užimtumas, o nuo 2028 m. rugpjūčio 2 d. DI, integruotam į I priede nurodytus produktus. Draudimai, pareiga rūpintis raštingumu DI srityje, bendrosios paskirties DI modelių taisyklės ir 50 straipsnio skaidrumo taisyklės jau taikomos.',
       },
+      {
+        question: 'Kas turi būti duomenų tvarkymo sutartyje su DI tiekėju?',
+        answer: 'Sąrašą nustato BDAR 28 straipsnis: kokie duomenys, kokiu tikslu ir kiek laiko tvarkomi; tvarkymas tik pagal jūsų dokumentais įformintus nurodymus; konfidencialumas ir saugumas; kitų duomenų tvarkytojų pasitelkimas; pagalba atsakant į žmonių prašymus ir suvaldant duomenų saugumo pažeidimus; duomenų ištrynimas arba grąžinimas pasibaigus paslaugai; atitikties įrodymai ir auditai. Atskirai paklauskite, ar jūsų duomenys bus naudojami modeliams mokyti.',
+      },
     ],
   },
   sources: {
     heading: 'Šaltiniai',
     items: [
       {
-        title: 'Reglamentas (ES) 2016/679 (Bendrasis duomenų apsaugos reglamentas), 5, 6 ir 35 straipsniai, Europos Sąjungos oficialusis leidinys, 2016 m. gegužės 4 d.',
+        title: 'Reglamentas (ES) 2016/679 (Bendrasis duomenų apsaugos reglamentas), 5, 6, 28 ir 35 straipsniai, Europos Sąjungos oficialusis leidinys, 2016 m. gegužės 4 d.',
         url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj',
+      },
+      {
+        title: 'Komisijos įgyvendinimo sprendimas (ES) 2021/915 dėl duomenų valdytojų ir duomenų tvarkytojų standartinių sutarčių sąlygų, Europos Sąjungos oficialusis leidinys, 2021 m. birželio 7 d.',
+        url: 'https://eur-lex.europa.eu/eli/dec_impl/2021/915/oj',
       },
       {
         title: 'EDPB opinion on AI models: GDPR principles support responsible AI (Opinion 28/2024), Europos duomenų apsaugos valdyba, 2024 m. gruodžio 18 d.',

@@ -13,7 +13,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'dirbtinio intelekto diegimas įmonėje',
   intro: [
     [
-      'Mūsų dirbtinio intelekto (DI) konsultacijos parodo, kur DI jūsų įmonėje atsipirktų, dar prieš nusprendžiant ką nors kurti. Įmonėms Lietuvoje ir visoje ES parengiame DI diegimo strategiją: atrenkame vertingas DI taikymo galimybes, įvertiname duomenų ir sistemų pasirengimą, sudarome veiksmų planą bei DI naudojimo taisykles ir mokome jūsų komandą. Taip dirbtinio intelekto diegimas įmonėje prasideda nuo aiškaus plano: žinote, nuo kurio DI pritaikymo pradėti, ko jam reikės ir kas ką tvirtins.',
+      'Mūsų dirbtinio intelekto (DI) konsultacijos parodo, kur DI jūsų įmonėje atsipirktų, dar prieš nusprendžiant ką nors kurti. Esame Maxwell Software Solutions, DI programinės įrangos kūrimo įmonė Vilniuje. Įmonėms Lietuvoje ir visoje ES parengiame DI diegimo strategiją: atrenkame vertingas DI taikymo galimybes, įvertiname duomenų ir sistemų pasirengimą, sudarome veiksmų planą bei DI naudojimo taisykles ir mokome jūsų komandą. Taip dirbtinio intelekto diegimas įmonėje prasideda nuo aiškaus plano: žinote, nuo kurio DI pritaikymo pradėti, ko jam reikės ir kas ką tvirtins.',
     ],
   ],
   sections: [

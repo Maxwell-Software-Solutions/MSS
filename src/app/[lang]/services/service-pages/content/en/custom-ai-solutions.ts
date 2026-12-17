@@ -13,7 +13,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'custom AI solutions for business',
   intro: [
     [
-      'We build custom AI solutions for business: AI designed around your process or product idea, connected to the systems your team already uses, with a named person approving the steps that matter. We are an AI software development company in Vilnius and work with small, mid-sized and larger companies across Lithuania and the EU, in Lithuanian and English. The goal is a system your team relies on every day, tested on your own data first.',
+      'We build custom AI solutions for business: AI designed around your process or product idea, connected to the systems your team already uses, with a named person approving the steps that matter. Maxwell Software Solutions is an AI software development company in Vilnius and works with small, mid-sized and larger companies across Lithuania and the EU, in Lithuanian and English. The goal is a system your team relies on every day, tested on your own data first.',
     ],
   ],
   sections: [

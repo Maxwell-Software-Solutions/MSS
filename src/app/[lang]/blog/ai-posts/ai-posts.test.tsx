@@ -56,8 +56,9 @@ const DASHES = /[–—]/;
 type PublishedDay = '2026-12-10' | '2026-12-11' | '2026-12-17';
 const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = { 'ai-adoption-lithuania': '2026-12-11' };
 const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-12-10';
-/** Last change of each AI post: automation corrected on 11 December 2026, data security brought up to date on 17 December */
+/** Last change of each AI post: automation corrected on 11 December 2026, agents and data security brought up to date on 17 December */
 const UPDATED: Partial<Record<AiPostSlug, PublishedDay>> = {
+  'ai-agents-for-business': '2026-12-17',
   'ai-business-process-automation': '2026-12-11',
   'data-security-for-ai': '2026-12-17',
 };

@@ -13,7 +13,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'AI product development',
   intro: [
     [
-      'AI product development turns a product idea into working software: features built on large language models (LLMs), knowledge assistants and AI integrations for your team or your customers. We build them for small, mid-sized and larger companies in Lithuania and across the EU, in Lithuanian and English. You test a working prototype on your own data first, usually within a few weeks; when the idea holds, we take it into production with a named person approving the steps that matter.',
+      'AI product development turns a product idea into working software: features built on large language models (LLMs), knowledge assistants and AI integrations for your team or your customers. Maxwell Software Solutions, based in Vilnius, builds them for small, mid-sized and larger companies in Lithuania and across the EU, and works in Lithuanian and English. You test a working prototype on your own data first, usually within a few weeks; when the idea holds, we take it into production with a named person approving the steps that matter.',
     ],
   ],
   sections: [

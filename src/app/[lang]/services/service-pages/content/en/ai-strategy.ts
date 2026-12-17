@@ -8,12 +8,12 @@ const content: ServicePageContent = {
   slug: 'ai-strategy',
   lang: 'en',
   h1: 'AI adoption strategy for companies in Lithuania and the EU',
-  metaTitle: 'AI Adoption Strategy for Companies in Lithuania',
+  metaTitle: 'AI Consulting and Adoption Strategy in Lithuania',
   metaDescription: 'AI adoption strategy for companies in Lithuania and the EU, SMEs included: find where AI pays off, check your data, plan a roadmap and train your team.',
   primaryKeyword: 'AI adoption strategy for companies',
   intro: [
     [
-      'Our AI consultancy shows where AI would pay off in your company before you commit to a build. We draw up an AI adoption strategy for companies in Lithuania and across the EU: the use cases worth doing, a readiness check of your data and systems, a roadmap, rules for using AI and training for your team. At the end you know which use case to start with, what it needs and who approves what.',
+      'Our AI consultancy shows where AI would pay off in your company before you commit to a build. Maxwell Software Solutions, based in Vilnius, draws up an AI adoption strategy for companies in Lithuania and across the EU: the use cases worth doing, a readiness check of your data and systems, a roadmap, rules for using AI and training for your team. At the end you know which use case to start with, what it needs and who approves what.',
     ],
   ],
   sections: [
