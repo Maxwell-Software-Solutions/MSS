@@ -239,7 +239,7 @@ const content: AiPostContent = {
         [
           { strong: 'Name an owner and write a one-page AI policy:' },
           ' approved tools, what data may go into them, what always needs human review and who to ask. You can start from ',
-          { link: 'our AI use policy text', href: '/blog/ai-use-policy' },
+          { link: 'our AI use policy template', href: '/blog/ai-use-policy' },
           '.',
         ],
         [
@@ -252,7 +252,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Train people on their own tasks' },
-          ' in short, practical sessions, and keep a simple internal record of the training. In the EU this is also an AI Act duty for providers and deployers of AI systems, and the European Commission says it applies even to a company whose employees use ChatGPT to write advertising text or translate (details in the FAQ below).',
+          ' in short, practical sessions, and keep a simple internal record of the training. Under Article 4 of the EU AI Act, training as such is not compulsory and no record of it is prescribed, but providers and deployers of AI systems must take measures that support the AI literacy of their staff. The European Commission says this applies even to a company whose employees use ChatGPT to write advertising text or translate (details in the FAQ below).',
         ],
         [{ strong: 'Record a baseline' }, ' for each task as it runs today.'],
         [
@@ -310,7 +310,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Do we need to train staff before using AI at work?',
-        answer: 'Yes, and in the EU it is also a legal duty. Since 2 February 2025 the EU AI Act has required providers and deployers of AI systems, which include companies whose staff use AI tools at work, to take AI literacy measures. Since the July 2026 amendment, the duty is to support the development of staff AI literacy without guaranteeing any specific level. The European Commission says no certificate is needed, and national authorities supervise the rule from 2 August 2026 (as of December 2026). Short, practical training on your own tasks, tools and data rules is a good start.',
+        answer: 'Yes, we recommend it, although training as such is not compulsory under Article 4 of the EU AI Act. Since 2 February 2025 that article has required providers and deployers of AI systems, which include companies whose staff use AI tools at work, to take AI literacy measures. Since the July 2026 amendment, they must take measures that support the development of staff AI literacy, without having to guarantee any specific level. The European Commission says no certificate is needed, and national authorities supervise the rule from 2 August 2026 (as of December 2026). Short, practical training on your own tasks, tools and data rules is a good start.',
       },
     ],
   },

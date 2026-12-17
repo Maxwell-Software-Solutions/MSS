@@ -265,7 +265,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Mokykite žmones naudoti DI jų pačių užduotims' },
-          ' per trumpus praktinius užsiėmimus ir veskite paprastą vidinę mokymų apskaitą. Europos Sąjungoje tai taip pat yra Dirbtinio intelekto akto (DI akto) nustatyta DI sistemų tiekėjų ir diegėjų pareiga, o Europos Komisija nurodo, kad ji taikoma net įmonei, kurios darbuotojai ChatGPT naudoja reklamos tekstams rašyti ar vertimams (daugiau apie tai toliau, DUK skyriuje).',
+          ' per trumpus praktinius užsiėmimus ir veskite paprastą vidinę mokymų apskaitą. Pagal ES Dirbtinio intelekto akto (DI akto) 4 straipsnį patys mokymai nėra privalomi, o jų apskaita nenustatyta, tačiau DI sistemų tiekėjai ir diegėjai turi imtis priemonių, padedančių ugdyti darbuotojų raštingumą DI srityje. Europos Komisija nurodo, kad ši pareiga taikoma net įmonei, kurios darbuotojai ChatGPT naudoja reklamos tekstams rašyti ar vertimams (daugiau apie tai toliau, DUK skyriuje).',
         ],
         [{ strong: 'Užfiksuokite pradinius rodiklius:' }, ' kaip kiekviena užduotis atliekama šiandien.'],
         [
@@ -323,7 +323,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Ar prieš naudojant DI darbe reikia mokyti darbuotojus?',
-        answer: 'Taip, o ES tai ir teisinė pareiga. Nuo 2025 m. vasario 2 d. ES Dirbtinio intelekto aktas (DI aktas) reikalauja, kad DI sistemų tiekėjai ir diegėjai, įskaitant įmones, kurių darbuotojai darbe naudoja DI įrankius, imtųsi priemonių, susijusių su raštingumu DI srityje. Po 2026 m. liepos pakeitimo pareiga yra remti darbuotojų raštingumo DI srityje ugdymą, tačiau konkretaus lygio garantuoti neprivaloma. Europos Komisija nurodo, kad sertifikato nereikia, o šios pareigos vykdymą nacionalinės institucijos prižiūri nuo 2026 m. rugpjūčio 2 d. (2026 m. gruodžio duomenimis). Gera pradžia: trumpi praktiniai mokymai, pritaikyti jūsų užduotims, įrankiams ir duomenų naudojimo taisyklėms.',
+        answer: 'Taip, rekomenduojame, nors pagal ES Dirbtinio intelekto akto (DI akto) 4 straipsnį patys mokymai nėra privalomi. Nuo 2025 m. vasario 2 d. šis straipsnis reikalauja, kad DI sistemų tiekėjai ir diegėjai, įskaitant įmones, kurių darbuotojai darbe naudoja DI įrankius, imtųsi priemonių, susijusių su raštingumu DI srityje. Po 2026 m. liepos pakeitimo jie turi imtis priemonių, kurios padėtų ugdyti darbuotojų raštingumą DI srityje, tačiau konkretaus lygio garantuoti neprivalo. Europos Komisija nurodo, kad sertifikato nereikia, o šios pareigos vykdymą nacionalinės institucijos prižiūri nuo 2026 m. rugpjūčio 2 d. (2026 m. gruodžio duomenimis). Gera pradžia: trumpi praktiniai mokymai, pritaikyti jūsų užduotims, įrankiams ir duomenų naudojimo taisyklėms.',
       },
     ],
   },

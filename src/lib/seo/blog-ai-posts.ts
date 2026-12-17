@@ -221,6 +221,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   },
   'working-with-ai': {
     ...common('working-with-ai'),
+    modifiedTime: '2026-12-17',
     title: 'Working With AI: How to Use AI at Work in Business and Software Teams',
     seoTitle: 'Working With AI: How to Use AI at Work',
     description:

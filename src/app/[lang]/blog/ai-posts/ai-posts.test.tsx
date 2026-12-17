@@ -64,13 +64,14 @@ const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = {
 const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-12-10';
 /**
  * Last change of each AI post, all on 17 December 2026: the data post and automation moved to Eurostat's 2026 figures,
- * agents and data security were brought up to date
+ * agents and data security were brought up to date, working with AI corrected on what the AI Act asks about training
  */
 const UPDATED: Partial<Record<AiPostSlug, PublishedDay>> = {
   'ai-adoption-lithuania': '2026-12-17',
   'ai-agents-for-business': '2026-12-17',
   'ai-business-process-automation': '2026-12-17',
   'data-security-for-ai': '2026-12-17',
+  'working-with-ai': '2026-12-17',
 };
 const updated = (slug: AiPostSlug): PublishedDay => UPDATED[slug] ?? published(slug);
 
