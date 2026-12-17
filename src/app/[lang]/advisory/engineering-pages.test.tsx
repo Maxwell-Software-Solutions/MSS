@@ -112,13 +112,13 @@ it('says on the hire-a-developer page where each engagement link leads, in both 
   expect(linksOf(html(() => <HireDeveloperPage />, 'en', EN))).toEqual(
     expect.arrayContaining([
       ['Learn more about Sprint-in-a-Box', '/start-a-sprint'],
-      ['Learn more about the Engineering Partner Retainer', '/services/packages'],
+      ['Learn more about the Engineering Partner Retainer', '/services/packages#engineering-partner-retainer'],
     ])
   );
   expect(linksOf(html(() => <HireDeveloperPage />, 'lt', LT))).toEqual(
     expect.arrayContaining([
       ['Daugiau apie „Sprint-in-a-Box“', '/start-a-sprint'],
-      ['Daugiau apie inžinerijos partnerio abonementą', '/services/packages'],
+      ['Daugiau apie inžinerijos partnerio abonementą', '/services/packages#engineering-partner-retainer'],
     ])
   );
 });

@@ -160,7 +160,7 @@ describe('Lithuanian document cross-check page', () => {
     const { container } = render(<Page />);
     const video = container.querySelector('.doc-hero video')!;
     expect(video.getAttribute('poster')).toBe('/video/mss-shipment-check-poster.webp');
-    expect(screen.getByText('Tikras paleidimas: trys dokumentai, viena neatitiktis')).toBeInTheDocument();
+    expect(screen.getByText('Reali patikra: trys dokumentai, viena neatitiktis')).toBeInTheDocument();
   });
 
   it('has no accessibility violations', async () => {

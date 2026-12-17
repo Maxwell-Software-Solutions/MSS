@@ -70,7 +70,7 @@ describe('DemoClip', () => {
     expect(video.hasAttribute('src')).toBe(false);
     expect(container.querySelectorAll('source')).toHaveLength(0);
     expect(video.getAttribute('poster')).toBe('/video/mss-shipment-check-poster.webp');
-    expect(screen.getByText('Tikras paleidimas: trys dokumentai, viena neatitiktis')).toBeInTheDocument();
+    expect(screen.getByText('Reali patikra: trys dokumentai, viena neatitiktis')).toBeInTheDocument();
   });
 
   it('starts by itself only after the page has loaded and half of the clip is on screen', async () => {

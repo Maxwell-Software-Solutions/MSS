@@ -6,7 +6,7 @@ import './demo-clip.css';
 
 const VIDEO = '/video/mss-shipment-check-1080x1080.mp4';
 const POSTER = '/video/mss-shipment-check-poster.webp';
-const CAPTION = 'Tikras paleidimas: trys dokumentai, viena neatitiktis';
+const CAPTION = 'Reali patikra: trys dokumentai, viena neatitiktis';
 
 /** The file goes in only when the clip is about to play, so the page never waits for it. */
 function withSource(clip: HTMLVideoElement): HTMLVideoElement {

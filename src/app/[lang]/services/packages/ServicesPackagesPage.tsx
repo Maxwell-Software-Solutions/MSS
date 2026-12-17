@@ -6,6 +6,8 @@ import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import { CheckIcon } from '@/app/components/ui/LineIcon';
 
 interface PackageCardProps {
+  /** Anchor for links that name this package */
+  id?: string;
   name: string;
   /** The package's own page, where it has one: the name links to it */
   nameHref?: string;
@@ -20,6 +22,7 @@ interface PackageCardProps {
 }
 
 function PackageCard({
+  id,
   name,
   nameHref,
   price,
@@ -32,7 +35,7 @@ function PackageCard({
   highlighted = false,
 }: PackageCardProps): ReactElement {
   return (
-    <div className={highlighted ? 'tier tier-featured' : 'tier'}>
+    <div id={id} className={highlighted ? 'tier tier-featured' : 'tier'}>
       <div className="tier-name">
         {badge && <span className="tier-badge">{badge}</span>}
         <h2>
@@ -103,6 +106,7 @@ export default function ServicesPackagesPage(): ReactElement {
       ctaHref: '/start-a-sprint',
     },
     {
+      id: 'engineering-partner-retainer',
       name: ht('packages.retainer.name', 'Engineering Partner Retainer'),
       nameHref: '/services/hire-developer',
       price: ht('packages.retainer.price', 'Price on request'),
@@ -122,6 +126,7 @@ export default function ServicesPackagesPage(): ReactElement {
       highlighted: true,
     },
     {
+      id: 'ci-cd-accelerator',
       name: ht('packages.cicd.name', 'CI/CD Accelerator'),
       price: ht('packages.cicd.price', 'Price on request'),
       period: ht('packages.cicd.period', 'one-time'),

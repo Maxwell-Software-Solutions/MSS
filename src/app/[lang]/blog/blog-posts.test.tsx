@@ -184,7 +184,7 @@ describe('blog posts', () => {
     ['solid-principles', SolidPage, 'Code Quality Audit service', '/services/code-audit'],
     ['api-design-best-practices', ApiDesignPage, 'Code Quality Audit service', '/services/code-audit'],
     ['code-health-audit-business-impact', CodeHealthPage, 'full architecture, security, and performance review', '/services/code-audit'],
-    ['ci-cd-pipelines', CicdPage, 'CI/CD Pipeline Optimisation service', '/services/packages'],
+    ['ci-cd-pipelines', CicdPage, 'CI/CD Pipeline Optimisation service', '/services/packages#ci-cd-accelerator'],
     ['microservices-architecture', MicroservicesPage, 'Reliability Engineering service', '/services#engineering'],
     ['refactoring-legacy-code', RefactoringPage, 'Technical Debt Reduction service', '/services#engineering'],
     ['test-driven-development', TddPage, 'Testing Strategy & Implementation service', '/services#engineering'],

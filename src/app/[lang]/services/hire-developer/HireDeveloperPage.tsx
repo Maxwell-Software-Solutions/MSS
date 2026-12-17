@@ -46,7 +46,7 @@ export default function HireDeveloperPage(): ReactElement {
       price: ht('hireDev.engagement2.price', 'Price on request'),
       period: ht('hireDev.engagement2.period', 'per month'),
       description: ht('hireDev.engagement2.desc', 'A dedicated senior engineer, 3-5 days per week. Ongoing delivery, code review, architecture guidance, and async access.'),
-      href: '/services/packages',
+      href: '/services/packages#engineering-partner-retainer',
       cta: ht('hireDev.engagement2.cta', 'Learn more about the Engineering Partner Retainer'),
     },
   ];
