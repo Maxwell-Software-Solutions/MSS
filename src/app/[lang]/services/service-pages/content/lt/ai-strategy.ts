@@ -106,7 +106,8 @@ const content: ServicePageContent = {
               'Veiksmų planą: greitai pasiekiami rezultatai, prototipas naudai patikrinti ir rizikos, kurias reikia suvaldyti.',
             ],
             [
-              'DI naudojimo taisykles: kas ką tvirtina, kokius duomenis galima naudoti ir kaip tikrinami rezultatai.',
+              { link: 'DI naudojimo taisykles', href: '/blog/ai-use-policy' },
+              ': kas ką tvirtina, kokius duomenis galima naudoti ir kaip tikrinami rezultatai.',
             ],
             [
               'Mokymus jūsų komandai, kaip dirbti naujais įrankiais ir pagal naujus procesus, kad žinios liktų jūsų įmonėje.',

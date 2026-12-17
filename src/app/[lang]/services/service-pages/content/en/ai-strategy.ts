@@ -106,7 +106,8 @@ const content: ServicePageContent = {
               'A roadmap with quick wins, a prototype to prove value and the risks to manage.',
             ],
             [
-              'Rules for using AI: who approves what, which data may be used and how results are checked.',
+              { link: 'Rules for using AI', href: '/blog/ai-use-policy' },
+              ': who approves what, which data may be used and how results are checked.',
             ],
             [
               'Training for your team on the new tools and processes, so the knowledge stays in your company.',

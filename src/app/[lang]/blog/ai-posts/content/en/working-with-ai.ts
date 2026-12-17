@@ -238,7 +238,9 @@ const content: AiPostContent = {
       items: [
         [
           { strong: 'Name an owner and write a one-page AI policy:' },
-          ' approved tools, what data may go into them, what always needs human review and who to ask.',
+          ' approved tools, what data may go into them, what always needs human review and who to ask. You can start from ',
+          { link: 'our AI use policy text', href: '/blog/ai-use-policy' },
+          '.',
         ],
         [
           { strong: 'Pick three to five tasks' },

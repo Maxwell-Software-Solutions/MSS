@@ -251,7 +251,9 @@ const content: AiPostContent = {
       items: [
         [
           { strong: 'Paskirkite atsakingą asmenį ir parašykite vieno puslapio DI naudojimo taisykles:' },
-          ' kokie įrankiai patvirtinti, kokius duomenis į juos galima įkelti, kam visada reikia žmogaus patikros ir į ką kreiptis kilus klausimų.',
+          ' kokie įrankiai patvirtinti, kokius duomenis į juos galima įkelti, kam visada reikia žmogaus patikros ir į ką kreiptis kilus klausimų. Pradėti galite nuo ',
+          { link: 'mūsų parengto tvarkos teksto', href: '/blog/ai-use-policy' },
+          '.',
         ],
         [
           { strong: 'Pasirinkite nuo trijų iki penkių užduočių' },
