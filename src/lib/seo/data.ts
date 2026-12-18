@@ -293,34 +293,42 @@ export const PAGES: Record<string, PageMetadata> = {
     },
   },
   aiAgents: {
-    title: 'Custom AI Agents for Business in the EU',
+    title: 'Custom AI Agent Development Services in the EU',
     description:
-      'Custom AI agents for business in Lithuania and the EU: they sort requests, enter orders and update CRM and ERP records, while people approve key steps.',
-    keywords: ['custom AI agents for business', 'AI agent development', 'AI agents Lithuania', 'DI agentų kūrimas verslui'],
+      'Custom AI agent development for companies in Lithuania and the EU: agents that sort requests and update CRM and ERP records, and a person approves key actions.',
+    keywords: [
+      'custom AI agent development',
+      'custom AI agents for business',
+      'AI agent development',
+      'AI agents Lithuania',
+      'DI agentų kūrimas verslui',
+    ],
     canonical: '/services/ai-agents',
-    modifiedTime: '2026-12-17',
+    modifiedTime: '2026-12-18',
     lt: {
       title: 'DI agentų kūrimas verslui Lietuvoje ir ES',
       description:
-        'DI agentų kūrimas verslui Lietuvoje ir ES: agentai rūšiuoja užklausas, suveda užsakymus, atnaujina CRM ir ERP įrašus, o svarbius žingsnius tvirtina žmonės.',
+        'DI agentų kūrimas įmonėms Lietuvoje ir ES: agentai rūšiuoja užklausas, atnaujina CRM ir ERP įrašus, o svarbius veiksmus prieš juos atliekant tvirtina žmogus.',
     },
   },
   processAutomation: {
-    title: 'AI Business Process Automation for EU Companies',
+    title: 'AI Business Process Automation Services in the EU',
     description:
-      'AI business process automation for companies in Lithuania and the EU: less manual work on e-mails, orders and invoices, with people approving key steps.',
+      'AI business process automation services in Lithuania and the EU: less manual work on e-mails, orders and invoices, starting with one process and a pilot.',
     keywords: [
+      'AI business process automation services',
       'AI business process automation',
       'business process automation with AI',
       'AI workflow automation',
+      'verslo procesų automatizavimo paslaugos',
       'verslo procesų automatizavimas su DI',
     ],
     canonical: '/services/process-automation',
-    modifiedTime: '2026-12-17',
+    modifiedTime: '2026-12-18',
     lt: {
-      title: 'Verslo procesų automatizavimas su DI Lietuvoje',
+      title: 'Verslo procesų automatizavimo paslaugos su DI',
       description:
-        'Verslo procesų automatizavimas su DI įmonėms Lietuvoje ir ES: mažiau rankinio el. laiškų, užsakymų ir sąskaitų tvarkymo, o svarbius žingsnius tvirtina žmonės.',
+        'Verslo procesų automatizavimo su DI paslaugos Lietuvoje ir ES: mažiau rankinio darbo su el. laiškais, užsakymais ir sąskaitomis, pradedant nuo vieno proceso.',
     },
   },
   documentChecking: {

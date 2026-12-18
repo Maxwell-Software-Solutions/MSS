@@ -5,13 +5,15 @@ import type { AiPostContent } from '../../types';
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-agents-for-business/en.md.
  * One change: the link to /services points at /services/ai-agents, the matching service page.
  * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * On 18 Dec 2026 (Markdown updated first, then this file): the approval steps of 13 agent platforms became their own
+ * H2 (the id of the former H3 stays), each checked in its vendor's documentation that day, with setup advice.
  */
 const content: AiPostContent = {
   lang: 'en',
   title: 'AI Agents for Business: What They Can Do and How to Start',
   intro: [
     [
-      'An AI agent is software that uses a language model to work towards a goal: it decides the next step, uses tools such as your CRM, ERP, email or document system, and checks the result until the task is done or a person must step in. That sets AI agents for business apart from a chatbot, which answers questions, and from a fixed automation, which repeats the same steps every time. The safest way to start is one custom AI agent with a narrow task, minimal permissions and a person approving anything that is hard to undo.',
+      'An AI agent is software that uses a language model to work towards a goal: it decides the next step, uses tools such as your CRM, ERP, email or document system, and checks the result until the task is done or a person must step in. That sets AI agents for business apart from a chatbot, which answers questions, and from a fixed automation, which repeats the same steps every time. The safest way to start is one custom AI agent with a narrow task, minimal permissions and a person approving anything that is hard to undo. Below we also show which 13 agent platforms can enforce that approval before an agent changes your business systems, and how.',
     ],
   ],
   summary: {
@@ -25,6 +27,9 @@ const content: AiPostContent = {
       ],
       [
         'Give an agent only the tools and permissions it needs, and have a person approve actions that are hard to undo.',
+      ],
+      [
+        'Microsoft Copilot Studio, Salesforce Agentforce, n8n, Zapier, the OpenAI Agents SDK and other platforms can pause an agent until a person approves an action.',
       ],
       [
         'Benchmarks still show frequent agent failures on multi-step work, so test on real cases and log every action.',
@@ -172,6 +177,8 @@ const content: AiPostContent = {
       content: [
         'If the steps never change, a fixed automation is cheaper, faster and easier to audit (see our guide to ',
         { link: 'AI business process automation', href: '/blog/ai-business-process-automation' },
+        ' and our ',
+        { link: 'process automation service', href: '/services/process-automation' },
         ').',
       ],
     },
@@ -226,46 +233,201 @@ const content: AiPostContent = {
         "Design the approval step itself with care. In June 2026, after twelve months of testing deployed agent systems, Microsoft's AI Red Team reported that bypassing human approval, through methods such as consent fatigue and step-by-step escalation, was the most consistently exploited failure mode. It recommends splitting compound actions before they are shown for approval, and building approval prompts from the agent's actual tool calls, not from its own description of them. Keep approvals few and specific, so people still read them.",
       ],
     },
-    { type: 'h3', id: 'platforms-that-support-approval-steps', text: 'AI agent platforms that support approval steps' },
+    {
+      type: 'h2',
+      id: 'platforms-that-support-approval-steps',
+      text: 'Which AI agent platforms support approval steps before updating business systems?',
+    },
     {
       type: 'p',
       content: [
-        "Several agent platforms and frameworks can stop an agent before an action and wait for a person's decision. This is what their documentation says (in alphabetical order, checked on 17 December 2026; not a full list and not a recommendation):",
+        "Many of them do. On 18 December 2026 we checked the documentation of the 13 platforms below. Each describes a built-in way to stop an agent before a tool runs and wait for a person's decision, so the stop can sit in front of any action that writes to a CRM, ERP, accounting or ticketing system. In business platforms you usually switch it on per action or tool; in developer frameworks you mark the tool in code and build the approval screen yourself. Both lists are in alphabetical order. They are not a full market overview and not a recommendation.",
+      ],
+    },
+    { type: 'h3', id: 'approval-steps-in-business-platforms', text: 'Business automation and enterprise platforms' },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Microsoft Copilot Studio:' },
+          ' a workflow can stop at a ',
+          {
+            link: 'human review step',
+            href: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/workflows-human-in-the-loop',
+          },
+          ' that sends the request through Microsoft Teams or Outlook and continues when the person replies. An agent inside the workflow can also ask for help when it cannot continue confidently.',
+        ],
+        [
+          { strong: 'n8n:' },
+          ' a tool connected to an AI Agent node can ',
+          {
+            link: 'require human review',
+            href: 'https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools',
+          },
+          ' through a channel such as Slack, Microsoft Teams, Gmail or n8n Chat. An approved call runs with the input the AI proposed; a denied one is cancelled.',
+        ],
+        [
+          { strong: 'Salesforce Agentforce:' },
+          ' an agent action can ',
+          {
+            link: 'require user confirmation',
+            href: 'https://developer.salesforce.com/workshops/agentforce-workshop/employee-agents/3-flow-actions',
+          },
+          ': the agent restates the record and the intended change and waits for approval before the action runs. Salesforce calls this an important guardrail for any write operation.',
+        ],
+        [
+          { strong: 'ServiceNow:' },
+          ' an AI agent action in Workflow Studio can run in ',
+          {
+            link: 'supervised mode',
+            href: 'https://www.servicenow.com/docs/r/build-workflows/workflow-studio/use-an-ai-agent-action.html',
+          },
+          ", in which Now Assist asks a named support user to review and authorise the agent's work before the flow goes on.",
+        ],
+        [
+          { strong: 'UiPath:' },
+          ' a ',
+          {
+            link: "guardrail on an agent's tool",
+            href: 'https://docs.uipath.com/agents/automation-cloud/latest/user-guide/tool-guardrails',
+          },
+          ' can hand the call to a person before or after the tool runs. The ',
+          {
+            link: 'escalation',
+            href: 'https://docs.uipath.com/agents/automation-cloud/latest/user-guide/agent-escalations',
+          },
+          " goes through an action app in Action Center, and the agent then continues with the person's input or ends.",
+        ],
+        [
+          { strong: 'Workato:' },
+          ' a skill of an AI agent (Workato calls these agents genies) can ',
+          {
+            link: 'require user confirmation',
+            href: 'https://docs.workato.com/en/agentic/skills/user-confirmation.html',
+          },
+          ': the agent shows the skill and the parameter values it has prepared and waits for explicit approval before running it.',
+        ],
+        [
+          { strong: 'Zapier:' },
+          ' in an AI by Zapier step, which is replacing Zapier Agents, each tool has a ',
+          {
+            link: 'Require approval before running',
+            href: 'https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step',
+          },
+          ' setting. The run pauses, you get an email with a link to review the step, and rejecting it stops the run.',
+        ],
+      ],
+    },
+    { type: 'h3', id: 'approval-steps-in-developer-frameworks', text: 'Developer frameworks and cloud services' },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Amazon Bedrock AgentCore:' },
+          ' a tool defined as an ',
+          {
+            link: 'inline function',
+            href: 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html',
+          },
+          ' makes the managed harness pause and hand the call to your own code, which AWS names as the pattern for human approvals. The older Bedrock Agents, now Agents Classic, can also ',
+          {
+            link: 'ask users to confirm an action',
+            href: 'https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html',
+          },
+          ', but it has been ',
+          {
+            link: 'closed to new customers',
+            href: 'https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html',
+          },
+          ' since 30 July 2026.',
+        ],
+        [
+          { strong: 'Claude Agent SDK:' },
+          ' a ',
+          { link: 'canUseTool callback', href: 'https://code.claude.com/docs/en/agent-sdk/user-input' },
+          ' receives the tool name and input of every call that is not already allowed, and the agent waits until your code allows the call, with changed input if needed, or denies it.',
+        ],
+        [
+          { strong: 'Google Agent Development Kit (ADK):' },
+          ' a tool can ',
+          { link: 'require confirmation', href: 'https://adk.dev/tools-custom/confirmation/' },
+          ', always or depending on its input, and its execution pauses until the person confirms or rejects. It works from ADK Python 1.14.0, is experimental in TypeScript, Go and Kotlin, and does not support the database or Vertex AI session services.',
+        ],
+        [
+          { strong: 'LangChain:' },
+          ' its ',
+          {
+            link: 'human-in-the-loop middleware',
+            href: 'https://docs.langchain.com/oss/python/langchain/human-in-the-loop',
+          },
+          ' interrupts the tool calls you list so that a person can approve, edit or reject them. The agent needs a checkpointer to save its state and resume.',
+        ],
+        [
+          { strong: 'Microsoft Agent Framework:' },
+          ' a function tool ',
+          {
+            link: 'marked as requiring approval',
+            href: 'https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval',
+          },
+          ' returns an approval request with the function name and arguments instead of running, and runs only after the caller approves it.',
+        ],
+        [
+          { strong: 'OpenAI Agents SDK:' },
+          ' a tool can be ',
+          {
+            link: 'marked as needing approval',
+            href: 'https://openai.github.io/openai-agents-python/human_in_the_loop/',
+          },
+          ', always or call by call. The run pauses until a person approves or rejects the call, and the paused run can be saved and resumed later.',
+        ],
+      ],
+    },
+    {
+      type: 'h3',
+      id: 'how-to-set-up-approval-before-an-agent-writes',
+      text: 'How to set up approval before an agent writes to a business system',
+    },
+    {
+      type: 'p',
+      content: [
+        'Switching approval on is only the start. Whatever the platform, these choices decide whether it protects you:',
       ],
     },
     {
       type: 'ul',
       items: [
         [
-          { strong: 'Amazon Bedrock AgentCore:' },
-          ' a tool can be set up as an inline function; when the agent calls it, the run pauses and hands the call to your own code, which can ask a person first.',
+          { strong: 'Gate the tools that write.' },
+          ' Put the stop on the tool that changes something, such as updating a CRM record, posting an ERP order or sending a payment, not on the whole run, so searching and drafting stay fast.',
         ],
         [
-          { strong: 'LangChain:' },
-          ' its human-in-the-loop middleware holds a tool call so that a person can approve, edit or reject it.',
+          { strong: 'Let the platform enforce it.' },
+          ' A stop set in the platform or in code holds even if someone manipulates the agent; a line in the prompt such as "ask before you update" does not.',
         ],
         [
-          { strong: 'Microsoft Copilot Studio:' },
-          ' a workflow can pause at a point you choose until a person answers in Teams or Outlook, and an agent can ask for help when it is unsure.',
+          { strong: 'Show the real change.' },
+          " The person approving should see which record and fields change and the old and new values, taken from the tool call itself. As Salesforce's own workshop notes, confirmation stops an agent from acting without approval, but not from proposing the wrong action.",
         ],
         [
-          { strong: 'n8n:' },
-          ' a tool can require human review through a channel such as Slack, Microsoft Teams or Gmail; a denied action does not run.',
+          { strong: 'Name the approver and the default.' },
+          ' Decide who approves each kind of action and what happens if nobody answers. The safe default is that the action does not run.',
         ],
         [
-          { strong: 'OpenAI Agents SDK:' },
-          ' a tool can be marked as needing approval, always or case by case; the run pauses until a person approves or rejects the call.',
+          { strong: 'Keep permissions narrow.' },
+          " Give the agent's account only the rights its tools need, so it cannot reach your records by another route.",
         ],
         [
-          { strong: 'Zapier:' },
-          ' in AI by Zapier, which is replacing Zapier Agents, you can require approval for a tool; the run then pauses and asks for your approval before the tool is used.',
+          { strong: 'Log every decision.' },
+          ' Record each request, who answered it and how. Rejected requests show where the agent misreads the task.',
         ],
       ],
     },
     {
       type: 'p',
       content: [
-        "Switching approval on is only the start. Choose a stop that the platform enforces, not one that exists only in the agent's instructions. Then decide which actions need approval, who gives it, what that person sees and what happens if nobody answers.",
+        'This is how we set up the agents we build: see ',
+        { link: 'custom AI agent development', href: '/services/ai-agents' },
+        '.',
       ],
     },
     { type: 'h2', id: 'failure-modes-and-current-limits', text: 'Failure modes and current limits' },
@@ -400,7 +562,7 @@ const content: AiPostContent = {
         { link: 'custom AI agent services', href: '/services/ai-agents' },
         ' or ',
         { link: 'contact us', href: '/contact' },
-        '.',
+        '. The first call and a written note on one sample set are free; the pilot is paid.',
       ],
     },
   ],
@@ -430,8 +592,8 @@ const content: AiPostContent = {
         answer: "For sensitive or hard-to-undo actions, yes. OpenAI's agent guide recommends human oversight for actions such as cancelling orders, authorising large refunds or making payments until confidence in the agent grows. Low-risk steps such as searching and drafting can run alone, with logging and spot checks.",
       },
       {
-        question: 'Which AI agent platforms support approval steps?',
-        answer: 'Amazon Bedrock AgentCore, LangChain, Microsoft Copilot Studio, n8n, the OpenAI Agents SDK and AI by Zapier all document a way to pause before an action until a person approves it (checked on 17 December 2026; other platforms may offer it too). Whichever you use, first decide which actions need approval, who gives it and what that person sees.',
+        question: 'Which AI agent platforms support approval steps before updating business systems?',
+        answer: 'Many do. When we checked on 18 December 2026, the documentation of Microsoft Copilot Studio, n8n, Salesforce Agentforce, ServiceNow, UiPath, Workato and Zapier, and of the developer frameworks Amazon Bedrock AgentCore, Claude Agent SDK, Google ADK, LangChain, Microsoft Agent Framework and the OpenAI Agents SDK, described a way to pause an agent before an action until a person approves it. Put the stop on the tools that write to your business systems, and decide who approves and what happens if nobody answers.',
       },
       {
         question: 'Are AI agents regulated in the EU?',
@@ -483,28 +645,72 @@ const content: AiPostContent = {
         url: 'https://ai.meta.com/blog/practical-ai-agent-security/',
       },
       {
-        title: 'Tools, Amazon Bedrock AgentCore Developer Guide, AWS, accessed 17 Dec 2026',
-        url: 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html',
-      },
-      {
-        title: 'Human-in-the-loop, LangChain documentation, accessed 17 Dec 2026',
-        url: 'https://docs.langchain.com/oss/python/langchain/human-in-the-loop',
-      },
-      {
         title: 'Add human-in-the-loop gates to workflows, Microsoft Copilot Studio, Microsoft Learn, 24 Nov 2026',
         url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/workflows-human-in-the-loop',
       },
       {
-        title: 'Human-in-the-loop for tools, n8n Docs, accessed 17 Dec 2026',
+        title: 'Human-in-the-loop for tools, n8n Docs, accessed 18 Dec 2026',
         url: 'https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools',
       },
       {
-        title: 'Human-in-the-loop, OpenAI Agents SDK documentation, accessed 17 Dec 2026',
-        url: 'https://openai.github.io/openai-agents-python/human_in_the_loop/',
+        title: 'Exercise 3: Manage Cases with Flow Actions, Agentforce workshop, Salesforce Developers, accessed 18 Dec 2026',
+        url: 'https://developer.salesforce.com/workshops/agentforce-workshop/employee-agents/3-flow-actions',
+      },
+      {
+        title: 'Use an AI agent action, ServiceNow documentation (Brazil release), 10 Sep 2026',
+        url: 'https://www.servicenow.com/docs/r/build-workflows/workflow-studio/use-an-ai-agent-action.html',
+      },
+      {
+        title: 'Custom guardrails, UiPath Agents documentation, accessed 18 Dec 2026',
+        url: 'https://docs.uipath.com/agents/automation-cloud/latest/user-guide/tool-guardrails',
+      },
+      {
+        title: 'Escalations, UiPath Agents documentation, accessed 18 Dec 2026',
+        url: 'https://docs.uipath.com/agents/automation-cloud/latest/user-guide/agent-escalations',
+      },
+      {
+        title: 'Skills: User confirmation, Workato docs, accessed 18 Dec 2026',
+        url: 'https://docs.workato.com/en/agentic/skills/user-confirmation.html',
+      },
+      {
+        title: 'Add tools to your AI by Zapier step, Zapier Help Center, 28 Oct 2026',
+        url: 'https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step',
       },
       {
         title: 'Migrating from Agents to AI by Zapier, Zapier Help Center, 1 Oct 2026',
         url: 'https://help.zapier.com/hc/en-us/articles/47402591569805-Migrating-from-Agents-to-AI-by-Zapier',
+      },
+      {
+        title: 'Tools, Amazon Bedrock AgentCore Developer Guide, AWS, accessed 18 Dec 2026',
+        url: 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html',
+      },
+      {
+        title: 'Get user confirmation before invoking action group function, Amazon Bedrock User Guide, AWS, accessed 18 Dec 2026',
+        url: 'https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html',
+      },
+      {
+        title: 'Amazon Bedrock Agents Classic maintenance mode, Amazon Bedrock User Guide, AWS, accessed 18 Dec 2026',
+        url: 'https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html',
+      },
+      {
+        title: 'Handle approvals and user input, Claude Agent SDK, Anthropic, accessed 18 Dec 2026',
+        url: 'https://code.claude.com/docs/en/agent-sdk/user-input',
+      },
+      {
+        title: 'Action confirmations, Agent Development Kit (ADK), Google, accessed 18 Dec 2026',
+        url: 'https://adk.dev/tools-custom/confirmation/',
+      },
+      {
+        title: 'Human-in-the-loop, LangChain documentation, accessed 18 Dec 2026',
+        url: 'https://docs.langchain.com/oss/python/langchain/human-in-the-loop',
+      },
+      {
+        title: 'Using function tools with human in the loop approvals, Microsoft Agent Framework, Microsoft Learn, 4 Dec 2026',
+        url: 'https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval',
+      },
+      {
+        title: 'Human-in-the-loop, OpenAI Agents SDK documentation, accessed 18 Dec 2026',
+        url: 'https://openai.github.io/openai-agents-python/human_in_the_loop/',
       },
       {
         title: 'CRMArena-Pro: Holistic Assessment of LLM Agents Across Diverse Business Scenarios and Interactions, arXiv preprint, 24 May 2025',

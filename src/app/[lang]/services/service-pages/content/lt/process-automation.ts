@@ -3,17 +3,22 @@ import type { ServicePageContent } from '../../types';
 /**
  * Lithuanian text of /services/process-automation?lang=lt, converted word for word on 10 Dec 2026 from the
  * reviewed Markdown marketing/seo-2026-12/content/services/process-automation/lt.md (front matter and body).
+ * 18 Dec 2026: written for buyers (services title and H1, who it is for, how to start, what a pilot looks like, who
+ * provides it); the post /blog/ai-business-process-automation?lang=lt answers how to do it yourself.
  */
 const content: ServicePageContent = {
   slug: 'process-automation',
   lang: 'lt',
-  h1: 'Verslo procesų automatizavimas su DI įmonėms Lietuvoje ir ES',
-  metaTitle: 'Verslo procesų automatizavimas su DI Lietuvoje',
-  metaDescription: 'Verslo procesų automatizavimas su DI įmonėms Lietuvoje ir ES: mažiau rankinio el. laiškų, užsakymų ir sąskaitų tvarkymo, o svarbius žingsnius tvirtina žmonės.',
-  primaryKeyword: 'verslo procesų automatizavimas su DI',
+  h1: 'Verslo procesų automatizavimo su DI paslaugos įmonėms Lietuvoje ir ES',
+  metaTitle: 'Verslo procesų automatizavimo paslaugos su DI',
+  metaDescription: 'Verslo procesų automatizavimo su DI paslaugos Lietuvoje ir ES: mažiau rankinio darbo su el. laiškais, užsakymais ir sąskaitomis, pradedant nuo vieno proceso.',
+  primaryKeyword: 'verslo procesų automatizavimo paslaugos',
   intro: [
     [
       'Dirbtinis intelektas (DI) gali paruošti kasdien pasikartojančius biuro darbus jūsų jau naudojamuose įrankiuose: perskaityti el. laiškus, suvesti užsakymus, sutikrinti sąskaitas su važtaraščiais ir parengti atsakymus į vis tas pačias užklausas. Tokias verslo procesų automatizavimo su DI paslaugas teikia Maxwell Software Solutions, DI programinės įrangos kūrimo įmonė Vilniuje. Lietuvių ir anglų kalbomis dirbame su mažomis, vidutinėmis ir didesnėmis įmonėmis Lietuvoje ir visoje ES. Siekiame, kad jūsų komandai liktų mažiau rutininio darbo, o svarbius žingsnius ir toliau tvirtintų vardu nurodytas žmogus.',
+    ],
+    [
+      'Pradedame nuo vieno proceso: bandomajame projekte jis išbandomas su jūsų duomenimis, o dėl viso sprendimo kūrimo nusprendžiate tik tada, kai rezultatai jau išmatuoti.',
     ],
   ],
   sections: [
@@ -56,6 +61,124 @@ const content: ServicePageContent = {
           type: 'p',
           content: [
             'Žingsnius, kurie visada vyksta pagal tas pačias taisykles, automatizuojame įprastomis priemonėmis, o DI pasitelkiame tik ten, kur reikia skaityti ir vertinti, pavyzdžiui, laisvos formos el. laiškus, PDF dokumentus ir skenuotus failus.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'kam-tinka-verslo-procesu-automatizavimas-su-di',
+      heading: 'Kam tinka verslo procesų automatizavimas su DI',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Įmonėms, kurių komandos kas savaitę daug valandų skiria tam pačiam biuro darbui: skaito el. laiškus, perrašo užsakymus ir sąskaitas, sutikrina dokumentus tarpusavyje ar perkelia duomenis iš vienos sistemos į kitą. Geriausiai tinka, kai tenkinamos trys sąlygos:',
+          ],
+        },
+        {
+          type: 'ul',
+          items: [
+            ['Procesas vyksta kasdien ar kas savaitę, o jūsų įmonėje už jį atsako vienas žmogus.'],
+            ['Darbai prasideda nuo el. laiškų, PDF dokumentų, skenuotų failų ar lentelių.'],
+            ['Rezultatą gali patikrinti žmogus, o komanda jau sutaria, kaip procesas turi vykti.'],
+          ],
+        },
+        { type: 'p', content: ['Svarbiau ne sritis, o pats procesas. Tipinės sritys:'] },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'Pirkimai, finansai ir apskaita:' },
+              ' užsakymai, tiekėjų sąskaitos, važtaraščiai ir duomenų įvedimas.',
+            ],
+            [
+              { strong: 'Pardavimai ir klientų aptarnavimas:' },
+              ' užklausos, atsakymai ir CRM įrašų atnaujinimas.',
+            ],
+            [
+              { strong: 'Logistika ir sandėliavimas:' },
+              ' važtaraščiai, CMR ir pakavimo lapai, taip pat kitomis kalbomis.',
+            ],
+            [
+              { strong: 'Kokybės kontrolė:' },
+              ' sertifikatai ir kiti dokumentai, kurie turi atitikti užsakymą.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Jei jūsų sistemos jau keičiasi struktūrizuotais duomenimis per API, paprastesnis sprendimas gali būti įprasta integracija be DI, ir mes tai pasakysime.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'kaip-pradeti',
+      heading: 'Kaip pradėti',
+      blocks: [
+        {
+          type: 'ol',
+          items: [
+            [
+              { strong: '30 minučių pokalbis.' },
+              ' Nuotoliu, lietuvių ar anglų kalba: papasakojate, kuris procesas jūsų komandai atima daugiausia laiko, o mes įvertiname, ar jam tinka DI.',
+            ],
+            [
+              { strong: 'Vienas pavyzdinis rinkinys.' },
+              ' Pasirašome konfidencialumo sutartį, tada atsiunčiate kelis tipinius to proceso el. laiškus, užsakymus ar sąskaitas.',
+            ],
+            [
+              { strong: 'Rašytinė pastaba.' },
+              ' Aprašome, kaip DI tvarkytų šį rinkinį: kuriuos žingsnius jis paruoštų, kurie liktų pagal nustatytas taisykles ir kuriuos tvirtintų vardu nurodytas žmogus.',
+            ],
+            [
+              { strong: 'Bandomojo projekto pasiūlymas.' },
+              ' Jei norite tęsti, raštu gaunate darbų apimtį ir kainą, o mokamus darbus pradedame tik jums sutikus.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'kaip-atrodo-bandomasis-projektas',
+      heading: 'Kaip atrodo bandomasis projektas',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Bandomajame projekte automatizavimas išbandomas viename procese, dar prieš jums įsipareigojant daugiau:',
+          ],
+        },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'Vienas procesas, vienas atsakingas žmogus.' },
+              ' Automatizuojame vieną procesą nuo pradžios iki galo, o jūsų pusėje yra žmogus, kuris jį gerai išmano ir sprendžia dėl pakeitimų.',
+            ],
+            [
+              { strong: 'Pirmiausia pradiniai rodikliai.' },
+              ' Prieš ką nors keisdami, užfiksuojame, kiek laiko užtrunka vienas atvejis, kiek trunka visas apdorojimas, kiek būna taisymų ir išimčių, kad būtų su kuo palyginti.',
+            ],
+            [
+              { strong: 'Jūsų pačių duomenys.' },
+              ' Pirmąjį veikiantį prototipą su jūsų tikrais atvejais paprastai parengiame per kelias savaites ir susiejame jį tik su tomis sistemomis, kurių reikia procesui.',
+            ],
+            [
+              { strong: 'Išbandoma kartu su jūsų komanda.' },
+              ' Iš pradžių sistema tik teikia pasiūlymus, o žmonės dirba kaip įprasta. Kai rezultatai stabilūs, ji pradeda tvarkyti realius atvejus, o patvirtinimo žingsniai jau veikia.',
+            ],
+            [
+              { strong: 'Sprendimas pagal išmatuotus rezultatus.' },
+              ' Matote tuos pačius rodiklius kaip ir prieš projektą, įskaitant laiką, kurį žmonės skyrė tikrinimui, ir nusprendžiate, ar automatizavimą plėsti, koreguoti, ar sustabdyti.',
+            ],
           ],
         },
       ],
@@ -108,39 +231,6 @@ const content: ServicePageContent = {
             ],
             [
               'Sprendimo priežiūrą ir tobulinimą po paleidimo, jei to pageidaujate.',
-            ],
-          ],
-        },
-      ],
-    },
-    {
-      id: 'kur-tinka-verslo-procesu-automatizavimas-dirbtiniu-intelektu',
-      heading: 'Kur tinka verslo procesų automatizavimas dirbtiniu intelektu',
-      blocks: [
-        {
-          type: 'p',
-          content: [
-            'Nesvarbu, kokioje srityje veikia jūsų įmonė, toks automatizavimas tinka darbams, kurie dažnai kartojasi, prasideda nuo el. laiško, PDF dokumento, skenuoto failo ar lentelės ir kurių rezultatą gali patikrinti žmogus. Tipinės sritys:',
-          ],
-        },
-        {
-          type: 'ul',
-          items: [
-            [
-              { strong: 'Pirkimai, finansai ir apskaita:' },
-              ' užsakymai, tiekėjų sąskaitos, važtaraščiai ir duomenų įvedimas.',
-            ],
-            [
-              { strong: 'Pardavimai ir klientų aptarnavimas:' },
-              ' užklausos, atsakymai ir CRM įrašų atnaujinimas.',
-            ],
-            [
-              { strong: 'Logistika ir sandėliavimas:' },
-              ' važtaraščiai, CMR ir pakavimo lapai, taip pat kitomis kalbomis.',
-            ],
-            [
-              { strong: 'Kokybės kontrolė:' },
-              ' sertifikatai ir kiti dokumentai, kurie turi atitikti užsakymą.',
             ],
           ],
         },
@@ -221,6 +311,10 @@ const content: ServicePageContent = {
   faq: {
     heading: 'DUK',
     items: [
+      {
+        question: 'Kas teikia verslo procesų automatizavimo su DI paslaugas Lietuvoje?',
+        answer: 'Maxwell Software Solutions (Maxwell software solutions, MB, įmonės kodas 307462076), DI programinės įrangos kūrimo įmonė Vilniuje, automatizuoja verslo procesus su DI įmonėms visoje Lietuvoje ir ES. Dirbame nuotoliu, lietuvių ir anglų kalbomis: pokalbiai vyksta internetu, o pasirašius konfidencialumo sutartį dokumentus galite atsiųsti el. paštu, todėl vizitų nereikia.',
+      },
       {
         question: 'Kokius verslo procesus galite automatizuoti dirbtiniu intelektu?',
         answer: 'Automatizuojame dažnai pasikartojančius biuro procesus, kuriuose yra žingsnių, reikalaujančių skaityti ar vertinti informaciją. Pavyzdžiui, tai gali būti el. laiškų ir užklausų tvarkymas, užsakymų suvedimas, sąskaitų sutikrinimas ir duomenų įvedimas iš dokumentų. Pradžiai gerai tinka procesas, kuris vyksta kasdien ar kas savaitę ir kurio rezultatą gali patikrinti žmogus.',

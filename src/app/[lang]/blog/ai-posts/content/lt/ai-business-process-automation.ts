@@ -7,13 +7,16 @@ import type { AiPostContent } from '../../types';
  * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  * On 17 Dec 2026 the Eurostat figures moved to survey year 2026 (checked by adoption-data.test.ts against the saved
  * tables); the H2 id of that section stays, so links to it keep working.
+ * On 18 Dec 2026 (Markdown updated first, then this file): DI against rules and RPA, examples by department, the kinds
+ * of tools, two questions, the free rule, and links to the Lithuanian document checking pages where the text is about
+ * documents. The Eurostat section stays the second H2: adoption-data.test.ts checks its figures by position.
  */
 const content: AiPostContent = {
   lang: 'lt',
   title: 'Verslo procesų automatizavimas su DI: ką automatizuoti pirmiausia',
   intro: [
     [
-      'Verslo procesų automatizavimą dirbtiniu intelektu (DI) geriausia pradėti nuo dažno, pasikartojančio biuro darbo su tekstu: duomenų išgavimo iš dokumentų, el. laiškų ir užklausų rūšiavimo, duomenų perkėlimo tarp sistemų, atsakymų klientams juodraščių ir periodinių ataskaitų rengimo. Geram pirmajam projektui reikia trijų dalykų: vieno proceso, kuriame aišku, koks rezultatas teisingas, išmatuotų pradinių rodiklių ir žmogaus, kuris tvirtina viską, kas rizikinga. Toliau paaiškiname, kaip praktiškai vyksta verslo procesų automatizavimas su DI, kaip įvertinti rezultatą ir kur kontrolę turi išlaikyti žmonės.',
+      'Verslo procesų automatizavimą dirbtiniu intelektu (DI) geriausia pradėti nuo dažno, pasikartojančio biuro darbo su tekstu: duomenų išgavimo iš dokumentų, el. laiškų ir užklausų rūšiavimo, duomenų perkėlimo tarp sistemų, atsakymų klientams juodraščių ir periodinių ataskaitų rengimo. Geram pirmajam projektui reikia trijų dalykų: vieno proceso, kuriame aišku, koks rezultatas teisingas, išmatuotų pradinių rodiklių ir žmogaus, kuris tvirtina viską, kas rizikinga. Toliau paaiškiname, kaip praktiškai vyksta verslo procesų automatizavimas su DI: kuo jis skiriasi nuo taisyklėmis grindžiamo automatizavimo ir RPA, nuo kurių procesų ir įrankių pradėti, kaip įvertinti rezultatą ir kur kontrolę turi išlaikyti žmonės.',
     ],
   ],
   summary: {
@@ -54,6 +57,54 @@ const content: AiPostContent = {
         'Bendrovė Anthropic skiria darbo eigas (angl. workflows), kuriose modeliai ir įrankiai vykdo iš anksto kode numatytus žingsnius, ir agentus, kuriuose modelis pats sprendžia, kokius žingsnius atlikti ir kokius įrankius naudoti. Jos teigimu, agentai tinka atviro pobūdžio užduotims, kai sunku iš anksto numatyti, kiek žingsnių prireiks. Pirmajam projektui dažniausiai labiau tinka darbo eiga, nes kiekvienas jos žingsnis yra žinomas, jį galima išbandyti ir lengva registruoti. Kada geriau rinktis agentą, aiškiname ',
         { link: 'straipsnyje apie DI agentus verslui', href: '/blog/ai-agents-for-business' },
         '.',
+      ],
+    },
+    {
+      type: 'h3',
+      id: 'kuo-di-skiriasi-nuo-taisyklemis-grindziamo-automatizavimo-ir-rpa',
+      text: 'Kuo DI skiriasi nuo taisyklėmis grindžiamo automatizavimo ir RPA',
+    },
+    {
+      type: 'p',
+      content: [
+        'Dauguma verslo procesų automatizavimo sprendimų vis dar veikia pagal iš anksto nustatytas taisykles. Darbo eigų įrankis perkelia duomenis tarp sistemų, o robotizuotas procesų automatizavimas (RPA) programoje pakartoja tuos pačius spustelėjimus ir klavišų paspaudimus, kuriuos atliktų žmogus. Abu būdai greiti ir nuspėjami, kol įvestis atrodo taip, kaip numatyta taisyklėse. DI perima žingsnius, kuriuose reikia skaityti ar rašyti, t. y. tuos, kuriuose taisyklę sustabdytų naujas dokumento išdėstymas ar savais žodžiais parašyta kliento užklausa.',
+      ],
+    },
+    {
+      type: 'table',
+      head: ['Kriterijus', 'Taisyklės ir RPA', 'DI žingsniai procese'],
+      rows: [
+        [
+          'Kokią įvestį apdoroja',
+          'Struktūrizuotus duomenis, fiksuotas formas ir ekranus',
+          'El. laiškus, PDF failus, skenuotus dokumentus ir laisvą tekstą',
+        ],
+        [
+          'Kaip priimamas sprendimas',
+          'Pagal iš anksto parašytas taisykles',
+          'Modelis perskaito ir pasiūlo, o taisyklės patikrina rezultatą',
+        ],
+        [
+          'Kai įvestis pasikeičia',
+          'Sustoja arba reikia naujos taisyklės',
+          'Dažniausiai susitvarko, bet gali įtikinamai suklysti',
+        ],
+        [
+          'Kaip pasireiškia klaidos',
+          'Atvejis iškrenta iš proceso, ir tai pastebima',
+          'Įtikinama, bet klaidinga reikšmė, todėl reikia patikrų ir peržiūros',
+        ],
+        [
+          'Kam geriausiai tinka',
+          'Stabiliems, dažniems žingsniams su struktūrizuotais duomenimis',
+          'Skaitymui, rūšiavimui, duomenų išgavimui ir juodraščiams',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Praktikoje abu būdai derinami: DI skaito ir rengia juodraščius, taisyklės patikrina rezultatą ir nukreipia išimtis, integracijos kodas ar RPA įrašo duomenis į jūsų sistemas, o rizikingus žingsnius tvirtina žmonės.',
       ],
     },
     {
@@ -113,7 +164,11 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'DI perskaito sąskaitas faktūras, pirkimo užsakymus, sutartis ir formas, o reikiamus laukus (tiekėją, datas, sumas, prekių ar paslaugų eilutes, sutarties sąlygas) pateikia iš anksto nustatytu formatu. Jis taip pat gali patikrinti dokumentus pagal jūsų taisykles, pavyzdžiui, ar sąskaita faktūra atitinka pirkimo užsakymą. Patikros taisyklės (pavyzdžiui, eilučių sumos turi sutapti su bendra suma, o tiekėjas turi būti jūsų sistemoje) padeda aptikti akivaizdžias duomenų išgavimo klaidas. Visi neaiškūs atvejai perduodami žmogui.',
+        'DI perskaito sąskaitas faktūras, pirkimo užsakymus, sutartis ir formas, o reikiamus laukus (tiekėją, datas, sumas, prekių ar paslaugų eilutes, sutarties sąlygas) pateikia iš anksto nustatytu formatu. Jis taip pat gali patikrinti dokumentus pagal jūsų taisykles, pavyzdžiui, ar sąskaita faktūra atitinka pirkimo užsakymą. Patikros taisyklės (pavyzdžiui, eilučių sumos turi sutapti su bendra suma, o tiekėjas turi būti jūsų sistemoje) padeda aptikti akivaizdžias duomenų išgavimo klaidas. Visi neaiškūs atvejai perduodami žmogui. Kaip toks sutikrinimas veikia su sąskaitomis, važtaraščiais ir CMR, parodyta mūsų puslapyje apie ',
+        { link: 'dokumentų sutikrinimą su DI', href: '/lt/dokumentu-sutikrinimas' },
+        '. Paprastus sąrašus, pavyzdžiui, sąskaitos ir užsakymo eilutes iš Excel ar PDF, galite palyginti ir patys ',
+        { link: 'nemokamu sąrašų palyginimo įrankiu', href: '/lt/sarasu-palyginimas' },
+        '.',
       ],
     },
     { type: 'h3', id: 'el-laisku-ir-uzklausu-rusiavimas', text: 'El. laiškų ir užklausų rūšiavimas' },
@@ -148,6 +203,61 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'DI iš rodiklių ir pastabų parengia savaitės suvestines ir ataskaitas vadovybei, kuriose paaiškinama, kas pasikeitė. Rodiklius iš duomenų bazės gaukite įprastomis užklausomis, o modeliui leiskite parašyti tik juos paaiškinantį tekstą, kad jis pats nieko neskaičiuotų ir neišgalvotų skaičių. Prieš išplatinant ataskaitą, ją peržiūri atsakingas darbuotojas.',
+      ],
+    },
+    { type: 'h3', id: 'pavyzdziai-pagal-skyrius', text: 'Pavyzdžiai pagal skyrius' },
+    {
+      type: 'p',
+      content: [
+        'Tas pats principas tinka įvairioms komandoms. Kiekvienu atveju DI paruošia darbą, o tai, kas svarbu, tvirtina žmogus:',
+      ],
+    },
+    {
+      type: 'table',
+      head: ['Skyrius', 'Procesas', 'Ką atlieka DI', 'Ką tvirtina žmogus'],
+      rows: [
+        [
+          'Finansai ir apskaita',
+          'Tiekėjų sąskaitos faktūros',
+          'Išgauna duomenis ir susieja juos su užsakymais bei važtaraščiais',
+          'Mokėjimus ir išimtis',
+        ],
+        [
+          'Pirkimai',
+          'Užsakymų patvirtinimai',
+          'Palygina patvirtintas kainas, kiekius ir datas su užsakymu',
+          'Užsakymo pakeitimus',
+        ],
+        [
+          'Pardavimai ir klientų aptarnavimas',
+          'Gaunamos užklausos',
+          'Priskiria joms kategoriją, nukreipia jas ir parengia atsakymų juodraščius',
+          'Kiekvieną klientui siunčiamą atsakymą',
+        ],
+        [
+          'Logistika',
+          'Važtaraščiai ir CMR',
+          'Perskaito juos, taip pat kitomis kalbomis, ir sutikrina su užsakymu',
+          'Neatitikimus, prieš užregistruojant prekes',
+        ],
+        [
+          'Kokybės kontrolė',
+          'Sertifikatai',
+          'Patikrina, ar kiekvienas sertifikatas atitinka užsakymą ir specifikaciją',
+          'Kiekvieną neatitikimą',
+        ],
+        [
+          'Vadovybė',
+          'Savaitės ataskaitos',
+          'Parašo tekstą prie rodiklių, gautų iš jūsų duomenų bazės',
+          'Ataskaitą prieš ją išplatinant',
+        ],
+        [
+          'IT ir administravimas',
+          'Vidinės užklausos',
+          'Rūšiuoja kreipinius ir siūlo atsakymus pagal vidaus dokumentus',
+          'Prieigos teisių pakeitimus',
+        ],
       ],
     },
     {
@@ -235,6 +345,76 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'Tada sukurkite mažiausią veikiančią versiją. Anthropic pataria „ieškoti kuo paprastesnio sprendimo ir sudėtingumą didinti tik tada, kai to reikia“, o OpenAI vadove apie agentų kūrimą rašoma: „Pradėkite nedideliu mastu, išbandykite su realiais naudotojais ir galimybes plėskite palaipsniui“.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'irankiai-verslo-procesu-automatizavimui-su-di',
+      text: 'Įrankiai verslo procesų automatizavimui su DI',
+    },
+    {
+      type: 'p',
+      content: [
+        'Daugumai atvejų pakanka keturių rūšių įrankių, o daugelyje projektų jie derinami. Toliau minimi produktai yra tik pavyzdžiai, patikrinti kiekvieno tiekėjo dokumentacijoje 2026 m. gruodžio 18 d.; sąrašas nėra išsamus ir nėra rekomendacija.',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Darbo eigų platformos su DI žingsniais.' },
+          ' ',
+          { link: 'Microsoft Power Automate', href: 'https://learn.microsoft.com/en-us/ai-builder/prebuilt-invoice-processing' },
+          ' gali naudoti AI Builder iš anksto parengtą sąskaitų faktūrų modelį, kurio palaikomų kalbų sąraše yra ir lietuvių kalba. ',
+          {
+            link: 'Zapier',
+            href: 'https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step',
+          },
+          ' turi AI by Zapier žingsnį, kurio įrankiams galima nustatyti, kad prieš veikdami lauktų jūsų patvirtinimo. ',
+          {
+            link: 'n8n',
+            href: 'https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent',
+          },
+          ' turi DI agento mazgą (angl. AI Agent node), o šią platformą galite ',
+          { link: 'įdiegti savo infrastruktūroje', href: 'https://docs.n8n.io/deploy/host-n8n' },
+          '. Tokios platformos tinka, kai jūsų sistemoms jau yra paruoštų jungčių, o proceso logika paprasta.',
+        ],
+        [
+          { strong: 'RPA platformos su dokumentų DI.' },
+          ' ',
+          {
+            link: 'UiPath',
+            href: 'https://docs.uipath.com/ixp/automation-cloud/latest/overview/faq-capabilities-and-vision',
+          },
+          ' paslauga IXP paverčia dokumentus ir žinutes struktūrizuotais duomenimis, o ',
+          { link: 'Automation Anywhere', href: 'https://docs.automationanywhere.com/r/automation-360/da-introduction' },
+          ' sprendimas Document Automation išgauna duomenis iš sąskaitų faktūrų ir kitų dokumentų ir išimtis perduoda žmonėms. Jos tinka, kai darbas vyksta senesnėse kompiuterio programose, kurios neturi API.',
+        ],
+        [
+          { strong: 'Dokumentų DI paslaugos.' },
+          ' ',
+          {
+            link: 'Azure Document Intelligence',
+            href: 'https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/invoice?view=doc-intel-4.0.0',
+          },
+          ' turi sąskaitų faktūrų modelį 27 kalboms, ',
+          { link: 'Google Cloud Document AI', href: 'https://docs.cloud.google.com/document-ai/docs/processors-list' },
+          ' sąskaitų faktūrų analizatoriaus (angl. Invoice Parser) kalbų sąraše yra lietuvių, latvių ir estų kalbos, o ',
+          { link: 'Amazon Textract', href: 'https://docs.aws.amazon.com/textract/latest/dg/invoices-receipts.html' },
+          ' analizuoja sąskaitas faktūras ir kvitus. Visos trys paslaugos laukus ir eilutes grąžina struktūrizuotais duomenimis, tačiau darbo eigą, patikras ir patvirtinimus aplink jas vis tiek reikia sukurti.',
+        ],
+        [
+          { strong: 'Individualus sprendimas.' },
+          ' Fiksuotus žingsnius atlieka įprastas kodas, kalbos modelis skaito ir rengia juodraščius, o rezultatą tikrina jūsų taisyklės. Toks sprendimas tinka, kai procesas apima kelias sistemas, priklauso nuo jūsų verslo taisyklių arba duomenys turi likti jūsų infrastruktūroje, kurioje gali veikti atvirieji modeliai. Būtent tokius sprendimus kuriame mes: pažiūrėkite, ',
+          { link: 'kaip automatizuojame verslo procesus su DI', href: '/services/process-automation' },
+          '.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Kad ir ką pasirinktumėte, pirmiausia patikrinkite tris dalykus: kur tvarkomi duomenys ir ar tiekėjas pasirašo duomenų tvarkymo sutartį; ar registruojamas kiekvienas žingsnis ir sprendimas; ar patvirtinimo žingsnius užtikrina pats įrankis, o ne vien modeliui duotas nurodymas.',
       ],
     },
     { type: 'h2', id: 'kaip-ivertinti-rezultatus', text: 'Kaip įvertinti rezultatus' },
@@ -353,7 +533,7 @@ const content: AiPostContent = {
         { link: 'verslo procesų automatizavimo paslaugą', href: '/services/process-automation' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },
-        ', kad kartu aptartume jūsų pirmąjį automatizuojamą procesą.',
+        ', kad kartu aptartume jūsų pirmąjį automatizuojamą procesą. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
       ],
     },
   ],
@@ -375,8 +555,16 @@ const content: AiPostContent = {
         answer: 'Pradėkite nuo dažno, daug darbo su tekstu reikalaujančio proceso, kurio rezultatą žmogus gali greitai patikrinti, o klaidą nebrangu ištaisyti. Tinka duomenų išgavimas iš sąskaitų faktūrų, gaunamų el. laiškų ir užklausų rūšiavimas, duomenų perkėlimas tarp sistemų, atsakymų klientams juodraščių rengimas ir periodinių ataskaitų rašymas.',
       },
       {
+        question: 'Kuo verslo procesų automatizavimas su DI skiriasi nuo RPA?',
+        answer: 'RPA kartoja iš anksto nustatytus žingsnius, pavyzdžiui, spustelėjimus ir klavišų paspaudimus programoje, todėl tinka stabiliam, struktūrizuotam darbui, bet sustoja, kai pasikeičia dokumento išdėstymas ar formuluotė. Automatizuojant su DI, modelis pasitelkiamas tiems žingsniams, kuriuose reikia skaityti ar rašyti, pavyzdžiui, apdoroti el. laiškus, PDF failus ir skenuotus dokumentus. Rezultatą vis tiek tikrina taisyklės, o rizikingus žingsnius tvirtina žmonės. Daugelyje procesų naudojami abu būdai.',
+      },
+      {
         question: 'Ką rinktis: DI agentą ar iš anksto nustatytą darbo eigą?',
         answer: 'Pirmajam projektui dažniausiai tinka iš anksto nustatyta darbo eiga: žinomus žingsnius atlieka įprasta programinė įranga, o DI tenka tik skaitymas ir rašymas. Bendrovės Anthropic teigimu, agentai, kurie patys sprendžia, kokius žingsnius atlikti ir kokius įrankius naudoti, tinka atviro pobūdžio užduotims, kai sunku numatyti, kiek žingsnių prireiks.',
+      },
+      {
+        question: 'Kokie įrankiai naudojami verslo procesams automatizuoti su DI?',
+        answer: 'Darbo eigų platformos su DI žingsniais, pavyzdžiui, Microsoft Power Automate, Zapier ar n8n; RPA platformos su dokumentų DI, pavyzdžiui, UiPath ar Automation Anywhere; Microsoft, Google ar Amazon dokumentų DI paslaugos; arba individualus sprendimas, kai procesas apima kelias sistemas ar duomenys turi likti įmonėje. Rinkitės pagal tai, kokias sistemas naudojate, kur gali būti tvarkomi jūsų duomenys ir kiek žingsnių reikia DI.',
       },
       {
         question: 'Kaip įvertinti, ar automatizavimas su DI veikia?',
@@ -442,6 +630,42 @@ const content: AiPostContent = {
       {
         title: 'Generative AI at Work, Brynjolfsson, Li ir Raymond, Quarterly Journal of Economics, 2025 m.',
         url: 'https://doi.org/10.1093/qje/qjae044',
+      },
+      {
+        title: 'Invoice processing prebuilt AI model, AI Builder, Microsoft Learn, atnaujinta 2026 m. sausio 15 d.',
+        url: 'https://learn.microsoft.com/en-us/ai-builder/prebuilt-invoice-processing',
+      },
+      {
+        title: 'Add tools to your AI by Zapier step, Zapier pagalbos centras, atnaujinta 2026 m. spalio 28 d.',
+        url: 'https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step',
+      },
+      {
+        title: 'AI Agent node, n8n Docs, žiūrėta 2026 m. gruodžio 18 d.',
+        url: 'https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent',
+      },
+      {
+        title: 'Host n8n, n8n Docs, žiūrėta 2026 m. gruodžio 18 d.',
+        url: 'https://docs.n8n.io/deploy/host-n8n',
+      },
+      {
+        title: 'IXP: Capabilities and vision, UiPath dokumentacija, žiūrėta 2026 m. gruodžio 18 d.',
+        url: 'https://docs.uipath.com/ixp/automation-cloud/latest/overview/faq-capabilities-and-vision',
+      },
+      {
+        title: 'Document Automation, Automation 360 dokumentacija, Automation Anywhere, žiūrėta 2026 m. gruodžio 18 d.',
+        url: 'https://docs.automationanywhere.com/r/automation-360/da-introduction',
+      },
+      {
+        title: 'Invoice data extraction, Document Intelligence, Microsoft Learn, atnaujinta 2026 m. spalio 19 d.',
+        url: 'https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/invoice?view=doc-intel-4.0.0',
+      },
+      {
+        title: 'Processor list, Document AI, Google Cloud dokumentacija, žiūrėta 2026 m. gruodžio 18 d.',
+        url: 'https://docs.cloud.google.com/document-ai/docs/processors-list',
+      },
+      {
+        title: 'Analyzing invoices and receipts, Amazon Textract Developer Guide, AWS, žiūrėta 2026 m. gruodžio 18 d.',
+        url: 'https://docs.aws.amazon.com/textract/latest/dg/invoices-receipts.html',
       },
       {
         title: 'ROI of AI-assisted Software Development, DORA (Google Cloud), 2026 m. (2026.1 versija)',

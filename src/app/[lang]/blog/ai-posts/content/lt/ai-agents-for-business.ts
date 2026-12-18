@@ -5,13 +5,15 @@ import type { AiPostContent } from '../../types';
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-agents-for-business/lt.md.
  * One change: the link to /services points at /services/ai-agents, the matching service page.
  * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * On 18 Dec 2026 (Markdown updated first, then this file): the approval steps of 13 agent platforms became their own
+ * H2 (the id of the former H3 stays), each checked in its vendor's documentation that day, with setup advice.
  */
 const content: AiPostContent = {
   lang: 'lt',
   title: 'Individualūs DI agentai verslui: ką jie gali ir kaip pradėti',
   intro: [
     [
-      'Dirbtinio intelekto (DI) agentas yra programinė įranga, kuri, pasitelkdama kalbos modelį, siekia tikslo: pati nusprendžia, ką daryti toliau, naudojasi įrankiais, jungiančiais ją su jūsų CRM, ERP, el. pašto ar dokumentų sistemomis, ir tikrina rezultatą, kol užduotis bus atlikta arba prireiks žmogaus. Tuo DI agentai verslui skiriasi nuo pokalbių robotų, kurie atsako į klausimus, ir nuo įprasto automatizavimo, kuris kaskart kartoja tuos pačius žingsnius. Saugiausia pradėti nuo vieno individualaus DI agento, kuris atlieka siaurą užduotį ir turi minimalias teises, o viską, ką sunku atšaukti, tvirtina žmogus.',
+      'Dirbtinio intelekto (DI) agentas yra programinė įranga, kuri, pasitelkdama kalbos modelį, siekia tikslo: pati nusprendžia, ką daryti toliau, naudojasi įrankiais, jungiančiais ją su jūsų CRM, ERP, el. pašto ar dokumentų sistemomis, ir tikrina rezultatą, kol užduotis bus atlikta arba prireiks žmogaus. Tuo DI agentai verslui skiriasi nuo pokalbių robotų, kurie atsako į klausimus, ir nuo įprasto automatizavimo, kuris kaskart kartoja tuos pačius žingsnius. Saugiausia pradėti nuo vieno individualaus DI agento, kuris atlieka siaurą užduotį ir turi minimalias teises, o viską, ką sunku atšaukti, tvirtina žmogus. Toliau parodome ir 13 DI agentų platformų, kuriose galima nustatyti, kad agentas sustotų ir lauktų žmogaus patvirtinimo, prieš keisdamas duomenis jūsų verslo sistemose.',
     ],
   ],
   summary: {
@@ -25,6 +27,9 @@ const content: AiPostContent = {
       ],
       [
         'Agentui suteikite tik tuos įrankius ir teises, kurių jam reikia, o veiksmus, kuriuos sunku atšaukti, tegul tvirtina žmogus.',
+      ],
+      [
+        'Microsoft Copilot Studio, Salesforce Agentforce, n8n, Zapier, OpenAI Agents SDK ir kitos platformos gali sustabdyti agentą, kol žmogus patvirtins veiksmą.',
       ],
       [
         'Lyginamieji testai vis dar rodo, kad atlikdami kelių žingsnių darbus agentai dažnai klysta, todėl išbandykite juos su tikrais atvejais ir kiekvieną jų veiksmą įrašykite į žurnalą.',
@@ -172,6 +177,8 @@ const content: AiPostContent = {
       content: [
         'Jei žingsniai niekada nesikeičia, įprastas automatizavimas yra pigesnis, greitesnis ir lengviau audituojamas (žr. mūsų straipsnį apie ',
         { link: 'verslo procesų automatizavimą su DI', href: '/blog/ai-business-process-automation' },
+        ' ir ',
+        { link: 'verslo procesų automatizavimo paslaugą', href: '/services/process-automation' },
         ').',
       ],
     },
@@ -230,49 +237,200 @@ const content: AiPostContent = {
       ],
     },
     {
-      type: 'h3',
+      type: 'h2',
       id: 'platformos-su-patvirtinimo-zingsniu',
-      text: 'DI agentų platformos, kuriose yra patvirtinimo žingsnis',
+      text: 'Kuriose DI agentų platformose yra patvirtinimo žingsnis prieš keičiant duomenis verslo sistemose?',
     },
     {
       type: 'p',
       content: [
-        'Kai kuriose DI agentų platformose ir kūrimo įrankiuose agentą galima sustabdyti prieš veiksmą, kol nuspręs žmogus. Štai kas rašoma jų dokumentacijoje (abėcėlės tvarka, tikrinta 2026 m. gruodžio 17 d.; sąrašas neišsamus ir nėra rekomendacija):',
+        'Daugelyje. 2026 m. gruodžio 18 d. patikrinome toliau išvardytų 13 platformų dokumentaciją. Kiekvienoje jų aprašytas integruotas būdas sustabdyti agentą prieš įrankio vykdymą ir palaukti žmogaus sprendimo, todėl tokį sustabdymą galima numatyti prieš kiekvieną veiksmą, kuris keičia duomenis CRM, ERP, apskaitos ar užklausų valdymo sistemoje. Verslo platformose jis paprastai įjungiamas kiekvienam veiksmui ar įrankiui atskirai. Programavimo karkasuose įrankis pažymimas kode, o patvirtinimo sąsają tenka susikurti patiems. Abu sąrašai pateikti abėcėlės tvarka. Tai nėra išsami rinkos apžvalga ir ne rekomendacija.',
+      ],
+    },
+    { type: 'h3', id: 'patvirtinimas-verslo-platformose', text: 'Verslo automatizavimo ir įmonių platformos' },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Microsoft Copilot Studio:' },
+          ' darbo eiga gali sustoti ties ',
+          {
+            link: 'žmogaus peržiūros žingsniu',
+            href: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/workflows-human-in-the-loop',
+          },
+          ', kuris išsiunčia prašymą per Microsoft Teams ar Outlook ir tęsia darbą, kai žmogus atsako. Darbo eigoje veikiantis agentas taip pat gali pats paprašyti pagalbos, kai negali užtikrintai tęsti.',
+        ],
+        [
+          { strong: 'n8n:' },
+          ' prie DI agento mazgo (angl. AI Agent node) prijungtam įrankiui galima nustatyti ',
+          {
+            link: 'žmogaus peržiūrą',
+            href: 'https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools',
+          },
+          ' per Slack, Microsoft Teams, Gmail, n8n pokalbių langą ar kitą kanalą. Patvirtintas iškvietimas vykdomas su DI pasiūlytais duomenimis, o atmestas atšaukiamas.',
+        ],
+        [
+          { strong: 'Salesforce Agentforce:' },
+          ' agento veiksmui galima įjungti ',
+          {
+            link: 'naudotojo patvirtinimą',
+            href: 'https://developer.salesforce.com/workshops/agentforce-workshop/employee-agents/3-flow-actions',
+          },
+          ' (angl. require user confirmation): agentas pakartoja, kurį įrašą ir kaip ketina pakeisti, ir veiksmą atlieka tik gavęs patvirtinimą. Salesforce tai vadina svarbia apsaugos priemone kiekvienam duomenis keičiančiam veiksmui.',
+        ],
+        [
+          { strong: 'ServiceNow:' },
+          ' Workflow Studio DI agento veiksmas gali veikti ',
+          {
+            link: 'prižiūrimu režimu',
+            href: 'https://www.servicenow.com/docs/r/build-workflows/workflow-studio/use-an-ai-agent-action.html',
+          },
+          ' (angl. supervised mode): Now Assist paprašo nurodyto atsakingo naudotojo peržiūrėti ir patvirtinti agento darbą, ir tik tada darbo eiga tęsiama.',
+        ],
+        [
+          { strong: 'UiPath:' },
+          ' ',
+          {
+            link: 'agento įrankio apsaugos taisyklė',
+            href: 'https://docs.uipath.com/agents/automation-cloud/latest/user-guide/tool-guardrails',
+          },
+          ' (angl. guardrail) gali perduoti iškvietimą žmogui prieš įrankio vykdymą arba po jo. Toks ',
+          {
+            link: 'perdavimas žmogui',
+            href: 'https://docs.uipath.com/agents/automation-cloud/latest/user-guide/agent-escalations',
+          },
+          ' vyksta per Action Center veiksmų programėlę, o agentas tęsia darbą su žmogaus pateiktais duomenimis arba jį baigia.',
+        ],
+        [
+          { strong: 'Workato:' },
+          ' DI agento (Workato tokius agentus vadina genies) įgūdžiui (angl. skill) galima įjungti ',
+          { link: 'naudotojo patvirtinimą', href: 'https://docs.workato.com/en/agentic/skills/user-confirmation.html' },
+          ': agentas parodo, kurį įgūdį ketina paleisti ir kokias parametrų reikšmes parengė, ir laukia aiškaus patvirtinimo.',
+        ],
+        [
+          { strong: 'Zapier:' },
+          ' AI by Zapier žingsnyje, kuris keičia Zapier Agents, kiekvienam įrankiui yra nustatymas ',
+          {
+            link: '„Require approval before running“',
+            href: 'https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step',
+          },
+          '. Įjungus jį vykdymas sustoja, el. paštu gaunate nuorodą žingsniui peržiūrėti, o atmetus vykdymas nutraukiamas.',
+        ],
+      ],
+    },
+    { type: 'h3', id: 'patvirtinimas-programavimo-karkasuose', text: 'Programavimo karkasai ir debesijos paslaugos' },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Amazon Bedrock AgentCore:' },
+          ' įrankį apibrėžus kaip ',
+          {
+            link: 'įterptinę funkciją',
+            href: 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html',
+          },
+          ' (angl. inline function), valdoma agento aplinka (angl. managed harness) sustabdo vykdymą ir perduoda iškvietimą jūsų kodui. AWS tai nurodo kaip žmogaus patvirtinimo šabloną. Senesnis Bedrock Agents, dabar vadinamas Agents Classic, taip pat gali ',
+          {
+            link: 'paprašyti naudotojo patvirtinti veiksmą',
+            href: 'https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html',
+          },
+          ', tačiau nuo 2026 m. liepos 30 d. jis ',
+          {
+            link: 'naujiems klientams nebeprieinamas',
+            href: 'https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html',
+          },
+          '.',
+        ],
+        [
+          { strong: 'Claude Agent SDK:' },
+          ' ',
+          {
+            link: 'atgalinio iškvietimo funkcija canUseTool',
+            href: 'https://code.claude.com/docs/en/agent-sdk/user-input',
+          },
+          ' gauna kiekvieno dar neleisto iškvietimo įrankio pavadinimą ir duomenis, o agentas laukia, kol jūsų kodas iškvietimą leis (prireikus pakeitęs duomenis) arba atmes.',
+        ],
+        [
+          { strong: 'Google Agent Development Kit (ADK):' },
+          ' įrankiui galima nustatyti ',
+          { link: 'privalomą patvirtinimą', href: 'https://adk.dev/tools-custom/confirmation/' },
+          ' visada arba priklausomai nuo jo duomenų, ir įrankio vykdymas sustoja, kol žmogus patvirtins arba atmes. Funkcija veikia nuo ADK Python 1.14.0 versijos, TypeScript, Go ir Kotlin versijose ji dar eksperimentinė, o ADK duomenų bazės ir Vertex AI sesijų paslaugos jos nepalaiko.',
+        ],
+        [
+          { strong: 'LangChain:' },
+          ' ',
+          {
+            link: 'žmogaus dalyvavimo komponentas',
+            href: 'https://docs.langchain.com/oss/python/langchain/human-in-the-loop',
+          },
+          ' (angl. human-in-the-loop middleware) sustabdo nurodytų įrankių iškvietimus, kad žmogus galėtų juos patvirtinti, pataisyti arba atmesti. Kad agentas galėtų tęsti, reikia būsenos išsaugojimo mechanizmo (angl. checkpointer).',
+        ],
+        [
+          { strong: 'Microsoft Agent Framework:' },
+          ' ',
+          {
+            link: 'patvirtinimo reikalaujanti funkcija',
+            href: 'https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval',
+          },
+          ' iš karto nevykdoma: agentas grąžina patvirtinimo prašymą su funkcijos pavadinimu ir argumentais, o funkcija vykdoma tik tada, kai iškvietimą patvirtinate.',
+        ],
+        [
+          { strong: 'OpenAI Agents SDK:' },
+          ' įrankį galima ',
+          {
+            link: 'pažymėti kaip reikalaujantį patvirtinimo',
+            href: 'https://openai.github.io/openai-agents-python/human_in_the_loop/',
+          },
+          ' visada arba kiekvienu atveju atskirai. Vykdymas sustoja, kol žmogus iškvietimą patvirtins arba atmes, o sustabdytą vykdymą galima išsaugoti ir pratęsti vėliau.',
+        ],
+      ],
+    },
+    {
+      type: 'h3',
+      id: 'kaip-nustatyti-patvirtinima-pries-agentui-keiciant-duomenis',
+      text: 'Kaip nustatyti patvirtinimą, prieš agentui keičiant verslo sistemų duomenis',
+    },
+    {
+      type: 'p',
+      content: [
+        'Vien įjungti patvirtinimą nepakanka. Kad ir kokią platformą naudotumėte, nuo šių sprendimų priklauso, ar patvirtinimas jus iš tiesų apsaugos:',
       ],
     },
     {
       type: 'ul',
       items: [
         [
-          { strong: 'Amazon Bedrock AgentCore:' },
-          ' įrankį galima sukurti kaip įterptinę funkciją (angl. inline function). Kai agentas ją iškviečia, vykdymas sustoja, o iškvietimas perduodamas jūsų kodui, kuris pirmiausia gali atsiklausti žmogaus.',
+          { strong: 'Sustabdykite duomenis keičiančius įrankius.' },
+          ' Patvirtinimo reikalaukite tam įrankiui, kuris ką nors keičia, pavyzdžiui, atnaujina CRM įrašą, sukuria užsakymą ERP sistemoje ar siunčia mokėjimą, o ne visam agento darbui, kad paieška ir juodraščių rengimas vyktų greitai.',
         ],
         [
-          { strong: 'LangChain:' },
-          ' tam skirtas komponentas (angl. human-in-the-loop middleware) sulaiko įrankio iškvietimą, o žmogus gali jį patvirtinti, pataisyti arba atmesti.',
+          { strong: 'Tegu sustabdymą užtikrina platforma.' },
+          ' Platformoje ar kode nustatytas sustabdymas veikia net tada, kai kas nors bando agentu manipuliuoti, o instrukcijoje parašytas sakinys „prieš atnaujindamas paklausk“ tokios apsaugos nesuteikia.',
         ],
         [
-          { strong: 'Microsoft Copilot Studio:' },
-          ' darbo eigą galima sustabdyti pasirinktoje vietoje, kol žmogus atsakys per Teams ar Outlook, o agentas gali ir pats paprašyti pagalbos, kai nėra tikras, kaip tęsti.',
+          { strong: 'Rodykite tikrą pakeitimą.' },
+          ' Tvirtinantis žmogus turi matyti, kuris įrašas ir kurie laukai keičiami, kokios senos ir naujos reikšmės, o šie duomenys turi būti paimti iš paties įrankio iškvietimo. Kaip pažymima ir Salesforce mokymo medžiagoje, patvirtinimas neleidžia agentui veikti be leidimo, bet neapsaugo nuo to, kad jis pasiūlys klaidingą veiksmą.',
         ],
         [
-          { strong: 'n8n:' },
-          ' galima nustatyti, kad įrankio iškvietimą pirmiausia peržiūrėtų žmogus, pavyzdžiui, per Slack, Microsoft Teams ar Gmail. Atmestas veiksmas neatliekamas.',
+          { strong: 'Paskirkite tvirtinantįjį ir numatykite, kas vyksta be atsakymo.' },
+          ' Nuspręskite, kas tvirtina kiekvienos rūšies veiksmus ir kas nutinka, jei niekas neatsako. Saugiausia, kad tokiu atveju veiksmas nebūtų atliktas.',
         ],
         [
-          { strong: 'OpenAI Agents SDK:' },
-          ' galima nurodyti, kad įrankiui patvirtinimo reikia visada arba tik tam tikrais atvejais. Vykdymas sustoja, kol žmogus iškvietimą patvirtins arba atmes.',
+          { strong: 'Suteikite tik būtinas teises.' },
+          ' Agento paskyrai suteikite tik tas teises, kurių reikia jo įrankiams, kad jis negalėtų pasiekti jūsų įrašų kitu keliu.',
         ],
         [
-          { strong: 'Zapier:' },
-          ' sprendime AI by Zapier, kuris keičia Zapier Agents, galima nustatyti, kad prieš naudojant konkretų įrankį reikia patvirtinimo. Tada vykdymas sustoja ir jūsų paprašoma patvirtinti veiksmą.',
+          { strong: 'Registruokite kiekvieną sprendimą.' },
+          ' Užfiksuokite kiekvieną prašymą, kas į jį atsakė ir kaip. Atmesti prašymai parodo, kur agentas klaidingai supranta užduotį.',
         ],
       ],
     },
     {
       type: 'p',
       content: [
-        'Vien įjungti patvirtinimą nepakanka. Rinkitės sprendimą, kuriame agentą sustabdo pati platforma, o ne vien jam surašytos instrukcijos. Tada nuspręskite, kuriems veiksmams reikia patvirtinimo, kas jį suteikia, ką tas žmogus mato ir kas vyksta, jei niekas neatsako.',
+        'Būtent taip nustatome ir mūsų kuriamus agentus: plačiau puslapyje apie ',
+        { link: 'DI agentų kūrimą verslui', href: '/services/ai-agents' },
+        '.',
       ],
     },
     {
@@ -419,7 +577,7 @@ const content: AiPostContent = {
         { link: 'DI agentų kūrimo paslaugą', href: '/services/ai-agents' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },
-        '.',
+        '. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
       ],
     },
   ],
@@ -449,8 +607,8 @@ const content: AiPostContent = {
         answer: 'Taip, jei veiksmai jautrūs arba juos sunku atšaukti. OpenAI agentų kūrimo vadove rekomenduojama, kad jautrius veiksmus, pavyzdžiui, užsakymų atšaukimą, didelių sumų grąžinimo tvirtinimą ar mokėjimus, prižiūrėtų žmogus, kol pasitikėjimas agentu išaugs. Mažos rizikos žingsnius, pavyzdžiui, paiešką ir juodraščių rengimą, agentas gali atlikti savarankiškai, jei jo veiksmai registruojami ir atrankiniu būdu tikrinami.',
       },
       {
-        question: 'Kuriose DI agentų platformose yra patvirtinimo žingsnis?',
-        answer: 'Kaip sustabdyti agentą, kol žmogus patvirtins veiksmą, aprašyta Amazon Bedrock AgentCore, LangChain, Microsoft Copilot Studio, n8n, OpenAI Agents SDK ir AI by Zapier dokumentacijoje (tikrinta 2026 m. gruodžio 17 d.; tokią galimybę gali turėti ir kitos platformos). Kad ir kurią pasirinktumėte, pirmiausia nuspręskite, kuriems veiksmams reikia patvirtinimo, kas jį suteikia ir ką tas žmogus mato.',
+        question: 'Kuriose DI agentų platformose yra patvirtinimo žingsnis prieš keičiant duomenis verslo sistemose?',
+        answer: 'Daugelyje. Mūsų 2026 m. gruodžio 18 d. patikros duomenimis, būdas sustabdyti agentą prieš veiksmą, kol jį patvirtins žmogus, aprašytas Microsoft Copilot Studio, n8n, Salesforce Agentforce, ServiceNow, UiPath, Workato ir Zapier, taip pat programavimo karkasų Amazon Bedrock AgentCore, Claude Agent SDK, Google ADK, LangChain, Microsoft Agent Framework ir OpenAI Agents SDK dokumentacijoje. Sustabdymą numatykite įrankiams, kurie keičia duomenis jūsų verslo sistemose, ir nuspręskite, kas tvirtina ir kas vyksta, jei niekas neatsako.',
       },
       {
         question: 'Ar DI agentai ES reguliuojami?',
@@ -502,28 +660,72 @@ const content: AiPostContent = {
         url: 'https://ai.meta.com/blog/practical-ai-agent-security/',
       },
       {
-        title: 'Tools, Amazon Bedrock AgentCore Developer Guide, AWS, žiūrėta 2026-12-17',
-        url: 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html',
-      },
-      {
-        title: 'Human-in-the-loop, LangChain dokumentacija, žiūrėta 2026-12-17',
-        url: 'https://docs.langchain.com/oss/python/langchain/human-in-the-loop',
-      },
-      {
         title: 'Add human-in-the-loop gates to workflows, Microsoft Copilot Studio, Microsoft Learn, 2026-11-24',
         url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/workflows-human-in-the-loop',
       },
       {
-        title: 'Human-in-the-loop for tools, n8n Docs, žiūrėta 2026-12-17',
+        title: 'Human-in-the-loop for tools, n8n Docs, žiūrėta 2026-12-18',
         url: 'https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools',
       },
       {
-        title: 'Human-in-the-loop, OpenAI Agents SDK dokumentacija, žiūrėta 2026-12-17',
-        url: 'https://openai.github.io/openai-agents-python/human_in_the_loop/',
+        title: 'Exercise 3: Manage Cases with Flow Actions, Agentforce workshop, Salesforce Developers, žiūrėta 2026-12-18',
+        url: 'https://developer.salesforce.com/workshops/agentforce-workshop/employee-agents/3-flow-actions',
+      },
+      {
+        title: 'Use an AI agent action, ServiceNow dokumentacija (Brazil versija), 2026-09-10',
+        url: 'https://www.servicenow.com/docs/r/build-workflows/workflow-studio/use-an-ai-agent-action.html',
+      },
+      {
+        title: 'Custom guardrails, UiPath Agents dokumentacija, žiūrėta 2026-12-18',
+        url: 'https://docs.uipath.com/agents/automation-cloud/latest/user-guide/tool-guardrails',
+      },
+      {
+        title: 'Escalations, UiPath Agents dokumentacija, žiūrėta 2026-12-18',
+        url: 'https://docs.uipath.com/agents/automation-cloud/latest/user-guide/agent-escalations',
+      },
+      {
+        title: 'Skills: User confirmation, Workato docs, žiūrėta 2026-12-18',
+        url: 'https://docs.workato.com/en/agentic/skills/user-confirmation.html',
+      },
+      {
+        title: 'Add tools to your AI by Zapier step, Zapier pagalbos centras, 2026-10-28',
+        url: 'https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step',
       },
       {
         title: 'Migrating from Agents to AI by Zapier, Zapier pagalbos centras, 2026-10-01',
         url: 'https://help.zapier.com/hc/en-us/articles/47402591569805-Migrating-from-Agents-to-AI-by-Zapier',
+      },
+      {
+        title: 'Tools, Amazon Bedrock AgentCore Developer Guide, AWS, žiūrėta 2026-12-18',
+        url: 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html',
+      },
+      {
+        title: 'Get user confirmation before invoking action group function, Amazon Bedrock User Guide, AWS, žiūrėta 2026-12-18',
+        url: 'https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html',
+      },
+      {
+        title: 'Amazon Bedrock Agents Classic maintenance mode, Amazon Bedrock User Guide, AWS, žiūrėta 2026-12-18',
+        url: 'https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html',
+      },
+      {
+        title: 'Handle approvals and user input, Claude Agent SDK, Anthropic, žiūrėta 2026-12-18',
+        url: 'https://code.claude.com/docs/en/agent-sdk/user-input',
+      },
+      {
+        title: 'Action confirmations, Agent Development Kit (ADK), Google, žiūrėta 2026-12-18',
+        url: 'https://adk.dev/tools-custom/confirmation/',
+      },
+      {
+        title: 'Human-in-the-loop, LangChain dokumentacija, žiūrėta 2026-12-18',
+        url: 'https://docs.langchain.com/oss/python/langchain/human-in-the-loop',
+      },
+      {
+        title: 'Using function tools with human in the loop approvals, Microsoft Agent Framework, Microsoft Learn, 2026-12-04',
+        url: 'https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval',
+      },
+      {
+        title: 'Human-in-the-loop, OpenAI Agents SDK dokumentacija, žiūrėta 2026-12-18',
+        url: 'https://openai.github.io/openai-agents-python/human_in_the_loop/',
       },
       {
         title: 'CRMArena-Pro: Holistic Assessment of LLM Agents Across Diverse Business Scenarios and Interactions, arXiv išankstinė publikacija, 2025-05-24',

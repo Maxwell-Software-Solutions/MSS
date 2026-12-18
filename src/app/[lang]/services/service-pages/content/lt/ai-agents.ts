@@ -3,13 +3,15 @@ import type { ServicePageContent } from '../../types';
 /**
  * Lithuanian text of /services/ai-agents?lang=lt, converted word for word on 10 Dec 2026 from the
  * reviewed Markdown marketing/seo-2026-12/content/services/ai-agents/lt.md (front matter and body).
+ * 18 Dec 2026: written for buyers (who it is for, approval steps, how to start, what a pilot
+ * looks like, who builds them); the post /blog/ai-agents-for-business?lang=lt explains agents and compares platforms.
  */
 const content: ServicePageContent = {
   slug: 'ai-agents',
   lang: 'lt',
   h1: 'DI agentų kūrimas verslui: agentai, kurie dirba jūsų sistemose',
   metaTitle: 'DI agentų kūrimas verslui Lietuvoje ir ES',
-  metaDescription: 'DI agentų kūrimas verslui Lietuvoje ir ES: agentai rūšiuoja užklausas, suveda užsakymus, atnaujina CRM ir ERP įrašus, o svarbius žingsnius tvirtina žmonės.',
+  metaDescription: 'DI agentų kūrimas įmonėms Lietuvoje ir ES: agentai rūšiuoja užklausas, atnaujina CRM ir ERP įrašus, o svarbius veiksmus prieš juos atliekant tvirtina žmogus.',
   primaryKeyword: 'DI agentų kūrimas verslui',
   intro: [
     [
@@ -57,6 +59,58 @@ const content: ServicePageContent = {
       ],
     },
     {
+      id: 'kam-tinka-individualus-di-agentai',
+      heading: 'Kam tinka individualūs DI agentai',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Įmonėms, kuriose žmonės tą pačią užduotį dabar atlieka rankiniu būdu keliose sistemose: atsako į užklausas, suveda užsakymus, atnaujina įrašus ar tikrina dokumentus. Agentas geriausiai tinka, kai tenkinamos trys sąlygos:',
+          ],
+        },
+        {
+          type: 'ul',
+          items: [
+            [
+              'Įvestis nestruktūrizuota, pavyzdžiui, el. laiškai, žinutės ar PDF failai, o žingsniai kiekvienu atveju skiriasi.',
+            ],
+            ['Galimų veiksmų nedaug, o rezultatą galima patikrinti pagal ankstesnius atvejus.'],
+            ['Klaidas galima pastebėti, kol jos dar nepadarė žalos, arba jas pigu ištaisyti.'],
+          ],
+        },
+        { type: 'p', content: ['Tipinės sritys:'] },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'Klientų aptarnavimas ir pardavimai:' },
+              ' užklausos, atsakymai ir CRM įrašų atnaujinimas.',
+            ],
+            [
+              { strong: 'Pirkimai ir finansai:' },
+              ' užsakymai, sąskaitos ir tiekėjų dokumentai.',
+            ],
+            [
+              { strong: 'Logistika ir sandėliavimas:' },
+              ' važtaraščiai, CMR ir pakavimo lapai.',
+            ],
+            [
+              { strong: 'Administravimas ir IT:' },
+              ' vidinės užklausos, kreipiniai ir įrašai.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Svarbiau ne sritis, o aiški, pasikartojanti užduotis. Jei žingsniai niekada nesikeičia, paprastesnė ir pigesnė bus automatizuota darbo eiga, ir mes ją pasiūlysime: žr. ',
+            { link: 'verslo procesų automatizavimas su DI', href: '/services/process-automation' },
+            '.',
+          ],
+        },
+      ],
+    },
+    {
       id: 'kaip-vyksta-di-agentu-kurimas-verslui',
       heading: 'Kaip vyksta DI agentų kūrimas verslui',
       blocks: [
@@ -90,6 +144,113 @@ const content: ServicePageContent = {
       ],
     },
     {
+      id: 'patvirtinimo-zingsniai-pries-agentui-keiciant-duomenis',
+      heading: 'Patvirtinimo žingsniai, prieš agentui keičiant jūsų sistemų duomenis',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Prieš paleisdami agentą, su jumis kiekvienam įrankiui atskirai susitariame, ką agentas gali daryti savarankiškai, o kas laukia žmogaus sprendimo:',
+          ],
+        },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'Skaitymas ir juodraščiai' },
+              ' (įrašų paieška, užklausų rūšiavimas, atsakymų juodraščiai): agentas dirba savarankiškai, o kiekvienas žingsnis registruojamas.',
+            ],
+            [
+              { strong: 'Atšaukiami pakeitimai jūsų sistemose' },
+              ' (CRM laukas, užsakymo juodraštis): leidžiami sutartose ribose, registruojami ir atrankiniu būdu tikrinami.',
+            ],
+            [
+              { strong: 'Išoriniai ar sunkiai atšaukiami veiksmai' },
+              ' (žinutė klientui, mokėjimas, trynimas, teisių keitimas): agentas sustoja, o kiekvieną tokį veiksmą tvirtina vardu nurodytas žmogus.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Sustabdymą nustatome platformoje ar kode, o ne vien agento instrukcijose. Tvirtinantis žmogus mato tikrą pakeitimą: kurį įrašą, kuriuos laukus ir kokias senas bei naujas reikšmes agentas keičia. Jei į prašymą niekas neatsako, veiksmas pagal nutylėjimą neatliekamas. Kuriose DI agentų platformose yra patvirtinimo žingsnis ir kaip jis veikia, aiškiname straipsnyje apie ',
+            { link: 'DI agentus verslui', href: '/blog/ai-agents-for-business' },
+            '.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'kaip-pradeti',
+      heading: 'Kaip pradėti',
+      blocks: [
+        {
+          type: 'ol',
+          items: [
+            [
+              { strong: '30 minučių pokalbis.' },
+              ' Nuotoliu, lietuvių ar anglų kalba: papasakojate, kokią užduotį norėtumėte patikėti agentui ir kokias sistemas ji apima.',
+            ],
+            [
+              { strong: 'Vienas pavyzdinis rinkinys.' },
+              ' Pasirašome konfidencialumo sutartį, tada atsiunčiate kelias tipines užklausas ar dokumentus, kuriuos agentas tvarkytų.',
+            ],
+            [
+              { strong: 'Rašytinė pastaba.' },
+              ' Aprašome, kaip agentas tvarkytų šį rinkinį: kokių įrankių jam reikėtų, ką jis darytų savarankiškai ir kuriuos žingsnius tvirtintų vardu nurodytas žmogus.',
+            ],
+            [
+              { strong: 'Bandomojo projekto pasiūlymas.' },
+              ' Jei norite tęsti, raštu gaunate darbų apimtį ir kainą, o mokamus darbus pradedame tik jums sutikus.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'kaip-atrodo-bandomasis-projektas',
+      heading: 'Kaip atrodo bandomasis projektas',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Bandomasis projektas parodo, kaip agentas atlieka vieną užduotį, dar prieš suteikiant jam daugiau prieigos:',
+          ],
+        },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'Viena užduotis, iš pradžių tik skaitymo prieiga.' },
+              ' Agentas gali ieškoti informacijos ir rengti juodraščius, bet nieko nekeičia, kol jo rezultatai nėra stabilūs.',
+            ],
+            [
+              { strong: 'Jūsų ankstesni atvejai kaip testų rinkinys.' },
+              ' Kelios dešimtys tikrų atvejų su žinomais rezultatais, įskaitant keblius, parodo, kaip dažnai agentas neklysta.',
+            ],
+            [
+              { strong: 'Toliau juodraščių režimas.' },
+              ' Agentas siūlo, jūsų žmonės sprendžia, o rezultatai palyginami su tuo, kaip užduotis atliekama dabar.',
+            ],
+            [
+              { strong: 'Teisės keisti duomenis suteikiamos po vieną įrankį.' },
+              ' Kiekvienam įrankiui nustatome patvirtinimo žingsnį ir žingsnių, pakartotinių bandymų bei išlaidų ribas.',
+            ],
+            [
+              { strong: 'Sprendimas pagal išmatuotus rezultatus.' },
+              ' Nusprendžiate, ar agento darbą plėsti, koreguoti, ar sustabdyti.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
       id: 'ka-gausite',
       heading: 'Ką gausite',
       blocks: [
@@ -117,40 +278,6 @@ const content: ServicePageContent = {
             ],
           ],
         },
-      ],
-    },
-    {
-      id: 'kur-di-agentai-verslui-tinka-geriausiai',
-      heading: 'Kur DI agentai verslui tinka geriausiai',
-      blocks: [
-        {
-          type: 'p',
-          content: [
-            'Agentas tinka ten, kur užduotys gaunamos el. laiškais, žinutėmis ar dokumentais, žingsniai kiekvienu atveju skiriasi, o rezultatą gali patikrinti žmogus. Tipinės sritys:',
-          ],
-        },
-        {
-          type: 'ul',
-          items: [
-            [
-              { strong: 'Klientų aptarnavimas ir pardavimai:' },
-              ' užklausos, atsakymai ir CRM įrašų atnaujinimas.',
-            ],
-            [
-              { strong: 'Pirkimai ir finansai:' },
-              ' užsakymai, sąskaitos ir tiekėjų dokumentai.',
-            ],
-            [
-              { strong: 'Logistika ir sandėliavimas:' },
-              ' važtaraščiai, CMR ir pakavimo lapai.',
-            ],
-            [
-              { strong: 'Administravimas ir IT:' },
-              ' vidinės užklausos, kreipiniai ir įrašai.',
-            ],
-          ],
-        },
-        { type: 'p', content: ['Svarbiau ne sritis, o aiški, pasikartojanti užduotis.'] },
       ],
     },
     {
@@ -226,6 +353,10 @@ const content: ServicePageContent = {
   faq: {
     heading: 'DUK',
     items: [
+      {
+        question: 'Kas kuria individualius DI agentus įmonėms Lietuvoje?',
+        answer: 'Maxwell Software Solutions (Maxwell software solutions, MB, įmonės kodas 307462076), DI programinės įrangos kūrimo įmonė Vilniuje, kuria individualius DI agentus įmonėms Lietuvoje, kitose Baltijos šalyse ir visoje ES. Dirbame nuotoliu, lietuvių ir anglų kalbomis: pokalbiai vyksta internetu, o pasirašius konfidencialumo sutartį dokumentus galite atsiųsti el. paštu.',
+      },
       {
         question: 'Ar DI agentas gali suklysti? Kas išlaiko kontrolę?',
         answer: 'Gali, todėl pats nieko svarbaus netvirtina. Kiekvienas agentas veikia aiškiai nustatytose ribose, svarbius žingsnius tvirtina vardu nurodytas žmogus, o visi agento veiksmai įrašomi į žurnalą. Prieš paleidimą agentą tikriname vertinimo rinkiniais, todėl modelio ar instrukcijų pakeitimai patikrinami anksčiau, nei pasiekia jūsų naudotojus.',

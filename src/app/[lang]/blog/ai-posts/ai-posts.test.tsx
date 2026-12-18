@@ -63,14 +63,16 @@ const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = {
 };
 const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-12-10';
 /**
- * Last change of each AI post: on 17 December 2026 the data post and automation moved to Eurostat's 2026 figures and
- * agents and data security were brought up to date; on 18 December 2026 AI in software development (AI-assisted coding,
- * the lifecycle), context engineering (prompt engineering, tools and memory, long tasks) and working with AI (agents)
+ * Last change of each AI post. On 17 December 2026 the data post moved to Eurostat's 2026 figures, data security was
+ * brought up to date and working with AI corrected on what the AI Act asks about training. On 18 December 2026
+ * automation gained AI against RPA, examples by department and the kinds of tools; agents the approval steps of
+ * 13 platforms; AI in software development AI-assisted coding and the lifecycle; context engineering prompt
+ * engineering, tools and memory and long tasks; and working with AI a section on agents.
  */
 const UPDATED: Partial<Record<AiPostSlug, PublishedDay>> = {
   'ai-adoption-lithuania': '2026-12-17',
-  'ai-agents-for-business': '2026-12-17',
-  'ai-business-process-automation': '2026-12-17',
+  'ai-agents-for-business': '2026-12-18',
+  'ai-business-process-automation': '2026-12-18',
   'data-security-for-ai': '2026-12-17',
   'working-with-ai': '2026-12-18',
   'ai-context-engineering': '2026-12-18',

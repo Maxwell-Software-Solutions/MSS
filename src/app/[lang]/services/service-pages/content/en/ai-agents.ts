@@ -3,14 +3,16 @@ import type { ServicePageContent } from '../../types';
 /**
  * English text of /services/ai-agents, converted word for word on 10 Dec 2026 from the
  * reviewed Markdown marketing/seo-2026-12/content/services/ai-agents/en.md (front matter and body).
+ * 18 Dec 2026: written for buyers (development title and H1, who it is for, approval steps, how to start, what a pilot
+ * looks like, who builds them); the post /blog/ai-agents-for-business explains agents and compares platforms.
  */
 const content: ServicePageContent = {
   slug: 'ai-agents',
   lang: 'en',
-  h1: 'Custom AI agents for business that work inside your systems',
-  metaTitle: 'Custom AI Agents for Business in the EU',
-  metaDescription: 'Custom AI agents for business in Lithuania and the EU: they sort requests, enter orders and update CRM and ERP records, while people approve key steps.',
-  primaryKeyword: 'custom AI agents for business',
+  h1: 'Custom AI agent development: agents that work inside your systems',
+  metaTitle: 'Custom AI Agent Development Services in the EU',
+  metaDescription: 'Custom AI agent development for companies in Lithuania and the EU: agents that sort requests and update CRM and ERP records, and a person approves key actions.',
+  primaryKeyword: 'custom AI agent development',
   intro: [
     [
       'We build custom AI agents for business: software that reads, decides and acts inside the tools your team already uses, such as your CRM or ERP, e-mail, document storage or ticketing system. Maxwell Software Solutions is based in Vilnius and works with companies across Lithuania and the EU, small and mid-sized as well as larger ones. The result is routine work done inside your systems, while a named person approves the steps that matter.',
@@ -57,6 +59,56 @@ const content: ServicePageContent = {
       ],
     },
     {
+      id: 'who-custom-ai-agents-are-for',
+      heading: 'Who custom AI agents are for',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Companies with a task that people now do by hand across several systems: answering requests, entering orders, updating records or checking documents. An agent fits best when three things are true:',
+          ],
+        },
+        {
+          type: 'ul',
+          items: [
+            ['The input is unstructured, such as e-mails, messages or PDFs, and the steps vary from case to case.'],
+            ['The set of possible actions is small, and a result can be checked against past cases.'],
+            ['Mistakes can be caught before they do harm, or are cheap to undo.'],
+          ],
+        },
+        { type: 'p', content: ['Typical places:'] },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'Customer service and sales:' },
+              ' requests, replies and CRM updates.',
+            ],
+            [
+              { strong: 'Purchasing and finance:' },
+              ' orders, invoices and supplier documents.',
+            ],
+            [
+              { strong: 'Logistics and warehousing:' },
+              ' delivery notes, CMR and packing lists.',
+            ],
+            [
+              { strong: 'Back office and IT:' },
+              ' internal requests, tickets and records.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'The sector matters less than a clear task that repeats. If the steps never change, an automated workflow is simpler and cheaper, and we will suggest that instead: see ',
+            { link: 'business process automation with AI', href: '/services/process-automation' },
+            '.',
+          ],
+        },
+      ],
+    },
+    {
       id: 'how-it-works',
       heading: 'How it works',
       blocks: [
@@ -90,6 +142,109 @@ const content: ServicePageContent = {
       ],
     },
     {
+      id: 'approval-steps-before-the-agent-changes-your-systems',
+      heading: 'Approval steps before the agent changes your systems',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Before release we agree with you, tool by tool, what the agent may do on its own and what waits for a person:',
+          ],
+        },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'Reading and drafting' },
+              ' (searching records, sorting requests, drafting replies): the agent works alone, and every step is logged.',
+            ],
+            [
+              { strong: 'Reversible changes in your systems' },
+              ' (a CRM field, a draft order): allowed within agreed limits, logged and spot-checked.',
+            ],
+            [
+              { strong: 'Anything external or hard to undo' },
+              ' (a message to a customer, a payment, a deletion, a change of permissions): the agent stops, and a named person approves each one.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            "We set the stop in the platform or in code, not only in the agent's instructions. The person approving sees the actual change: which record, which fields, the old and the new value. By default, a request nobody answers does not run. Which agent platforms support approval steps, and how, is in our guide to ",
+            { link: 'AI agents for business', href: '/blog/ai-agents-for-business' },
+            '.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'how-to-start',
+      heading: 'How to start',
+      blocks: [
+        {
+          type: 'ol',
+          items: [
+            [
+              { strong: 'A 30-minute call.' },
+              ' Online, in Lithuanian or English: you describe the task you would like to hand to an agent and the systems it touches.',
+            ],
+            [
+              { strong: 'One sample set.' },
+              ' We sign a non-disclosure agreement, then you send a few typical requests or documents the agent would handle.',
+            ],
+            [
+              { strong: 'A written note.' },
+              ' We describe how an agent would handle that set: which tools it would need, what it would do alone and which steps a named person would approve.',
+            ],
+            [
+              { strong: 'A proposal for the pilot.' },
+              ' If you want to go on, you get the scope and the price in writing, and paid work starts only when you agree to it.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: ['The first call and a written note on one sample set are free; the pilot is paid.'],
+        },
+      ],
+    },
+    {
+      id: 'what-a-pilot-looks-like',
+      heading: 'What a pilot looks like',
+      blocks: [
+        {
+          type: 'p',
+          content: ['The pilot shows how the agent handles one task before it gets more access:'],
+        },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'One task, read-only first.' },
+              ' The agent can look things up and draft, but changes nothing until its results hold.',
+            ],
+            [
+              { strong: 'Your past cases as the test set.' },
+              ' A few dozen real cases with known outcomes, awkward ones included, show how often the agent gets it right.',
+            ],
+            [
+              { strong: 'Draft mode next.' },
+              ' The agent proposes, your people decide, and the results are compared with how the task is done today.',
+            ],
+            [
+              { strong: 'Write access one tool at a time.' },
+              ' Each tool gets its approval step and limits on steps, retries and spend.',
+            ],
+            [
+              { strong: 'A decision on measured results.' },
+              " You decide whether to widen the agent's work, adjust it or stop.",
+            ],
+          ],
+        },
+      ],
+    },
+    {
       id: 'what-you-get',
       heading: 'What you get',
       blocks: [
@@ -113,40 +268,6 @@ const content: ServicePageContent = {
             ['Measured results that show which task to hand over next.'],
           ],
         },
-      ],
-    },
-    {
-      id: 'where-ai-agents-for-business-fit-best',
-      heading: 'Where AI agents for business fit best',
-      blocks: [
-        {
-          type: 'p',
-          content: [
-            'An agent fits where work arrives as e-mails, messages or documents, the steps vary from case to case, and a person can check the result. Typical places:',
-          ],
-        },
-        {
-          type: 'ul',
-          items: [
-            [
-              { strong: 'Customer service and sales:' },
-              ' requests, replies and CRM updates.',
-            ],
-            [
-              { strong: 'Purchasing and finance:' },
-              ' orders, invoices and supplier documents.',
-            ],
-            [
-              { strong: 'Logistics and warehousing:' },
-              ' delivery notes, CMR and packing lists.',
-            ],
-            [
-              { strong: 'Back office and IT:' },
-              ' internal requests, tickets and records.',
-            ],
-          ],
-        },
-        { type: 'p', content: ['The sector matters less than a clear task that repeats.'] },
       ],
     },
     {
@@ -219,6 +340,10 @@ const content: ServicePageContent = {
   faq: {
     heading: 'FAQ',
     items: [
+      {
+        question: 'Who builds custom AI agents for companies in Lithuania?',
+        answer: 'Maxwell Software Solutions (Maxwell software solutions, MB, company code 307462076), an AI software company in Vilnius, builds custom AI agents for companies in Lithuania, the other Baltic states and across the EU. We work remotely in Lithuanian and English: calls are online and, once a non-disclosure agreement is signed, documents can be sent by e-mail.',
+      },
       {
         question: 'Can an AI agent make mistakes? Who stays in control?',
         answer: 'It can, so it does not approve anything important on its own. Each agent works within clear limits, a named person approves the steps that matter, and every action is logged. Before release we test the agent with evaluation sets, so model and prompt changes are checked before they reach your users.',

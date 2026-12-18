@@ -7,13 +7,16 @@ import type { AiPostContent } from '../../types';
  * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  * On 17 Dec 2026 the Eurostat figures moved to survey year 2026 (checked by adoption-data.test.ts against the saved
  * tables); the H2 id of that section stays, so links to it keep working.
+ * On 18 Dec 2026 (Markdown updated first, then this file): AI against rules and RPA, examples by department, the
+ * kinds of tools (each named product checked in its vendor's documentation that day), two questions and the free rule.
+ * The Eurostat section stays the second H2: adoption-data.test.ts checks its figures by position.
  */
 const content: AiPostContent = {
   lang: 'en',
   title: 'AI Business Process Automation: Which Processes to Automate First',
   intro: [
     [
-      'The best place to start with AI business process automation is frequent, repetitive office work built around text: pulling data out of documents, sorting emails and requests, moving data between systems, drafting customer service replies and writing recurring reports. A good first project covers one process with a clear right answer, a measured baseline and a person who approves anything risky. Below we explain how to automate business processes with AI, how to measure the result and where people should stay in control.',
+      'The best place to start with AI business process automation is frequent, repetitive office work built around text: pulling data out of documents, sorting emails and requests, moving data between systems, drafting customer service replies and writing recurring reports. A good first project covers one process with a clear right answer, a measured baseline and a person who approves anything risky. Below we explain how to automate business processes with AI: how it differs from rule-based automation and RPA, which processes and tools to start with, how to measure the result and where people should stay in control.',
     ],
   ],
   summary: {
@@ -50,6 +53,38 @@ const content: AiPostContent = {
         'Anthropic separates workflows, where models and tools follow predefined code paths, from agents, where models direct their own steps and tool use, and describes agents as suited to open-ended problems where the number of steps is hard to predict. A workflow usually suits a first project because every step is known, testable and easy to log. Our guide to ',
         { link: 'AI agents for business', href: '/blog/ai-agents-for-business' },
         ' explains when an agent is the better fit.',
+      ],
+    },
+    {
+      type: 'h3',
+      id: 'how-ai-differs-from-rule-based-automation-and-rpa',
+      text: 'How AI differs from rule-based automation and RPA',
+    },
+    {
+      type: 'p',
+      content: [
+        "Most business process automation still runs on fixed rules. A workflow tool moves data between systems, and robotic process automation (RPA) repeats the clicks and keystrokes a person would make in an application. Both are fast and predictable as long as the input looks the way the rules expect. AI takes over the steps that need reading or writing, where a new layout or a customer's own wording would stop a rule.",
+      ],
+    },
+    {
+      type: 'table',
+      head: ['Aspect', 'Rules and RPA', 'AI steps in the process'],
+      rows: [
+        ['Input it handles', 'Structured data, fixed forms and screens', 'Emails, PDFs, scans and free text'],
+        ['How it decides', 'Rules written in advance', 'A model reads and proposes; rules check the result'],
+        ['When the input changes', 'Stops, or needs a new rule', 'Usually copes, but can be wrong with confidence'],
+        [
+          'How errors show',
+          'The case drops out and someone notices',
+          'A plausible but wrong value, so checks and review are needed',
+        ],
+        ['Best for', 'Stable, high-volume steps with structured data', 'Reading, sorting, extracting and drafting'],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'In practice the two work together: AI reads and drafts, rules check the result and route the exceptions, integration code or RPA writes to your systems, and people approve the risky steps.',
       ],
     },
     {
@@ -109,7 +144,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'AI reads invoices, purchase orders, contracts and forms and returns the fields you need (supplier, dates, totals, line items, contract terms) in a fixed format. It can also check documents against your rules, for example whether an invoice matches its purchase order. Validation rules, such as totals that must add up or a supplier that must exist in your records, catch obvious extraction errors, and anything uncertain goes to a person.',
+        'AI reads invoices, purchase orders, contracts and forms and returns the fields you need (supplier, dates, totals, line items, contract terms) in a fixed format. It can also check documents against your rules, for example whether an invoice matches its purchase order. Validation rules, such as totals that must add up or a supplier that must exist in your records, catch obvious extraction errors, and anything uncertain goes to a person. We build this as a service: ',
+        { link: 'AI document checking and data extraction', href: '/services/document-checking' },
+        '.',
       ],
     },
     { type: 'h3', id: 'email-and-request-triage', text: 'Email and request triage' },
@@ -144,6 +181,61 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'AI turns figures and notes into weekly summaries and management reports that explain what changed. Pull the numbers from your database with ordinary queries and let the model write only the text around them, so it does not calculate or invent figures. The report owner reviews it before it is shared.',
+      ],
+    },
+    { type: 'h3', id: 'examples-by-department', text: 'Examples by department' },
+    {
+      type: 'p',
+      content: [
+        'The same pattern works across teams. In each case AI prepares the work and a person approves what matters:',
+      ],
+    },
+    {
+      type: 'table',
+      head: ['Team', 'Process', 'What AI does', 'What a person approves'],
+      rows: [
+        [
+          'Finance and accounting',
+          'Supplier invoices',
+          'Extracts the fields and matches them with orders and delivery notes',
+          'Payments and exceptions',
+        ],
+        [
+          'Purchasing',
+          'Order confirmations',
+          'Compares confirmed prices, quantities and dates with the order',
+          'Changes to the order',
+        ],
+        [
+          'Sales and customer service',
+          'Incoming requests',
+          'Labels and routes them and drafts replies',
+          'Every reply sent to a customer',
+        ],
+        [
+          'Logistics',
+          'Delivery notes and CMR',
+          'Reads them, also in other languages, and checks them against the order',
+          'Discrepancies before goods are booked',
+        ],
+        [
+          'Quality control',
+          'Certificates',
+          'Checks that each certificate matches the order and its specification',
+          'Any mismatch',
+        ],
+        [
+          'Management',
+          'Weekly reports',
+          'Writes the text around figures taken from your database',
+          'The report before it is shared',
+        ],
+        [
+          'IT and back office',
+          'Internal requests',
+          'Sorts tickets and suggests answers from internal documents',
+          'Changes to access rights',
+        ],
       ],
     },
     {
@@ -213,6 +305,76 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'Then build the smallest version that works. Anthropic advises "finding the simplest solution possible, and only increasing complexity when needed", and OpenAI\'s agent guide says: "Start small, validate with real users, and grow capabilities over time."',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'tools-for-ai-business-process-automation',
+      text: 'Tools for AI business process automation',
+    },
+    {
+      type: 'p',
+      content: [
+        "Four kinds of tools cover most cases, and many projects combine them. The products named below are examples, checked in each vendor's documentation on 18 December 2026; the list is not complete and is not a recommendation.",
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Workflow platforms with AI steps.' },
+          ' ',
+          { link: 'Microsoft Power Automate', href: 'https://learn.microsoft.com/en-us/ai-builder/prebuilt-invoice-processing' },
+          " can use AI Builder's prebuilt invoice model, which lists Lithuanian among its supported languages. ",
+          {
+            link: 'Zapier',
+            href: 'https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step',
+          },
+          ' has an AI by Zapier step whose tools can be set to wait for your approval. ',
+          {
+            link: 'n8n',
+            href: 'https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent',
+          },
+          ' has an AI Agent node, and you can ',
+          { link: 'host it on your own infrastructure', href: 'https://docs.n8n.io/deploy/host-n8n' },
+          '. These platforms suit processes whose systems already have ready-made connectors and whose logic is simple.',
+        ],
+        [
+          { strong: 'RPA platforms with document AI.' },
+          ' ',
+          {
+            link: 'UiPath',
+            href: 'https://docs.uipath.com/ixp/automation-cloud/latest/overview/faq-capabilities-and-vision',
+          },
+          ' turns documents and messages into structured data with its IXP service, and ',
+          { link: 'Automation Anywhere', href: 'https://docs.automationanywhere.com/r/automation-360/da-introduction' },
+          ' extracts data from invoices and other documents with Document Automation and hands exceptions to people. They suit work that runs through older desktop applications without an API.',
+        ],
+        [
+          { strong: 'Document AI services.' },
+          ' ',
+          {
+            link: 'Azure Document Intelligence',
+            href: 'https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/invoice?view=doc-intel-4.0.0',
+          },
+          ' has an invoice model for 27 languages, the Invoice Parser in ',
+          { link: 'Google Cloud Document AI', href: 'https://docs.cloud.google.com/document-ai/docs/processors-list' },
+          ' lists Lithuanian, Latvian and Estonian among its languages, and ',
+          { link: 'Amazon Textract', href: 'https://docs.aws.amazon.com/textract/latest/dg/invoices-receipts.html' },
+          ' analyses invoices and receipts. All three return fields and line items as structured data; you still build the workflow, the checks and the approvals around them.',
+        ],
+        [
+          { strong: 'A custom build.' },
+          ' Ordinary code runs the fixed steps, a language model reads and drafts, and your own rules check the result. It suits processes that cross several systems, depend on your own business rules or must keep data on your own infrastructure, where open models can run. This is what we build: see ',
+          { link: 'how we automate business processes with AI', href: '/services/process-automation' },
+          '.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Whichever you choose, check three things first: where the data is processed and whether the vendor signs a data processing agreement, whether every step and decision is logged, and whether approval steps are enforced by the tool itself rather than by an instruction to the model.',
       ],
     },
     { type: 'h2', id: 'how-to-measure-the-results', text: 'How to measure the results' },
@@ -317,7 +479,7 @@ const content: AiPostContent = {
         { link: 'AI business process automation services', href: '/services/process-automation' },
         ', or ',
         { link: 'contact us', href: '/contact' },
-        ' to talk through your first process.',
+        ' to talk through your first process. The first call and a written note on one sample set are free; the pilot is paid.',
       ],
     },
   ],
@@ -339,8 +501,16 @@ const content: AiPostContent = {
         answer: 'Start with a frequent, text-heavy process where a person can check the result quickly and a mistake is cheap to fix. Good candidates are extracting data from invoices, sorting incoming emails and requests, copying data between systems, drafting customer service replies and writing recurring reports.',
       },
       {
+        question: 'What is the difference between AI business process automation and RPA?',
+        answer: 'RPA repeats fixed steps, such as the clicks and keystrokes a person makes in an application, so it suits stable, structured work and stops when a layout or wording changes. AI business process automation uses a model for the steps that need reading or writing, such as emails, PDFs and scans, while rules still check the result and people approve the risky steps. Many processes use both.',
+      },
+      {
         question: 'Should we use an AI agent or a fixed workflow?',
         answer: 'For a first project, usually a fixed workflow: ordinary software runs the known steps and AI handles only the reading and writing. Anthropic describes agents, which direct their own steps and tool use, as suited to open-ended problems where the number of steps is hard to predict.',
+      },
+      {
+        question: 'Which tools are used for AI business process automation?',
+        answer: 'Workflow platforms with AI steps, such as Microsoft Power Automate, Zapier or n8n; RPA platforms with document AI, such as UiPath or Automation Anywhere; document AI services from Microsoft, Google or Amazon; or a custom build when the process crosses several systems or the data must stay in-house. Choose by the systems you use, where your data may be processed and how many steps need AI.',
       },
       {
         question: 'How do we measure whether AI automation works?',
@@ -406,6 +576,42 @@ const content: AiPostContent = {
       {
         title: 'Generative AI at Work, Brynjolfsson, Li and Raymond, Quarterly Journal of Economics, 2025',
         url: 'https://doi.org/10.1093/qje/qjae044',
+      },
+      {
+        title: 'Invoice processing prebuilt AI model, AI Builder, Microsoft Learn, updated 15 January 2026',
+        url: 'https://learn.microsoft.com/en-us/ai-builder/prebuilt-invoice-processing',
+      },
+      {
+        title: 'Add tools to your AI by Zapier step, Zapier Help Center, updated 28 October 2026',
+        url: 'https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step',
+      },
+      {
+        title: 'AI Agent node, n8n Docs, accessed 18 December 2026',
+        url: 'https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent',
+      },
+      {
+        title: 'Host n8n, n8n Docs, accessed 18 December 2026',
+        url: 'https://docs.n8n.io/deploy/host-n8n',
+      },
+      {
+        title: 'IXP: Capabilities and vision, UiPath Documentation, accessed 18 December 2026',
+        url: 'https://docs.uipath.com/ixp/automation-cloud/latest/overview/faq-capabilities-and-vision',
+      },
+      {
+        title: 'Document Automation, Automation 360 documentation, Automation Anywhere, accessed 18 December 2026',
+        url: 'https://docs.automationanywhere.com/r/automation-360/da-introduction',
+      },
+      {
+        title: 'Invoice data extraction, Document Intelligence, Microsoft Learn, updated 19 October 2026',
+        url: 'https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/invoice?view=doc-intel-4.0.0',
+      },
+      {
+        title: 'Processor list, Document AI, Google Cloud documentation, accessed 18 December 2026',
+        url: 'https://docs.cloud.google.com/document-ai/docs/processors-list',
+      },
+      {
+        title: 'Analyzing invoices and receipts, Amazon Textract Developer Guide, AWS, accessed 18 December 2026',
+        url: 'https://docs.aws.amazon.com/textract/latest/dg/invoices-receipts.html',
       },
       {
         title: 'ROI of AI-assisted Software Development, DORA (Google Cloud), 2026 (v. 2026.1)',

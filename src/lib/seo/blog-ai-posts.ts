@@ -414,13 +414,13 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   },
   'ai-business-process-automation': {
     ...common('ai-business-process-automation'),
-    modifiedTime: '2026-12-17',
+    modifiedTime: '2026-12-18',
     title: 'AI Business Process Automation: Which Processes to Automate First',
-    seoTitle: 'AI Business Process Automation: Where to Start',
+    seoTitle: 'AI Business Process Automation: Tools and Examples',
     description:
-      'How to automate business processes with AI: which processes to start with, how to measure a pilot and where people should stay in control.',
+      'AI business process automation in practice: how it differs from RPA, examples by department, which tools fit, and how to pilot and measure the first process.',
     excerpt:
-      'Which processes to automate with AI first, how to pick and measure the first project, where people stay in control, and the latest EU and Lithuanian figures.',
+      'How AI business process automation differs from RPA, which processes and tools to start with, examples by department, how to measure a pilot and where people stay in control.',
     keywords: [
       'AI business process automation',
       'automate business processes with AI',
@@ -429,19 +429,22 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'AI email triage',
       'AI adoption in Lithuania',
       'human in the loop',
+      'AI vs RPA',
+      'AI business process automation tools',
+      'AI business process automation examples',
     ],
-    readTime: '10 min read',
+    readTime: '14 min read',
     category: 'AI for Business',
     tags: ['AI automation', 'Business process automation', 'SMEs', 'Document processing', 'Human oversight', 'Lithuania'],
     lt: {
       title: 'Verslo procesų automatizavimas su DI: ką automatizuoti pirmiausia',
       seoTitle: 'Verslo procesų automatizavimas su DI: kaip pradėti',
       description:
-        'Verslo procesų automatizavimas su DI: kuriuos procesus automatizuoti pirmiausia, kaip įvertinti bandomąjį projektą ir kur kontrolę turi išlaikyti žmonės.',
+        'Verslo procesų automatizavimas su DI: kuo jis skiriasi nuo RPA, pavyzdžiai pagal skyrius, kokie įrankiai tinka ir kaip išbandyti bei įvertinti pirmąjį procesą.',
       excerpt:
-        'Kuriuos procesus pirmiausia automatizuoti su DI, kaip pasirinkti ir įvertinti pirmąjį projektą, kur kontrolę turi išlaikyti žmonės ir ką rodo naujausi ES bei Lietuvos duomenys.',
+        'Kuo verslo procesų automatizavimas su DI skiriasi nuo RPA, nuo kurių procesų ir įrankių pradėti, pavyzdžiai pagal skyrius, kaip įvertinti bandomąjį projektą ir kur kontrolę turi išlaikyti žmonės.',
       category: 'DI verslui',
-      readTime: '10 min. skaitymo',
+      readTime: '14 min. skaitymo',
       tags: [
         'DI automatizavimas',
         'Verslo procesų automatizavimas',
@@ -459,18 +462,21 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
         'el. laiškų rūšiavimas su DI',
         'DI naudojimas Lietuvoje',
         'žmogaus dalyvavimas procese',
+        'DI ir RPA skirtumai',
+        'verslo procesų automatizavimo įrankiai',
+        'verslo procesų automatizavimo pavyzdžiai',
       ],
     },
   },
   'ai-agents-for-business': {
     ...common('ai-agents-for-business'),
-    modifiedTime: '2026-12-17',
+    modifiedTime: '2026-12-18',
     title: 'AI Agents for Business: What They Can Do and How to Start',
-    seoTitle: 'AI Agents for Business: Uses, Limits, First Steps',
+    seoTitle: 'AI Agents for Business: Uses, Risks and Approvals',
     description:
-      'AI agents for business explained: how they differ from chatbots and automation, where they fail, which EU rules apply and how to start one custom AI agent.',
+      'What AI agents can do in your CRM, ERP and email, which 13 platforms let a person approve an action first, where agents still fail and which EU rules apply.',
     excerpt:
-      'What an AI agent is, how it differs from a chatbot or a fixed automation, what it can do in your CRM, ERP, email and documents, where it fails, which EU rules apply, and how to start with one.',
+      'What an AI agent is, how it differs from a chatbot or a fixed automation, what it can do in your CRM, ERP, email and documents, which platforms support approval steps, where it fails, which EU rules apply, and how to start with one.',
     keywords: [
       'AI agents for business',
       'custom AI agents',
@@ -480,19 +486,21 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'AI agent use cases',
       'AI agent limitations',
       'agent washing',
+      'AI agent approval steps',
+      'human approval for AI agents',
     ],
-    readTime: '13 min read',
+    readTime: '16 min read',
     category: 'AI for Business',
     tags: ['AI agents', 'custom AI agents', 'AI for business', 'human in the loop', 'business automation', 'EU AI Act'],
     lt: {
       title: 'Individualūs DI agentai verslui: ką jie gali ir kaip pradėti',
-      seoTitle: 'DI agentai verslui: ką jie gali ir kaip pradėti',
+      seoTitle: 'DI agentai verslui: galimybės, rizikos ir kontrolė',
       description:
-        'DI agentai verslui: kuo jie skiriasi nuo pokalbių robotų ir automatizavimo, kur klysta, kokios ES taisyklės taikomos ir kaip pradėti nuo vieno agento.',
+        'Ką DI agentai gali atlikti CRM, ERP ir el. pašte, kuriose 13 platformų veiksmą iš anksto tvirtina žmogus, kur agentai klysta ir kokios ES taisyklės taikomos.',
       excerpt:
-        'Kas yra DI agentas, kuo jis skiriasi nuo pokalbių roboto ir įprasto automatizavimo, ką jis gali atlikti jūsų CRM ir ERP sistemose, el. pašte ir dokumentuose, kur klysta, kokios ES taisyklės taikomos ir kaip pradėti nuo vieno agento.',
+        'Kas yra DI agentas, kuo jis skiriasi nuo pokalbių roboto ir įprasto automatizavimo, ką jis gali atlikti jūsų CRM ir ERP sistemose, el. pašte ir dokumentuose, kuriose platformose yra patvirtinimo žingsnis, kur klysta, kokios ES taisyklės taikomos ir kaip pradėti nuo vieno agento.',
       category: 'DI verslui',
-      readTime: '13 min. skaitymo',
+      readTime: '16 min. skaitymo',
       tags: [
         'DI agentai',
         'individualūs DI agentai',
@@ -511,6 +519,8 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
         'DI agentų panaudojimo atvejai',
         'DI agentų ribos',
         'agent washing',
+        'DI agentų patvirtinimo žingsnis',
+        'žmogaus patvirtinimas DI agentams',
       ],
     },
   },

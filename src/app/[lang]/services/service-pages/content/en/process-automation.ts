@@ -3,17 +3,22 @@ import type { ServicePageContent } from '../../types';
 /**
  * English text of /services/process-automation, converted word for word on 10 Dec 2026 from the
  * reviewed Markdown marketing/seo-2026-12/content/services/process-automation/en.md (front matter and body).
+ * 18 Dec 2026: written for buyers (services title and H1, who it is for, how to start, what a pilot looks like, who
+ * provides it); the post /blog/ai-business-process-automation answers how to do it yourself.
  */
 const content: ServicePageContent = {
   slug: 'process-automation',
   lang: 'en',
-  h1: 'AI business process automation for companies in Lithuania and the EU',
-  metaTitle: 'AI Business Process Automation for EU Companies',
-  metaDescription: 'AI business process automation for companies in Lithuania and the EU: less manual work on e-mails, orders and invoices, with people approving key steps.',
-  primaryKeyword: 'AI business process automation',
+  h1: 'AI business process automation services for companies in Lithuania and the EU',
+  metaTitle: 'AI Business Process Automation Services in the EU',
+  metaDescription: 'AI business process automation services in Lithuania and the EU: less manual work on e-mails, orders and invoices, starting with one process and a pilot.',
+  primaryKeyword: 'AI business process automation services',
   intro: [
     [
       'With AI business process automation, AI prepares the office work your team repeats every day, inside the tools you already use: reading e-mails, entering orders, matching invoices with delivery notes and answering the same requests. Maxwell Software Solutions, based in Vilnius, builds it for small, mid-sized and larger companies in Lithuania and across the EU, and works in Lithuanian and English. The goal is less routine work for your team, while a named person still approves the steps that matter.',
+    ],
+    [
+      'You start with one process: a pilot tests it on your own data, and you decide on the full build once the results are measured.',
     ],
   ],
   sections: [
@@ -56,6 +61,120 @@ const content: ServicePageContent = {
           type: 'p',
           content: [
             'Steps that follow fixed rules run on ordinary tools; AI takes only those that need reading and judgement, such as free-text e-mails, PDFs and scans.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'who-ai-business-process-automation-is-for',
+      heading: 'Who AI business process automation is for',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Companies whose teams spend hours every week on the same office work: reading e-mails, retyping orders and invoices, checking documents against each other or copying data between systems. It fits best when three things are true:',
+          ],
+        },
+        {
+          type: 'ul',
+          items: [
+            ['The process runs every day or week, and one person on your side owns it.'],
+            ['The work arrives as e-mails, PDFs, scans or spreadsheets.'],
+            ['A person can check the result, and your team already agrees how the process should run.'],
+          ],
+        },
+        { type: 'p', content: ['The sector matters less than the process. Typical areas:'] },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'Purchasing, finance and accounting:' },
+              ' orders, supplier invoices, delivery notes and data entry.',
+            ],
+            [
+              { strong: 'Sales and customer service:' },
+              ' requests, replies and CRM updates.',
+            ],
+            [
+              { strong: 'Logistics and warehousing:' },
+              ' delivery notes, CMR and packing lists, also in other languages.',
+            ],
+            [
+              { strong: 'Quality control:' },
+              ' certificates and other documents that must agree with the order.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'If your systems already exchange structured data through an API, plain integration without AI may be the simpler answer, and we will tell you so.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'how-to-start',
+      heading: 'How to start',
+      blocks: [
+        {
+          type: 'ol',
+          items: [
+            [
+              { strong: 'A 30-minute call.' },
+              ' Online, in Lithuanian or English: you describe the process that takes your team the most time, and we look at whether AI fits it.',
+            ],
+            [
+              { strong: 'One sample set.' },
+              ' We sign a non-disclosure agreement, then you send a few typical e-mails, orders or invoices from that process.',
+            ],
+            [
+              { strong: 'A written note.' },
+              ' We describe how AI would handle that set: which steps it would prepare, which stay on fixed rules and which a named person would approve.',
+            ],
+            [
+              { strong: 'A proposal for the pilot.' },
+              ' If you want to go on, you get the scope and the price in writing, and paid work starts only when you agree to it.',
+            ],
+          ],
+        },
+        {
+          type: 'p',
+          content: ['The first call and a written note on one sample set are free; the pilot is paid.'],
+        },
+      ],
+    },
+    {
+      id: 'what-a-pilot-looks-like',
+      heading: 'What a pilot looks like',
+      blocks: [
+        {
+          type: 'p',
+          content: ['The pilot tests the automation on one process before you commit to more:'],
+        },
+        {
+          type: 'ul',
+          items: [
+            [
+              { strong: 'One process, one owner.' },
+              ' We automate one process end to end, with one person on your side who knows it and decides on changes.',
+            ],
+            [
+              { strong: 'A baseline first.' },
+              ' Before anything changes, we record time per item, turnaround, corrections and exceptions, so the results can be compared.',
+            ],
+            [
+              { strong: 'Your own data.' },
+              ' A first working prototype on your real cases usually takes a few weeks, connected only to the systems the process needs.',
+            ],
+            [
+              { strong: 'Tested with your team.' },
+              ' The automation first makes suggestions while people work as usual; once its results hold, it runs on live cases with the approval steps in place.',
+            ],
+            [
+              { strong: 'A decision on measured results.' },
+              ' You see the same numbers as before, including the time people spent checking, and decide whether to scale it, adjust it or stop.',
+            ],
           ],
         },
       ],
@@ -107,39 +226,6 @@ const content: ServicePageContent = {
               'Documentation, training and measured results on your own data.',
             ],
             ['Maintenance and improvement after launch, if you want them.'],
-          ],
-        },
-      ],
-    },
-    {
-      id: 'where-ai-business-process-automation-fits',
-      heading: 'Where AI business process automation fits',
-      blocks: [
-        {
-          type: 'p',
-          content: [
-            'In any sector, it fits work that repeats often, arrives as e-mails, PDFs, scans or spreadsheets, and has a result a person can check. Typical areas:',
-          ],
-        },
-        {
-          type: 'ul',
-          items: [
-            [
-              { strong: 'Purchasing, finance and accounting:' },
-              ' orders, supplier invoices, delivery notes and data entry.',
-            ],
-            [
-              { strong: 'Sales and customer service:' },
-              ' requests, replies and CRM updates.',
-            ],
-            [
-              { strong: 'Logistics and warehousing:' },
-              ' delivery notes, CMR and packing lists, also in other languages.',
-            ],
-            [
-              { strong: 'Quality control:' },
-              ' certificates and other documents that must agree with the order.',
-            ],
           ],
         },
       ],
@@ -216,6 +302,10 @@ const content: ServicePageContent = {
   faq: {
     heading: 'FAQ',
     items: [
+      {
+        question: 'Who provides AI business process automation services in Lithuania?',
+        answer: 'Maxwell Software Solutions (Maxwell software solutions, MB, company code 307462076), an AI software company in Vilnius, builds AI business process automation for companies across Lithuania and the EU. We work remotely in Lithuanian and English: calls are online and, once a non-disclosure agreement is signed, documents can be sent by e-mail, so no visits are needed.',
+      },
       {
         question: 'Which business processes can you automate with AI?',
         answer: 'We automate office processes that repeat often and include steps that need reading or judgement, such as handling e-mails and requests, order entry, invoice matching and data entry from documents. A good first process runs every day or week and has a result a person can check.',
