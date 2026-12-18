@@ -17,7 +17,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'AI training for companies',
   intro: [
     [
-      'Our AI training for companies is taught by Mantas Maxwell Brasiunas, our founder and AI software engineer. We cover how to use AI safely at work, how to set your company\'s AI rules and where AI pays off, and in the hands-on part, one of your teams practises on its own tasks. It runs live online, by video call, in two formats:',
+      'Our AI training for companies is taught by Mantas Maxwell Brasiunas, one of our founders and an AI software engineer. We cover how to use AI safely at work, how to set your company\'s AI rules and where AI pays off, and in the hands-on part, one of your teams practises on its own tasks. It runs live online, by video call, in two formats:',
     ],
   ],
   introList: [
@@ -42,7 +42,7 @@ const content: ServicePageContent = {
             ],
             [
               { strong: 'Non-disclosure agreement.' },
-              ' If the practice uses real documents, we sign it first.',
+              ' If the hands-on part uses real documents, we sign it first.',
             ],
             [
               { strong: 'The training.' },
@@ -61,21 +61,15 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'Under Article 4 of the EU AI Act, training as such is not compulsory and no record of it is prescribed, but providers and deployers of AI systems must take measures that support the ',
+            'Since 2 February 2025, Article 4 of the EU AI Act has required providers and deployers of AI systems, which include companies whose staff use AI tools at work, to take ',
             { link: 'AI literacy', href: '/ai-glossary#ai-literacy' },
-            ' of their staff. The European Commission says this applies even to a company whose employees use ChatGPT to write advertising text or translate.',
+            ' measures. Since the July 2026 amendment, providers and deployers do not have to guarantee any specific level of AI literacy. Training as such is not compulsory and no record of it is prescribed. The European Commission says the duty applies even to a company whose employees use ChatGPT to write advertising text or translate, that no certificate is needed and that organisations can keep an internal record. National authorities have supervised the rule since 2 August 2026 (as of December 2026).',
           ],
         },
         {
           type: 'p',
           content: [
-            'Since the July 2026 amendment, they must take measures that support the development of staff AI literacy, without having to guarantee any specific level. The European Commission says no certificate is needed and organisations can keep an internal record. National authorities supervise the rule from 2 August 2026 (as of December 2026).',
-          ],
-        },
-        {
-          type: 'p',
-          content: [
-            'Training is good practice: Lithuania\'s Communications Regulatory Authority (RRT) advises organising it, and NKSC suggests repeating it at least once a year. Rule 7 of our AI use policy template says that before using AI tools, an employee takes a short training session on the policy, typical AI mistakes and the data rules, and that the training runs at least once a year with a record of who attended. Short, practical training on your own tasks, tools and data rules is a good start.',
+            'Training is good practice: Lithuania\'s Communications Regulatory Authority (RRT) advises organising it, and the National Cyber Security Centre (NKSC) suggests repeating it at least once a year. Rule 7 of our AI use policy template says that before using AI tools, an employee takes a short training session on the policy, typical AI mistakes and the data rules, and that the training runs at least once a year with a record of who attended. Short, practical training on your own tasks, tools and data rules is a good start.',
           ],
         },
       ],
@@ -140,7 +134,7 @@ const content: ServicePageContent = {
       blocks: [
         {
           type: 'p',
-          content: ['For managers: where AI pays off, how to start, and which costs and risks to weigh.'],
+          content: ['We cover where AI pays off, how to start, and which costs and risks to weigh.'],
         },
         {
           type: 'p',
@@ -258,7 +252,7 @@ const content: ServicePageContent = {
       },
       {
         question: 'Is AI training compulsory under the EU AI Act?',
-        answer: 'Under Article 4 of the EU AI Act, training as such is not compulsory, but providers and deployers of AI systems, which include companies whose staff use AI tools at work, must take measures that support the development of their staff\'s AI literacy (as of December 2026). The European Commission says no certificate is needed and organisations can keep an internal record.',
+        answer: 'Under Article 4 of the EU AI Act, training as such is not compulsory, but providers and deployers of AI systems, which include companies whose staff use AI tools at work, must take measures that support the development of their staff\'s AI literacy (as of December 2026).',
       },
       {
         question: 'Do we need a certificate, and what should we keep on file?',

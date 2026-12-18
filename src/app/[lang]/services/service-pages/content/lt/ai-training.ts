@@ -17,7 +17,7 @@ const content: ServicePageContent = {
   primaryKeyword: 'dirbtinio intelekto mokymai įmonėms',
   intro: [
     [
-      'Dirbtinio intelekto (DI, angl. AI) mokymus įmonėms veda Mantas Maxwell Brasiunas, Maxwell Software Solutions įkūrėjas ir DI programinės įrangos inžinierius. Aptariame, kaip saugiai naudoti DI darbe, kaip sudaryti įmonės DI naudojimo taisykles ir kur DI atsiperka, o praktinėje dalyje dirbame su vienos jūsų komandos užduotimis. Mokymai vyksta gyvai nuotoliu, vaizdo skambučiu, dviem formatais:',
+      'Dirbtinio intelekto (DI, angl. AI) mokymus įmonėms veda Mantas Maxwell Brasiunas, vienas iš Maxwell Software Solutions įkūrėjų ir DI programinės įrangos inžinierius. Aptariame, kaip saugiai naudoti DI darbe, kaip sudaryti įmonės DI naudojimo taisykles ir kur DI atsiperka, o praktinėje dalyje dirbame su vienos jūsų komandos užduotimis. Mokymai vyksta gyvai nuotoliu, vaizdo skambučiu, dviem formatais:',
     ],
   ],
   introList: [
@@ -42,7 +42,7 @@ const content: ServicePageContent = {
             ],
             [
               { strong: 'Konfidencialumo sutartis.' },
-              ' Jei praktikoje naudojami tikri dokumentai, pirmiausia ją pasirašome.',
+              ' Jei praktinėje dalyje naudojami tikri dokumentai, pirmiausia pasirašome šią sutartį.',
             ],
             [
               { strong: 'Mokymai.' },
@@ -61,21 +61,15 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'Pagal ES Dirbtinio intelekto akto (DI akto) 4 straipsnį patys mokymai nėra privalomi, o jų apskaita nenustatyta, tačiau DI sistemų tiekėjai ir diegėjai turi imtis priemonių, padedančių ugdyti darbuotojų ',
-            { link: 'raštingumą DI srityje', href: '/ai-glossary#ai-literacy' },
-            '. Europos Komisija nurodo, kad ši pareiga taikoma net įmonei, kurios darbuotojai ChatGPT naudoja reklamos tekstams rašyti ar vertimams.',
+            'Nuo 2025 m. vasario 2 d. ES Dirbtinio intelekto akto (DI akto) 4 straipsnis reikalauja, kad DI sistemų tiekėjai ir diegėjai, įskaitant įmones, kurių darbuotojai darbe naudoja DI įrankius, imtųsi priemonių, susijusių su ',
+            { link: 'raštingumu DI srityje', href: '/ai-glossary#ai-literacy' },
+            '. Po 2026 m. liepos pakeitimo tiekėjai ir diegėjai neprivalo garantuoti konkretaus raštingumo lygio. Patys mokymai nėra privalomi, o jų apskaita nenustatyta. Europos Komisija nurodo, kad ši pareiga taikoma net įmonei, kurios darbuotojai ChatGPT naudoja reklamos tekstams rašyti ar vertimams, kad sertifikato nereikia ir kad mokymų apskaitą organizacija gali tvarkyti pati. Šios pareigos vykdymą nacionalinės institucijos prižiūri nuo 2026 m. rugpjūčio 2 d. (2026 m. gruodžio duomenimis).',
           ],
         },
         {
           type: 'p',
           content: [
-            'Po 2026 m. liepos pakeitimo jie turi imtis priemonių, kurios padėtų ugdyti darbuotojų raštingumą DI srityje, tačiau konkretaus lygio garantuoti neprivalo. Europos Komisija nurodo, kad sertifikato nereikia, o mokymų apskaitą organizacija gali tvarkyti pati. Šios pareigos vykdymą nacionalinės institucijos prižiūri nuo 2026 m. rugpjūčio 2 d. (2026 m. gruodžio duomenimis).',
-          ],
-        },
-        {
-          type: 'p',
-          content: [
-            'Mokymai yra geroji praktika: juos rengti pataria Ryšių reguliavimo tarnyba (RRT), o NKSC siūlo kartoti bent kartą per metus. Mūsų DI naudojimo tvarkos šablono 7 taisyklė numato, kad darbuotojas, prieš pradėdamas naudoti DI įrankius, dalyvauja trumpuose mokymuose apie DI naudojimo tvarką, būdingas DI klaidas ir duomenų taisykles, o mokymai rengiami bent kartą per metus ir dalyvavimas registruojamas. Gera pradžia: trumpi praktiniai mokymai, pritaikyti jūsų užduotims, įrankiams ir duomenų naudojimo taisyklėms.',
+            'Mokymai yra geroji praktika: juos rengti pataria Ryšių reguliavimo tarnyba (RRT), o Nacionalinis kibernetinio saugumo centras (NKSC) siūlo kartoti bent kartą per metus. Mūsų DI naudojimo tvarkos šablono 7 taisyklė numato, kad darbuotojas, prieš pradėdamas naudoti DI įrankius, dalyvauja trumpuose mokymuose apie DI naudojimo tvarką, būdingas DI klaidas ir duomenų taisykles, o mokymai rengiami bent kartą per metus ir dalyvavimas registruojamas. Gera pradžia: trumpi praktiniai mokymai, pritaikyti jūsų užduotims, įrankiams ir duomenų naudojimo taisyklėms.',
           ],
         },
       ],
@@ -129,7 +123,7 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'Aptariame ir tai, kaip informuoti darbo tarybą. Jei įmonėje vidutiniškai dirba 20 ar daugiau darbuotojų, apie DI naudojimo tvarką darbo tarybą informuokite likus ne mažiau kaip 10 darbo dienų iki planuojamo jos tvirtinimo, o jei ji to pareikalauja, su ja konsultuokitės (Darbo kodekso 206 straipsnis). Tokiu atveju nuo informavimo iki tvarkos tvirtinimo numatykite apie mėnesį.',
+            'Aptariame ir tai, kaip informuoti darbo tarybą ir su ja konsultuotis. Jei įmonėje vidutiniškai dirba 20 ar daugiau darbuotojų, apie DI naudojimo tvarką darbo tarybą informuokite likus ne mažiau kaip 10 darbo dienų iki planuojamo jos tvirtinimo, o jei ji to pareikalauja, su ja konsultuokitės (Darbo kodekso 206 straipsnis). Tokiu atveju nuo informavimo iki tvarkos tvirtinimo numatykite apie mėnesį.',
           ],
         },
       ],
@@ -140,7 +134,7 @@ const content: ServicePageContent = {
       blocks: [
         {
           type: 'p',
-          content: ['Vadovams: kur DI atsiperka, kaip pradėti ir kokias sąnaudas bei rizikas reikia įvertinti.'],
+          content: ['Aptariame, kur DI atsiperka, kaip pradėti ir kokias sąnaudas bei rizikas reikia įvertinti.'],
         },
         {
           type: 'p',
@@ -257,8 +251,8 @@ const content: ServicePageContent = {
         answer: 'Gali, todėl mokymuose aptariame, kaip patikrinti DI atsakymus. Mūsų DI naudojimo tvarkos šablone nurodyta: už DI parengtą rezultatą atsako jį naudojantis darbuotojas, todėl faktus ir skaičius jis patikrina pagal pirminį šaltinį.',
       },
       {
-        question: 'Ar pagal ES DI aktą DI mokymai darbuotojams privalomi?',
-        answer: 'Pagal ES Dirbtinio intelekto akto (DI akto) 4 straipsnį patys mokymai nėra privalomi, tačiau DI sistemų tiekėjai ir diegėjai, įskaitant įmones, kurių darbuotojai darbe naudoja DI įrankius, turi imtis priemonių, padedančių ugdyti darbuotojų raštingumą DI srityje (2026 m. gruodžio duomenimis). Europos Komisija nurodo, kad sertifikato nereikia, o mokymų apskaitą organizacija gali tvarkyti pati.',
+        question: 'Ar DI mokymai darbuotojams privalomi pagal ES DI aktą?',
+        answer: 'Pagal ES Dirbtinio intelekto akto (DI akto) 4 straipsnį patys mokymai nėra privalomi, tačiau DI sistemų tiekėjai ir diegėjai, įskaitant įmones, kurių darbuotojai darbe naudoja DI įrankius, turi imtis priemonių, padedančių ugdyti darbuotojų raštingumą DI srityje (2026 m. gruodžio duomenimis).',
       },
       {
         question: 'Ar reikia sertifikato ir kokią mokymų apskaitą vesti?',
@@ -266,7 +260,7 @@ const content: ServicePageContent = {
       },
       {
         question: 'Ar padedate parengti įmonės DI naudojimo tvarką?',
-        answer: 'Taip. Viena mokymų tema skirta įmonės DI naudojimo taisyklėms: aptariame, kaip jas sudaryti pagal mūsų nemokamą DI naudojimo tvarkos šabloną ir kaip informuoti darbo tarybą. Jei norite, kad taisykles nustatytume kartu su jūsų komanda, tai yra mūsų DI diegimo ir strategijos paslaugos dalis.',
+        answer: 'Taip. Viena mokymų tema skirta įmonės DI naudojimo taisyklėms: aptariame, kaip jas sudaryti pagal mūsų nemokamą DI naudojimo tvarkos šabloną ir kaip informuoti darbo tarybą bei su ja konsultuotis. Jei norite, kad taisykles nustatytume kartu su jūsų komanda, tai yra mūsų DI diegimo ir strategijos paslaugos dalis.',
       },
       {
         question: 'Kiek kainuoja DI mokymai?',
