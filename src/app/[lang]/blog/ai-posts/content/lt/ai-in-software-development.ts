@@ -125,7 +125,7 @@ const content: AiPostContent = {
           'Priežiūra',
           'Seno kodo priežiūra 55 proc.',
           'Nepažįstamo kodo paaiškinimas, pertvarkymo pasiūlymai',
-          'Testų parašymas prieš keičiant netestuotą kodą',
+          'Patikra, ar prieš keičiant netestuotą kodą jam parašyti testai',
         ],
       ],
     },
