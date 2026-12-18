@@ -22,15 +22,15 @@ export const AI_POST_SUMMARIES: Readonly<Record<AiPostSlug, Readonly<Record<Post
   },
   'ai-context-engineering': {
     en:
-      'This guide explains context engineering: deciding what an AI model sees when it does a business task, from instructions and examples to company documents, live data and tool results. It shows why focused context beats more context, when retrieval (RAG) is worth it, how MCP connects AI to company systems, which controls those connections need, and ends with a seven-step checklist.',
+      'This guide explains context engineering: deciding what an AI model sees when it does a business task, from instructions and examples to company documents, live data, tools and memory. It compares it with prompt engineering, shows why focused context beats more context, covers four techniques for long agent tasks, when retrieval (RAG) is worth it and how to connect company systems safely with MCP, and ends with a checklist.',
     lt:
-      'Vadovas apie konteksto inžineriją: kaip nuspręsti, ką DI modelis matys atlikdamas verslo užduotį, nuo instrukcijų ir pavyzdžių iki įmonės dokumentų, naujausių duomenų iš jūsų sistemų ir įrankių rezultatų. Jame paaiškinama, kodėl tikslingas kontekstas veikia geriau nei gausus, kada verta naudoti paiešką (RAG), kaip MCP sujungia DI su įmonės sistemomis ir kokios kontrolės priemonės tam reikalingos, o pabaigoje pateikiamas septynių žingsnių kontrolinis sąrašas.',
+      'Vadovas apie konteksto inžineriją: kaip nuspręsti, ką DI modelis matys atlikdamas verslo užduotį, nuo instrukcijų ir pavyzdžių iki įmonės dokumentų, naujausių duomenų, įrankių ir atminties. Konteksto inžinerija palyginama su užklausų kūrimu, paaiškinama, kodėl tikslingas kontekstas veikia geriau nei gausus, aptariami keturi būdai ilgoms agentų užduotims, kada verta naudoti paiešką (RAG) ir kaip saugiai prijungti sistemas per MCP, o pabaigoje pateikiamas kontrolinis sąrašas.',
   },
   'working-with-ai': {
     en:
-      'A practical guide to working with AI in business and software teams: give one clear task with good context, review output in proportion to risk, keep human approval for steps that are hard to undo, and measure results. It reviews the research on AI productivity, which shows real but uneven gains, lists common pitfalls and gives seven steps to start, including the EU AI literacy duty.',
+      'A practical guide to working with AI in business and software teams, from chat assistants to agents: give one clear task with good context, review output by risk, keep human approval for steps that are hard to undo, and measure results. It reviews the research on AI productivity, which shows real but uneven gains, lists common pitfalls and gives seven steps to start, including the EU AI literacy duty.',
     lt:
-      'Praktinis vadovas, kaip dirbti su DI verslo ir IT komandose: duoti vieną aiškią užduotį su tinkamu kontekstu, DI darbą tikrinti pagal riziką, sunkiai atšaukiamus žingsnius palikti žmogaus patvirtinimui ir matuoti rezultatus. Straipsnyje apžvelgiami tyrimai apie DI ir produktyvumą, kurie rodo realią, bet nevienodą naudą, aptariamos dažniausios klaidos, o pabaigoje pateikiami septyni žingsniai pradžiai, įskaitant DI akto pareigą rūpintis raštingumu DI srityje.',
+      'Praktinis vadovas, kaip dirbti su DI verslo ir IT komandose, nuo pokalbių asistentų iki DI agentų: duoti aiškią užduotį su tinkamu kontekstu, DI darbą tikrinti pagal riziką, sunkiai atšaukiamus žingsnius palikti žmogaus patvirtinimui ir matuoti rezultatus. Apžvelgiami tyrimai apie DI ir produktyvumą, kurie rodo realią, bet nevienodą naudą, aptariamos dažniausios klaidos ir pateikiami septyni žingsniai pradžiai, įskaitant DI akto pareigą rūpintis raštingumu DI srityje.',
   },
   'ai-security-risks': {
     en:
@@ -64,8 +64,8 @@ export const AI_POST_SUMMARIES: Readonly<Record<AiPostSlug, Readonly<Record<Post
   },
   'ai-in-software-development': {
     en:
-      'This guide covers how development teams can use AI coding assistants and agents without lowering quality. It reviews 2025 and 2026 research on productivity and on the security of AI-generated code, maps which tasks suit AI, and sets out six practices: good context, small tasks, tests that define done, careful review, security scanning and a named owner for every change.',
+      'This guide explains AI-assisted coding, from coding assistants and agents to vibe coding, and how teams use AI across the software development lifecycle. It reviews 2025 and 2026 research on productivity and on the security of AI-generated code, maps which tasks suit AI, and sets out six practices: good context, small tasks, tests that define done, careful review, security scanning and a named owner.',
     lt:
-      'Vadovas programuotojų komandoms, kaip naudoti DI programavimo asistentus ir agentus neaukojant kokybės. Jame apžvelgiami 2025 ir 2026 m. tyrimai apie produktyvumą ir DI sugeneruoto kodo saugumą, nurodoma, kokios užduotys tinka DI, ir aprašomos šešios gerosios praktikos: tinkamas kontekstas, mažos užduotys, darbo pabaigą lemiantys testai, atidi peržiūra, saugumo skenavimas ir atsakingas asmuo kiekvienam pakeitimui.',
+      'Vadovas apie programavimą su DI, nuo programavimo asistentų ir agentų iki vadinamojo „vibe coding“, ir apie tai, kaip komandos naudoja DI visame programinės įrangos kūrimo cikle. Apžvelgiami 2025 ir 2026 m. tyrimai apie produktyvumą ir DI sugeneruoto kodo saugumą, nurodoma, kokios užduotys tinka DI, ir aprašomos šešios praktikos: kontekstas, mažos užduotys, testai, atidi peržiūra, saugumo skenavimas ir atsakingas asmuo.',
   },
 };

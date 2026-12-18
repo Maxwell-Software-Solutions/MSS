@@ -3,12 +3,14 @@ import type { AiPostContent } from '../../types';
 /**
  * Lithuanian text of /blog/ai-in-software-development?lang=lt, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-in-software-development/lt.md.
- * Nothing changed.
- * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * The Markdown holds the same text as this file, `keyPoints` included (added 11 Dec 2026: main answers from this text
+ * that "In short" does not give); it was brought up to date with the later site changes on 18 Dec 2026.
+ * 18 Dec 2026: what AI-assisted coding and vibe coding are (ENISA's definition and autonomy levels), AI across the
+ * lifecycle (DORA 2025 task figures), two FAQ items, and links to the AI strategy and code audit services.
  */
 const content: AiPostContent = {
   lang: 'lt',
-  title: 'DI kuriant programinę įrangą: kaip atsakingai naudoti programavimo asistentus',
+  title: 'DI kuriant programinę įrangą: kaip komandai atsakingai programuoti su DI',
   intro: [
     [
       'Dirbtinis intelektas (DI) jau padeda programuotojams rašyti kodą, testus ir dokumentaciją. Kuriant programinę įrangą, DI atsiperka tada, kai programavimo asistentai ir agentai gauna mažas, aiškiai apibrėžtas užduotis ir tinkamą kontekstą, o kiekvienam pakeitimui taikomi tie patys testai, peržiūra ir saugumo skenavimas kaip ir žmonių parašytam kodui. 2026 m. gruodžio duomenimis, tyrimų išvados apie darbo spartą nevienareikšmės, o didelė dalis DI sugeneruoto kodo vis dar neišlaiko saugumo testų. Todėl matuokite savo rezultatus ir tikrinkite kiekvieną pakeitimą. Už kiekvieną išleidžiamą kodo eilutę atsako konkretus programuotojas.',
@@ -35,8 +37,14 @@ const content: AiPostContent = {
   body: [
     {
       type: 'h2',
-      id: 'kaip-komandos-siandien-naudoja-di-programavimo-asistentus-ir-agentus',
-      text: 'Kaip komandos šiandien naudoja DI programavimo asistentus ir agentus',
+      id: 'kas-yra-programavimas-su-di-asistentai-agentai-ir-vibe-coding',
+      text: 'Kas yra programavimas su DI: asistentai, agentai ir „vibe coding“',
+    },
+    {
+      type: 'p',
+      content: [
+        'Programavimas su DI reiškia, kad DI padeda rašyti, keisti, paaiškinti, testuoti ir peržiūrėti kodą, o darbui vadovauja ir už rezultatą atsako programuotojas. ENISA rekomendacijų projekte apie programinės įrangos kūrimą pasitelkiant DI ši platesnė praktika apibūdinama kaip „DI sistemų naudojimas programinės įrangos kūrimo veiklai palaikyti“: kodo generavimas, keitimas ir paaiškinimas, testų generavimas, priklausomybių siūlymas ar pridėjimas, konfigūracijos rašymas ir sujungimo užklausų rengimas.',
+      ],
     },
     {
       type: 'p',
@@ -47,7 +55,72 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
+        'ENISA išskiria tris DI savarankiškumo lygius. Kai vadovauja programuotojas, DI siūlo ar paaiškina kodą, o programuotojas pats aktyviai jį rašo, atsirenka ir įtraukia. Kai darbą atlieka agentas, programuotojas jam patiki aiškių ribų užduotį, o paskui peržiūri ir patikrina pakeitimus. Kai kūrimas savarankiškas ir valdomas tikslais, žmonės nustato tikslus, apribojimus ir priėmimo kriterijus, o didelę dalį planavimo, įgyvendinimo ir testavimo DI atlieka pats. ENISA pažymi, kad savarankiškesniems būdams gali prireikti papildomų kontrolės priemonių, kurių jos rekomendacijos neapima.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        '„Vibe coding“ yra kas kita. Šį terminą 2025 m. vasarį sugalvojo Andrejus Karpathy. Taip jis pavadino programavimą, kai žmogus visiškai pasikliauja DI, „pamiršta, kad kodas apskritai egzistuoja“, ir DI pakeitimus priima jų neskaitęs. „Collins“ anglų kalbos žodynas šį terminą paskelbė 2025 metų žodžiu. Programuotojas Simonas Willisonas brėžia verslui svarbią ribą: jei DI parašytą kodą peržiūrėjote, ištestavote ir galite paaiškinti, kaip jis veikia, „tai ne vibe coding, o programinės įrangos kūrimas“. Vienkartiniam prototipui „vibe coding“ gali tikti, tačiau kodui, susijusiam su klientais, pinigais ar asmens duomenimis, taikykite toliau aprašytas praktikas.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'kaip-komandos-naudoja-di-visame-programines-irangos-kurimo-cikle',
+      text: 'Kaip komandos naudoja DI visame programinės įrangos kūrimo cikle',
+    },
+    {
+      type: 'p',
+      content: [
         'DI naudojimas jau beveik visuotinis. 2025 m. Google DORA apklausoje dalyvavo beveik 5000 technologijų specialistų. Iš jų 90 proc. darbe naudoja DI, o DI naudotojai paskutinę darbo dieną su juo dirbo vidutiniškai dvi valandas (mediana). Vis dėlto 30 proc. apklaustųjų mažai arba visai nepasitiki DI sugeneruotu kodu.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'DI jau naudojamas toli gražu ne tik kodui rašyti. Toje pačioje apklausoje nurodyta, kokia dalis respondentų DI naudoja konkrečiai užduočiai (skaičiuojami tik tie, kurių darbas tą užduotį apima):',
+      ],
+    },
+    {
+      type: 'table',
+      head: ['Etapas', 'Naudoja DI (DORA 2025)', 'Kur DI padeda', 'Kas lieka žmonėms'],
+      rows: [
+        [
+          'Reikalavimai ir planavimas',
+          'Reikalavimų analizė 49 proc., specifikacijų rengimas 56 proc.',
+          'Specifikacijų ir naudotojų istorijų juodraščiai pagal pastabas, neatsakytų klausimų sąrašas',
+          'Sprendimas, ką kurti, ir specifikacijos patvirtinimas',
+        ],
+        [
+          'Kodo rašymas ir keitimas',
+          'Naujo kodo rašymas 71 proc., esamo kodo keitimas 66 proc.',
+          'Pirmieji juodraščiai, šabloninis kodas, tas pats pakeitimas daugelyje failų',
+          'Kiekvieno pakeitimo peržiūra ir atsakomybė už tai, kas įtraukiama į pagrindinę šaką',
+        ],
+        [
+          'Testavimas ir derinimas',
+          'Testų kūrimas 62 proc., derinimas 59 proc.',
+          'Testai esamam kodui, klaidų atkartojimas ir paaiškinimas',
+          'Sprendimas, ką būtina testuoti, ir patikra, ar kiekvienas testas gali nepraeiti',
+        ],
+        [
+          'Kodo peržiūra ir saugumas',
+          'Kodo peržiūra 56 proc., saugumo analizė 51 proc.',
+          'Pirmoji peržiūra, saugumo skenavimo radinių paaiškinimas',
+          'Sujungimo patvirtinimas ir sprendimas, kokią riziką prisiimti',
+        ],
+        [
+          'Dokumentacija',
+          'Dokumentacijos rašymas 64 proc.',
+          'Dokumentacijos ir išleidimo pastabų juodraščiai',
+          'Patikra, ar tekstas atitinka kodą',
+        ],
+        [
+          'Priežiūra',
+          'Seno kodo priežiūra 55 proc.',
+          'Nepažįstamo kodo paaiškinimas, pertvarkymo pasiūlymai',
+          'Testai prieš keičiant testais nepadengtą kodą',
+        ],
       ],
     },
     {
@@ -332,7 +405,11 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Maxwell Software Solutions kuria individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES. Mūsų sritys: DI agentai ir automatizavimas, verslo procesų automatizavimas, dokumentų tikrinimas ir duomenų išgavimas, DI diegimas ir strategija, DI produktai. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, ne visu etatu dirbančio technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Galime padėti jūsų komandai įdiegti šiame straipsnyje aprašytas praktikas. Peržiūrėkite mūsų ',
+        'Maxwell Software Solutions kuria individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES. Mūsų sritys: DI agentai ir automatizavimas, verslo procesų automatizavimas, dokumentų tikrinimas ir duomenų išgavimas, DI diegimas ir strategija, DI produktai. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, ne visu etatu dirbančio technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Galime padėti jūsų komandai įdiegti šiame straipsnyje aprašytas praktikas: nuo ',
+        { link: 'DI programavimo įrankių naudojimo taisyklių ir mokymų', href: '/services/ai-strategy' },
+        ' iki ',
+        { link: 'kodo audito', href: '/services/code-audit' },
+        ', kuris parodo, kur trūksta testų, CI/CD procesų ar priklausomybių patikrų. Peržiūrėkite visas mūsų ',
         { link: 'paslaugas', href: '/services' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },
@@ -354,6 +431,10 @@ const content: AiPostContent = {
     heading: 'DUK',
     items: [
       {
+        question: 'Kas yra programavimas su DI?',
+        answer: 'Programavimas su DI reiškia, kad DI įrankiai padeda rašyti, keisti, paaiškinti, testuoti ir peržiūrėti kodą, o darbui vadovauja ir už rezultatą atsako programuotojas. Tai gali būti ir pasiūlymai bei pokalbis kodo rengyklėje, ir programavimo agentai, kurie redaguoja kelis failus, paleidžia testus ir parengia sujungimo užklausas, kurias peržiūri žmogus.',
+      },
+      {
         question: 'Ar DI pagreitina programuotojų darbą?',
         answer: 'Priklauso nuo užduoties ir aplinkos. 2022 m. eksperimente programuotojai, naudodami GitHub Copilot, vieną užduotį atliko 55,8 proc. greičiau. Tačiau 2025 m. METR tyrime patyrę programuotojai, kai galėjo naudoti 2025 m. pradžios DI įrankius, realioms savo projektų užduotims atlikti sugaišo 19 proc. daugiau laiko, nors manė, kad DI jų darbą pagreitino. Tolesniame 2026 m. METR tyrime dabartinio poveikio patikimai išmatuoti nepavyko. Prieš plačiau diegdami DI, išmatuokite pakeitimų pristatymo rodiklius savo komandoje.',
       },
@@ -373,11 +454,15 @@ const content: AiPostContent = {
         question: 'Kokias užduotis pirmiausia verta patikėti DI programavimo asistentams?',
         answer: 'Pradėkite nuo mažų, aiškiai apibrėžtų ir greitai patikrinamų užduočių: testų esamam kodui, šabloninio kodo, gerai testais padengto kodo pertvarkymo, dokumentacijos ir vienkartinių scenarijų. Saugumui svarbų kodą, pavyzdžiui, autentifikavimą, mokėjimus ir asmens duomenų tvarkymą, turi griežtai kontroliuoti žmonės.',
       },
+      {
+        question: 'Ar saugu verslo programinę įrangą kurti „vibe coding“ būdu?',
+        answer: 'Savaime ne. „Vibe coding“ reiškia, kad DI parašytas kodas priimamas jo neskaitant. Dar nerecenzuotame SusVibes testų rinkinyje DI programavimo agento sprendimai buvo funkciškai teisingi 57 proc. atvejų, o saugūs tik 11,8 proc. Šį būdą palikite vienkartiniams prototipams, o gamybiniam kodui taikykite tokią pat peržiūrą, testus ir skenavimą kaip bet kuriam kitam kodui.',
+      },
     ],
   },
   sources: {
     heading: 'Šaltiniai',
-    note: 'Visi šaltiniai patikrinti 2026 m. gruodžio 9 d.',
+    note: 'Šaltiniai patikrinti 2026 m. gruodžio 9 ir 18 d.',
     items: [
       {
         title: 'Best practices for using GitHub Copilot, GitHub Docs, žiūrėta 2026 m. gruodžio 9 d.',
@@ -442,6 +527,14 @@ const content: AiPostContent = {
       {
         title: 'Stack Overflow Developer Survey 2026: AI, Stack Overflow, 2026 m. spalio 6 d.',
         url: 'https://survey.stackoverflow.co/2026/ai',
+      },
+      {
+        title: 'Not all AI-assisted programming is vibe coding (but vibe coding rocks), Simon Willison, 2025 m. kovo 19 d.',
+        url: 'https://simonwillison.net/2025/Mar/19/vibe-coding/',
+      },
+      {
+        title: "Collins' Word of the Year 2025: AI meets authenticity as society shifts, Collins Dictionary tinklaraštis, 2025 m. lapkričio 6 d.",
+        url: 'https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2025-ai-meets-authenticity-as-society-shifts/',
       },
     ],
   },

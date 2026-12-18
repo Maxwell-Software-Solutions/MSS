@@ -3,8 +3,10 @@ import type { AiPostContent } from '../../types';
 /**
  * English text of /blog/working-with-ai, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/working-with-ai/en.md.
- * Nothing changed.
- * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * The Markdown holds the same text as this file, `keyPoints` included (added 11 Dec 2026: main answers from this text
+ * that "In short" does not give); it was brought up to date with the later site changes on 18 Dec 2026.
+ * 18 Dec 2026: working with AI agents, asking what is missing before a bigger task, and the AI adoption and strategy
+ * service.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -60,6 +62,15 @@ const content: AiPostContent = {
         '.',
       ],
     },
+    { type: 'h3', id: 'with-ai-agents', text: 'With AI agents' },
+    {
+      type: 'p',
+      content: [
+        'AI agents go a step further than chat assistants: they carry out several steps on their own, such as reading a request, looking up a record, updating it and drafting a reply. Working with an agent is closer to delegating to a new colleague: give it a clear goal and only the access the task needs, keep a record of what it does, and approve anything that leaves the company. We explain how to start in ',
+        { link: 'AI agents for business', href: '/blog/ai-agents-for-business' },
+        '.',
+      ],
+    },
     { type: 'h3', id: 'where-ai-is-a-poor-fit', text: 'Where AI is a poor fit' },
     {
       type: 'p',
@@ -76,7 +87,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Say what you need, for whom, in what format and what "done" looks like. Compare "Summarise this contract" with "Summarise this supply contract for our operations manager in ten bullet points: parties, term, payment terms, delivery duties, penalties and termination. Give the clause number for each point and list anything unclear separately." The second version is faster to check and harder to get wrong. Split big jobs into steps and check each step before the next one.',
+        'Say what you need, for whom, in what format and what "done" looks like. Compare "Summarise this contract" with "Summarise this supply contract for our operations manager in ten bullet points: parties, term, payment terms, delivery duties, penalties and termination. Give the clause number for each point and list anything unclear separately." The second version is faster to check and harder to get wrong. Split big jobs into steps and check each step before the next one. Before a bigger task, ask the assistant what is unclear or missing. When an answer misses the mark, improve the brief instead of asking the same question again.',
       ],
     },
     { type: 'p', content: ['A short brief covers most work tasks:'] },
@@ -271,7 +282,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Maxwell Software Solutions builds custom AI solutions for companies in Lithuania and the EU: AI adoption and strategy, AI agents and automation, business process automation, document checking and data extraction, and AI products. We also offer software engineering services such as code audits, fractional CTO support and development. See our ',
+        'Maxwell Software Solutions builds custom AI solutions for companies in Lithuania and the EU: AI adoption and strategy, AI agents and automation, business process automation, document checking and data extraction, and AI products. We also offer software engineering services such as code audits, fractional CTO support and development. For a company starting out, our ',
+        { link: 'AI adoption and strategy service', href: '/services/ai-strategy' },
+        ' covers the use cases worth doing, rules for using AI and staff training. See our ',
         { link: 'services', href: '/services' },
         ' or ',
         { link: 'contact us', href: '/contact' },

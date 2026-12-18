@@ -3,9 +3,12 @@ import type { AiPostContent } from '../../types';
 /**
  * English text of /blog/ai-context-engineering, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-context-engineering/en.md.
- * Two changes: the link to /services points at /services/custom-ai-solutions, the matching service page, and
- * the "In short" label has no colon, as in the other seven posts (11 Dec 2026).
- * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * 11 Dec 2026: the link to /services points at /services/custom-ai-solutions, the matching service page, and the
+ * "In short" label has no colon, as in the other posts.
+ * The Markdown holds the same text as this file, `keyPoints` included (added 11 Dec 2026: main answers from this text
+ * that "In short" does not give); it was brought up to date with the later site changes on 18 Dec 2026.
+ * 18 Dec 2026: where the term comes from, the comparison with prompt engineering, tools and memory, four techniques
+ * for long agent tasks, one FAQ item and a link to the AI security risks post.
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -47,6 +50,12 @@ const content: AiPostContent = {
       ],
     },
     {
+      type: 'p',
+      content: [
+        'The term took hold in 2025 with the rise of AI agents: LangChain and Anthropic published guides to it in July and September 2025. In April 2026 Thoughtworks moved context engineering to Adopt, its strongest recommendation, on its Technology Radar, calling it "a foundational architectural concern for modern AI systems".',
+      ],
+    },
+    {
       type: 'h3',
       id: 'context-engineering-vs-prompt-engineering',
       text: 'Context engineering vs prompt engineering',
@@ -60,11 +69,43 @@ const content: AiPostContent = {
       ],
     },
     {
+      type: 'p',
+      content: [
+        'Anthropic calls context engineering "the natural progression of prompt engineering". The difference in practice:',
+      ],
+    },
+    {
+      type: 'table',
+      head: ['What differs', 'Prompt engineering', 'Context engineering'],
+      rows: [
+        [
+          'The question',
+          'How should we word this request?',
+          'What should the model see for this task, and when?',
+        ],
+        [
+          'Scope',
+          'The instruction text and a few examples',
+          'Instructions, examples, documents, live data, tool definitions, conversation history and memory',
+        ],
+        [
+          'Typical work',
+          'Rewording, adding examples, setting the output format',
+          'Choosing sources, retrieval, tool design, trimming and summarising, access rules and tests',
+        ],
+        [
+          'Enough for',
+          'One-off questions and simple, self-contained tasks',
+          'Assistants and agents that use company data over many steps',
+        ],
+      ],
+    },
+    {
       type: 'h2',
       id: 'what-good-ai-context-for-business-contains',
       text: 'What good AI context for business contains',
     },
-    { type: 'p', content: ['Good context combines four ingredients.'] },
+    { type: 'p', content: ['Good context combines five ingredients.'] },
     { type: 'h3', id: 'instructions', text: 'Instructions' },
     {
       type: 'p',
@@ -95,6 +136,13 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'Order status, stock levels and customer history make an answer specific to this customer today. Fetch them when they are needed through a tool or integration rather than loading everything up front, the "just in time" approach Anthropic describes for agents.',
+      ],
+    },
+    { type: 'h3', id: 'tools-and-memory', text: 'Tools and memory' },
+    {
+      type: 'p',
+      content: [
+        "Tool definitions tell the model what it can look up or do, and they take up context too. Anthropic names bloated tool sets among the most common failure modes: \"If a human engineer can't definitively say which tool should be used in a given situation, an AI agent can't be expected to do better.\" Give each tool one clear job. Treat memory, such as decisions made earlier in a task or a customer's stated preferences, with the same care as documents: keep what the next step needs and correct what has gone out of date.",
       ],
     },
     { type: 'h3', id: 'putting-it-together', text: 'Putting it together' },
@@ -160,7 +208,35 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'So keep context focused, remove outdated and duplicate documents, put the most important material near the start or end, and put the question last. For long agent tasks, Anthropic also suggests compaction (continuing from a summary), notes kept outside the context window, sub-agents with clean context windows and just-in-time retrieval.',
+        'So keep context focused, remove outdated and duplicate documents, put the most important material near the start or end, and put the question last.',
+      ],
+    },
+    { type: 'h3', id: 'four-techniques-for-long-agent-tasks', text: 'Four techniques for long agent tasks' },
+    {
+      type: 'p',
+      content: [
+        'Agents that work through many steps fill their context window as they go. LangChain groups the remedies into four strategies, and Anthropic describes the same techniques in its own guide:',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Write:' },
+          ' keep notes, plans and decisions outside the context window and read them back when needed. Anthropic calls this structured note-taking.',
+        ],
+        [
+          { strong: 'Select:' },
+          ' bring in only what the current step needs, when it needs it. In November 2026 Thoughtworks moved progressive context disclosure, a technique for loading context on demand, to Adopt because the practice is "nearly universal in serious applications".',
+        ],
+        [
+          { strong: 'Compress:' },
+          ' when the context nears its limit, summarise it and continue from the summary (compaction), and clear old tool results the agent no longer needs.',
+        ],
+        [
+          { strong: 'Isolate:' },
+          ' hand focused sub-tasks to sub-agents with clean context windows, which return only a short result.',
+        ],
       ],
     },
     {
@@ -283,7 +359,9 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Trusting retrieved content.' },
-          " Web pages, documents, emails and tool responses can carry hidden instructions for the model (indirect prompt injection), and OWASP's 2025 guidance notes that RAG does not fully mitigate this. Prompt injection is number one in OWASP's 2026 Top 10 for LLM applications, which says there is no reliable way to prevent it yet. Its advice: pass external content through a separate channel labelled with its source, grant least privilege for each operation, and require explicit human confirmation before privileged, irreversible or externally visible actions.",
+          " Web pages, documents, emails and tool responses can carry hidden instructions for the model (indirect prompt injection), and OWASP's 2025 guidance notes that RAG does not fully mitigate this. Prompt injection is number one in OWASP's 2026 Top 10 for LLM applications, which says there is no reliable way to prevent it yet. Its advice: pass external content through a separate channel labelled with its source, grant least privilege for each operation, and require explicit human confirmation before privileged, irreversible or externally visible actions. More in ",
+          { link: 'AI security risks', href: '/blog/ai-security-risks' },
+          '.',
         ],
         [
           { strong: 'Treating the context as secret.' },
@@ -344,6 +422,10 @@ const content: AiPostContent = {
       {
         question: 'Does a bigger context window remove the need for context engineering?',
         answer: "No. As of December 2026 some models accept 1 million tokens or more, but Anthropic's documentation says accuracy and recall degrade as the token count grows, and Google notes that accuracy drops when many separate facts must be found in one long input. A large window gives you room; it does not decide what matters.",
+      },
+      {
+        question: 'What are the main context engineering techniques?',
+        answer: 'For long agent tasks, the main techniques are writing notes outside the context window, selecting only what each step needs, compressing the context by summarising it, and isolating sub-tasks in sub-agents with their own context windows. For everyday business tasks, the basics come first: clear instructions, a few good examples and one maintained version of each document.',
       },
       {
         question: 'When does a business need RAG?',
@@ -433,6 +515,18 @@ const content: AiPostContent = {
       {
         title: 'Regulation (EU) 2016/679 (GDPR), Article 5(1)(c), Official Journal of the EU, 4 May 2016',
         url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj',
+      },
+      {
+        title: 'Context Engineering, LangChain, 2 Jul 2025',
+        url: 'https://www.langchain.com/blog/context-engineering-for-agents',
+      },
+      {
+        title: 'Context engineering, Technology Radar, Thoughtworks, Apr 2026',
+        url: 'https://www.thoughtworks.com/radar/techniques/context-engineering',
+      },
+      {
+        title: 'Progressive context disclosure, Technology Radar, Thoughtworks, Nov 2026',
+        url: 'https://www.thoughtworks.com/radar/techniques/progressive-context-disclosure',
       },
     ],
   },

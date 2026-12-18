@@ -3,12 +3,14 @@ import type { AiPostContent } from '../../types';
 /**
  * English text of /blog/ai-in-software-development, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-in-software-development/en.md.
- * Nothing changed.
- * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * The Markdown holds the same text as this file, `keyPoints` included (added 11 Dec 2026: main answers from this text
+ * that "In short" does not give); it was brought up to date with the later site changes on 18 Dec 2026.
+ * 18 Dec 2026: what AI-assisted coding and vibe coding are (ENISA's definition and autonomy levels), AI across the
+ * lifecycle (DORA 2025 task figures), two FAQ items, and links to the AI strategy and code audit services.
  */
 const content: AiPostContent = {
   lang: 'en',
-  title: 'AI in Software Development: Using AI Coding Assistants Responsibly',
+  title: 'AI in Software Development: Responsible AI-Assisted Coding for Teams',
   intro: [
     [
       'AI in software development pays off when AI coding assistants and agents get small, well-defined tasks with good context, and every change passes the same tests, review and security scanning as code written by people. As of December 2026, the research on speed is mixed and a large share of AI-generated code still fails security tests, so measure your own results and verify every change. A named developer stays responsible for every line that ships.',
@@ -31,8 +33,14 @@ const content: AiPostContent = {
   body: [
     {
       type: 'h2',
-      id: 'how-teams-use-ai-coding-assistants-and-agents-today',
-      text: 'How teams use AI coding assistants and agents today',
+      id: 'what-ai-assisted-coding-is-assistants-agents-and-vibe-coding',
+      text: 'What AI-assisted coding is: assistants, agents and vibe coding',
+    },
+    {
+      type: 'p',
+      content: [
+        'AI-assisted coding means using AI to write, change, explain, test and review code while a developer directs the work and stays responsible for the result. ENISA\'s draft advisory on AI-assisted software development describes the wider practice as "the use of AI systems to support software development activities": generating, modifying and explaining code, generating tests, suggesting or adding dependencies, writing configuration and preparing pull requests.',
+      ],
     },
     {
       type: 'p',
@@ -43,7 +51,72 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
+        'ENISA sets out three levels of autonomy. In developer-led assistance, the AI suggests or explains code while the developer stays closely involved in writing, selecting and integrating it. In agent-led development, the developer hands a bounded task to an agent, then reviews and verifies the changes. In goal-managed autonomous development, people set goals, constraints and acceptance criteria, and the AI plans, implements and tests much of the work itself. ENISA notes that the more autonomous forms may need controls beyond the scope of its advisory.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Vibe coding is something else. Andrej Karpathy coined the term in February 2025 for building software in which you "forget that the code even exists" and accept the AI\'s changes without reading them. Collins Dictionary made it its word of the year for 2025. The developer Simon Willison draws the line that matters for a business: if you reviewed and tested code an AI wrote and can explain how it works, "that\'s not vibe coding, it\'s software development". Vibe coding can be fine for a throwaway prototype. Code that touches customers, money or personal data needs the practices below.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'how-teams-use-ai-across-the-software-development-lifecycle',
+      text: 'How teams use AI across the software development lifecycle',
+    },
+    {
+      type: 'p',
+      content: [
         "Adoption is now close to universal: Google's DORA 2025 survey of nearly 5,000 technology professionals found that 90% use AI at work and that AI users spent a median of two hours of their most recent workday with it, yet 30% report little or no trust in AI-generated code.",
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'AI now reaches well beyond writing code. In the same survey, these were the shares of respondents using AI for a task, counting only those whose work includes it:',
+      ],
+    },
+    {
+      type: 'table',
+      head: ['Stage', 'Share using AI (DORA 2025)', 'Where AI helps', 'What stays with people'],
+      rows: [
+        [
+          'Requirements and planning',
+          'Analysing requirements 49%, creating specifications 56%',
+          'Drafting specifications and user stories from notes, listing open questions',
+          'Deciding what to build and approving the specification',
+        ],
+        [
+          'Writing and changing code',
+          'Writing new code 71%, modifying existing code 66%',
+          'First drafts, boilerplate, the same change across many files',
+          'Reviewing every change and owning what is merged',
+        ],
+        [
+          'Testing and debugging',
+          'Creating test cases 62%, debugging 59%',
+          'Tests for existing code, reproducing and explaining bugs',
+          'Choosing what must be tested and checking that each test can fail',
+        ],
+        [
+          'Code review and security',
+          'Code review 56%, security analysis 51%',
+          'A first review pass, explaining scanner findings',
+          'Approving the merge and deciding which risks to accept',
+        ],
+        [
+          'Documentation',
+          'Writing documentation 64%',
+          'Drafts of documentation and release notes',
+          'Checking that the text matches the code',
+        ],
+        [
+          'Maintenance',
+          'Maintaining legacy code 55%',
+          'Explaining unfamiliar code, proposing refactorings',
+          'Adding tests before untested code changes',
+        ],
       ],
     },
     {
@@ -316,7 +389,11 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Maxwell Software Solutions builds custom AI solutions for businesses in Lithuania and the EU: AI agents and automation, business process automation, document checking and data extraction, AI adoption and strategy, and AI products. We also offer software engineering services such as code audits, fractional CTO support and development, and we can help your team put the practices above in place. See our ',
+        'Maxwell Software Solutions builds custom AI solutions for businesses in Lithuania and the EU: AI agents and automation, business process automation, document checking and data extraction, AI adoption and strategy, and AI products. We also offer software engineering services such as code audits, fractional CTO support and development. We can help your team put the practices above in place, from ',
+        { link: 'rules and training for AI coding tools', href: '/services/ai-strategy' },
+        ' to a ',
+        { link: 'code audit', href: '/services/code-audit' },
+        ' that shows where tests, CI/CD pipelines and dependency checks fall short. See all our ',
         { link: 'services', href: '/services' },
         ' or ',
         { link: 'contact us', href: '/contact' },
@@ -338,6 +415,10 @@ const content: AiPostContent = {
     heading: 'FAQ',
     items: [
       {
+        question: 'What is AI-assisted coding?',
+        answer: 'AI-assisted coding means using AI tools to write, change, explain, test and review code while a developer directs the work and stays responsible for the result. It ranges from suggestions and chat in the editor to coding agents that edit several files, run tests and prepare pull requests for a person to review.',
+      },
+      {
         question: 'Does AI make software developers faster?',
         answer: "It depends on the task and the setting. In a 2022 experiment, developers finished one task 55.8% faster with GitHub Copilot, while in METR's 2025 trial, experienced developers took 19% longer on real issues in their own projects when early-2025 AI tools were allowed, even though they believed AI had made them faster. METR's 2026 follow-up could not measure the current effect reliably. Measure delivery in your own team before scaling up.",
       },
@@ -357,11 +438,15 @@ const content: AiPostContent = {
         question: 'Which tasks should we give AI coding assistants first?',
         answer: 'Start with small, well-defined tasks that are quick to check: tests for existing code, boilerplate, refactoring well-tested code, documentation and one-off scripts. Keep security-critical code, such as authentication, payments and personal data handling, under close human control.',
       },
+      {
+        question: 'Is vibe coding safe for business software?',
+        answer: "Not on its own. Vibe coding means accepting AI-written code without reading it. In the SusVibes preprint benchmark, an AI coding agent's solutions were functionally correct 57% of the time but secure only 11.8% of the time. Keep vibe coding for throwaway prototypes, and give production code the same review, tests and scanning as any other code.",
+      },
     ],
   },
   sources: {
     heading: 'Sources',
-    note: 'All sources checked on 9 December 2026.',
+    note: 'Sources checked on 9 and 18 December 2026.',
     items: [
       {
         title: 'Best practices for using GitHub Copilot, GitHub Docs, accessed 9 December 2026',
@@ -426,6 +511,14 @@ const content: AiPostContent = {
       {
         title: 'Stack Overflow Developer Survey 2026: AI, Stack Overflow, 6 October 2026',
         url: 'https://survey.stackoverflow.co/2026/ai',
+      },
+      {
+        title: 'Not all AI-assisted programming is vibe coding (but vibe coding rocks), Simon Willison, 19 March 2025',
+        url: 'https://simonwillison.net/2025/Mar/19/vibe-coding/',
+      },
+      {
+        title: "Collins' Word of the Year 2025: AI meets authenticity as society shifts, Collins Dictionary blog, 6 November 2025",
+        url: 'https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2025-ai-meets-authenticity-as-society-shifts/',
       },
     ],
   },

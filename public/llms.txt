@@ -27,15 +27,15 @@ Lietuviškai: Maxwell software solutions, MB (įmonės kodas 307462076) yra dirb
 By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version of each article is the same address with ?lang=lt).
 
 - [AI Adoption in Lithuania 2026: What the Statistics Show](https://www.maxwellsoftwaresolutions.com/blog/ai-adoption-lithuania): official Eurostat and Statistics Lithuania figures. In 2026, 34.7% of Lithuanian companies with 10 or more employees used AI, against 32.5% in the EU; by country, company size and sector, and where to start.
-- [Context Engineering: A Practical Guide to AI Context for Business](https://www.maxwellsoftwaresolutions.com/blog/ai-context-engineering): how to get AI context for business tasks right with instructions, examples, documents, RAG and MCP, plus a checklist.
-- [Working With AI: How to Use AI at Work in Business and Software Teams](https://www.maxwellsoftwaresolutions.com/blog/working-with-ai): clear tasks, good context, review matched to risk, human approval and measured results.
+- [Context Engineering: A Practical Guide to AI Context for Business](https://www.maxwellsoftwaresolutions.com/blog/ai-context-engineering): what context engineering is, how it differs from prompt engineering, and how to give AI the right instructions, documents, data, tools and memory, with techniques for long agent tasks, RAG, MCP and a checklist.
+- [Working With AI: How to Use AI at Work in Business and Software Teams](https://www.maxwellsoftwaresolutions.com/blog/working-with-ai): clear tasks, good context, review matched to risk, human approval and measured results, from chat assistants to AI agents.
 - [AI Use Policy for a Company: A Template You Can Adapt](https://www.maxwellsoftwaresolutions.com/blog/ai-use-policy): ten rules with examples to copy or download as a Word file, the reason for each, the works council step in Lithuania and a checklist for the list of approved tools.
 - [AI Security Risks: The 2026 OWASP LLM Top 10 and How to Reduce Them](https://www.maxwellsoftwaresolutions.com/blog/ai-security-risks): the main risks for LLM apps, from prompt injection to excessive agency, and the controls that reduce them.
 - [Data Security for AI: A GDPR and AI Act Checklist for EU Companies](https://www.maxwellsoftwaresolutions.com/blog/data-security-for-ai): lawful basis, DPIA, minimisation, vendor training and retention settings, EU residency, AI Act dates.
 - [Datadog AI Security: A Practical Guide to Monitoring AI in Production](https://www.maxwellsoftwaresolutions.com/blog/datadog-ai-security-monitoring): what to trace, evaluate, block and alert on when monitoring AI agents and LLM apps in production, plus alternatives.
 - [AI Business Process Automation: Which Processes to Automate First](https://www.maxwellsoftwaresolutions.com/blog/ai-business-process-automation): which processes to start with, how to measure a pilot and where people should stay in control.
 - [AI Agents for Business: What They Can Do and How to Start](https://www.maxwellsoftwaresolutions.com/blog/ai-agents-for-business): how agents differ from chatbots and automation, where they fail, which EU rules apply and how to start.
-- [AI in Software Development: Using AI Coding Assistants Responsibly](https://www.maxwellsoftwaresolutions.com/blog/ai-in-software-development): context, small tasks, tests, review and security scanning, and what the latest research shows.
+- [AI in Software Development: Responsible AI-Assisted Coding for Teams](https://www.maxwellsoftwaresolutions.com/blog/ai-in-software-development): what AI-assisted coding is, where AI helps across the lifecycle, what the latest research shows, and six practices: context, small tasks, tests, review, security scanning and ownership.
 
 ## Lietuviškai
 
@@ -63,7 +63,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [DI sistemų stebėsena: kaip naudoti Datadog dirbtinio intelekto saugumui](https://www.maxwellsoftwaresolutions.com/blog/datadog-ai-security-monitoring?lang=lt)
 - [Verslo procesų automatizavimas su DI: ką automatizuoti pirmiausia](https://www.maxwellsoftwaresolutions.com/blog/ai-business-process-automation?lang=lt)
 - [Individualūs DI agentai verslui: ką jie gali ir kaip pradėti](https://www.maxwellsoftwaresolutions.com/blog/ai-agents-for-business?lang=lt)
-- [DI kuriant programinę įrangą: kaip atsakingai naudoti programavimo asistentus](https://www.maxwellsoftwaresolutions.com/blog/ai-in-software-development?lang=lt)
+- [DI kuriant programinę įrangą: kaip komandai atsakingai programuoti su DI](https://www.maxwellsoftwaresolutions.com/blog/ai-in-software-development?lang=lt)
 
 ## Company facts
 

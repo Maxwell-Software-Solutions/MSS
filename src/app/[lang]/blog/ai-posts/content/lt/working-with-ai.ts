@@ -3,8 +3,10 @@ import type { AiPostContent } from '../../types';
 /**
  * Lithuanian text of /blog/working-with-ai?lang=lt, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/working-with-ai/lt.md.
- * Nothing changed.
- * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * The Markdown holds the same text as this file, `keyPoints` included (added 11 Dec 2026: main answers from this text
+ * that "In short" does not give); it was brought up to date with the later site changes on 18 Dec 2026.
+ * 18 Dec 2026: working with AI agents, asking what is missing before a bigger task, and the AI adoption and strategy
+ * service.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -65,6 +67,15 @@ const content: AiPostContent = {
         '.',
       ],
     },
+    { type: 'h3', id: 'dirbant-su-di-agentais', text: 'Dirbant su DI agentais' },
+    {
+      type: 'p',
+      content: [
+        'DI agentai žengia toliau nei pokalbių asistentai: jie patys atlieka kelis žingsnius, pavyzdžiui, perskaito užklausą, suranda įrašą sistemoje, jį atnaujina ir parengia atsakymo juodraštį. Darbas su agentu labiau primena užduoties patikėjimą naujam kolegai: duokite jam aiškų tikslą ir tik užduočiai reikalingą prieigą, registruokite jo veiksmus, o viską, kas siunčiama už įmonės ribų, tvirtinkite patys. Kaip pradėti, aiškiname straipsnyje apie ',
+        { link: 'DI agentus verslui', href: '/blog/ai-agents-for-business' },
+        '.',
+      ],
+    },
     { type: 'h3', id: 'kur-di-netinka', text: 'Kur DI netinka' },
     {
       type: 'p',
@@ -81,7 +92,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Pasakykite, ko jums reikia, kam, kokiu formatu ir kada darbą laikysite atliktu. Palyginkite užklausą „Apibendrink šią sutartį“ su užklausa „Apibendrink šią tiekimo sutartį mūsų operacijų vadovui dešimčia trumpų teiginių: šalys, galiojimo terminas, mokėjimo sąlygos, pristatymo įsipareigojimai, netesybos ir nutraukimas. Prie kiekvieno teiginio nurodyk sutarties punkto numerį, o neaiškius dalykus išvardyk atskirai.“ Antrojo varianto rezultatą patikrinti greičiau, o DI sunkiau suklysti. Didelius darbus suskaidykite į etapus ir kiekvieną etapą patikrinkite prieš pereidami prie kito.',
+        'Pasakykite, ko jums reikia, kam, kokiu formatu ir kada darbą laikysite atliktu. Palyginkite užklausą „Apibendrink šią sutartį“ su užklausa „Apibendrink šią tiekimo sutartį mūsų operacijų vadovui dešimčia trumpų teiginių: šalys, galiojimo terminas, mokėjimo sąlygos, pristatymo įsipareigojimai, netesybos ir nutraukimas. Prie kiekvieno teiginio nurodyk sutarties punkto numerį, o neaiškius dalykus išvardyk atskirai.“ Antrojo varianto rezultatą patikrinti greičiau, o DI sunkiau suklysti. Didelius darbus suskaidykite į etapus ir kiekvieną etapą patikrinkite prieš pereidami prie kito. Prieš didesnę užduotį paklauskite asistento, kas jam neaišku ar ko trūksta. Jei atsakymas netinka, patobulinkite užduoties aprašą, užuot dar kartą uždavę tą patį klausimą.',
       ],
     },
     { type: 'p', content: ['Daugumai darbo užduočių pakanka trumpo aprašo:'] },
@@ -284,7 +295,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Maxwell Software Solutions kuria individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES. Mūsų sritys: DI diegimas ir strategija, DI agentai ir automatizavimas, verslo procesų automatizavimas, dokumentų tikrinimas ir duomenų išgavimas, DI produktai. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, ne visu etatu dirbančio technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Peržiūrėkite mūsų ',
+        'Maxwell Software Solutions kuria individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES. Mūsų sritys: DI diegimas ir strategija, DI agentai ir automatizavimas, verslo procesų automatizavimas, dokumentų tikrinimas ir duomenų išgavimas, DI produktai. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, ne visu etatu dirbančio technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Įmonei, kuri tik pradeda naudoti DI, mūsų ',
+        { link: 'DI diegimo ir strategijos paslauga', href: '/services/ai-strategy' },
+        ' padeda išsirinkti DI panaudojimo atvejus, kuriuos verta įgyvendinti, parengti DI naudojimo taisykles ir apmokyti darbuotojus. Peržiūrėkite mūsų ',
         { link: 'paslaugas', href: '/services' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },

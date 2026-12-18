@@ -3,8 +3,11 @@ import type { AiPostContent } from '../../types';
 /**
  * Lithuanian text of /blog/ai-context-engineering?lang=lt, converted word for word on 10 Dec 2026 from the
  * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-context-engineering/lt.md.
- * One change: the link to /services points at /services/custom-ai-solutions, the matching service page.
- * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * 11 Dec 2026: the link to /services points at /services/custom-ai-solutions, the matching service page.
+ * The Markdown holds the same text as this file, `keyPoints` included (added 11 Dec 2026: main answers from this text
+ * that "In short" does not give); it was brought up to date with the later site changes on 18 Dec 2026.
+ * 18 Dec 2026: where the term comes from, the comparison with prompt engineering, tools and memory, four techniques
+ * for long agent tasks, one FAQ item and a link to the AI security risks post.
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -46,6 +49,12 @@ const content: AiPostContent = {
       ],
     },
     {
+      type: 'p',
+      content: [
+        'Terminas įsitvirtino 2025 m., kai išpopuliarėjo DI agentai: tų metų liepą ir rugsėjį konteksto inžinerijos vadovus paskelbė LangChain ir Anthropic. 2026 m. balandį Thoughtworks savo technologijų apžvalgoje „Technology Radar“ konteksto inžineriją perkėlė į kategoriją „Adopt“, t. y. stipriausią savo rekomendaciją, ir pavadino ją „esminiu šiuolaikinių DI sistemų architektūros klausimu“.',
+      ],
+    },
+    {
       type: 'h3',
       id: 'konteksto-inzinerija-ir-uzklausu-kurimas',
       text: 'Konteksto inžinerija ir užklausų kūrimas',
@@ -59,11 +68,41 @@ const content: AiPostContent = {
       ],
     },
     {
+      type: 'p',
+      content: ['Anthropic konteksto inžineriją vadina „natūralia užklausų kūrimo raida“. Skirtumai praktikoje:'],
+    },
+    {
+      type: 'table',
+      head: ['Kuo skiriasi', 'Užklausų kūrimas', 'Konteksto inžinerija'],
+      rows: [
+        [
+          'Klausimas',
+          'Kaip suformuluoti šį prašymą?',
+          'Ką modelis turi matyti atlikdamas šią užduotį ir kada?',
+        ],
+        [
+          'Apimtis',
+          'Instrukcijos tekstas ir keli pavyzdžiai',
+          'Instrukcijos, pavyzdžiai, dokumentai, naujausi duomenys, įrankių aprašai, pokalbio istorija ir atmintis',
+        ],
+        [
+          'Įprastas darbas',
+          'Formuluočių taisymas, pavyzdžių pridėjimas, rezultato formato nustatymas',
+          'Šaltinių parinkimas, paieška, įrankių kūrimas, konteksto trumpinimas ir apibendrinimas, prieigos taisyklės ir testai',
+        ],
+        [
+          'Kada pakanka',
+          'Vienkartiniams klausimams ir paprastoms, savarankiškoms užduotims',
+          'Asistentams ir agentams, kurie atlieka daug žingsnių ir naudoja įmonės duomenis',
+        ],
+      ],
+    },
+    {
       type: 'h2',
       id: 'ka-apima-geras-kontekstas-dirbtiniam-intelektui',
       text: 'Ką apima geras kontekstas dirbtiniam intelektui',
     },
-    { type: 'p', content: ['Geras DI kontekstas verslui susideda iš keturių dalių.'] },
+    { type: 'p', content: ['Geras DI kontekstas verslui susideda iš penkių dalių.'] },
     { type: 'h3', id: 'instrukcijos', text: 'Instrukcijos' },
     {
       type: 'p',
@@ -96,6 +135,13 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'Užsakymo būsena, likučiai sandėlyje ir kliento istorija leidžia atsakymą pritaikyti būtent šiam klientui ir šiai dienai. Šiuos duomenis gaukite per įrankį ar integraciją tada, kai jų reikia, užuot viską įkėlę iš anksto. Tai principas „tik tada, kai reikia“, kurį Anthropic aprašo straipsnyje apie DI agentus.',
+      ],
+    },
+    { type: 'h3', id: 'irankiai-ir-atmintis', text: 'Įrankiai ir atmintis' },
+    {
+      type: 'p',
+      content: [
+        'Įrankių aprašai modeliui nurodo, ką jis gali surasti ar atlikti, ir jie taip pat užima vietą kontekste. Anthropic per daug funkcijų apimančius įrankių rinkinius vadina viena dažniausių klaidų: „Jei inžinierius negali tiksliai pasakyti, kurį įrankį konkrečioje situacijoje reikėtų naudoti, negalima tikėtis, kad DI agentas pasirinks geriau“. Kiekvienam įrankiui skirkite vieną aiškią paskirtį. Atmintį, pavyzdžiui, anksčiau užduotyje priimtus sprendimus ar kliento išsakytus pageidavimus, prižiūrėkite taip pat kruopščiai kaip dokumentus: palikite tai, ko reikia kitam žingsniui, o pasenusią informaciją pataisykite.',
       ],
     },
     { type: 'h3', id: 'kaip-viska-sujungti', text: 'Kaip viską sujungti' },
@@ -161,7 +207,35 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Todėl kontekstas turi būti tikslingas: pašalinkite pasenusius ir pasikartojančius dokumentus, svarbiausią medžiagą dėkite arčiau pradžios arba pabaigos, o klausimą palikite pačiam galui. Ilgoms agentų užduotims Anthropic taip pat siūlo suglaudinimą (darbo tęsimą nuo santraukos), užrašus už konteksto lango ribų, pagalbinius agentus su švariais konteksto langais ir duomenų gavimą tik tada, kai jų reikia.',
+        'Todėl kontekstas turi būti tikslingas: pašalinkite pasenusius ir pasikartojančius dokumentus, svarbiausią medžiagą dėkite arčiau pradžios arba pabaigos, o klausimą palikite pačiam galui.',
+      ],
+    },
+    { type: 'h3', id: 'keturi-budai-ilgoms-agentu-uzduotims', text: 'Keturi būdai ilgoms agentų užduotims' },
+    {
+      type: 'p',
+      content: [
+        'Agentai, atliekantys daug žingsnių, darbo eigoje vis labiau užpildo savo konteksto langą. LangChain šios problemos sprendimus skirsto į keturias strategijas, o Anthropic tuos pačius būdus aprašo savo vadove:',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Užrašyti:' },
+          ' užrašus, planus ir sprendimus laikykite už konteksto lango ribų ir prireikus vėl juos nuskaitykite. Anthropic tai vadina struktūrizuotu užrašų vedimu.',
+        ],
+        [
+          { strong: 'Atrinkti:' },
+          ' įtraukite tik tai, ko reikia dabartiniam žingsniui, ir tik tada, kai to reikia. 2026 m. lapkritį Thoughtworks laipsnišką konteksto atskleidimą (angl. progressive context disclosure), t. y. konteksto įkėlimą pagal poreikį, perkėlė į kategoriją „Adopt“, nes ši praktika „beveik visuotinė rimtose programose“.',
+        ],
+        [
+          { strong: 'Suglaudinti:' },
+          ' kai kontekstas artėja prie ribos, jį apibendrinkite ir tęskite darbą nuo santraukos (suglaudinimas), o senus įrankių rezultatus, kurių agentui nebereikia, pašalinkite.',
+        ],
+        [
+          { strong: 'Atskirti:' },
+          ' konkrečias dalines užduotis patikėkite pagalbiniams agentams su švariais konteksto langais, kurie grąžina tik trumpą rezultatą.',
+        ],
       ],
     },
     { type: 'h3', id: 'paieska-rag-tik-tai-kas-aktualu', text: 'Paieška (RAG): tik tai, kas aktualu' },
@@ -284,7 +358,9 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Aklai pasitikėti rastu turiniu.' },
-          ' Tinklalapiuose, dokumentuose, el. laiškuose ir įrankių atsakymuose gali būti paslėptų nurodymų modeliui (netiesioginė įvesties manipuliacija). OWASP 2025 m. gairėse pažymima, kad RAG šios rizikos visiškai nepašalina. OWASP 2026 m. sąraše „Top 10 for LLM Applications“, kuriame surašytos pagrindinės didžiųjų kalbos modelių (LLM) programų rizikos, įvesties manipuliacija yra pirmoje vietoje. Ten pat rašoma, kad patikimo būdo jos išvengti kol kas nėra. OWASP pataria išorinį turinį perduoti atskiru kanalu su nurodytu šaltiniu, kiekvienai operacijai suteikti tik būtiniausias teises ir prieš privilegijuotus, negrįžtamus ar išorėje matomus veiksmus reikalauti, kad juos aiškiai patvirtintų žmogus.',
+          ' Tinklalapiuose, dokumentuose, el. laiškuose ir įrankių atsakymuose gali būti paslėptų nurodymų modeliui (netiesioginė įvesties manipuliacija). OWASP 2025 m. gairėse pažymima, kad RAG šios rizikos visiškai nepašalina. OWASP 2026 m. sąraše „Top 10 for LLM Applications“, kuriame surašytos pagrindinės didžiųjų kalbos modelių (LLM) programų rizikos, įvesties manipuliacija yra pirmoje vietoje. Ten pat rašoma, kad patikimo būdo jos išvengti kol kas nėra. OWASP pataria išorinį turinį perduoti atskiru kanalu su nurodytu šaltiniu, kiekvienai operacijai suteikti tik būtiniausias teises ir prieš privilegijuotus, negrįžtamus ar išorėje matomus veiksmus reikalauti, kad juos aiškiai patvirtintų žmogus. Plačiau apie tai rašome straipsnyje apie ',
+          { link: 'DI saugumo rizikas', href: '/blog/ai-security-risks' },
+          '.',
         ],
         [
           { strong: 'Laikyti kontekstą paslaptimi.' },
@@ -361,6 +437,10 @@ const content: AiPostContent = {
       {
         question: 'Ar didesnis konteksto langas panaikina konteksto inžinerijos poreikį?',
         answer: 'Ne. 2026 m. gruodžio duomenimis, kai kurie modeliai priima 1 mln. žetonų ar daugiau, tačiau Anthropic dokumentacijoje rašoma, kad didėjant žetonų skaičiui tikslumas ir gebėjimas rasti reikiamą informaciją prastėja, o Google nurodo, kad tikslumas krenta, kai vienoje ilgoje įvestyje reikia rasti daug atskirų faktų. Didelis langas suteikia vietos, bet nenusprendžia, kas svarbu.',
+      },
+      {
+        question: 'Kokie yra pagrindiniai konteksto inžinerijos būdai?',
+        answer: 'Ilgoms agentų užduotims svarbiausi būdai yra užrašų laikymas už konteksto lango ribų, tik kiekvienam žingsniui reikalingos informacijos atranka, konteksto suglaudinimas jį apibendrinant ir dalinių užduočių atskyrimas pagalbiniams agentams su atskirais konteksto langais. Kasdienėse verslo užduotyse pirmiausia svarbūs pagrindai: aiškios instrukcijos, keli geri pavyzdžiai ir viena prižiūrima kiekvieno dokumento versija.',
       },
       {
         question: 'Kada verslui reikia RAG?',
@@ -450,6 +530,18 @@ const content: AiPostContent = {
       {
         title: 'Reglamentas (ES) 2016/679 (BDAR), 5 straipsnio 1 dalies c punktas, Europos Sąjungos oficialusis leidinys, 2016-05-04',
         url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj',
+      },
+      {
+        title: 'Context Engineering, LangChain, 2025-07-02',
+        url: 'https://www.langchain.com/blog/context-engineering-for-agents',
+      },
+      {
+        title: 'Context engineering, Technology Radar, Thoughtworks, 2026 m. balandis',
+        url: 'https://www.thoughtworks.com/radar/techniques/context-engineering',
+      },
+      {
+        title: 'Progressive context disclosure, Technology Radar, Thoughtworks, 2026 m. lapkritis',
+        url: 'https://www.thoughtworks.com/radar/techniques/progressive-context-disclosure',
       },
     ],
   },
