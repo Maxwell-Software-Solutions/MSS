@@ -182,7 +182,7 @@ describe('blog posts', () => {
 
   it.each([
     ['solid-principles', SolidPage, 'Code Quality Audit service', '/services/code-audit'],
-    ['api-design-best-practices', ApiDesignPage, 'Code Quality Audit service', '/services/code-audit'],
+    ['api-design-best-practices', ApiDesignPage, 'code audit', '/services/code-audit'],
     ['code-health-audit-business-impact', CodeHealthPage, 'full architecture, security, and performance review', '/services/code-audit'],
     ['ci-cd-pipelines', CicdPage, 'CI/CD Accelerator package', '/services/packages#ci-cd-accelerator'],
     ['microservices-architecture', MicroservicesPage, 'Reliability Engineering service', '/services#engineering'],
@@ -207,6 +207,7 @@ describe('blog posts', () => {
     ['ci-cd-pipelines', CicdPage, 'DORA metrics', 'https://dora.dev/guides/dora-metrics/'],
     ['api-design-best-practices', ApiDesignPage, "Roy Fielding's dissertation", 'https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm'],
     ['api-design-best-practices', ApiDesignPage, 'RFC 9110', 'https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes'],
+    ['api-design-best-practices', ApiDesignPage, 'RFC 6585', 'https://www.rfc-editor.org/rfc/rfc6585.html#section-4'],
     ['api-design-best-practices', ApiDesignPage, 'OpenAPI', 'https://spec.openapis.org/oas/latest.html'],
   ] as const)('%s links the primary source of "%s"', (_slug, Page, name, href) => {
     render(<Page />);
@@ -217,6 +218,18 @@ describe('blog posts', () => {
     render(<ApiDesignPage />);
     expect(screen.getByText('422 Unprocessable Content:')).toBeInTheDocument();
     expect(screen.queryByText(/Unprocessable Entity/)).not.toBeInTheDocument();
+  });
+
+  it('api-design-best-practices offers the code audit, not an API audit service that does not exist', () => {
+    render(<ApiDesignPage />);
+    expect(screen.getByRole('link', { name: 'Ask about a code audit' })).toHaveAttribute('href', '/contact');
+    expect(screen.queryByText(/API Audit/)).not.toBeInTheDocument();
+  });
+
+  it('ci-cd-pipelines gives the current DORA metrics and promises nothing the package does not list', () => {
+    const { container } = render(<CicdPage />);
+    expect(container.textContent).toContain('DORA now uses five, with failed deployment recovery time in place of MTTR');
+    expect(container.textContent).not.toContain('track the result with the DORA metrics');
   });
 
   // The microservices post was "discovered, not indexed" on 17 Dec 2026: related older posts link to it in their text

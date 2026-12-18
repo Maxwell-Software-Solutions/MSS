@@ -83,7 +83,7 @@ describe('rendered titles and descriptions', () => {
   });
 
   it('home renders its titles whole, with the full brand name', () => {
-    expect(renderedTitle(generateMetadata('home'), false)).toBe('Custom AI Solutions in Vilnius | Maxwell Software Solutions');
+    expect(renderedTitle(generateMetadata('home'), false)).toBe('AI and Automation in Vilnius | Maxwell Software Solutions');
     expect(renderedTitle(generateMetadata('home', 'lt'), false)).toBe('DI sprendimai verslui Lietuvoje | Maxwell Software Solutions');
   });
 

@@ -81,7 +81,7 @@ export default function HireDeveloperPage(): ReactElement {
       title: ht('hireDev.process.step4.title', 'Work in your team'),
       body: ht(
         'hireDev.process.step4.body',
-        'The engineer works in your repository, your task tracker and your chat on Slack or Teams, starting 1 to 2 weeks after signing.'
+        'The engineer works in your repository, your task tracker and your chat on Slack or Teams, and can start within 1 to 2 weeks of signing.'
       ),
     },
   ];
@@ -110,7 +110,7 @@ export default function HireDeveloperPage(): ReactElement {
       question: ht('hireDev.faq.q1', 'How is this different from a recruitment agency?'),
       answer: ht(
         'hireDev.faq.a1',
-        'An agency finds a candidate you then employ, and charges a fee for the hire. With us there is no hiring: our engineer works on your project under the agreed engagement, and you pay for the work, not for a placement.'
+        'An agency finds a candidate you then employ, and charges a fee for the hire. With us you do not employ anyone: our engineer works on your project under the agreed engagement, and you pay for the work, not for a placement.'
       ),
     },
     {
@@ -136,7 +136,10 @@ export default function HireDeveloperPage(): ReactElement {
     },
     {
       question: ht('hireDev.faq.q5', 'Do you sign an NDA?'),
-      answer: ht('hireDev.faq.a5', 'Yes. We sign a non-disclosure agreement before we receive any code or project details.'),
+      answer: ht(
+        'hireDev.faq.a5',
+        'Yes. We sign a non-disclosure agreement before we receive code or data. Where we handle personal data for you, we act as your processor under a data processing agreement (GDPR Article 28).'
+      ),
     },
   ];
 

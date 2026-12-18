@@ -147,7 +147,14 @@ it.each([
   [
     '/services/fractional-cto',
     () => <FractionalCTOPage />,
-    ['/advisory', '/services/hire-developer', '/services/code-audit', '/services/ai-strategy', '/blog/microservices-architecture'],
+    [
+      '/advisory',
+      '/services/hire-developer',
+      '/services/code-audit',
+      '/services/ai-strategy',
+      '/blog/microservices-architecture',
+      '/blog/ai-in-software-development',
+    ],
   ],
   [
     '/services/hire-developer',
@@ -166,6 +173,18 @@ it.each([
   for (const [language, dictionary] of [['en', EN], ['lt', LT]] as const) {
     const hrefs = linksOf(html(page, language, dictionary)).map(([, href]) => href);
     for (const target of targets) expect(hrefs).toContain(target);
+  }
+});
+
+it('promises the NDA before any code or data, in both languages', () => {
+  const nda: Array<[() => ReactElement, RegExp, RegExp]> = [
+    [() => <HireDeveloperPage />, /non-disclosure agreement before we receive code or data/, /Prieš gaudami kodą ar duomenis pasirašome konfidencialumo sutartį/],
+    [() => <FractionalCTOPage />, /We sign a non-disclosure agreement first\. In the first one to two weeks/, /Pirmiausia pasirašome konfidencialumo sutartį\. Per pirmąsias/],
+    [() => <CodeAuditPage />, /We sign a non-disclosure agreement first\. Then you give us read-only access/, /Pirmiausia pasirašome konfidencialumo sutartį\. Tada suteikiate/],
+  ];
+  for (const [page, english, lithuanian] of nda) {
+    expect(text(html(page, 'en', EN))).toMatch(english);
+    expect(text(html(page, 'lt', LT))).toMatch(lithuanian);
   }
 });
 

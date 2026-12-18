@@ -13,7 +13,12 @@ export default function CodeAuditPage(): ReactElement {
 
   // The turning points where an audit pays off (the same list as the code health audit article)
   const whenItems: InlinePart[][] = [
-    [ht('codeAudit.when1', 'Before a funding round or an acquisition, when investors will examine your technology')],
+    [
+      ht(
+        'codeAudit.when1',
+        'Before a funding round or a sale of the company, when investors or a buyer will examine your technology'
+      ),
+    ],
     [ht('codeAudit.when2', 'When a new CTO or engineering lead takes over a system they did not build')],
     [ht('codeAudit.when3', 'When delivery has slowed for months and internal reviews have not found the cause')],
     [
@@ -109,7 +114,7 @@ export default function CodeAuditPage(): ReactElement {
   ];
 
   const afterParagraph: InlinePart[] = [
-    ht('codeAudit.next.p2.a', 'If you want help, we can fix the most urgent findings in a fixed-scope '),
+    ht('codeAudit.next.p2.a', 'If you want help, we can work on the most urgent findings in a fixed-scope '),
     { text: ht('codeAudit.next.p2.link1', '2-week sprint'), href: '/start-a-sprint' },
     ht('codeAudit.next.p2.b', ', add '),
     { text: ht('codeAudit.next.p2.link2', 'senior engineers to your team'), href: '/services/hire-developer' },
@@ -148,7 +153,7 @@ export default function CodeAuditPage(): ReactElement {
       question: ht('codeAudit.faq.q6', 'Is an audit useful before a funding round?'),
       answer: ht(
         'codeAudit.faq.a6',
-        "It can be. It shows the technical risks before an investor's due diligence does, while there is still time to fix or explain them, and its architecture diagrams help you answer the technical questions."
+        "It can be. It shows you the main technical risks before an investor's due diligence does, while there is still time to fix or explain them, and its architecture diagrams help you answer the technical questions."
       ),
     },
     {
@@ -205,7 +210,7 @@ export default function CodeAuditPage(): ReactElement {
         <div className="wrap split">
           <div>
             <h2 id="when-heading" suppressHydrationWarning>
-              {ht('codeAudit.when.heading', 'When a code audit pays off')}
+              {ht('codeAudit.when.heading', 'When a code audit is worth it')}
             </h2>
             <p className="lead" suppressHydrationWarning>
               {ht(
@@ -228,9 +233,9 @@ export default function CodeAuditPage(): ReactElement {
             <p className="measure mt-4 text-secondary" suppressHydrationWarning>
               <InlineLinks
                 parts={[
-                  ht('codeAudit.when.quiz.before', 'Not sure yet? The free '),
+                  ht('codeAudit.when.quiz.before', 'Want a first reading before you call? The free '),
                   { text: ht('codeAudit.when.quiz.link', 'Code Health Score quiz'), href: '/code-health-score' },
-                  ht('codeAudit.when.quiz.after', ' gives a first reading in about two minutes.'),
+                  ht('codeAudit.when.quiz.after', ' takes about two minutes.'),
                 ]}
               />
             </p>
@@ -351,9 +356,6 @@ export default function CodeAuditPage(): ReactElement {
           </h2>
           <div>
             <p className="lead" suppressHydrationWarning>
-              {ht('codeAudit.next.p1', 'The report and the roadmap are yours, written so that your own team can act on them.')}
-            </p>
-            <p className="measure mt-4 text-secondary" suppressHydrationWarning>
               <InlineLinks parts={afterParagraph} />
             </p>
             <h3 className="mt-8" suppressHydrationWarning>

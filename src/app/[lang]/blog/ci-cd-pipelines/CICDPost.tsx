@@ -429,9 +429,9 @@ terraform apply`}
         </ul>
         <p>
           Building a mature CI/CD practice takes time. Start with basic automation and iterate. Measure{' '}
-          <a href={DORA_METRICS}>DORA metrics</a> (deployment frequency, lead time, MTTR, change failure rate) to track
-          progress. The investment in automation
-          pays exponential dividends in velocity and reliability.
+          <a href={DORA_METRICS}>DORA metrics</a> (originally deployment frequency, lead time, MTTR and change failure
+          rate; DORA now uses five, with failed deployment recovery time in place of MTTR) to track progress. The
+          investment in automation pays exponential dividends in velocity and reliability.
         </p>
         <Alert variant="info">
           <strong>Next Steps:</strong> Audit your current deployment process. Identify the biggest manual bottleneck.
@@ -444,8 +444,7 @@ terraform apply`}
             <Link href="/services/packages#ci-cd-accelerator" className="link font-medium">
               CI/CD Accelerator package
             </Link>{' '}
-            helps teams build faster, safer delivery pipelines and track the result with the DORA metrics. To see where
-            your delivery stands first, start with a{' '}
+            helps teams build faster, safer delivery pipelines. To see where your delivery stands first, start with a{' '}
             <Link href="/services/code-audit" className="link font-medium">
               code audit
             </Link>

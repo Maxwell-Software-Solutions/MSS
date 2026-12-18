@@ -71,7 +71,7 @@ export default function FractionalCTOPage(): ReactElement {
       title: ht('fractionalCTO.process.step2.title', 'Getting up to speed'),
       body: ht(
         'fractionalCTO.process.step2.body',
-        'In the first one to two weeks, we review the architecture, the code, the delivery process and the roadmap, and agree the priorities with you.'
+        'We sign a non-disclosure agreement first. In the first one to two weeks, we then review the architecture, the code, the delivery process and the roadmap, and agree the priorities with you.'
       ),
     },
     {
@@ -119,7 +119,10 @@ export default function FractionalCTOPage(): ReactElement {
       text: ht('fractionalCTO.reading.link2', 'Microservices architecture: when to use it and how to succeed'),
       href: '/blog/microservices-architecture',
     },
-    { text: ht('fractionalCTO.reading.link3', 'Refactoring legacy code: where to start'), href: '/blog/refactoring-legacy-code' },
+    {
+      text: ht('fractionalCTO.reading.link3', 'AI in software development: using AI coding assistants responsibly'),
+      href: '/blog/ai-in-software-development',
+    },
   ];
 
   const faqs = [
@@ -216,7 +219,23 @@ export default function FractionalCTOPage(): ReactElement {
         </div>
       </section>
 
-      <section aria-labelledby="process-heading" className="section section-tone">
+      <section aria-labelledby="scenarios-heading" className="section">
+        <div className="wrap split">
+          <h2 id="scenarios-heading" suppressHydrationWarning>
+            {ht('fractionalCTO.scenarios.heading', 'When you need a Fractional CTO')}
+          </h2>
+          <ul className="checks rows">
+            {scenarios.map((item, i) => (
+              <li key={i}>
+                <CheckIcon />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="process-heading" className="section">
         <div className="wrap">
           <h2 id="process-heading" className="section-head" suppressHydrationWarning>
             {ht('fractionalCTO.process.heading', 'How an engagement works')}
@@ -234,22 +253,6 @@ export default function FractionalCTOPage(): ReactElement {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="scenarios-heading" className="section">
-        <div className="wrap split">
-          <h2 id="scenarios-heading" suppressHydrationWarning>
-            {ht('fractionalCTO.scenarios.heading', 'When you need a Fractional CTO')}
-          </h2>
-          <ul className="checks rows">
-            {scenarios.map((item, i) => (
-              <li key={i}>
-                <CheckIcon />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

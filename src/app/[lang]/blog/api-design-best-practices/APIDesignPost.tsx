@@ -10,6 +10,7 @@ const SLUG = 'api-design-best-practices';
 /** Primary sources for the REST constraints, the HTTP methods and status codes, and the OpenAPI format */
 const REST_DISSERTATION = 'https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm';
 const RFC_9110_STATUS_CODES = 'https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes';
+const RFC_6585_429 = 'https://www.rfc-editor.org/rfc/rfc6585.html#section-4';
 const OPENAPI_SPEC = 'https://spec.openapis.org/oas/latest.html';
 
 export default function APIDesignPost(): ReactElement {
@@ -153,7 +154,8 @@ export default function APIDesignPost(): ReactElement {
           </table>
         </div>
         <p>
-          Common error status codes, as named in <a href={RFC_9110_STATUS_CODES}>RFC 9110</a>:
+          Common error status codes, as named in <a href={RFC_9110_STATUS_CODES}>RFC 9110</a> (429 is defined in{' '}
+          <a href={RFC_6585_429}>RFC 6585</a>):
         </p>
         <ul className="space-y-2 my-4">
           <li>
@@ -362,7 +364,7 @@ GET /users?limit=20&cursor=abc123
           <p className="mb-6">
             Our{' '}
             <Link href="/services/code-audit" className="link font-medium">
-              Code Quality Audit service
+              code audit
             </Link>{' '}
             includes API surface reviews, identifying inconsistencies, breaking changes, and missing standards across
             your services before they reach production.
@@ -371,7 +373,7 @@ GET /users?limit=20&cursor=abc123
             href="/contact"
             className="btn btn-accent"
           >
-            Request an API Audit
+            Ask about a code audit
           </Link>
         </div>
       </ArticleSection>

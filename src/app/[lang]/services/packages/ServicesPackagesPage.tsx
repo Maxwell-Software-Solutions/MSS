@@ -171,7 +171,7 @@ export default function ServicesPackagesPage(): ReactElement {
     ],
     [
       { text: ht('packages.sprint.name', 'Sprint-in-a-Box'), href: '/start-a-sprint' },
-      ht('packages.choose.sprint', ' if you have a clearly scoped feature, MVP or proof of concept.'),
+      ht('packages.choose.sprint', ' if you need a clearly scoped feature, MVP or proof of concept built.'),
     ],
     [
       { text: ht('packages.retainer.name', 'Engineering Partner Retainer'), href: '/services/hire-developer' },
@@ -180,7 +180,7 @@ export default function ServicesPackagesPage(): ReactElement {
     [
       ht('packages.choose.cicd.before', 'CI/CD Accelerator if releases are slow, manual or fragile. Our guide to '),
       { text: ht('packages.choose.cicd.link', 'modern CI/CD pipelines'), href: '/blog/ci-cd-pipelines' },
-      ht('packages.choose.cicd.after', ' shows what the result looks like.'),
+      ht('packages.choose.cicd.after', ' explains the practices behind it.'),
     ],
     [
       { text: ht('packages.cto.name', 'Fractional CTO'), href: '/services/fractional-cto' },

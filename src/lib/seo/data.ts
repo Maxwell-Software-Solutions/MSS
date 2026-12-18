@@ -221,9 +221,10 @@ export const KEYWORD_SETS = {
  */
 export const PAGES: Record<string, PageMetadata> = {
   // Same segment as the root layout, so no " | Maxwell" template: the title is used whole. It carries the full brand
-  // for the "maxwell software" searches (18 Dec 2026: 159 impressions at position 8.8, the title had no brand).
+  // for the "maxwell software" searches (18 Dec 2026: 159 impressions at position 8.8, the title had no brand) and
+  // keeps "AI automation in Vilnius" (buyer query Q10). The Lithuanian title keeps Q1, "DI sprendimai verslui".
   home: {
-    title: 'Custom AI Solutions in Vilnius | Maxwell Software Solutions',
+    title: 'AI and Automation in Vilnius | Maxwell Software Solutions',
     description: SITE_CONFIG.description,
     keywords: [
       ...KEYWORD_SETS.ai,
@@ -261,14 +262,14 @@ export const PAGES: Record<string, PageMetadata> = {
   services: {
     title: 'AI and Software Development Services in Vilnius',
     description:
-      'Custom AI solutions, AI agents, process automation and document checking for companies in Lithuania and the EU, plus code audits and senior developers.',
+      'AI agents, process automation, document checking, AI strategy and AI products for companies in Lithuania and the EU, plus code audits and senior developers.',
     keywords: [...KEYWORD_SETS.ai, 'AI agents Vilnius', 'AI services Lithuania', ...KEYWORD_SETS.core, 'code quality audit Vilnius'],
     canonical: '/services',
     modifiedTime: '2026-12-17',
     lt: {
       title: 'DI ir programinės įrangos kūrimo paslaugos',
       description:
-        'Individualūs DI sprendimai, DI agentai, verslo procesų automatizavimas ir dokumentų tikrinimas įmonėms Lietuvoje ir ES, taip pat kodo auditas ir programuotojai.',
+        'DI agentai, verslo procesų automatizavimas, dokumentų tikrinimas, DI diegimas ir DI produktai įmonėms Lietuvoje ir ES, taip pat kodo auditas ir programuotojai.',
     },
   },
   // The six AI service pages (/services/<slug>), each in English and Lithuanian. Titles and descriptions are the
@@ -490,10 +491,10 @@ export const PAGES: Record<string, PageMetadata> = {
     modifiedTime: CONTENT_UPDATED,
   },
   servicesPackages: {
-    title: 'Software Engineering Packages: Audit to CTO',
+    title: 'Software Engineering Packages: Audit, Sprint, CTO',
     description:
       'Compare five software engineering packages: Code Health Audit, Sprint-in-a-Box, Engineering Partner Retainer, CI/CD Accelerator and Fractional CTO.',
-    keywords: ['engineering service packages', 'code audit package', 'software retainer', 'CI/CD modernization services', ...KEYWORD_SETS.core],
+    keywords: ['engineering service packages', 'code audit package', 'software retainer', ...KEYWORD_SETS.core],
     canonical: '/services/packages',
     modifiedTime: '2026-12-18',
   },
@@ -664,10 +665,10 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   'ci-cd-pipelines': {
     slug: 'ci-cd-pipelines',
     title: 'Modern CI/CD Pipelines: Automating Your Software Delivery',
-    // Search Console, 28 days to 15 Dec 2026: "ci cd pipeline modernization", "modern ci cd pipeline", "ci cd automation"
-    seoTitle: 'Modern CI/CD Pipeline Automation and Modernization',
+    // Search Console, 28 days to 15 Dec 2026: "ci cd automation", "ci/cd automation", "modern ci cd pipeline"
+    seoTitle: 'Modern CI/CD Pipeline Automation, Stage by Stage',
     description:
-      'What a modern CI/CD pipeline includes and how to modernize yours: stages, test pyramid, blue-green and canary releases, security gates and DORA metrics.',
+      'What a modern CI/CD pipeline includes: stages, test pyramid, blue-green and canary releases, security gates, infrastructure as code and DORA metrics.',
     excerpt:
       'Master continuous integration and deployment with practical examples of pipeline configuration, testing strategies, and deployment automation.',
     keywords: [...KEYWORD_SETS.devops, 'pipeline automation', 'deployment strategies', 'build automation'],
