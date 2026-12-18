@@ -52,15 +52,15 @@ export const AI_POST_SUMMARIES: Readonly<Record<AiPostSlug, Readonly<Record<Post
   },
   'ai-business-process-automation': {
     en:
-      "This guide explains which business processes to automate with AI first and how AI differs from rules and RPA. It gives examples by department, a worked supplier invoice example and the kinds of tools to choose from, shows how to pick and measure a first pilot and where people must stay in control, and gives Eurostat's 2026 figures for the EU and Lithuania.",
+      "This guide explains which business processes to automate with AI first and how AI differs from rule-based automation and RPA. It gives examples by department, a worked supplier invoice example and the kinds of tools to choose from, shows how to pick and measure a first pilot and where people must stay in control, and gives Eurostat's 2026 figures for the EU and Lithuania.",
     lt:
-      'Straipsnyje paaiškinama, kuriuos verslo procesus pirmiausia automatizuoti su DI ir kuo DI skiriasi nuo taisyklių ir RPA. Pateikiami pavyzdžiai pagal skyrius, tiekėjų sąskaitų faktūrų automatizavimo pavyzdys ir įrankių rūšys, aptariama, kaip pasirinkti ir įvertinti pirmąjį bandomąjį projektą ir kur kontrolę turi išlaikyti žmonės. Taip pat rasite 2026 m. Eurostato duomenis apie ES ir Lietuvą.',
+      'Straipsnyje paaiškinama, kuriuos verslo procesus pirmiausia automatizuoti su DI ir kuo DI skiriasi nuo taisyklėmis grindžiamo automatizavimo ir RPA. Pateikiami pavyzdžiai pagal skyrius, tiekėjų sąskaitų faktūrų automatizavimo pavyzdys ir įrankių rūšys, aptariama, kaip pasirinkti ir įvertinti pirmąjį bandomąjį projektą ir kur kontrolę turi išlaikyti žmonės. Taip pat rasite 2026 m. Eurostato duomenis apie ES ir Lietuvą.',
   },
   'ai-agents-for-business': {
     en:
       'This article explains what an AI agent is, how it differs from a chatbot and a fixed automation, what agents can do in CRM, ERP, email and documents, and when an agent is the right choice. It covers human approval tiers, 13 platforms that support approval steps, where agents still fail, the EU rules as of December 2026, and eight steps to start.',
     lt:
-      'Straipsnyje paaiškinama, kas yra DI agentas ir kuo jis skiriasi nuo pokalbių roboto ir įprasto automatizavimo, ką agentai gali atlikti CRM ir ERP sistemose, el. pašte ir dokumentuose bei kada verta rinktis agentą. Aptariami patvirtinimo lygiai, 13 platformų su patvirtinimo žingsniu, vietos, kur agentai vis dar klysta, 2026 m. gruodį taikomos ES taisyklės ir aštuoni žingsniai pradžiai.',
+      'Straipsnyje paaiškinama, kas yra DI agentas ir kuo jis skiriasi nuo pokalbių roboto ir įprasto automatizavimo, ką agentai gali atlikti CRM ir ERP sistemose, el. pašte ir dokumentuose bei kada verta rinktis agentą. Aptariami patvirtinimo lygiai, 13 platformų su patvirtinimo žingsniu, situacijos, kuriose agentai vis dar klysta, 2026 m. gruodį taikomos ES taisyklės ir aštuoni žingsniai, kaip pradėti.',
   },
   'ai-in-software-development': {
     en:

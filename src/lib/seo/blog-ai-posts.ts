@@ -496,7 +496,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       title: 'Individualūs DI agentai verslui: ką jie gali ir kaip pradėti',
       seoTitle: 'DI agentai verslui: galimybės, rizikos ir kontrolė',
       description:
-        'Ką DI agentai gali atlikti CRM, ERP ir el. pašte, kuriose 13 platformų veiksmą iš anksto tvirtina žmogus, kur agentai klysta ir kokios ES taisyklės taikomos.',
+        'Ką DI agentai gali atlikti CRM, ERP ir el. pašte, kurios 13 platformų leidžia žmogui patvirtinti veiksmą, kur agentai klysta ir kokios ES taisyklės taikomos.',
       excerpt:
         'Kas yra DI agentas, kuo jis skiriasi nuo pokalbių roboto ir įprasto automatizavimo, ką jis gali atlikti jūsų CRM ir ERP sistemose, el. pašte ir dokumentuose, kuriose platformose yra patvirtinimo žingsnis, kur klysta, kokios ES taisyklės taikomos ir kaip pradėti nuo vieno agento.',
       category: 'DI verslui',
@@ -511,7 +511,6 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       ],
       keywords: [
         'DI agentai verslui',
-        'DI agentų kūrimas verslui',
         'individualūs DI agentai',
         'DI agentas ir pokalbių robotas',
         'agentinis DI',

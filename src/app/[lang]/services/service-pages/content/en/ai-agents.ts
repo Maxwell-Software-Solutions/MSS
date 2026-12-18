@@ -171,9 +171,9 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            "We set the stop in the platform or in code, not only in the agent's instructions. The person approving sees the actual change: which record, which fields, the old and the new value. By default, a request nobody answers does not run. Which agent platforms support approval steps, and how, is in our guide to ",
+            "We set the stop in the platform or in code, not only in the agent's instructions. The person approving sees the exact action, taken from the tool call itself, not the agent's summary of it. By default, a request nobody answers does not run. Our guide to ",
             { link: 'AI agents for business', href: '/blog/ai-agents-for-business' },
-            '.',
+            ' compares how 13 agent platforms handle approval steps.',
           ],
         },
       ],
@@ -234,7 +234,7 @@ const content: ServicePageContent = {
             ],
             [
               { strong: 'Write access one tool at a time.' },
-              ' Each tool gets its approval step and limits on steps, retries and spend.',
+              ' For each tool we agree whether a person approves its actions, and set limits on steps, retries and spend.',
             ],
             [
               { strong: 'A decision on measured results.' },

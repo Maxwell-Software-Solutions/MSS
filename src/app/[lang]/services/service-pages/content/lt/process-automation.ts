@@ -18,7 +18,7 @@ const content: ServicePageContent = {
       'Dirbtinis intelektas (DI) gali paruošti kasdien pasikartojančius biuro darbus jūsų jau naudojamuose įrankiuose: perskaityti el. laiškus, suvesti užsakymus, sutikrinti sąskaitas su važtaraščiais ir parengti atsakymus į vis tas pačias užklausas. Tokias verslo procesų automatizavimo su DI paslaugas teikia Maxwell Software Solutions, DI programinės įrangos kūrimo įmonė Vilniuje. Lietuvių ir anglų kalbomis dirbame su mažomis, vidutinėmis ir didesnėmis įmonėmis Lietuvoje ir visoje ES. Siekiame, kad jūsų komandai liktų mažiau rutininio darbo, o svarbius žingsnius ir toliau tvirtintų vardu nurodytas žmogus.',
     ],
     [
-      'Pradedame nuo vieno proceso: bandomajame projekte jis išbandomas su jūsų duomenimis, o dėl viso sprendimo kūrimo nusprendžiate tik tada, kai rezultatai jau išmatuoti.',
+      'Pirmiausia automatizuojame vieną procesą ir jį išbandome su jūsų duomenimis, o ar kurti visą sprendimą, nusprendžiate tik tada, kai rezultatai jau išmatuoti.',
     ],
   ],
   sections: [
@@ -83,7 +83,7 @@ const content: ServicePageContent = {
             ['Rezultatą gali patikrinti žmogus, o komanda jau sutaria, kaip procesas turi vykti.'],
           ],
         },
-        { type: 'p', content: ['Svarbiau ne sritis, o pats procesas. Tipinės sritys:'] },
+        { type: 'p', content: ['Svarbiau ne verslo šaka, o pats procesas. Tipinės sritys:'] },
         {
           type: 'ul',
           items: [
@@ -108,7 +108,34 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'Jei jūsų sistemos jau keičiasi struktūrizuotais duomenimis per API, paprastesnis sprendimas gali būti įprasta integracija be DI, ir mes tai pasakysime.',
+            'Jei jūsų sistemos jau keičiasi struktūrizuotais duomenimis per API, paprastesnis sprendimas gali būti įprasta integracija be DI, ir mes jums tai pasakysime.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'kaip-vyksta-verslo-procesu-automatizavimas-su-di',
+      heading: 'Kaip vyksta verslo procesų automatizavimas su DI',
+      blocks: [
+        {
+          type: 'ol',
+          items: [
+            [
+              { strong: 'Randame, kur pritaikyti DI.' },
+              ' Dirbtuvės su jūsų komanda, duomenų ir sistemų apžvalga bei atrinktų DI taikymo galimybių sąrašas, surikiuotas pagal vertę ir įgyvendinimui reikalingas pastangas. Sudarome proceso schemą ir išrenkame žingsnius, kuriuose DI sutaupytų daugiausia laiko.',
+            ],
+            [
+              { strong: 'Prototipu patikriname idėją.' },
+              ' Veikiantis prototipas su jūsų duomenimis, kurį išbandome kartu su būsimais naudotojais.',
+            ],
+            [
+              { strong: 'Paruošiame realiam darbui.' },
+              ' Integracija su jūsų sistemomis (el. paštu, CRM, ERP, apskaitos programa ar lentelėmis), vertinimai ir testai, stebėsena bei patvirtinimo etapai ten, kur reikia žmogaus sprendimo.',
+            ],
+            [
+              { strong: 'Perduodame ir tobuliname.' },
+              ' Mokymai sprendimu besinaudojantiems darbuotojams, dokumentacija ir išmatuoti rezultatai, padedantys nuspręsti, ką automatizuoti toliau.',
+            ],
           ],
         },
       ],
@@ -130,7 +157,7 @@ const content: ServicePageContent = {
             ],
             [
               { strong: 'Rašytinė pastaba.' },
-              ' Aprašome, kaip DI tvarkytų šį rinkinį: kuriuos žingsnius jis paruoštų, kurie liktų pagal nustatytas taisykles ir kuriuos tvirtintų vardu nurodytas žmogus.',
+              ' Aprašome, kaip DI tvarkytų šį rinkinį: kuriuos žingsnius jis paruoštų, kurie ir toliau būtų atliekami pagal nustatytas taisykles ir kuriuos tvirtintų vardu nurodytas žmogus.',
             ],
             [
               { strong: 'Bandomojo projekto pasiūlymas.' },
@@ -148,12 +175,12 @@ const content: ServicePageContent = {
     },
     {
       id: 'kaip-atrodo-bandomasis-projektas',
-      heading: 'Kaip atrodo bandomasis projektas',
+      heading: 'Ką apima bandomasis projektas',
       blocks: [
         {
           type: 'p',
           content: [
-            'Bandomajame projekte automatizavimas išbandomas viename procese, dar prieš jums įsipareigojant daugiau:',
+            'Bandomasis projektas parodo, kaip automatizavimas veikia viename procese, dar prieš jums įsipareigojant daugiau:',
           ],
         },
         {
@@ -161,7 +188,7 @@ const content: ServicePageContent = {
           items: [
             [
               { strong: 'Vienas procesas, vienas atsakingas žmogus.' },
-              ' Automatizuojame vieną procesą nuo pradžios iki galo, o jūsų pusėje yra žmogus, kuris jį gerai išmano ir sprendžia dėl pakeitimų.',
+              ' Dirbame su vienu procesu nuo pradžios iki galo, o jūsų įmonėje už jį atsako žmogus, kuris jį gerai išmano ir sprendžia dėl pakeitimų.',
             ],
             [
               { strong: 'Pirmiausia pradiniai rodikliai.' },
@@ -177,34 +204,7 @@ const content: ServicePageContent = {
             ],
             [
               { strong: 'Sprendimas pagal išmatuotus rezultatus.' },
-              ' Matote tuos pačius rodiklius kaip ir prieš projektą, įskaitant laiką, kurį žmonės skyrė tikrinimui, ir nusprendžiate, ar automatizavimą plėsti, koreguoti, ar sustabdyti.',
-            ],
-          ],
-        },
-      ],
-    },
-    {
-      id: 'kaip-vyksta-verslo-procesu-automatizavimas-su-di',
-      heading: 'Kaip vyksta verslo procesų automatizavimas su DI',
-      blocks: [
-        {
-          type: 'ol',
-          items: [
-            [
-              { strong: 'Randame, kur pritaikyti DI.' },
-              ' Dirbtuvės su jūsų komanda, duomenų ir sistemų apžvalga bei atrinktų DI taikymo galimybių sąrašas, surikiuotas pagal vertę ir įgyvendinimui reikalingas pastangas. Sudarome proceso schemą ir išrenkame žingsnius, kuriuose DI sutaupytų daugiausia laiko.',
-            ],
-            [
-              { strong: 'Prototipu patikriname idėją.' },
-              ' Veikiantis prototipas su jūsų duomenimis, kurį išbandome kartu su būsimais naudotojais. Ar kurti visą sprendimą, nusprendžiate tik tada, kai rezultatas jau išmatuotas.',
-            ],
-            [
-              { strong: 'Paruošiame realiam darbui.' },
-              ' Integracija su jūsų sistemomis (el. paštu, CRM, ERP, apskaitos programa ar lentelėmis), vertinimai ir testai, stebėsena bei patvirtinimo etapai ten, kur reikia žmogaus sprendimo.',
-            ],
-            [
-              { strong: 'Perduodame ir tobuliname.' },
-              ' Mokymai sprendimu besinaudojantiems darbuotojams, dokumentacija ir išmatuoti rezultatai, padedantys nuspręsti, ką automatizuoti toliau.',
+              ' Matote tuos pačius rodiklius kaip ir prieš projektą, įskaitant laiką, kurį žmonės skyrė rezultatams tikrinti, ir nusprendžiate, ar automatizavimą plėsti, koreguoti, ar sustabdyti.',
             ],
           ],
         },
@@ -312,8 +312,8 @@ const content: ServicePageContent = {
     heading: 'DUK',
     items: [
       {
-        question: 'Kas teikia verslo procesų automatizavimo su DI paslaugas Lietuvoje?',
-        answer: 'Maxwell Software Solutions (Maxwell software solutions, MB, įmonės kodas 307462076), DI programinės įrangos kūrimo įmonė Vilniuje, automatizuoja verslo procesus su DI įmonėms visoje Lietuvoje ir ES. Dirbame nuotoliu, lietuvių ir anglų kalbomis: pokalbiai vyksta internetu, o pasirašius konfidencialumo sutartį dokumentus galite atsiųsti el. paštu, todėl vizitų nereikia.',
+        question: 'Kas teikia verslo procesų automatizavimo paslaugas Lietuvoje?',
+        answer: 'Maxwell Software Solutions (Maxwell software solutions, MB, įmonės kodas 307462076), DI programinės įrangos kūrimo įmonė Vilniuje, padeda įmonėms visoje Lietuvoje ir ES automatizuoti verslo procesus su DI. Dirbame nuotoliu, lietuvių ir anglų kalbomis: pokalbiai vyksta internetu, o pasirašius konfidencialumo sutartį dokumentus galite atsiųsti el. paštu, todėl vizitų nereikia.',
       },
       {
         question: 'Kokius verslo procesus galite automatizuoti dirbtiniu intelektu?',

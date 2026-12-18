@@ -63,7 +63,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        "Most business process automation still runs on fixed rules. A workflow tool moves data between systems, and robotic process automation (RPA) repeats the clicks and keystrokes a person would make in an application. Both are fast and predictable as long as the input looks the way the rules expect. AI takes over the steps that need reading or writing, where a new layout or a customer's own wording would stop a rule.",
+        "Classic business process automation runs on fixed rules. A workflow tool moves data between systems, and robotic process automation (RPA) repeats the clicks and keystrokes a person would make in an application. Both are fast and predictable as long as the input looks the way the rules expect. AI takes over the steps that need reading or writing, where rules would fail on a new layout or a customer's own wording.",
       ],
     },
     {
@@ -75,7 +75,7 @@ const content: AiPostContent = {
         ['When the input changes', 'Stops, or needs a new rule', 'Usually copes, but can be wrong with confidence'],
         [
           'How errors show',
-          'The case drops out and someone notices',
+          'Usually the case drops out and someone notices',
           'A plausible but wrong value, so checks and review are needed',
         ],
         ['Best for', 'Stable, high-volume steps with structured data', 'Reading, sorting, extracting and drafting'],
@@ -183,7 +183,7 @@ const content: AiPostContent = {
         'AI turns figures and notes into weekly summaries and management reports that explain what changed. Pull the numbers from your database with ordinary queries and let the model write only the text around them, so it does not calculate or invent figures. The report owner reviews it before it is shared.',
       ],
     },
-    { type: 'h3', id: 'examples-by-department', text: 'Examples by department' },
+    { type: 'h3', id: 'examples-by-department', text: 'AI business process automation examples by department' },
     {
       type: 'p',
       content: [
@@ -374,7 +374,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Whichever you choose, check three things first: where the data is processed and whether the vendor signs a data processing agreement, whether every step and decision is logged, and whether approval steps are enforced by the tool itself rather than by an instruction to the model.',
+        'Whichever you choose, check three things first: where the data is processed and whether the vendor offers a data processing agreement (GDPR Article 28), whether every step and decision is logged, and whether approval steps are enforced by the tool itself rather than by an instruction to the model.',
       ],
     },
     { type: 'h2', id: 'how-to-measure-the-results', text: 'How to measure the results' },
@@ -578,7 +578,7 @@ const content: AiPostContent = {
         url: 'https://doi.org/10.1093/qje/qjae044',
       },
       {
-        title: 'Invoice processing prebuilt AI model, AI Builder, Microsoft Learn, updated 15 January 2026',
+        title: 'Invoice processing prebuilt AI model, AI Builder, Microsoft Learn, updated 14 January 2026',
         url: 'https://learn.microsoft.com/en-us/ai-builder/prebuilt-invoice-processing',
       },
       {
@@ -602,7 +602,7 @@ const content: AiPostContent = {
         url: 'https://docs.automationanywhere.com/r/automation-360/da-introduction',
       },
       {
-        title: 'Invoice data extraction, Document Intelligence, Microsoft Learn, updated 19 October 2026',
+        title: 'Invoice data extraction, Document Intelligence, Microsoft Learn, updated 15 August 2026',
         url: 'https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/invoice?view=doc-intel-4.0.0',
       },
       {

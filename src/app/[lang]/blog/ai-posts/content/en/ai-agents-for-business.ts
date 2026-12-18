@@ -241,7 +241,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        "Many of them do. On 18 December 2026 we checked the documentation of the 13 platforms below. Each describes a built-in way to stop an agent before a tool runs and wait for a person's decision, so the stop can sit in front of any action that writes to a CRM, ERP, accounting or ticketing system. In business platforms you usually switch it on per action or tool; in developer frameworks you mark the tool in code and build the approval screen yourself. Both lists are in alphabetical order. They are not a full market overview and not a recommendation.",
+        "Many do, among them Microsoft Copilot Studio, Salesforce Agentforce, ServiceNow, UiPath, Zapier and the OpenAI Agents SDK. On 18 December 2026 we checked the documentation of the 13 platforms below. Each describes a built-in way to pause an agent, or the workflow it runs in, before an action and wait for a person's decision, so the stop can sit in front of any action that writes to a CRM, ERP, accounting or ticketing system. In business platforms you usually switch it on per action or tool; in developer frameworks you mark the tool in code and build the approval screen yourself. Both lists are in alphabetical order. They are not a full market overview and not a recommendation.",
       ],
     },
     { type: 'h3', id: 'approval-steps-in-business-platforms', text: 'Business automation and enterprise platforms' },
@@ -309,7 +309,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Zapier:' },
-          ' in an AI by Zapier step, which is replacing Zapier Agents, each tool has a ',
+          ' in a step of AI by Zapier, which is replacing Zapier Agents, each tool has a ',
           {
             link: 'Require approval before running',
             href: 'https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step',
@@ -345,7 +345,7 @@ const content: AiPostContent = {
           { strong: 'Claude Agent SDK:' },
           ' a ',
           { link: 'canUseTool callback', href: 'https://code.claude.com/docs/en/agent-sdk/user-input' },
-          ' receives the tool name and input of every call that is not already allowed, and the agent waits until your code allows the call, with changed input if needed, or denies it.',
+          ' receives the tool name and input of each call that its permission settings have not already allowed or denied, and the agent waits until your code allows the call, with changed input if needed, or denies it.',
         ],
         [
           { strong: 'Google Agent Development Kit (ADK):' },
@@ -406,7 +406,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Show the real change.' },
-          " The person approving should see which record and fields change and the old and new values, taken from the tool call itself. As Salesforce's own workshop notes, confirmation stops an agent from acting without approval, but not from proposing the wrong action.",
+          " The person approving should see which record and fields change and the old and new values, taken from the tool call itself. As Salesforce's own workshop notes, confirmation stops an agent from acting without approval, but it does not stop it from doing the wrong thing.",
         ],
         [
           { strong: 'Name the approver and the default.' },
@@ -593,7 +593,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Which AI agent platforms support approval steps before updating business systems?',
-        answer: 'Many do. When we checked on 18 December 2026, the documentation of Microsoft Copilot Studio, n8n, Salesforce Agentforce, ServiceNow, UiPath, Workato and Zapier, and of the developer frameworks Amazon Bedrock AgentCore, Claude Agent SDK, Google ADK, LangChain, Microsoft Agent Framework and the OpenAI Agents SDK, described a way to pause an agent before an action until a person approves it. Put the stop on the tools that write to your business systems, and decide who approves and what happens if nobody answers.',
+        answer: 'Many do. When we checked on 18 December 2026, the documentation of Microsoft Copilot Studio, n8n, Salesforce Agentforce, ServiceNow, UiPath, Workato and Zapier, and of the developer frameworks and cloud services Amazon Bedrock AgentCore, Claude Agent SDK, Google ADK, LangChain, Microsoft Agent Framework and the OpenAI Agents SDK, described a way to pause an agent, or its workflow, before an action until a person approves it. Put the stop on the tools that write to your business systems, and decide who approves and what happens if nobody answers.',
       },
       {
         question: 'Are AI agents regulated in the EU?',
@@ -655,6 +655,10 @@ const content: AiPostContent = {
       {
         title: 'Exercise 3: Manage Cases with Flow Actions, Agentforce workshop, Salesforce Developers, accessed 18 Dec 2026',
         url: 'https://developer.salesforce.com/workshops/agentforce-workshop/employee-agents/3-flow-actions',
+      },
+      {
+        title: 'Secure Your Agentforce Custom Actions, ISVforce Guide, Salesforce Developers, accessed 18 Dec 2026',
+        url: 'https://developer.salesforce.com/docs/platform/isvforce/guide/secure-agentforce-actions.html',
       },
       {
         title: 'Use an AI agent action, ServiceNow documentation (Brazil release), 10 Sep 2026',

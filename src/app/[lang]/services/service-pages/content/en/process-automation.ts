@@ -114,6 +114,33 @@ const content: ServicePageContent = {
       ],
     },
     {
+      id: 'how-we-automate-business-processes-with-ai',
+      heading: 'How we automate business processes with AI',
+      blocks: [
+        {
+          type: 'ol',
+          items: [
+            [
+              { strong: 'Find the use case.' },
+              ' Workshops with your team, a look at your data and systems, and a shortlist ranked by value and effort. We map the process and pick the steps where AI saves the most time.',
+            ],
+            [
+              { strong: 'Prove it with a prototype.' },
+              ' A working proof of concept on your own data, tested with the people who will use it.',
+            ],
+            [
+              { strong: 'Build for production.' },
+              ' Integration with your systems (e-mail, CRM, ERP, accounting software or spreadsheets), evaluations and tests, monitoring, and approval steps where people need them.',
+            ],
+            [
+              { strong: 'Hand over and improve.' },
+              ' Training for the people who use it, documentation, and measured results that show what to automate next.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
       id: 'how-to-start',
       heading: 'How to start',
       blocks: [
@@ -157,7 +184,7 @@ const content: ServicePageContent = {
           items: [
             [
               { strong: 'One process, one owner.' },
-              ' We automate one process end to end, with one person on your side who knows it and decides on changes.',
+              ' We take one process from start to finish, with one person on your side who knows it and decides on changes.',
             ],
             [
               { strong: 'A baseline first.' },
@@ -174,33 +201,6 @@ const content: ServicePageContent = {
             [
               { strong: 'A decision on measured results.' },
               ' You see the same numbers as before, including the time people spent checking, and decide whether to scale it, adjust it or stop.',
-            ],
-          ],
-        },
-      ],
-    },
-    {
-      id: 'how-we-automate-business-processes-with-ai',
-      heading: 'How we automate business processes with AI',
-      blocks: [
-        {
-          type: 'ol',
-          items: [
-            [
-              { strong: 'Find the use case.' },
-              ' Workshops with your team, a look at your data and systems, and a shortlist ranked by value and effort. We map the process and pick the steps where AI saves the most time.',
-            ],
-            [
-              { strong: 'Prove it with a prototype.' },
-              ' A working proof of concept on your own data, tested with the people who will use it. You decide on the full build once the result is measured.',
-            ],
-            [
-              { strong: 'Build for production.' },
-              ' Integration with your systems (e-mail, CRM, ERP, accounting software or spreadsheets), evaluations and tests, monitoring, and approval steps where people need them.',
-            ],
-            [
-              { strong: 'Hand over and improve.' },
-              ' Training for the people who use it, documentation, and measured results that show what to automate next.',
             ],
           ],
         },

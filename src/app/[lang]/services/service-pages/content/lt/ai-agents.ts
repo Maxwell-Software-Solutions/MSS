@@ -103,8 +103,8 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'Svarbiau ne sritis, o aiški, pasikartojanti užduotis. Jei žingsniai niekada nesikeičia, paprastesnė ir pigesnė bus automatizuota darbo eiga, ir mes ją pasiūlysime: žr. ',
-            { link: 'verslo procesų automatizavimas su DI', href: '/services/process-automation' },
+            'Svarbiau ne verslo šaka, o aiški, pasikartojanti užduotis. Jei žingsniai niekada nesikeičia, paprastesnė ir pigesnė bus automatizuota darbo eiga, ir mes ją pasiūlysime: žr. ',
+            { link: 'verslo procesų automatizavimo su DI paslaugą', href: '/services/process-automation' },
             '.',
           ],
         },
@@ -145,7 +145,7 @@ const content: ServicePageContent = {
     },
     {
       id: 'patvirtinimo-zingsniai-pries-agentui-keiciant-duomenis',
-      heading: 'Patvirtinimo žingsniai, prieš agentui keičiant jūsų sistemų duomenis',
+      heading: 'Patvirtinimo žingsniai prieš agentui keičiant jūsų sistemų duomenis',
       blocks: [
         {
           type: 'p',
@@ -173,9 +173,9 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'Sustabdymą nustatome platformoje ar kode, o ne vien agento instrukcijose. Tvirtinantis žmogus mato tikrą pakeitimą: kurį įrašą, kuriuos laukus ir kokias senas bei naujas reikšmes agentas keičia. Jei į prašymą niekas neatsako, veiksmas pagal nutylėjimą neatliekamas. Kuriose DI agentų platformose yra patvirtinimo žingsnis ir kaip jis veikia, aiškiname straipsnyje apie ',
+            'Sustabdymą nustatome platformoje ar kode, o ne vien agento instrukcijose. Tvirtinantis žmogus mato tikslų veiksmą, paimtą iš paties įrankio iškvietimo, o ne agento pateiktą jo santrauką. Numatytoji taisyklė: jei į prašymą niekas neatsako, veiksmas neatliekamas. Straipsnyje apie ',
             { link: 'DI agentus verslui', href: '/blog/ai-agents-for-business' },
-            '.',
+            ' palyginome 13 DI agentų platformų patvirtinimo žingsnius.',
           ],
         },
       ],
@@ -215,7 +215,7 @@ const content: ServicePageContent = {
     },
     {
       id: 'kaip-atrodo-bandomasis-projektas',
-      heading: 'Kaip atrodo bandomasis projektas',
+      heading: 'Ką apima bandomasis projektas',
       blocks: [
         {
           type: 'p',
@@ -232,15 +232,15 @@ const content: ServicePageContent = {
             ],
             [
               { strong: 'Jūsų ankstesni atvejai kaip testų rinkinys.' },
-              ' Kelios dešimtys tikrų atvejų su žinomais rezultatais, įskaitant keblius, parodo, kaip dažnai agentas neklysta.',
+              ' Kelios dešimtys tikrų atvejų su žinomais rezultatais, įskaitant keblius, parodo, kaip dažnai agentas atlieka užduotį teisingai.',
             ],
             [
               { strong: 'Toliau juodraščių režimas.' },
-              ' Agentas siūlo, jūsų žmonės sprendžia, o rezultatai palyginami su tuo, kaip užduotis atliekama dabar.',
+              ' Agentas siūlo, jūsų darbuotojai sprendžia, o rezultatai palyginami su tuo, kaip užduotis atliekama dabar.',
             ],
             [
               { strong: 'Teisės keisti duomenis suteikiamos po vieną įrankį.' },
-              ' Kiekvienam įrankiui nustatome patvirtinimo žingsnį ir žingsnių, pakartotinių bandymų bei išlaidų ribas.',
+              ' Dėl kiekvieno įrankio susitariame, ar jo veiksmus tvirtina žmogus, ir nustatome žingsnių, pakartotinių bandymų bei išlaidų ribas.',
             ],
             [
               { strong: 'Sprendimas pagal išmatuotus rezultatus.' },
