@@ -884,12 +884,12 @@ export const SERVICES: Readonly<Record<ServiceKey, ServiceOffering>> = {
     en: {
       name: 'AI training for companies',
       description:
-        'Live online training by video call: safe use of AI at work, company AI rules, AI for managers and hands-on practice, in a 2-hour session for all staff or a half-day workshop for managers or one team.',
+        'Live online training by video call, in Lithuanian or English: safe use of AI at work, company AI rules, AI for managers and hands-on practice, in a 2-hour session for all staff or a half-day workshop for managers or one team.',
     },
     lt: {
       name: 'Dirbtinio intelekto mokymai įmonėms',
       description:
-        'Gyvi nuotoliniai mokymai vaizdo skambučiu: saugus DI naudojimas darbe, įmonės DI naudojimo taisyklės, DI vadovams ir praktika. Formatai: 2 valandų užsiėmimas visiems darbuotojams arba pusės dienos dirbtuvės vadovams ar vienai komandai.',
+        'Gyvi nuotoliniai mokymai vaizdo skambučiu lietuvių arba anglų kalba: saugus DI naudojimas darbe, įmonės DI naudojimo taisyklės, DI vadovams ir praktika. Formatai: 2 valandų užsiėmimas visiems darbuotojams arba pusės dienos dirbtuvės vadovams ar vienai komandai.',
     },
   },
 };

@@ -2,11 +2,12 @@ import type { ServicePageContent } from '../../types';
 
 /**
  * Lithuanian text of /services/ai-training?lang=lt, written on 18 Dec 2026, Lithuanian first, and revised the same day
- * after the Lithuanian, legal and editor checks. The training facts are the owner's of 18 Dec (trainer, live online by
- * video call, the two formats, the four topics); every other fact is one the site already states, most of it in the
- * same words (the AI Act section from the working with AI and AI use policy posts, the processor sentence from the
- * other service pages). No prices, dates, language of delivery, group size, tools, materials, certificates or promised
- * results: the format list, the steps and "Ką gausite iš mokymų" take those once the owner gives them.
+ * after three rounds of Lithuanian, legal and editor checks. The training facts are the owner's of 18 Dec: trainer,
+ * live online on the client's own video platform, Lithuanian or English, the three formats and what each covers, no
+ * fixed group size, the tools, the slides, template and attendance list, no recording unless agreed, and only the
+ * first call free on this page (training has no sample set or pilot). Every other fact is one the site already states,
+ * most of it in the same words. No prices, dates or lead time, no promised results, and the attendance list is never
+ * called a legal requirement.
  */
 const content: ServicePageContent = {
   slug: 'ai-training',
@@ -17,12 +18,22 @@ const content: ServicePageContent = {
   primaryKeyword: 'dirbtinio intelekto mokymai įmonėms',
   intro: [
     [
-      'Dirbtinio intelekto (DI, angl. AI) mokymus įmonėms veda Mantas Maxwell Brasiunas, vienas iš Maxwell Software Solutions įkūrėjų ir DI programinės įrangos inžinierius. Aptariame, kaip saugiai naudoti DI darbe, kaip sudaryti įmonės DI naudojimo taisykles ir kur DI atsiperka, o praktinėje dalyje dirbame su vienos jūsų komandos užduotimis. Mokymai vyksta gyvai nuotoliu, vaizdo skambučiu, dviem formatais:',
+      'Dirbtinio intelekto (DI, angl. AI) mokymus įmonėms veda Mantas Maxwell Brasiunas, vienas iš Maxwell Software Solutions įkūrėjų ir DI programinės įrangos inžinierius. Mokymai vyksta gyvai nuotoliu, vaizdo skambučiu, lietuvių arba anglų kalba, šiais formatais:',
     ],
   ],
   introList: [
-    [{ strong: 'DI mokymai visiems darbuotojams:' }, ' 2 valandų užsiėmimas.'],
-    [{ strong: 'Dirbtuvės vadovams arba vienai komandai:' }, ' pusės dienos užsiėmimas.'],
+    [
+      { strong: 'DI mokymai visiems darbuotojams:' },
+      ' 2 valandų užsiėmimas apie saugų DI naudojimą darbe ir apie tai, ką darbuotojams reiškia jūsų įmonės DI taisyklės.',
+    ],
+    [
+      { strong: 'Dirbtuvės vadovams:' },
+      ' pusės dienos užsiėmimas. Aptariame, kur DI atsiperka, kaip pradėti ir kokias sąnaudas bei rizikas reikia įvertinti, ir kartu rengiame jūsų įmonės DI taisykles pagal mūsų šabloną, įskaitant darbo tarybos informavimą ir konsultavimąsi.',
+    ],
+    [
+      { strong: 'Dirbtuvės vienai komandai:' },
+      ' pusės dienos praktika su tos komandos užduotimis, pavyzdžiui, buhalterijos ar dokumentų tvarkymo.',
+    ],
   ],
   sections: [
     {
@@ -34,7 +45,7 @@ const content: ServicePageContent = {
           items: [
             [
               { strong: 'Nemokamas 30 minučių pokalbis.' },
-              ' Aptariame, kuris formatas jums tinka, kiek žmonių dalyvautų ir kokiais DI įrankiais jie naudojasi.',
+              ' Aptariame, kuris formatas ir kuri kalba jums tinka, kiek žmonių dalyvautų ir kokiais DI įrankiais jie naudojasi.',
             ],
             [
               { strong: 'Rašytinis pasiūlymas.' },
@@ -42,13 +53,13 @@ const content: ServicePageContent = {
             ],
             [
               { strong: 'Konfidencialumo sutartis.' },
-              ' Jei praktinėje dalyje naudojami tikri dokumentai, pirmiausia pasirašome šią sutartį.',
+              ' Jei dirbtuvėse vienai komandai naudojami tikri dokumentai, pirmiausia pasirašome šią sutartį.',
             ],
             [
               { strong: 'Mokymai.' },
               ' ',
               { link: 'Mantas Maxwell Brasiunas', href: '/about' },
-              ', įkūrėjas ir DI programinės įrangos inžinierius, juos veda gyvai nuotoliu, vaizdo skambučiu, jūsų pasirinktu formatu.',
+              ', įkūrėjas ir DI programinės įrangos inžinierius, juos veda gyvai nuotoliu, per jūsų naudojamą vaizdo skambučių platformą, jūsų pasirinktu formatu.',
             ],
           ],
         },
@@ -80,7 +91,9 @@ const content: ServicePageContent = {
       blocks: [
         {
           type: 'p',
-          content: ['Aptariame:'],
+          content: [
+            'Dirbame su DI įrankiais, kuriuos jūsų įmonė naudoja arba yra patvirtinusi, pavyzdžiui, ChatGPT, Microsoft Copilot ar Gemini. Per 2 valandų užsiėmimą visiems darbuotojams aptariame:',
+          ],
         },
         {
           type: 'ul',
@@ -115,15 +128,21 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'Šioje temoje aptariame, kaip sudaryti jūsų įmonės DI taisykles pagal mūsų nemokamą ',
-            { link: 'DI naudojimo tvarkos šabloną', href: '/blog/ai-use-policy' },
-            '. Šabloną sudaro dešimt taisyklių su pavyzdžiais; jį galima nusikopijuoti arba atsisiųsti kaip Word failą ir pritaikyti savo įmonei. Taisyklės apima leidžiamus įrankius, duomenis, rezultatų tikrinimą, tik žmogaus priimamus sprendimus, mokymus ir incidentus. Tai pavyzdinis tekstas, o ne teisinė konsultacija, todėl prieš tvirtindami parodykite jį teisininkui ar duomenų apsaugos pareigūnui.',
+            'Per 2 valandų užsiėmimą darbuotojai sužino, ką jiems reiškia jūsų įmonės DI taisyklės, o jei taisyklių dar neturite, susipažįsta su mūsų nemokamo ',
+            { link: 'DI naudojimo tvarkos šablono', href: '/blog/ai-use-policy' },
+            ' taisyklėmis. Dirbtuvėse vadovams kartu rengiame jūsų įmonės DI taisykles pagal šabloną ir aptariame, kaip informuoti darbo tarybą ir su ja konsultuotis.',
           ],
         },
         {
           type: 'p',
           content: [
-            'Aptariame ir tai, kaip informuoti darbo tarybą ir su ja konsultuotis. Jei įmonėje vidutiniškai dirba 20 ar daugiau darbuotojų, apie DI naudojimo tvarką darbo tarybą informuokite likus ne mažiau kaip 10 darbo dienų iki planuojamo jos tvirtinimo, o jei ji to pareikalauja, su ja konsultuokitės (Darbo kodekso 206 straipsnis). Tokiu atveju nuo informavimo iki tvarkos tvirtinimo numatykite apie mėnesį.',
+            'Šabloną sudaro dešimt taisyklių su pavyzdžiais; jį galima nusikopijuoti arba atsisiųsti kaip Word failą ir pritaikyti savo įmonei. Taisyklės apima leidžiamus įrankius, duomenis, rezultatų tikrinimą, tik žmogaus priimamus sprendimus, mokymus ir incidentus. Tai pavyzdinis tekstas, o ne teisinė konsultacija, todėl prieš tvirtindami parodykite jį teisininkui ar duomenų apsaugos pareigūnui.',
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Jei įmonėje vidutiniškai dirba 20 ar daugiau darbuotojų, apie DI naudojimo tvarką darbo tarybą informuokite likus ne mažiau kaip 10 darbo dienų iki planuojamo jos tvirtinimo, o jei taryba to pareikalauja, su ja konsultuokitės (Darbo kodekso 206 straipsnis). Tokiu atveju nuo informavimo iki tvarkos tvirtinimo numatykite apie mėnesį.',
           ],
         },
       ],
@@ -134,7 +153,7 @@ const content: ServicePageContent = {
       blocks: [
         {
           type: 'p',
-          content: ['Aptariame, kur DI atsiperka, kaip pradėti ir kokias sąnaudas bei rizikas reikia įvertinti.'],
+          content: ['Dirbtuvėse vadovams aptariame, kur DI atsiperka, kaip pradėti ir kokias sąnaudas bei rizikas reikia įvertinti.'],
         },
         {
           type: 'p',
@@ -159,7 +178,7 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'Praktinėje dalyje dirbame su vienos jūsų komandos užduotimis, pavyzdžiui, buhalterijos ar dokumentų tvarkymo. Pirmiausia pasirašome konfidencialumo sutartį ir tik tada dirbame su tikrais dokumentais. Jei dokumentuose yra asmens duomenų, kurių užduočiai nereikia, užtamsinkite juos prieš pateikdami. Kai tvarkome asmens duomenis jūsų vardu, veikiame kaip jūsų duomenų tvarkytojas pagal duomenų tvarkymo sutartį (BDAR 28 straipsnis).',
+            'Pusės dienos dirbtuvėse vienai komandai dirbame su tos komandos užduotimis, pavyzdžiui, buhalterijos ar dokumentų tvarkymo. Pirmiausia pasirašome konfidencialumo sutartį ir tik tada dirbame su tikrais dokumentais. Jei dokumentuose yra asmens duomenų, kurių užduočiai nereikia, užtamsinkite juos prieš pateikdami. Kai tvarkome asmens duomenis jūsų vardu, veikiame kaip jūsų duomenų tvarkytojas pagal duomenų tvarkymo sutartį (BDAR 28 straipsnis).',
           ],
         },
       ],
@@ -171,13 +190,17 @@ const content: ServicePageContent = {
         {
           type: 'ul',
           items: [
-            ['Mūsų nemokamą DI naudojimo tvarkos šabloną: Word failą su dešimčia taisyklių ir pavyzdžiais, kurį galite pritaikyti savo įmonei.'],
+            ['Dalyviai gauna mokymų skaidres ir mūsų DI naudojimo tvarkos šabloną Word failu.'],
+            ['Jūsų įmonė gauna dalyvių sąrašą, kurį gali saugoti kaip įrašą apie priemones, kurių ėmėsi raštingumui DI srityje ugdyti.'],
             [
               { link: 'Darbo tarybos informavimo ir konsultavimosi žingsnius', href: '/blog/ai-use-policy#pries-tvarkai-isigaliojant-lietuvoje-darbo-taryba-ir-paskelbimas' },
-              ' Lietuvoje su terminais, įskaitant tai, ką daryti, jei darbo tarybos nėra.',
+              ' Lietuvoje su terminais, įskaitant tai, ką daryti, jei darbo tarybos nėra, aprašome straipsnyje apie DI naudojimo tvarką.',
             ],
-            ['Praktiką su vienos jūsų komandos užduotimis, pavyzdžiui, buhalterijos ar dokumentų tvarkymo.'],
           ],
+        },
+        {
+          type: 'p',
+          content: ['Mokymų neįrašome, nebent iš anksto susitariame kitaip.'],
         },
       ],
     },
@@ -239,12 +262,16 @@ const content: ServicePageContent = {
         answer: 'Siūlome du formatus: 2 valandų užsiėmimą visiems darbuotojams ir pusės dienos dirbtuves vadovams arba vienai komandai.',
       },
       {
+        question: 'Kiek žmonių gali dalyvauti?',
+        answer: 'Fiksuoto dalyvių skaičiaus nėra: grupės dydį suderiname per pirmąjį pokalbį. Užsiėmimą visiems darbuotojams galima pakartoti kitoms grupėms.',
+      },
+      {
         question: 'Ar DI mokymai vyksta nuotoliu?',
-        answer: 'Taip. Mokymai vyksta gyvai nuotoliu, vaizdo skambučiu, todėl vizitų nereikia.',
+        answer: 'Taip. Mokymai vyksta gyvai nuotoliu, per jūsų naudojamą vaizdo skambučių platformą, lietuvių arba anglų kalba, todėl vizitų nereikia.',
       },
       {
         question: 'Ar rengiate DI mokymus vadovams?',
-        answer: 'Taip. Pusės dienos dirbtuvės skirtos vadovams arba vienai komandai.',
+        answer: 'Taip. Pusės dienos dirbtuvėse vadovams aptariame, kur DI atsiperka, kaip pradėti ir kokias sąnaudas bei rizikas reikia įvertinti, ir kartu rengiame jūsų įmonės DI taisykles pagal mūsų šabloną.',
       },
       {
         question: 'Ar DI gali suklysti?',
@@ -256,15 +283,15 @@ const content: ServicePageContent = {
       },
       {
         question: 'Ar reikia sertifikato ir kokią mokymų apskaitą vesti?',
-        answer: 'Ne. Europos Komisija nurodo, kad sertifikato nereikia, o mokymų apskaitą organizacija gali tvarkyti pati. Mūsų DI naudojimo tvarkos šablonas numato registruoti, kas dalyvavo mokymuose.',
+        answer: 'Ne. Europos Komisija nurodo, kad sertifikato nereikia, o mokymų apskaitą organizacija gali tvarkyti pati. Mūsų DI naudojimo tvarkos šablonas numato registruoti, kas dalyvavo mokymuose, o dalyvių sąrašą gausite iš mūsų.',
       },
       {
         question: 'Ar padedate parengti įmonės DI naudojimo tvarką?',
-        answer: 'Taip. Viena mokymų tema skirta įmonės DI naudojimo taisyklėms: aptariame, kaip jas sudaryti pagal mūsų nemokamą DI naudojimo tvarkos šabloną ir kaip informuoti darbo tarybą bei su ja konsultuotis. Jei norite, kad taisykles nustatytume kartu su jūsų komanda, tai yra mūsų DI diegimo ir strategijos paslaugos dalis.',
+        answer: 'Taip. Dirbtuvėse vadovams kartu rengiame jūsų įmonės DI taisykles pagal mūsų nemokamą DI naudojimo tvarkos šabloną ir aptariame, kaip informuoti darbo tarybą bei su ja konsultuotis. DI naudojimo taisyklės taip pat yra mūsų DI diegimo ir strategijos paslaugos dalis.',
       },
       {
         question: 'Kiek kainuoja DI mokymai?',
-        answer: 'Mokymų kainų neskelbiame. Prieš pradėdami mokamus darbus, raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o juos pradedame tik jums sutikus. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
+        answer: 'Mokymų kainų neskelbiame. Prieš pradėdami mokamus darbus, raštu pateikiame pasiūlymą su darbų apimtimi ir kaina, o juos pradedame tik jums sutikus. Pirmas pokalbis nemokamas.',
       },
       {
         question: 'Kaip užsisakyti DI mokymus?',
@@ -285,7 +312,7 @@ const content: ServicePageContent = {
         content: [
           'Per ',
           { link: 'kontaktų puslapį', href: '/contact' },
-          ' papasakokite, kuris formatas jums tinka, kiek žmonių dalyvautų ir kokiais DI įrankiais jie naudojasi. Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
+          ' papasakokite, kuris formatas ir kuri kalba jums tinka, kiek žmonių dalyvautų ir kokiais DI įrankiais jie naudojasi. Pirmas pokalbis nemokamas.',
         ],
       },
     ],

@@ -58,6 +58,9 @@ const FREE_RULE: Record<ServicePageLang, string> = {
   lt: 'Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.',
 };
 
+// Training has no sample set, so only the first call applies (owner, 18 Dec 2026): the AI training page says this instead
+const TRAINING_FREE_RULE: Record<ServicePageLang, string> = { en: 'The first call is free.', lt: 'Pirmas pokalbis nemokamas.' };
+
 async function renderPage(slug: ServicePageSlug, lang: ServicePageLang): Promise<ReturnType<typeof render>> {
   const [Page] = PAGE_MODULES[slug];
   const element = await Page({ params: Promise.resolve({ lang }) });
@@ -193,7 +196,10 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
       expect(text).toContain(item.question);
       expect(text).toContain(item.answer);
     }
-    expect(text).toContain(FREE_RULE[lang]);
+    if (slug === 'ai-training') {
+      expect(text).toContain(TRAINING_FREE_RULE[lang]);
+      expect(text).not.toContain(FREE_RULE[lang]);
+    } else expect(text).toContain(FREE_RULE[lang]);
     // more than 800 words on the page, in each language (scorecard 9b)
     expect(text.split(' ').filter(Boolean).length).toBeGreaterThan(800);
   });
