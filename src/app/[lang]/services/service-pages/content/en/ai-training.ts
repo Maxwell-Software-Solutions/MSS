@@ -25,7 +25,7 @@ const content: ServicePageContent = {
     [{ strong: 'AI training for employees:' }, ' a 2-hour session for all staff on safe use of AI at work and what your company\'s AI rules mean for them.'],
     [
       { strong: 'Workshop for managers:' },
-      ' half a day. We cover where AI pays off, how to start and which costs and risks to weigh, and work on your company\'s AI rules with our template, works council step included.',
+      ' half a day. We cover where AI pays off, how to start and which costs and risks to weigh. We work on your company\'s AI rules with our template and discuss how to inform and consult the works council.',
     ],
     [{ strong: 'Workshop for one team:' }, ' half a day of hands-on practice on the team\'s own tasks, such as accounting or document work.'],
   ],
@@ -124,7 +124,7 @@ const content: ServicePageContent = {
           content: [
             'In the 2-hour session, staff learn what your company\'s AI rules mean for them, or the rules of our free ',
             { link: 'AI use policy template', href: '/blog/ai-use-policy' },
-            ' if you have none yet. In the workshop for managers, we work on writing your company\'s rules with the template, works council step included.',
+            ' if you have none yet. In the workshop for managers, we work on writing your company\'s rules with the template, including how to inform and consult the works council.',
           ],
         },
         {
@@ -136,7 +136,9 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'If your company in Lithuania employs 20 or more people on average, inform the works council about the policy at least 10 working days before you plan to approve it and, if the council demands it, consult it (Labour Code, Article 206). In that case, allow about a month between informing the council and approving the policy.',
+            'If your company in Lithuania employs 20 or more people on average, inform the works council about the policy at least 10 working days before you plan to approve it and, if the council demands it, consult it (Labour Code, Article 206). In that case, allow about a month between informing the council and approving the policy. Our AI use policy post gives ',
+            { link: 'the works council steps for Lithuania', href: '/blog/ai-use-policy#before-it-takes-effect-in-lithuania-works-council-and-publication' },
+            ', with their deadlines, including what to do if there is no works council.',
           ],
         },
       ],
@@ -186,16 +188,11 @@ const content: ServicePageContent = {
           items: [
             ['Participants get the slides and our AI use policy template as a Word file.'],
             ['Your company gets an attendance list it can keep as a record of its AI literacy measures.'],
-            [
-              'Our AI use policy post gives ',
-              { link: 'the works council steps for Lithuania', href: '/blog/ai-use-policy#before-it-takes-effect-in-lithuania-works-council-and-publication' },
-              ', with their deadlines, including what to do if there is no works council.',
-            ],
           ],
         },
         {
           type: 'p',
-          content: ['We do not record the training unless we agree on it in advance.'],
+          content: ['We do not record the training unless we agree on it with you in advance and everyone taking part is told before it starts.'],
         },
       ],
     },
@@ -254,7 +251,7 @@ const content: ServicePageContent = {
     items: [
       {
         question: 'How long is the AI training?',
-        answer: 'There are two formats: a 2-hour session for all staff and a half-day workshop for managers or one team.',
+        answer: 'There are three formats: a 2-hour session for all staff, a half-day workshop for managers and a half-day workshop for one team.',
       },
       {
         question: 'How many people can take part?',
@@ -262,7 +259,7 @@ const content: ServicePageContent = {
       },
       {
         question: 'Does the AI training run online?',
-        answer: 'Yes. It runs live online, on the video call platform you use, in Lithuanian or English, so no visit is needed.',
+        answer: 'Yes. It runs live online, in Lithuanian or English, on the video call platform you use, so no visit is needed.',
       },
       {
         question: 'Do you run AI training for managers?',
@@ -282,7 +279,7 @@ const content: ServicePageContent = {
       },
       {
         question: 'Can you help us with our company\'s AI use policy?',
-        answer: 'Yes. In the half-day workshop for managers, we work on writing your company\'s AI rules with our free AI use policy template, works council step included. Rules for using AI are also part of our AI adoption and strategy service.',
+        answer: 'Yes. In the half-day workshop for managers, we work on writing your company\'s AI rules with our free AI use policy template, including how to inform and consult the works council. Rules for using AI are also part of our AI adoption and strategy service.',
       },
       {
         question: 'How much does AI training cost?',
@@ -293,7 +290,7 @@ const content: ServicePageContent = {
         answer: [
           'Book a ',
           { link: 'free 30-minute call', href: '/contact' },
-          ' or write to admin@maxwellsoftwaresolutions.com. In the call we look at which format suits you.',
+          ' or write to admin@maxwellsoftwaresolutions.com. In the call we look at which format and language suit you.',
         ],
       },
     ],

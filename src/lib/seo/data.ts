@@ -889,7 +889,7 @@ export const SERVICES: Readonly<Record<ServiceKey, ServiceOffering>> = {
     lt: {
       name: 'Dirbtinio intelekto mokymai įmonėms',
       description:
-        'Gyvi nuotoliniai mokymai vaizdo skambučiu lietuvių arba anglų kalba: saugus DI naudojimas darbe, įmonės DI naudojimo taisyklės, DI vadovams ir praktika. Formatai: 2 valandų užsiėmimas visiems darbuotojams arba pusės dienos dirbtuvės vadovams ar vienai komandai.',
+        'Gyvi nuotoliniai mokymai vaizdo skambučiu, lietuvių arba anglų kalba: saugus DI naudojimas darbe, įmonės DI naudojimo taisyklės, DI vadovams ir praktika. Formatai: 2 valandų užsiėmimas visiems darbuotojams arba pusės dienos dirbtuvės vadovams ar vienai komandai.',
     },
   },
 };

@@ -28,7 +28,7 @@ const content: ServicePageContent = {
     ],
     [
       { strong: 'Dirbtuvės vadovams:' },
-      ' pusės dienos užsiėmimas. Aptariame, kur DI atsiperka, kaip pradėti ir kokias sąnaudas bei rizikas reikia įvertinti, ir kartu rengiame jūsų įmonės DI taisykles pagal mūsų šabloną, įskaitant darbo tarybos informavimą ir konsultavimąsi.',
+      ' pusės dienos užsiėmimas. Aptariame, kur DI atsiperka, kaip pradėti ir kokias sąnaudas bei rizikas reikia įvertinti. Kartu rengiame jūsų įmonės DI taisykles pagal mūsų šabloną ir aptariame, kaip informuoti darbo tarybą ir su ja konsultuotis.',
     ],
     [
       { strong: 'Dirbtuvės vienai komandai:' },
@@ -74,7 +74,7 @@ const content: ServicePageContent = {
           content: [
             'Nuo 2025 m. vasario 2 d. ES Dirbtinio intelekto akto (DI akto) 4 straipsnis reikalauja, kad DI sistemų tiekėjai ir diegėjai, įskaitant įmones, kurių darbuotojai darbe naudoja DI įrankius, imtųsi priemonių, susijusių su ',
             { link: 'raštingumu DI srityje', href: '/ai-glossary#ai-literacy' },
-            '. Po 2026 m. liepos pakeitimo tiekėjai ir diegėjai neprivalo garantuoti konkretaus raštingumo lygio. Patys mokymai nėra privalomi, o jų apskaita nenustatyta. Europos Komisija nurodo, kad ši pareiga taikoma net įmonei, kurios darbuotojai ChatGPT naudoja reklamos tekstams rašyti ar vertimams, kad sertifikato nereikia ir kad mokymų apskaitą organizacija gali tvarkyti pati. Šios pareigos vykdymą nacionalinės institucijos prižiūri nuo 2026 m. rugpjūčio 2 d. (2026 m. gruodžio duomenimis).',
+            '. Po 2026 m. liepos pakeitimo tiekėjai ir diegėjai neprivalo garantuoti konkretaus raštingumo lygio. Patys mokymai nėra privalomi, o jų apskaita nenustatyta. Europos Komisija nurodo, kad pareiga rūpintis raštingumu DI srityje taikoma net įmonei, kurios darbuotojai ChatGPT naudoja reklamos tekstams rašyti ar vertimams, kad sertifikato nereikia ir kad mokymų apskaitą organizacija gali tvarkyti pati. Šios pareigos vykdymą nacionalinės institucijos prižiūri nuo 2026 m. rugpjūčio 2 d. (2026 m. gruodžio duomenimis).',
           ],
         },
         {
@@ -142,7 +142,9 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'Jei įmonėje vidutiniškai dirba 20 ar daugiau darbuotojų, apie DI naudojimo tvarką darbo tarybą informuokite likus ne mažiau kaip 10 darbo dienų iki planuojamo jos tvirtinimo, o jei taryba to pareikalauja, su ja konsultuokitės (Darbo kodekso 206 straipsnis). Tokiu atveju nuo informavimo iki tvarkos tvirtinimo numatykite apie mėnesį.',
+            'Jei įmonėje vidutiniškai dirba 20 ar daugiau darbuotojų, apie DI naudojimo tvarką darbo tarybą informuokite likus ne mažiau kaip 10 darbo dienų iki planuojamo jos tvirtinimo, o jei taryba to pareikalauja, su ja konsultuokitės (Darbo kodekso 206 straipsnis). Tokiu atveju nuo informavimo iki tvarkos tvirtinimo numatykite apie mėnesį. ',
+            { link: 'Darbo tarybos informavimo ir konsultavimosi žingsnius', href: '/blog/ai-use-policy#pries-tvarkai-isigaliojant-lietuvoje-darbo-taryba-ir-paskelbimas' },
+            ' Lietuvoje su terminais, įskaitant tai, ką daryti, jei darbo tarybos nėra, rasite straipsnyje apie DI naudojimo tvarką.',
           ],
         },
       ],
@@ -191,16 +193,12 @@ const content: ServicePageContent = {
           type: 'ul',
           items: [
             ['Dalyviai gauna mokymų skaidres ir mūsų DI naudojimo tvarkos šabloną Word failu.'],
-            ['Jūsų įmonė gauna dalyvių sąrašą, kurį gali saugoti kaip įrašą apie priemones, kurių ėmėsi raštingumui DI srityje ugdyti.'],
-            [
-              { link: 'Darbo tarybos informavimo ir konsultavimosi žingsnius', href: '/blog/ai-use-policy#pries-tvarkai-isigaliojant-lietuvoje-darbo-taryba-ir-paskelbimas' },
-              ' Lietuvoje su terminais, įskaitant tai, ką daryti, jei darbo tarybos nėra, aprašome straipsnyje apie DI naudojimo tvarką.',
-            ],
+            ['Jūsų įmonė gauna dalyvių sąrašą, kuriuo gali parodyti, kad ėmėsi priemonių raštingumui DI srityje ugdyti.'],
           ],
         },
         {
           type: 'p',
-          content: ['Mokymų neįrašome, nebent iš anksto susitariame kitaip.'],
+          content: ['Mokymų neįrašome, nebent iš anksto susitariame kitaip ir apie įrašymą prieš pradžią informuojami visi dalyviai.'],
         },
       ],
     },
@@ -259,7 +257,7 @@ const content: ServicePageContent = {
     items: [
       {
         question: 'Kiek trunka DI mokymai?',
-        answer: 'Siūlome du formatus: 2 valandų užsiėmimą visiems darbuotojams ir pusės dienos dirbtuves vadovams arba vienai komandai.',
+        answer: 'Siūlome tris formatus: 2 valandų užsiėmimą visiems darbuotojams, pusės dienos dirbtuves vadovams ir pusės dienos dirbtuves vienai komandai.',
       },
       {
         question: 'Kiek žmonių gali dalyvauti?',
@@ -267,7 +265,7 @@ const content: ServicePageContent = {
       },
       {
         question: 'Ar DI mokymai vyksta nuotoliu?',
-        answer: 'Taip. Mokymai vyksta gyvai nuotoliu, per jūsų naudojamą vaizdo skambučių platformą, lietuvių arba anglų kalba, todėl vizitų nereikia.',
+        answer: 'Taip. Mokymai vyksta gyvai nuotoliu, lietuvių arba anglų kalba, per jūsų naudojamą vaizdo skambučių platformą, todėl vizitų nereikia.',
       },
       {
         question: 'Ar rengiate DI mokymus vadovams?',
@@ -298,7 +296,7 @@ const content: ServicePageContent = {
         answer: [
           'Rezervuokite ',
           { link: 'nemokamą 30 minučių pokalbį', href: '/contact' },
-          ' arba parašykite adresu admin@maxwellsoftwaresolutions.com. Per pokalbį aptarsime, kuris formatas jums tinka.',
+          ' arba parašykite adresu admin@maxwellsoftwaresolutions.com. Per pokalbį aptarsime, kuris formatas ir kuri kalba jums tinka.',
         ],
       },
     ],
