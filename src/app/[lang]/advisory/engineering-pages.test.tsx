@@ -26,10 +26,10 @@ const PAGES: Array<[string, () => ReactElement, string, boolean]> = [
   ['/advisory', () => <AdvisoryPage />, 'Async technical advice for startup founders', true],
   ['/code-health-score', () => <CodeHealthScorePage />, 'Code Health Score', false],
   ['/start-a-sprint', () => <StartASprintPage />, 'Ship your MVP in 2 weeks. Fixed price.', true],
-  ['/services/code-audit', () => <CodeAuditPage />, 'Find out why your dev team is slow', true],
+  ['/services/code-audit', () => <CodeAuditPage />, 'Code audit: find out what is slowing your team down', true],
   ['/services/fractional-cto', () => <FractionalCTOPage />, 'Fractional CTO: technical leadership without a full-time hire', true],
-  ['/services/hire-developer', () => <HireDeveloperPage />, 'Hire a senior developer without the 3-month wait', false],
-  ['/services/packages', () => <ServicesPackagesPage />, 'Choose the right engagement', false],
+  ['/services/hire-developer', () => <HireDeveloperPage />, 'Hire senior React and Node.js developers for your team', true],
+  ['/services/packages', () => <ServicesPackagesPage />, 'Choose the right software engineering package', false],
 ];
 
 function html(page: () => ReactElement, language: 'en' | 'lt', translations: Dictionary): string {
@@ -121,6 +121,52 @@ it('says on the hire-a-developer page where each engagement link leads, in both 
       ['Daugiau apie inžinerijos partnerio abonementą', '/services/packages#engineering-partner-retainer'],
     ])
   );
+});
+
+/**
+ * Google had not indexed the code audit, fractional CTO, hire-a-developer and packages pages by 17 Dec 2026. Each now
+ * links, in its text, to the related engineering pages and articles, so every one of them is reached from several.
+ */
+it.each([
+  [
+    '/services/code-audit',
+    () => <CodeAuditPage />,
+    [
+      '/blog/microservices-architecture',
+      '/services/ai-product-development',
+      '/code-health-score',
+      '/blog/code-health-audit-business-impact',
+      '/start-a-sprint',
+      '/services/hire-developer',
+      '/services/fractional-cto',
+      '/blog/refactoring-legacy-code',
+      '/blog/api-design-best-practices',
+      '/blog/ci-cd-pipelines',
+    ],
+  ],
+  [
+    '/services/fractional-cto',
+    () => <FractionalCTOPage />,
+    ['/advisory', '/services/hire-developer', '/services/code-audit', '/services/ai-strategy', '/blog/microservices-architecture'],
+  ],
+  [
+    '/services/hire-developer',
+    () => <HireDeveloperPage />,
+    ['/blog/ci-cd-pipelines', '/blog/test-driven-development', '/services/ai-product-development', '/services/fractional-cto'],
+  ],
+  [
+    '/services/packages',
+    () => <ServicesPackagesPage />,
+    ['/services/code-audit', '/start-a-sprint', '/services/hire-developer', '/services/fractional-cto', '/advisory', '/blog/ci-cd-pipelines'],
+  ],
+  ['/advisory', () => <AdvisoryPage />, ['/services/fractional-cto', '/services/code-audit']],
+  ['/start-a-sprint', () => <StartASprintPage />, ['/blog/what-to-expect-2-week-sprint', '/services/hire-developer']],
+  ['/code-health-score', () => <CodeHealthScorePage />, ['/services/code-audit', '/blog/code-health-audit-business-impact']],
+] as const)('%s links the related pages in its text, in both languages', (_path, page, targets) => {
+  for (const [language, dictionary] of [['en', EN], ['lt', LT]] as const) {
+    const hrefs = linksOf(html(page, language, dictionary)).map(([, href]) => href);
+    for (const target of targets) expect(hrefs).toContain(target);
+  }
 });
 
 it('gives CTO-in-a-Box and Fractional CTO different h1s', () => {

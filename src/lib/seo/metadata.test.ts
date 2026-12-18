@@ -82,9 +82,17 @@ describe('rendered titles and descriptions', () => {
     expect(withDash.map((r) => r.page)).toEqual([]);
   });
 
-  it('home renders the section 7 titles whole', () => {
-    expect(renderedTitle(generateMetadata('home'), false)).toBe('Custom AI Solutions and Automation in Vilnius, Lithuania');
-    expect(renderedTitle(generateMetadata('home', 'lt'), false)).toBe('DI sprendimai verslui Lietuvoje ir ES | Maxwell');
+  it('home renders its titles whole, with the full brand name', () => {
+    expect(renderedTitle(generateMetadata('home'), false)).toBe('Custom AI Solutions in Vilnius | Maxwell Software Solutions');
+    expect(renderedTitle(generateMetadata('home', 'lt'), false)).toBe('DI sprendimai verslui Lietuvoje | Maxwell Software Solutions');
+  });
+
+  it('home shares its title on social sites as well', () => {
+    for (const lang of [undefined, 'lt']) {
+      const meta = generateMetadata('home', lang);
+      expect(String((meta.openGraph as { title?: unknown }).title)).toContain('Maxwell Software Solutions');
+      expect(String((meta.twitter as { title?: unknown }).title)).toContain('Maxwell Software Solutions');
+    }
   });
 });
 

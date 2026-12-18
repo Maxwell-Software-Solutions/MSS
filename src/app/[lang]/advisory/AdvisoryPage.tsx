@@ -6,6 +6,7 @@ import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import { BOOKING_URL } from '@/lib/booking';
 import { CheckIcon, ExternalIcon, LineIcon } from '@/app/components/ui/LineIcon';
 import { FaqSection } from '@/app/components/ui/FaqSection';
+import { InlineLinks } from '@/app/components/ui/InlineLinks';
 
 export default function AdvisoryPage(): ReactElement {
   const ht = useHydratedTranslation();
@@ -202,6 +203,17 @@ export default function AdvisoryPage(): ReactElement {
               </tbody>
             </table>
           </div>
+          <p className="block-gap measure text-secondary" suppressHydrationWarning>
+            <InlineLinks
+              parts={[
+                ht('advisory.compare.note.a', 'Need someone to own technical direction, not only answer questions? A '),
+                { text: ht('advisory.compare.note.link1', 'fractional CTO'), href: '/services/fractional-cto' },
+                ht('advisory.compare.note.b', ' works with you every week. Want an objective picture of your codebase first? Start with a '),
+                { text: ht('advisory.compare.note.link2', 'code audit'), href: '/services/code-audit' },
+                ht('advisory.compare.note.c', '.'),
+              ]}
+            />
+          </p>
         </div>
       </section>
 

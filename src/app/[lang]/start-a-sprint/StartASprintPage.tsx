@@ -6,6 +6,7 @@ import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import { BOOKING_URL } from '@/lib/booking';
 import { CheckIcon, ExternalIcon } from '@/app/components/ui/LineIcon';
 import { FaqSection } from '@/app/components/ui/FaqSection';
+import { InlineLinks } from '@/app/components/ui/InlineLinks';
 
 export default function StartASprintPage(): ReactElement {
   const ht = useHydratedTranslation();
@@ -147,6 +148,19 @@ export default function StartASprintPage(): ReactElement {
               </div>
             ))}
           </div>
+          <p className="block-gap measure text-secondary" suppressHydrationWarning>
+            <InlineLinks
+              parts={[
+                ht('sprint.more.a', 'What fits in two weeks, and what does not, is explained in '),
+                { text: ht('sprint.more.link1', 'What to expect from a 2-week software sprint'), href: '/blog/what-to-expect-2-week-sprint' },
+                ht('sprint.more.b', '. A sprint can also build an '),
+                { text: ht('sprint.more.link2', 'AI prototype'), href: '/services/ai-product-development' },
+                ht('sprint.more.c', ', and if you need help for longer, '),
+                { text: ht('sprint.more.link3', 'senior developers'), href: '/services/hire-developer' },
+                ht('sprint.more.d', ' can join your team month by month.'),
+              ]}
+            />
+          </p>
         </div>
       </section>
 

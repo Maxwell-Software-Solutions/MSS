@@ -73,7 +73,11 @@ export default function CodeHealthAuditPost(): ReactElement {
           </li>
           <li>
             <strong>Deployments are manual or slow or both.</strong> When deployments require a checklist and a specific
-            person, the codebase has taken on operational risk that belongs in automation.
+            person, the codebase has taken on operational risk that belongs in{' '}
+            <Link href="/blog/ci-cd-pipelines" className="link">
+              automation
+            </Link>
+            .
           </li>
           <li>
             <strong>Engineers work around parts of the system instead of through them.</strong> If people are writing
@@ -191,7 +195,13 @@ export default function CodeHealthAuditPost(): ReactElement {
           <li>When a new CTO or VP of Engineering inherits a system they did not build</li>
           <li>When velocity has declined meaningfully over 2+ quarters and internal reviews have not found the cause</li>
           <li>After a period of rapid growth where shortcuts were consciously taken</li>
-          <li>Before a major architecture change, microservices migration, or platform rewrite decision</li>
+          <li>
+            Before a major architecture change,{' '}
+            <Link href="/blog/microservices-architecture" className="link">
+              microservices migration
+            </Link>
+            , or platform rewrite decision
+          </li>
           <li>When the team is losing engineers and suspects the codebase is a factor</li>
         </ul>
         <Alert variant="success">

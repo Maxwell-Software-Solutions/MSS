@@ -184,7 +184,7 @@ describe('blog posts', () => {
     ['solid-principles', SolidPage, 'Code Quality Audit service', '/services/code-audit'],
     ['api-design-best-practices', ApiDesignPage, 'Code Quality Audit service', '/services/code-audit'],
     ['code-health-audit-business-impact', CodeHealthPage, 'full architecture, security, and performance review', '/services/code-audit'],
-    ['ci-cd-pipelines', CicdPage, 'CI/CD Pipeline Optimisation service', '/services/packages#ci-cd-accelerator'],
+    ['ci-cd-pipelines', CicdPage, 'CI/CD Accelerator package', '/services/packages#ci-cd-accelerator'],
     ['microservices-architecture', MicroservicesPage, 'Reliability Engineering service', '/services#engineering'],
     ['refactoring-legacy-code', RefactoringPage, 'Technical Debt Reduction service', '/services#engineering'],
     ['test-driven-development', TddPage, 'Testing Strategy & Implementation service', '/services#engineering'],
@@ -199,6 +199,35 @@ describe('blog posts', () => {
       'href',
       'https://dora.dev/research/2016/'
     );
+  });
+
+  it.each([
+    ['ci-cd-pipelines', CicdPage, "Google's testing blog", 'https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html'],
+    ['ci-cd-pipelines', CicdPage, 'ten-minute build', 'https://martinfowler.com/articles/continuousIntegration.html'],
+    ['ci-cd-pipelines', CicdPage, 'DORA metrics', 'https://dora.dev/guides/dora-metrics/'],
+    ['api-design-best-practices', ApiDesignPage, "Roy Fielding's dissertation", 'https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm'],
+    ['api-design-best-practices', ApiDesignPage, 'RFC 9110', 'https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes'],
+    ['api-design-best-practices', ApiDesignPage, 'OpenAPI', 'https://spec.openapis.org/oas/latest.html'],
+  ] as const)('%s links the primary source of "%s"', (_slug, Page, name, href) => {
+    render(<Page />);
+    expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+  });
+
+  it('api-design-best-practices names 422 as RFC 9110 does', () => {
+    render(<ApiDesignPage />);
+    expect(screen.getByText('422 Unprocessable Content:')).toBeInTheDocument();
+    expect(screen.queryByText(/Unprocessable Entity/)).not.toBeInTheDocument();
+  });
+
+  // The microservices post was "discovered, not indexed" on 17 Dec 2026: related older posts link to it in their text
+  it.each([
+    ['api-design-best-practices', ApiDesignPage, 'microservices'],
+    ['ci-cd-pipelines', CicdPage, 'microservices'],
+    ['code-health-audit-business-impact', CodeHealthPage, 'microservices migration'],
+    ['refactoring-legacy-code', RefactoringPage, 'monolith'],
+  ] as const)('%s links "%s" to the microservices post', (_slug, Page, name) => {
+    render(<Page />);
+    expect(screen.getByRole('link', { name })).toHaveAttribute('href', '/blog/microservices-architecture');
   });
 
   it.each([

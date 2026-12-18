@@ -124,8 +124,11 @@ export default function RefactoringLegacyCodePost(): ReactElement {
           </p>
           <p>
             In this comprehensive guide, we&apos;ll explore proven strategies for refactoring legacy code, reducing
-            technical debt, and modernizing your software architecture. Whether you&apos;re dealing with a 10-year-old
-            monolith or a system that&apos;s grown beyond its original design, these techniques will help you transform
+            technical debt, and modernizing your software architecture. Whether you&apos;re dealing with a 10-year-old{' '}
+            <Link href="/blog/microservices-architecture" className="link">
+              monolith
+            </Link>{' '}
+            or a system that&apos;s grown beyond its original design, these techniques will help you transform
             your codebase into a maintainable, scalable foundation for future growth.
           </p>
         </section>
@@ -328,7 +331,11 @@ export default function RefactoringLegacyCodePost(): ReactElement {
               <div>
                 <h3 className="mb-2">Assessment and Planning</h3>
                 <p className="mb-3">
-                  Before starting any refactoring work, thoroughly assess your codebase and create a comprehensive plan.
+                  Before starting any refactoring work, thoroughly{' '}
+                  <Link href="/services/code-audit" className="link">
+                    assess your codebase
+                  </Link>{' '}
+                  and create a comprehensive plan.
                 </p>
                 <ul className="space-y-1 text-sm">
                   <li>Run code quality analysis tools (SonarQube, CodeClimate)</li>

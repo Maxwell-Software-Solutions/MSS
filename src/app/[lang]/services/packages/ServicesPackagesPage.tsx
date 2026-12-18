@@ -4,6 +4,7 @@ import type { ReactElement } from 'react';
 import Link from '@/app/components/IntentLink';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import { CheckIcon } from '@/app/components/ui/LineIcon';
+import { InlineLinks, type InlinePart } from '@/app/components/ui/InlineLinks';
 
 interface PackageCardProps {
   /** Anchor for links that name this package */
@@ -91,6 +92,7 @@ export default function ServicesPackagesPage(): ReactElement {
     },
     {
       name: ht('packages.sprint.name', 'Sprint-in-a-Box'),
+      nameHref: '/start-a-sprint',
       price: ht('packages.sprint.price', 'Price on request'),
       period: ht('packages.sprint.period', 'fixed price'),
       idealFor: ht('packages.sprint.idealFor', 'Ideal for: founders and product teams who need a working MVP or feature shipped in 2 weeks without hiring a full team.'),
@@ -161,13 +163,40 @@ export default function ServicesPackagesPage(): ReactElement {
     },
   ];
 
+  // Which package fits which situation, each linked to its own page or, for the CI/CD Accelerator, to the guide
+  const choose: InlinePart[][] = [
+    [
+      { text: ht('packages.audit.name', 'Code Health Audit'), href: '/services/code-audit' },
+      ht('packages.choose.audit', ' if you need an objective picture of the codebase before a bigger decision.'),
+    ],
+    [
+      { text: ht('packages.sprint.name', 'Sprint-in-a-Box'), href: '/start-a-sprint' },
+      ht('packages.choose.sprint', ' if you have a clearly scoped feature, MVP or proof of concept.'),
+    ],
+    [
+      { text: ht('packages.retainer.name', 'Engineering Partner Retainer'), href: '/services/hire-developer' },
+      ht('packages.choose.retainer', ' if you need senior engineering capacity every week.'),
+    ],
+    [
+      ht('packages.choose.cicd.before', 'CI/CD Accelerator if releases are slow, manual or fragile. Our guide to '),
+      { text: ht('packages.choose.cicd.link', 'modern CI/CD pipelines'), href: '/blog/ci-cd-pipelines' },
+      ht('packages.choose.cicd.after', ' shows what the result looks like.'),
+    ],
+    [
+      { text: ht('packages.cto.name', 'Fractional CTO'), href: '/services/fractional-cto' },
+      ht('packages.choose.cto.before', ' if you need someone to own technical direction, or '),
+      { text: ht('packages.choose.cto.link', 'CTO-in-a-Box'), href: '/advisory' },
+      ht('packages.choose.cto.after', ' if async advice is enough.'),
+    ],
+  ];
+
   return (
     <>
       <header className="wrap page-head">
         <div className="eyebrow" suppressHydrationWarning>
           {ht('packages.eyebrow', 'Service Packages')}
         </div>
-        <h1 suppressHydrationWarning>{ht('packages.title', 'Choose the right engagement')}</h1>
+        <h1 suppressHydrationWarning>{ht('packages.title', 'Choose the right software engineering package')}</h1>
         <p className="lead" suppressHydrationWarning>
           {ht(
             'packages.subtitle',
@@ -186,6 +215,24 @@ export default function ServicesPackagesPage(): ReactElement {
               <PackageCard key={pkg.name} {...pkg} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="choose-heading" className="section">
+        <div className="wrap split">
+          <h2 id="choose-heading" suppressHydrationWarning>
+            {ht('packages.choose.heading', 'How to choose')}
+          </h2>
+          <ul className="checks rows" suppressHydrationWarning>
+            {choose.map((parts, i) => (
+              <li key={i}>
+                <CheckIcon />
+                <span>
+                  <InlineLinks parts={parts} />
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

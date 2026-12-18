@@ -66,7 +66,13 @@ export default function MicroservicesPost(): ReactElement {
             <strong>Can be deployed independently</strong> without affecting other services
           </li>
           <li>
-            <strong>Communicates via well-defined APIs</strong> (typically HTTP/REST or messaging)
+            <strong>
+              Communicates via{' '}
+              <Link href="/blog/api-design-best-practices" className="link">
+                well-defined APIs
+              </Link>
+            </strong>{' '}
+            (typically HTTP/REST or messaging)
           </li>
           <li>
             <strong>Can be built with different technologies</strong> (polyglot architecture)
@@ -269,7 +275,10 @@ export default function MicroservicesPost(): ReactElement {
           <div className="note">
             <h3 className="subhead mb-2">CI/CD Pipelines</h3>
             <p className="text-sm">
-              Automated testing and deployment for each service. Independent pipelines enable true autonomous teams.
+              <Link href="/blog/ci-cd-pipelines" className="link">
+                Automated testing and deployment
+              </Link>{' '}
+              for each service. Independent pipelines enable true autonomous teams.
             </p>
           </div>
           <div className="note">

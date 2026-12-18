@@ -348,7 +348,7 @@ describe('WebPage', () => {
   it('links a Lithuanian page to the WebSite, the Organization, its breadcrumb and its English version', () => {
     const node = generateWebPageSchema({
       path: '/services?lang=lt',
-      name: 'Individualūs DI sprendimai ir diegimas įmonėms | Maxwell',
+      name: 'DI ir programinės įrangos kūrimo paslaugos | Maxwell',
       description: PAGES.services!.lt!.description,
       lang: 'lt',
     });
@@ -357,7 +357,7 @@ describe('WebPage', () => {
       '@type': 'WebPage',
       '@id': `${SITE}/services?lang=lt#webpage`,
       url: `${SITE}/services?lang=lt`,
-      name: 'Individualūs DI sprendimai ir diegimas įmonėms | Maxwell',
+      name: 'DI ir programinės įrangos kūrimo paslaugos | Maxwell',
       description: PAGES.services!.lt!.description,
       inLanguage: 'lt',
       isPartOf: WEBSITE,

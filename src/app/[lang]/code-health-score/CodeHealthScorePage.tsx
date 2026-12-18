@@ -5,6 +5,7 @@ import Link from '@/app/components/IntentLink';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import { BOOKING_URL } from '@/lib/booking';
 import { CheckIcon } from '@/app/components/ui/LineIcon';
+import { InlineLinks } from '@/app/components/ui/InlineLinks';
 
 interface Question {
   key: string;
@@ -372,6 +373,9 @@ export default function CodeHealthScorePage(): ReactElement | null {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
               </Link>
+              <Link href="/services/code-audit" className="link text-sm font-medium" suppressHydrationWarning>
+                {ht('codeHealth.cta.audit', 'What a code audit covers')}
+              </Link>
               <button
                 onClick={handleRestart}
                 className="text-sm font-medium text-secondary hover:text-foreground transition-colors underline underline-offset-2"
@@ -505,6 +509,32 @@ export default function CodeHealthScorePage(): ReactElement | null {
             )}
           </div>
         </div>
+      </section>
+
+      <section aria-labelledby="about-score-heading" className="section wrap quiz-width">
+        <h2 id="about-score-heading" className="section-subhead" suppressHydrationWarning>
+          {ht('codeHealth.about.heading', 'What the score tells you')}
+        </h2>
+        <p className="measure text-secondary" suppressHydrationWarning>
+          {ht(
+            'codeHealth.about.p1',
+            'The score is a quick self-check of your engineering practice, built from your own answers. It does not look at your code.'
+          )}
+        </p>
+        <p className="measure mt-4 text-secondary" suppressHydrationWarning>
+          <InlineLinks
+            parts={[
+              ht('codeHealth.about.p2.a', 'For an independent review of the code itself, see our '),
+              { text: ht('codeHealth.about.p2.link1', 'code audit'), href: '/services/code-audit' },
+              ht('codeHealth.about.p2.b', '. The warning signs of an unhealthy codebase are described in '),
+              {
+                text: ht('codeHealth.about.p2.link2', 'How to know when your codebase is slowing down your business'),
+                href: '/blog/code-health-audit-business-impact',
+              },
+              ht('codeHealth.about.p2.c', '.'),
+            ]}
+          />
+        </p>
       </section>
     </>
   );

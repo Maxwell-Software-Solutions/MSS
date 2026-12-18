@@ -9,6 +9,12 @@ const SLUG = 'ci-cd-pipelines';
 
 /** The report the introduction quotes, on the site of its authors (DORA ran the 2016 study with Puppet) */
 const STATE_OF_DEVOPS_2016 = 'https://dora.dev/research/2016/';
+/** Source of the 70/20/10 test split: Google Testing Blog, 22 April 2015 */
+const TEST_SPLIT = 'https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html';
+/** Source of the ten-minute build guideline: Martin Fowler, Continuous Integration (revised 18 January 2024) */
+const TEN_MINUTE_BUILD = 'https://martinfowler.com/articles/continuousIntegration.html';
+/** DORA's current definitions of its software delivery metrics */
+const DORA_METRICS = 'https://dora.dev/guides/dora-metrics/';
 
 export default function CICDPost(): ReactElement {
   const tocItems = [
@@ -38,9 +44,9 @@ export default function CICDPost(): ReactElement {
       <ArticleSection id="introduction" title="Introduction">
         <p>
           Continuous Integration and Continuous Delivery (CI/CD) has become the backbone of modern software
-          development. Organizations with mature CI/CD practices deploy code 200x more frequently, recover from
-          incidents 24x faster, and have 3x lower change failure rates according to the{' '}
-          <a href={STATE_OF_DEVOPS_2016}>2016 State of DevOps Report</a> (Puppet and DORA).
+          development. In the <a href={STATE_OF_DEVOPS_2016}>2016 State of DevOps Report</a> (Puppet and DORA), high
+          performers deployed code 200x more frequently than low performers, recovered from incidents 24x faster, and
+          had 3x lower change failure rates.
         </p>
         <p>
           This guide covers building production-ready CI/CD pipelines that enable fast, reliable, and safe software
@@ -116,12 +122,16 @@ export default function CICDPost(): ReactElement {
         </div>
         <Alert variant="success">
           <strong>Optimize for Speed:</strong> Parallelize independent stages. Run unit tests, linting, and security
-          scans concurrently. Aim for &lt;10 minute feedback cycles.
+          scans concurrently. Aim for &lt;10 minute feedback cycles, the{' '}
+          <a href={TEN_MINUTE_BUILD}>ten-minute build</a> guideline of continuous integration.
         </Alert>
       </ArticleSection>
 
       <ArticleSection id="testing-strategy" title="Automated Testing Strategy">
-        <p>The testing pyramid guides your test distribution:</p>
+        <p>
+          The testing pyramid guides your test distribution. The 70/20/10 split below is the first guess{' '}
+          <a href={TEST_SPLIT}>Google&apos;s testing blog</a> suggests; the right mix differs from team to team:
+        </p>
         <div className="note my-6">
           <pre className="text-sm" tabIndex={0}>
             {`        ┌───────────┐
@@ -338,8 +348,11 @@ terraform apply`}
           <div className="note">
             <h3 className="subhead mb-2">Tracing</h3>
             <p className="text-sm">
-              Distributed tracing for microservices with Jaeger, Zipkin, or AWS X-Ray. Understand request flows across
-              services.
+              Distributed tracing for{' '}
+              <Link href="/blog/microservices-architecture" className="link">
+                microservices
+              </Link>{' '}
+              with Jaeger, Zipkin, or AWS X-Ray. Understand request flows across services.
             </p>
           </div>
           <div className="note">
@@ -415,8 +428,9 @@ terraform apply`}
           <li>Improve reliability through consistent, repeatable processes</li>
         </ul>
         <p>
-          Building a mature CI/CD practice takes time. Start with basic automation and iterate. Measure DORA metrics
-          (deployment frequency, lead time, MTTR, change failure rate) to track progress. The investment in automation
+          Building a mature CI/CD practice takes time. Start with basic automation and iterate. Measure{' '}
+          <a href={DORA_METRICS}>DORA metrics</a> (deployment frequency, lead time, MTTR, change failure rate) to track
+          progress. The investment in automation
           pays exponential dividends in velocity and reliability.
         </p>
         <Alert variant="info">
@@ -428,10 +442,14 @@ terraform apply`}
           <p className="mb-6">
             Our{' '}
             <Link href="/services/packages#ci-cd-accelerator" className="link font-medium">
-              CI/CD Pipeline Optimisation service
+              CI/CD Accelerator package
             </Link>{' '}
-            helps teams at Maxwell Software Solutions build faster, safer delivery pipelines with measurable DORA metric
-            improvements.
+            helps teams build faster, safer delivery pipelines and track the result with the DORA metrics. To see where
+            your delivery stands first, start with a{' '}
+            <Link href="/services/code-audit" className="link font-medium">
+              code audit
+            </Link>
+            .
           </p>
           <Link
             href="/contact"

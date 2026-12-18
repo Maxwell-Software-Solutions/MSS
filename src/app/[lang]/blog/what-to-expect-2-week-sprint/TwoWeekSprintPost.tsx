@@ -212,8 +212,13 @@ export default function TwoWeekSprintPost(): ReactElement {
             choose it.
           </li>
           <li>
-            <strong>Senior engineers do the work.</strong> Not juniors or trainees. The engineer on your sprint has
-            done this many times before.
+            <strong>
+              <Link href="/services/hire-developer" className="link">
+                Senior engineers
+              </Link>{' '}
+              do the work.
+            </strong>{' '}
+            Not juniors or trainees. The engineer on your sprint has done this many times before.
           </li>
         </ul>
         <Alert variant="success">

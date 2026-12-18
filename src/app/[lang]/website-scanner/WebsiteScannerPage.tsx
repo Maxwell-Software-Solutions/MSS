@@ -5,6 +5,7 @@ import { useState, useCallback } from 'react';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import { BOOKING_URL } from '@/lib/booking';
 import { LineIcon } from '@/app/components/ui/LineIcon';
+import { InlineLinks } from '@/app/components/ui/InlineLinks';
 
 // ============================================================================
 // Types
@@ -705,6 +706,15 @@ export default function WebsiteScannerPage(): ReactElement {
               </div>
             ))}
           </div>
+          <p className="block-gap measure text-secondary" suppressHydrationWarning>
+            <InlineLinks
+              parts={[
+                ht('scanner.how.code.a', 'The scanner checks what any browser can see from outside. For a review of the code behind your site or application, see our '),
+                { text: ht('scanner.how.code.link', 'code audit'), href: '/services/code-audit' },
+                ht('scanner.how.code.b', '.'),
+              ]}
+            />
+          </p>
         </section>
       )}
     </>

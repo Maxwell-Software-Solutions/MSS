@@ -7,6 +7,11 @@ import { postByline } from '../post-byline';
 
 const SLUG = 'api-design-best-practices';
 
+/** Primary sources for the REST constraints, the HTTP methods and status codes, and the OpenAPI format */
+const REST_DISSERTATION = 'https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm';
+const RFC_9110_STATUS_CODES = 'https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes';
+const OPENAPI_SPEC = 'https://spec.openapis.org/oas/latest.html';
+
 export default function APIDesignPost(): ReactElement {
   const tocItems = [
     { href: '#introduction', label: 'Introduction' },
@@ -33,8 +38,11 @@ export default function APIDesignPost(): ReactElement {
 
       <ArticleSection id="introduction" title="Introduction">
         <p>
-          A well-designed API is the backbone of modern software systems. Whether you&apos;re building microservices,
-          mobile apps, or third-party integrations, your API design choices impact scalability, maintainability, and
+          A well-designed API is the backbone of modern software systems. Whether you&apos;re building{' '}
+          <Link href="/blog/microservices-architecture" className="link">
+            microservices
+          </Link>
+          , mobile apps, or third-party integrations, your API design choices impact scalability, maintainability, and
           developer experience.
         </p>
         <p>
@@ -48,7 +56,10 @@ export default function APIDesignPost(): ReactElement {
       </ArticleSection>
 
       <ArticleSection id="rest-principles" title="RESTful Design Principles">
-        <p>REST (Representational State Transfer) is built on six architectural constraints:</p>
+        <p>
+          REST (Representational State Transfer) is built on six architectural constraints, as defined in{' '}
+          <a href={REST_DISSERTATION}>Roy Fielding&apos;s dissertation</a>:
+        </p>
         <ul className="space-y-2 my-4">
           <li>
             <strong>Client-Server:</strong> Separation of concerns between UI and data storage
@@ -141,7 +152,9 @@ export default function APIDesignPost(): ReactElement {
             </tbody>
           </table>
         </div>
-        <p>Common error status codes:</p>
+        <p>
+          Common error status codes, as named in <a href={RFC_9110_STATUS_CODES}>RFC 9110</a>:
+        </p>
         <ul className="space-y-2 my-4">
           <li>
             <strong>400 Bad Request:</strong> Client sent invalid data
@@ -159,7 +172,7 @@ export default function APIDesignPost(): ReactElement {
             <strong>409 Conflict:</strong> Request conflicts with current state
           </li>
           <li>
-            <strong>422 Unprocessable Entity:</strong> Validation failed
+            <strong>422 Unprocessable Content:</strong> Validation failed
           </li>
           <li>
             <strong>429 Too Many Requests:</strong> Rate limit exceeded
@@ -208,7 +221,10 @@ export default function APIDesignPost(): ReactElement {
         <p>Comprehensive documentation is non-negotiable for API adoption:</p>
         <ul className="space-y-2 my-4">
           <li>
-            <strong>OpenAPI/Swagger:</strong> Industry-standard specification format
+            <strong>
+              <a href={OPENAPI_SPEC}>OpenAPI</a>/Swagger:
+            </strong>{' '}
+            Industry-standard specification format
           </li>
           <li>
             <strong>Interactive Docs:</strong> Let developers test endpoints directly (Swagger UI, Redoc)

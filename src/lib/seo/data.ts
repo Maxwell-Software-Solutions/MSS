@@ -220,9 +220,10 @@ export const KEYWORD_SETS = {
  * @constant
  */
 export const PAGES: Record<string, PageMetadata> = {
-  // Same segment as the root layout, so no " | Maxwell" template: the title is used whole
+  // Same segment as the root layout, so no " | Maxwell" template: the title is used whole. It carries the full brand
+  // for the "maxwell software" searches (18 Dec 2026: 159 impressions at position 8.8, the title had no brand).
   home: {
-    title: 'Custom AI Solutions and Automation in Vilnius, Lithuania',
+    title: 'Custom AI Solutions in Vilnius | Maxwell Software Solutions',
     description: SITE_CONFIG.description,
     keywords: [
       ...KEYWORD_SETS.ai,
@@ -236,7 +237,7 @@ export const PAGES: Record<string, PageMetadata> = {
     ogType: 'website',
     modifiedTime: PHASE2_UPDATED,
     lt: {
-      title: 'DI sprendimai verslui Lietuvoje ir ES | Maxwell',
+      title: 'DI sprendimai verslui Lietuvoje | Maxwell Software Solutions',
       description:
         'Dirbtinio intelekto (DI, angl. AI) sprendimai verslui Lietuvoje ir ES: DI agentai, verslo procesų automatizavimas, dokumentų tikrinimas. Įmonė Vilniuje.',
     },
@@ -255,17 +256,19 @@ export const PAGES: Record<string, PageMetadata> = {
         'Maxwell software solutions, MB yra dirbtinio intelekto įmonė Vilniuje, įkurta 2025 m. Susipažinkite su steigėjais ir pagrindiniais įmonės duomenimis.',
     },
   },
+  // The hub lists the AI services and the software engineering services, so the title names both; the Lithuanian
+  // title no longer repeats the custom AI solutions page's (18 Dec 2026)
   services: {
-    title: 'AI Development and Consulting Services in Vilnius',
+    title: 'AI and Software Development Services in Vilnius',
     description:
-      'AI services for companies in Lithuania and the EU: custom AI solutions, AI agents, process automation, document checking, AI strategy and AI products.',
+      'Custom AI solutions, AI agents, process automation and document checking for companies in Lithuania and the EU, plus code audits and senior developers.',
     keywords: [...KEYWORD_SETS.ai, 'AI agents Vilnius', 'AI services Lithuania', ...KEYWORD_SETS.core, 'code quality audit Vilnius'],
     canonical: '/services',
     modifiedTime: '2026-12-17',
     lt: {
-      title: 'Individualūs DI sprendimai ir diegimas įmonėms',
+      title: 'DI ir programinės įrangos kūrimo paslaugos',
       description:
-        'DI paslaugos įmonėms Lietuvoje ir ES: individualūs DI sprendimai, DI agentai, verslo procesų automatizavimas, dokumentų tikrinimas ir DI diegimas.',
+        'Individualūs DI sprendimai, DI agentai, verslo procesų automatizavimas ir dokumentų tikrinimas įmonėms Lietuvoje ir ES, taip pat kodo auditas ir programuotojai.',
     },
   },
   // The six AI service pages (/services/<slug>), each in English and Lithuanian. Titles and descriptions are the
@@ -487,12 +490,12 @@ export const PAGES: Record<string, PageMetadata> = {
     modifiedTime: CONTENT_UPDATED,
   },
   servicesPackages: {
-    title: 'Service Packages: Audit, Sprint, Retainer, CTO',
+    title: 'Software Engineering Packages: Audit to CTO',
     description:
-      'Compare our five engineering packages: Code Health Audit, Sprint-in-a-Box, Engineering Partner Retainer, CI/CD Accelerator and Fractional CTO.',
-    keywords: ['engineering service packages', 'code audit package', 'software retainer', ...KEYWORD_SETS.core],
+      'Compare five software engineering packages: Code Health Audit, Sprint-in-a-Box, Engineering Partner Retainer, CI/CD Accelerator and Fractional CTO.',
+    keywords: ['engineering service packages', 'code audit package', 'software retainer', 'CI/CD modernization services', ...KEYWORD_SETS.core],
     canonical: '/services/packages',
-    modifiedTime: '2026-12-17',
+    modifiedTime: '2026-12-18',
   },
   advisory: {
     title: 'CTO-in-a-Box: Async Advice for Startup Founders',
@@ -510,29 +513,31 @@ export const PAGES: Record<string, PageMetadata> = {
     canonical: '/code-health-score',
     modifiedTime: PHASE2_UPDATED,
   },
+  // The three engineering service pages Google had not indexed by 17 Dec 2026; expanded on 18 Dec (when, how it
+  // works, related services and articles, more questions)
   codeAudit: {
-    title: 'Code Audit and Technical Debt Assessment',
+    title: 'Code Audit Services: Roadmap in 5 Business Days',
     description:
-      'An independent code audit of architecture, testing, CI/CD, security, performance and maintainability, with a prioritised roadmap in 5 business days.',
+      'Independent code audit of architecture, tests, CI/CD, security, performance and technical debt. Written report and prioritised roadmap in 5 business days.',
     keywords: ['code audit services', 'code review service', 'technical debt assessment', 'code quality review', ...KEYWORD_SETS.core],
     canonical: '/services/code-audit',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-18',
   },
   fractionalCTO: {
-    title: 'Fractional CTO: Part-Time Technical Leadership',
+    title: 'Fractional CTO Services in Lithuania and the EU',
     description:
-      'Part-time CTO for startups and scale-ups in Lithuania and the EU: architecture, hiring, vendor choices and investor due diligence, month to month.',
+      'Part-time CTO for startups and scale-ups in Lithuania and the EU: architecture, hiring, vendor choices and investor due diligence, from 4 hours a week.',
     keywords: ['fractional cto europe', 'fractional cto lithuania', 'part-time cto startup', 'fractional cto services', ...KEYWORD_SETS.core],
     canonical: '/services/fractional-cto',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: '2026-12-18',
   },
   hireDeveloper: {
-    title: 'Hire Senior React and Node.js Developers',
+    title: 'Hire Senior React and Node.js Developers in the EU',
     description:
-      'Add senior React, Next.js and Node.js engineers from Lithuania to your team without recruitment fees. Start in 1 to 2 weeks, on a sprint or retainer.',
+      'Add senior React, Next.js and Node.js engineers from Lithuania to your team without recruitment fees. Start in 1 to 2 weeks, on a sprint or monthly retainer.',
     keywords: ['hire react developer lithuania', 'hire next.js developer', 'outsource development europe', 'hire senior developer', ...KEYWORD_SETS.core],
     canonical: '/services/hire-developer',
-    modifiedTime: '2026-12-17',
+    modifiedTime: '2026-12-18',
   },
   websiteScanner: {
     title: 'Free Website Scanner: Performance, Security, SEO',
@@ -659,9 +664,10 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   'ci-cd-pipelines': {
     slug: 'ci-cd-pipelines',
     title: 'Modern CI/CD Pipelines: Automating Your Software Delivery',
-    seoTitle: 'Modern CI/CD Pipelines: Automating Delivery',
+    // Search Console, 28 days to 15 Dec 2026: "ci cd pipeline modernization", "modern ci cd pipeline", "ci cd automation"
+    seoTitle: 'Modern CI/CD Pipeline Automation and Modernization',
     description:
-      'Learn how to build modern CI/CD pipelines with automated testing, deployment strategies, and DevOps best practices for faster, safer releases.',
+      'What a modern CI/CD pipeline includes and how to modernize yours: stages, test pyramid, blue-green and canary releases, security gates and DORA metrics.',
     excerpt:
       'Master continuous integration and deployment with practical examples of pipeline configuration, testing strategies, and deployment automation.',
     keywords: [...KEYWORD_SETS.devops, 'pipeline automation', 'deployment strategies', 'build automation'],
@@ -677,9 +683,11 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   'api-design-best-practices': {
     slug: 'api-design-best-practices',
     title: 'API Design Best Practices: Building RESTful APIs That Scale',
-    seoTitle: 'API Design Best Practices for RESTful APIs',
+    // Search Console, 28 days to 15 Dec 2026: "api design principles", "api design", "api design best practices",
+    // "rest api best practices", "best practices for rest api design"
+    seoTitle: 'REST API Design: Principles and Best Practices',
     description:
-      'Learn essential API design principles, RESTful best practices, versioning strategies, and documentation standards for building scalable, maintainable APIs.',
+      'API design principles and REST best practices with examples: resource naming, HTTP methods and status codes, versioning, error format, security and pagination.',
     excerpt:
       'Create APIs that developers love with clear naming conventions, proper versioning, comprehensive documentation, and robust error handling.',
     keywords: [...KEYWORD_SETS.architecture, 'API design', 'REST API', 'API best practices', 'web services'],
