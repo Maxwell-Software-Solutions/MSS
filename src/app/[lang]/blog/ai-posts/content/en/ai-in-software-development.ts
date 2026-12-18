@@ -33,8 +33,8 @@ const content: AiPostContent = {
   body: [
     {
       type: 'h2',
-      id: 'what-ai-assisted-coding-is-assistants-agents-and-vibe-coding',
-      text: 'What AI-assisted coding is: assistants, agents and vibe coding',
+      id: 'what-is-ai-assisted-coding-assistants-agents-and-vibe-coding',
+      text: 'What is AI-assisted coding? Assistants, agents and vibe coding',
     },
     {
       type: 'p',
@@ -106,6 +106,12 @@ const content: AiPostContent = {
           'Approving the merge and deciding which risks to accept',
         ],
         [
+          'Deployment and operations',
+          "Not in DORA's task list",
+          'Drafting pipeline and infrastructure configuration, summarising logs and alerts',
+          'Approving deployments and production access',
+        ],
+        [
           'Documentation',
           'Writing documentation 64%',
           'Drafts of documentation and release notes',
@@ -115,7 +121,7 @@ const content: AiPostContent = {
           'Maintenance',
           'Maintaining legacy code 55%',
           'Explaining unfamiliar code, proposing refactorings',
-          'Adding tests before untested code changes',
+          'Making sure untested code gets tests before it changes',
         ],
       ],
     },
@@ -187,7 +193,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Correct is not secure.' },
-          ' In SusVibes, a preprint benchmark of 186 feature requests from real open-source projects, a coding agent (SWE-Agent with Claude 4 Sonnet) produced functionally correct solutions 57% of the time but secure ones only 11.8% of the time. Adding vulnerability hints to the request did not fix this. ENISA\'s draft advisory puts it plainly: "functional correctness should not be confused with security".',
+          ' In SusVibes, a peer-reviewed benchmark (ICML 2026) of 186 feature requests from real open-source projects, a coding agent (SWE-Agent with Claude 4 Sonnet) produced functionally correct solutions 57% of the time but secure ones only 11.8% of the time. Adding vulnerability hints to the request did not fix this. ENISA\'s draft advisory puts it plainly: "functional correctness should not be confused with security".',
         ],
         [
           { strong: 'Invented packages.' },
@@ -405,7 +411,7 @@ const content: AiPostContent = {
     heading: 'Key points',
     items: [
       'AI coding assistants suggest and explain code, while coding agents edit files, run commands and prepare pull requests themselves, so they carry more risk.',
-      "In the SusVibes preprint benchmark, an AI coding agent's solutions were functionally correct 57% of the time but secure only 11.8% of the time.",
+      "In the SusVibes benchmark (ICML 2026), an AI coding agent's solutions were functionally correct 57% of the time but secure only 11.8% of the time.",
       "Google's DORA research calls AI an amplifier: in 2025, higher AI adoption was linked to higher delivery throughput but also to more delivery instability.",
       'Give AI coding agents only the access their task needs and no production credentials, and have a person approve merges and deployments.',
       'Good first AI coding tasks are tests for existing code, boilerplate, refactoring well-tested code and documentation; authentication and payments code stays under close human control.',
@@ -440,7 +446,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Is vibe coding safe for business software?',
-        answer: "Not on its own. Vibe coding means accepting AI-written code without reading it. In the SusVibes preprint benchmark, an AI coding agent's solutions were functionally correct 57% of the time but secure only 11.8% of the time. Keep vibe coding for throwaway prototypes, and give production code the same review, tests and scanning as any other code.",
+        answer: "Not on its own. Vibe coding means accepting AI-written code without reading it. In the SusVibes benchmark (ICML 2026), an AI coding agent's solutions were functionally correct 57% of the time but secure only 11.8% of the time. Keep vibe coding for throwaway prototypes, and give production code the same review, tests and scanning as any other code.",
       },
     ],
   },
@@ -465,8 +471,8 @@ const content: AiPostContent = {
         url: 'https://www.veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62',
       },
       {
-        title: 'Is Vibe Coding Safe? Benchmarking Vulnerability of Agent-Generated Code in Real-World Tasks (SusVibes), Zhao et al., arXiv 2512.03262, preprint, version 4, 21 September 2026',
-        url: 'https://arxiv.org/abs/2512.03262',
+        title: 'Is Vibe Coding Safe? Benchmarking Vulnerability of Agent-Generated Code in Real-World Tasks (SusVibes), Zhao et al., Proceedings of ICML 2026, PMLR 306, pp. 162269-162292',
+        url: 'https://proceedings.mlr.press/v306/zhao26ax.html',
       },
       {
         title: 'We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs, Spracklen et al., USENIX Security Symposium 2025',

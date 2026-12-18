@@ -91,8 +91,8 @@ const content: AiPostContent = {
           'Šaltinių parinkimas, paieška, įrankių kūrimas, konteksto trumpinimas ir apibendrinimas, prieigos taisyklės ir testai',
         ],
         [
-          'Kada pakanka',
-          'Vienkartiniams klausimams ir paprastoms, savarankiškoms užduotims',
+          'Kam tinka',
+          'Vienkartiniams klausimams ir paprastoms užduotims, kurioms nereikia papildomo konteksto',
           'Asistentams ir agentams, kurie atlieka daug žingsnių ir naudoja įmonės duomenis',
         ],
       ],
@@ -141,7 +141,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Įrankių aprašai modeliui nurodo, ką jis gali surasti ar atlikti, ir jie taip pat užima vietą kontekste. Anthropic per daug funkcijų apimančius įrankių rinkinius vadina viena dažniausių klaidų: „Jei inžinierius negali tiksliai pasakyti, kurį įrankį konkrečioje situacijoje reikėtų naudoti, negalima tikėtis, kad DI agentas pasirinks geriau“. Kiekvienam įrankiui skirkite vieną aiškią paskirtį. Atmintį, pavyzdžiui, anksčiau užduotyje priimtus sprendimus ar kliento išsakytus pageidavimus, prižiūrėkite taip pat kruopščiai kaip dokumentus: palikite tai, ko reikia kitam žingsniui, o pasenusią informaciją pataisykite.',
+        'Įrankių aprašai modeliui nurodo, ką jis gali surasti ar atlikti, ir jie taip pat užima vietą kontekste. Anthropic per daug funkcijų apimančius įrankių rinkinius vadina viena dažniausių klaidų: „Jei inžinierius negali tiksliai pasakyti, kurį įrankį konkrečioje situacijoje reikėtų naudoti, negalima tikėtis, kad DI agentas pasirinks geriau“. Kiekvienam įrankiui numatykite vieną aiškią paskirtį. Atmintį, pavyzdžiui, anksčiau užduotyje priimtus sprendimus ar kliento išsakytus pageidavimus, prižiūrėkite taip pat kruopščiai kaip dokumentus: palikite tai, ko reikia kitam žingsniui, o pasenusią informaciją pataisykite.',
       ],
     },
     { type: 'h3', id: 'kaip-viska-sujungti', text: 'Kaip viską sujungti' },
@@ -214,7 +214,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Agentai, atliekantys daug žingsnių, darbo eigoje vis labiau užpildo savo konteksto langą. LangChain šios problemos sprendimus skirsto į keturias strategijas, o Anthropic tuos pačius būdus aprašo savo vadove:',
+        'Atlikdami daug žingsnių, agentai vis labiau užpildo savo konteksto langą. LangChain šios problemos sprendimus skirsto į keturias strategijas, o Anthropic tuos pačius būdus aprašo savo vadove:',
       ],
     },
     {
@@ -358,7 +358,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Aklai pasitikėti rastu turiniu.' },
-          ' Tinklalapiuose, dokumentuose, el. laiškuose ir įrankių atsakymuose gali būti paslėptų nurodymų modeliui (netiesioginė įvesties manipuliacija). OWASP 2025 m. gairėse pažymima, kad RAG šios rizikos visiškai nepašalina. OWASP 2026 m. sąraše „Top 10 for LLM Applications“, kuriame surašytos pagrindinės didžiųjų kalbos modelių (LLM) programų rizikos, įvesties manipuliacija yra pirmoje vietoje. Ten pat rašoma, kad patikimo būdo jos išvengti kol kas nėra. OWASP pataria išorinį turinį perduoti atskiru kanalu su nurodytu šaltiniu, kiekvienai operacijai suteikti tik būtiniausias teises ir prieš privilegijuotus, negrįžtamus ar išorėje matomus veiksmus reikalauti, kad juos aiškiai patvirtintų žmogus. Plačiau apie tai rašome straipsnyje apie ',
+          ' Tinklalapiuose, dokumentuose, el. laiškuose ir įrankių atsakymuose gali būti paslėptų nurodymų modeliui (netiesioginė įvesties manipuliacija). OWASP 2025 m. gairėse pažymima, kad RAG šios rizikos visiškai nepašalina. OWASP 2026 m. sąraše „Top 10 for LLM Applications“, kuriame surašytos pagrindinės didžiųjų kalbos modelių (LLM) programų rizikos, įvesties manipuliacija yra pirmoje vietoje. Ten pat rašoma, kad patikimo būdo jos išvengti kol kas nėra. OWASP pataria išorinį turinį perduoti atskiru kanalu su nurodytu šaltiniu, kiekvienai operacijai suteikti tik būtiniausias teises ir prieš privilegijuotus, negrįžtamus ar išorėje matomus veiksmus reikalauti, kad juos aiškiai patvirtintų žmogus. Plačiau rašome straipsnyje apie ',
           { link: 'DI saugumo rizikas', href: '/blog/ai-security-risks' },
           '.',
         ],

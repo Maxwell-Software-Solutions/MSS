@@ -94,8 +94,8 @@ const content: AiPostContent = {
           'Choosing sources, retrieval, tool design, trimming and summarising, access rules and tests',
         ],
         [
-          'Enough for',
-          'One-off questions and simple, self-contained tasks',
+          'Suited to',
+          'One-off questions and simple tasks that need no extra context',
           'Assistants and agents that use company data over many steps',
         ],
       ],

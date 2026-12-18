@@ -66,7 +66,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'AI agents go a step further than chat assistants: they carry out several steps on their own, such as reading a request, looking up a record, updating it and drafting a reply. Working with an agent is closer to delegating to a new colleague: give it a clear goal and only the access the task needs, keep a record of what it does, and approve anything that leaves the company. We explain how to start in ',
+        'AI agents go a step further than chat assistants: they carry out several steps on their own, such as reading a request, looking up a record, updating it and drafting a reply. Working with an agent is closer to delegating to a new colleague: give it a clear goal and only the access the task needs, keep a record of what it does, and approve anything that is hard to undo or leaves the company. We explain how to start in ',
         { link: 'AI agents for business', href: '/blog/ai-agents-for-business' },
         '.',
       ],

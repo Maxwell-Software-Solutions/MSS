@@ -71,7 +71,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'DI agentai žengia toliau nei pokalbių asistentai: jie patys atlieka kelis žingsnius, pavyzdžiui, perskaito užklausą, suranda įrašą sistemoje, jį atnaujina ir parengia atsakymo juodraštį. Darbas su agentu labiau primena užduoties patikėjimą naujam kolegai: duokite jam aiškų tikslą ir tik užduočiai reikalingą prieigą, registruokite jo veiksmus, o viską, kas siunčiama už įmonės ribų, tvirtinkite patys. Kaip pradėti, aiškiname straipsnyje apie ',
+        'DI agentai žengia toliau nei pokalbių asistentai: jie patys atlieka kelis žingsnius, pavyzdžiui, perskaito užklausą, suranda įrašą sistemoje, jį atnaujina ir parengia atsakymo juodraštį. Darbas su agentu labiau primena užduoties patikėjimą naujam kolegai: duokite jam aiškų tikslą ir tik užduočiai reikalingą prieigą, registruokite jo veiksmus, o viską, ką sunku atšaukti arba kas siunčiama už įmonės ribų, tvirtinkite patys. Kaip pradėti, aiškiname straipsnyje apie ',
         { link: 'DI agentus verslui', href: '/blog/ai-agents-for-business' },
         '.',
       ],
@@ -297,7 +297,7 @@ const content: AiPostContent = {
       content: [
         'Maxwell Software Solutions kuria individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES. Mūsų sritys: DI diegimas ir strategija, DI agentai ir automatizavimas, verslo procesų automatizavimas, dokumentų tikrinimas ir duomenų išgavimas, DI produktai. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, ne visu etatu dirbančio technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Įmonei, kuri tik pradeda naudoti DI, mūsų ',
         { link: 'DI diegimo ir strategijos paslauga', href: '/services/ai-strategy' },
-        ' padeda išsirinkti DI panaudojimo atvejus, kuriuos verta įgyvendinti, parengti DI naudojimo taisykles ir apmokyti darbuotojus. Peržiūrėkite mūsų ',
+        ' padeda išsirinkti DI panaudojimo atvejus, kuriuos verta įgyvendinti, parengti DI naudojimo taisykles ir mokyti darbuotojus. Peržiūrėkite mūsų ',
         { link: 'paslaugas', href: '/services' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },

@@ -38,7 +38,7 @@ const content: AiPostContent = {
     {
       type: 'h2',
       id: 'kas-yra-programavimas-su-di-asistentai-agentai-ir-vibe-coding',
-      text: 'Kas yra programavimas su DI: asistentai, agentai ir „vibe coding“',
+      text: 'Kas yra programavimas su DI? Asistentai, agentai ir „vibe coding“',
     },
     {
       type: 'p',
@@ -110,6 +110,12 @@ const content: AiPostContent = {
           'Sujungimo patvirtinimas ir sprendimas, kokią riziką prisiimti',
         ],
         [
+          'Diegimas ir eksploatavimas',
+          'DORA užduočių sąraše nėra',
+          'Diegimo procesų ir infrastruktūros konfigūracijos juodraščiai, žurnalų ir įspėjimų santraukos',
+          'Diegimų ir prieigos prie gamybinės aplinkos patvirtinimas',
+        ],
+        [
           'Dokumentacija',
           'Dokumentacijos rašymas 64 proc.',
           'Dokumentacijos ir išleidimo pastabų juodraščiai',
@@ -119,7 +125,7 @@ const content: AiPostContent = {
           'Priežiūra',
           'Seno kodo priežiūra 55 proc.',
           'Nepažįstamo kodo paaiškinimas, pertvarkymo pasiūlymai',
-          'Testai prieš keičiant testais nepadengtą kodą',
+          'Testų parašymas prieš keičiant netestuotą kodą',
         ],
       ],
     },
@@ -191,7 +197,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Veikia, bet nesaugu.' },
-          ' SusVibes yra dar nerecenzuotas testų rinkinys, sudarytas iš 186 užduočių sukurti naują funkciją realiuose atvirojo kodo projektuose. Jame programavimo agentas (SWE-Agent su Claude 4 Sonnet) funkciškai teisingus sprendimus pateikė 57 proc. atvejų, o saugius tik 11,8 proc. Padėties nepataisė ir užuominos apie pažeidžiamumus, įrašytos į užduoties aprašymą. Europos Sąjungos kibernetinio saugumo agentūros (ENISA) rekomendacijų projekte tai pasakyta tiesiai: „funkcinio teisingumo nereikėtų painioti su saugumu“.',
+          ' SusVibes yra ICML 2026 konferencijoje paskelbtas testų rinkinys, sudarytas iš 186 užduočių sukurti naują funkciją realiuose atvirojo kodo projektuose. Jame programavimo agentas (SWE-Agent su Claude 4 Sonnet) funkciškai teisingus sprendimus pateikė 57 proc. atvejų, o saugius tik 11,8 proc. Padėties nepataisė ir užuominos apie pažeidžiamumus, įrašytos į užduoties aprašymą. Europos Sąjungos kibernetinio saugumo agentūros (ENISA) rekomendacijų projekte tai pasakyta tiesiai: „funkcinio teisingumo nereikėtų painioti su saugumu“.',
         ],
         [
           { strong: 'Išgalvoti paketai.' },
@@ -421,7 +427,7 @@ const content: AiPostContent = {
     heading: 'Svarbiausia',
     items: [
       'DI programavimo asistentai siūlo ir paaiškina kodą, o programavimo agentai patys redaguoja failus, vykdo komandas ir parengia sujungimo užklausas, todėl jų rizika didesnė.',
-      'Dar nerecenzuotame SusVibes testų rinkinyje DI programavimo agento sprendimai buvo funkciškai teisingi 57 proc. atvejų, o saugūs tik 11,8 proc.',
+      'ICML 2026 konferencijoje paskelbtame SusVibes testų rinkinyje DI programavimo agento sprendimai buvo funkciškai teisingi 57 proc. atvejų, o saugūs tik 11,8 proc.',
       'Google DORA tyrėjai DI vadina „stiprintuvu“: 2025 m. didesnis DI naudojimas buvo susijęs su spartesniu pakeitimų pristatymu, bet ir su didesniu pristatymo nestabilumu.',
       'DI programavimo agentams suteikite tik tokią prieigą, kokios reikia jų užduočiai, neduokite gamybinės aplinkos prisijungimo duomenų, o pakeitimų sujungimą ir diegimą tegu tvirtina žmogus.',
       'Pirmosioms DI programavimo užduotims tinka testai esamam kodui, šabloninis kodas, gerai testais padengto kodo pertvarkymas ir dokumentacija; autentifikavimo ir mokėjimų kodą griežtai kontroliuoja žmonės.',
@@ -456,7 +462,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Ar saugu verslo programinę įrangą kurti „vibe coding“ būdu?',
-        answer: 'Savaime ne. „Vibe coding“ reiškia, kad DI parašytas kodas priimamas jo neskaitant. Dar nerecenzuotame SusVibes testų rinkinyje DI programavimo agento sprendimai buvo funkciškai teisingi 57 proc. atvejų, o saugūs tik 11,8 proc. Šį būdą palikite vienkartiniams prototipams, o gamybiniam kodui taikykite tokią pat peržiūrą, testus ir skenavimą kaip bet kuriam kitam kodui.',
+        answer: 'Savaime ne. „Vibe coding“ reiškia, kad DI parašytas kodas priimamas jo neskaitant. ICML 2026 konferencijoje paskelbtame SusVibes testų rinkinyje DI programavimo agento sprendimai buvo funkciškai teisingi 57 proc. atvejų, o saugūs tik 11,8 proc. Šį būdą palikite vienkartiniams prototipams, o gamybiniam kodui taikykite tokią pat peržiūrą, testus ir skenavimą kaip bet kuriam kitam kodui.',
       },
     ],
   },
@@ -481,8 +487,8 @@ const content: AiPostContent = {
         url: 'https://www.veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62',
       },
       {
-        title: 'Is Vibe Coding Safe? Benchmarking Vulnerability of Agent-Generated Code in Real-World Tasks (SusVibes), Zhao ir kt., arXiv 2512.03262, nerecenzuota publikacija, 4 versija, 2026 m. rugsėjo 21 d.',
-        url: 'https://arxiv.org/abs/2512.03262',
+        title: 'Is Vibe Coding Safe? Benchmarking Vulnerability of Agent-Generated Code in Real-World Tasks (SusVibes), Zhao ir kt., ICML 2026 konferencijos darbai, PMLR 306, p. 162269-162292',
+        url: 'https://proceedings.mlr.press/v306/zhao26ax.html',
       },
       {
         title: 'We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs, Spracklen ir kt., USENIX Security Symposium 2025',
