@@ -65,7 +65,7 @@ export type GlossaryTermId = (typeof GLOSSARY_SECTIONS)[number]['terms'][number]
 export const GLOSSARY_TERM_IDS: readonly GlossaryTermId[] = GLOSSARY_SECTIONS.flatMap((section) => section.terms);
 
 /**
- * The pages a term can point to: the six AI service pages and the eight AI posts, all in the sitemap and all with a
+ * The pages a term can point to: the AI service pages and the eight AI posts, all in the sitemap and all with a
  * Lithuanian version, so LocalLink keeps a Lithuanian reader in Lithuanian.
  */
 export const GLOSSARY_LINK_TARGETS = [
@@ -75,6 +75,7 @@ export const GLOSSARY_LINK_TARGETS = [
   '/services/document-checking',
   '/services/ai-strategy',
   '/services/ai-product-development',
+  '/services/ai-training',
   '/blog/ai-context-engineering',
   '/blog/working-with-ai',
   '/blog/ai-security-risks',
@@ -130,6 +131,6 @@ export const TERM_LINKS: Readonly<Record<GlossaryTermId, readonly GlossaryHref[]
   'eu-ai-act': ['/blog/data-security-for-ai', '/services/ai-strategy'],
   'provider-and-deployer': ['/blog/data-security-for-ai', '/services/custom-ai-solutions'],
   'high-risk-ai-system': ['/blog/data-security-for-ai'],
-  'ai-literacy': ['/blog/working-with-ai', '/services/ai-strategy'],
+  'ai-literacy': ['/services/ai-training', '/blog/working-with-ai'],
   'transparency-obligations': ['/blog/data-security-for-ai', '/services/ai-product-development'],
 };

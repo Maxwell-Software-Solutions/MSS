@@ -263,7 +263,9 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Train people on their own tasks' },
-          ' in short, practical sessions, and keep a simple internal record of the training. Under Article 4 of the EU AI Act, training as such is not compulsory and no record of it is prescribed, but providers and deployers of AI systems must take measures that support the AI literacy of their staff. The European Commission says this applies even to a company whose employees use ChatGPT to write advertising text or translate (details in the FAQ below).',
+          ' in ',
+          { link: 'short, practical sessions', href: '/services/ai-training' },
+          ', and keep a simple internal record of the training. Under Article 4 of the EU AI Act, training as such is not compulsory and no record of it is prescribed, but providers and deployers of AI systems must take measures that support the AI literacy of their staff. The European Commission says this applies even to a company whose employees use ChatGPT to write advertising text or translate (details in the FAQ below).',
         ],
         [{ strong: 'Record a baseline' }, ' for each task as it runs today.'],
         [

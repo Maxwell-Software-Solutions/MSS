@@ -58,6 +58,8 @@ export interface ServicePageContent {
   primaryKeyword: string;
   /** Opening paragraphs before the first H2; the first is the lead */
   intro: Inline[][];
+  /** A short list under the opening paragraphs, before the contact button (the formats on the AI training page) */
+  introList?: Inline[][];
   /** The H2 sections between the opening and the FAQ, related services included */
   sections: ServicePageSection[];
   faq: { heading: string; items: FaqItem[] };

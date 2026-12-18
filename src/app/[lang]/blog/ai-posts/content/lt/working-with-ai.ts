@@ -276,7 +276,9 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Mokykite žmones naudoti DI jų pačių užduotims' },
-          ' per trumpus praktinius užsiėmimus ir veskite paprastą vidinę mokymų apskaitą. Pagal ES Dirbtinio intelekto akto (DI akto) 4 straipsnį patys mokymai nėra privalomi, o jų apskaita nenustatyta, tačiau DI sistemų tiekėjai ir diegėjai turi imtis priemonių, padedančių ugdyti darbuotojų raštingumą DI srityje. Europos Komisija nurodo, kad ši pareiga taikoma net įmonei, kurios darbuotojai ChatGPT naudoja reklamos tekstams rašyti ar vertimams (daugiau apie tai toliau, DUK skyriuje).',
+          ' per ',
+          { link: 'trumpus praktinius užsiėmimus', href: '/services/ai-training' },
+          ' ir veskite paprastą vidinę mokymų apskaitą. Pagal ES Dirbtinio intelekto akto (DI akto) 4 straipsnį patys mokymai nėra privalomi, o jų apskaita nenustatyta, tačiau DI sistemų tiekėjai ir diegėjai turi imtis priemonių, padedančių ugdyti darbuotojų raštingumą DI srityje. Europos Komisija nurodo, kad ši pareiga taikoma net įmonei, kurios darbuotojai ChatGPT naudoja reklamos tekstams rašyti ar vertimams (daugiau apie tai toliau, DUK skyriuje).',
         ],
         [{ strong: 'Užfiksuokite pradinius rodiklius:' }, ' kaip kiekviena užduotis atliekama šiandien.'],
         [

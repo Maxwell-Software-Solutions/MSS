@@ -1,10 +1,12 @@
 import type { ServicePageContent } from '../../types';
 
 /**
- * English text of /services/ai-training, written on 18 Dec 2026 after the Lithuanian version. The training facts are
- * the owner's of that day (trainer, live online by video call, the two formats, the four topics); every other fact is
- * one the site already states (the AI Act sentence as in the working with AI and AI use policy posts). No prices,
- * dates, language of delivery, group size, certificates or promised results.
+ * English text of /services/ai-training, written on 18 Dec 2026 after the Lithuanian version and revised the same day
+ * after the Lithuanian, legal and editor checks. The training facts are the owner's of 18 Dec (trainer, live online by
+ * video call, the two formats, the four topics); every other fact is one the site already states, most of it in the
+ * same words (the AI Act section from the working with AI and AI use policy posts, the processor sentence from the
+ * other service pages). No prices, dates, language of delivery, group size, tools, materials, certificates or promised
+ * results: the format list, the steps and "What you get from the training" take those once the owner gives them.
  */
 const content: ServicePageContent = {
   slug: 'ai-training',
@@ -15,8 +17,12 @@ const content: ServicePageContent = {
   primaryKeyword: 'AI training for companies',
   intro: [
     [
-      'Our AI training for companies is taught by Mantas Maxwell Brasiunas, founder of Maxwell Software Solutions. It runs live online, by video call, in two formats: a 2-hour session for all staff and a half-day workshop for managers or one team. We cover how to use AI safely at work, how to build your company\'s AI rules and where AI pays off, and in the hands-on part, one of your teams practises on its own tasks.',
+      'Our AI training for companies is taught by Mantas Maxwell Brasiunas, our founder and AI software engineer. We cover how to use AI safely at work, how to set your company\'s AI rules and where AI pays off, and in the hands-on part, one of your teams practises on its own tasks. It runs live online, by video call, in two formats:',
     ],
+  ],
+  introList: [
+    [{ strong: 'AI training for employees:' }, ' a 2-hour session for all staff.'],
+    [{ strong: 'Workshop for managers or one team:' }, ' half a day.'],
   ],
   sections: [
     {
@@ -24,26 +30,52 @@ const content: ServicePageContent = {
       heading: 'How the training works',
       blocks: [
         {
-          type: 'p',
-          content: [
-            'The training is taught by ',
-            { link: 'Mantas Maxwell Brasiunas', href: '/about' },
-            ', founder of Maxwell Software Solutions. He is also the author of our ',
-            { link: 'articles on AI', href: '/blog' },
-            '.',
-          ],
-        },
-        {
-          type: 'p',
-          content: [
-            'It runs live online, by video call, so no visit is needed. It can go with an AI adoption strategy or stand on its own. You can choose one of two formats:',
-          ],
-        },
-        {
-          type: 'ul',
+          type: 'ol',
           items: [
-            [{ strong: 'A 2-hour session' }, ' for all staff.'],
-            [{ strong: 'A half-day workshop' }, ' for managers or one team.'],
+            [
+              { strong: 'Free 30-minute call.' },
+              ' We look at which format suits you, how many people would take part and which AI tools they use.',
+            ],
+            [
+              { strong: 'Written proposal.' },
+              ' You get the scope and the price in writing, and paid work starts only when you agree to it.',
+            ],
+            [
+              { strong: 'Non-disclosure agreement.' },
+              ' If the practice uses real documents, we sign it first.',
+            ],
+            [
+              { strong: 'The training.' },
+              ' ',
+              { link: 'Mantas Maxwell Brasiunas', href: '/about' },
+              ', founder and AI software engineer, runs it live online, by video call, in the format you chose.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ai-literacy-and-the-eu-ai-act',
+      heading: 'AI literacy and the EU AI Act',
+      blocks: [
+        {
+          type: 'p',
+          content: [
+            'Under Article 4 of the EU AI Act, training as such is not compulsory and no record of it is prescribed, but providers and deployers of AI systems must take measures that support the ',
+            { link: 'AI literacy', href: '/ai-glossary#ai-literacy' },
+            ' of their staff. The European Commission says this applies even to a company whose employees use ChatGPT to write advertising text or translate.',
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Since the July 2026 amendment, they must take measures that support the development of staff AI literacy, without having to guarantee any specific level. The European Commission says no certificate is needed and organisations can keep an internal record. National authorities supervise the rule from 2 August 2026 (as of December 2026).',
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Training is good practice: Lithuania\'s Communications Regulatory Authority (RRT) advises organising it, and NKSC suggests repeating it at least once a year. Rule 7 of our AI use policy template says that before using AI tools, an employee takes a short training session on the policy, typical AI mistakes and the data rules, and that the training runs at least once a year with a record of who attended. Short, practical training on your own tasks, tools and data rules is a good start.',
           ],
         },
       ],
@@ -54,7 +86,7 @@ const content: ServicePageContent = {
       blocks: [
         {
           type: 'p',
-          content: ['This topic is about everyday work with AI tools:'],
+          content: ['We cover:'],
         },
         {
           type: 'ul',
@@ -67,7 +99,7 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'For example, our AI use policy template says that passwords and access keys never go into an AI tool, and that internal information, personal data and confidential information go only into the tools the list allows for them, and only as much as the task needs.',
+            'For example, our AI use policy template says that passwords and access keys never go into an AI tool, and that internal information, personal data and confidential information go only into the tools the list of approved AI tools allows for them, and only as much as the task needs.',
           ],
         },
         {
@@ -89,21 +121,15 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'In this topic, your company\'s AI rules are built with our free ',
+            'In this topic we discuss how to set your company\'s AI rules with our free ',
             { link: 'AI use policy template', href: '/blog/ai-use-policy' },
-            ': ten rules with examples that you can copy or download as a Word file and adapt to your company. They cover approved tools, data, checking results, decisions only a person makes, training and incidents. It is a template, not legal advice, so show it to your lawyer or data protection officer before you approve it.',
+            '. It has ten rules with examples, and you can copy it or download it as a Word file and adapt it to your company. The rules cover approved tools, data, checking results, decisions only a person makes, training and incidents. It is a template, not legal advice, so show it to your lawyer or data protection officer before you approve it.',
           ],
         },
         {
           type: 'p',
           content: [
-            'The works council step is part of it. If your company in Lithuania employs 20 or more people on average, inform the works council about the policy at least 10 working days before you plan to approve it (Labour Code, Article 206).',
-          ],
-        },
-        {
-          type: 'p',
-          content: [
-            'Rules for using AI are also part of our AI adoption and strategy service: with your team we set who approves what, which data may be used and how results are checked.',
+            'We also cover the works council step. If your company in Lithuania employs 20 or more people on average, inform the works council about the policy at least 10 working days before you plan to approve it and, if the council demands it, consult it (Labour Code, Article 206). In that case, allow about a month between informing the council and approving the policy.',
           ],
         },
       ],
@@ -114,15 +140,7 @@ const content: ServicePageContent = {
       blocks: [
         {
           type: 'p',
-          content: ['The topic for managers covers three questions:'],
-        },
-        {
-          type: 'ul',
-          items: [
-            ['Where AI pays off.'],
-            ['How to start.'],
-            ['Which costs and risks to weigh.'],
-          ],
+          content: ['For managers: where AI pays off, how to start, and which costs and risks to weigh.'],
         },
         {
           type: 'p',
@@ -147,15 +165,36 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'In the hands-on part, we work on one team\'s own tasks, such as accounting or document work. We sign a non-disclosure agreement first, and only then work with real documents.',
+            'In the hands-on part, we work on one team\'s own tasks, such as accounting or document work. We sign a non-disclosure agreement first, and only then work with real documents. If the documents contain personal data that the task does not need, black it out before you share them. Where we handle personal data for you, we act as your processor under a data processing agreement (GDPR Article 28).',
           ],
         },
+      ],
+    },
+    {
+      id: 'what-you-get-from-the-training',
+      heading: 'What you get from the training',
+      blocks: [
+        {
+          type: 'ul',
+          items: [
+            ['Our free AI use policy template: ten rules with examples, as a Word file you can adapt.'],
+            [
+              { link: 'The works council steps for Lithuania', href: '/blog/ai-use-policy#before-it-takes-effect-in-lithuania-works-council-and-publication' },
+              ', with their deadlines, including what to do if there is no works council.',
+            ],
+            ['Practice on one team\'s own tasks, such as accounting or document work.'],
+          ],
+        },
+      ],
+    },
+    {
+      id: 'where-it-fits',
+      heading: 'Where it fits',
+      blocks: [
         {
           type: 'p',
           content: [
-            'If some of that document work turns out to be worth automating, that is a separate project, for example ',
-            { link: 'AI document checking', href: '/services/document-checking' },
-            '.',
+            'The training suits a company where staff already use AI tools on their own and you want shared rules, where you are about to approve a list of AI tools or an AI use policy, or where one team, for example accounting, wants to try AI on its own work. You can book it on its own or together with an AI adoption strategy.',
           ],
         },
       ],
@@ -210,16 +249,8 @@ const content: ServicePageContent = {
         answer: 'Yes. It runs live online, by video call, so no visit is needed.',
       },
       {
-        question: 'Who teaches the AI training?',
-        answer: 'Mantas Maxwell Brasiunas, founder of Maxwell Software Solutions. He is also the author of our articles on AI.',
-      },
-      {
         question: 'Do you run AI training for managers?',
-        answer: 'Yes. The half-day workshop is for managers or one team. The topic for managers covers where AI pays off, how to start, and the costs and risks to weigh.',
-      },
-      {
-        question: 'Do you run AI training for accountants?',
-        answer: 'Yes. In the hands-on part, we work on one team\'s own tasks, such as accounting or document work. We sign a non-disclosure agreement first, and only then work with real documents.',
+        answer: 'Yes. The half-day workshop is for managers or one team.',
       },
       {
         question: 'Can AI make mistakes?',
@@ -227,32 +258,40 @@ const content: ServicePageContent = {
       },
       {
         question: 'Is AI training compulsory under the EU AI Act?',
-        answer: 'Under Article 4 of the EU AI Act, training as such is not compulsory, but providers and deployers of AI systems, which include companies whose staff use AI tools at work, must take measures that support the AI literacy of their staff. The European Commission says no certificate is needed. Short, practical training on your own tasks, tools and data rules is a good start.',
+        answer: 'Under Article 4 of the EU AI Act, training as such is not compulsory, but providers and deployers of AI systems, which include companies whose staff use AI tools at work, must take measures that support the development of their staff\'s AI literacy (as of December 2026). The European Commission says no certificate is needed and organisations can keep an internal record.',
+      },
+      {
+        question: 'Do we need a certificate, and what should we keep on file?',
+        answer: 'No. The European Commission says no certificate is needed and organisations can keep an internal record of the training. Our AI use policy template asks for a record of who attended.',
       },
       {
         question: 'Can you help us with our company\'s AI use policy?',
-        answer: 'Yes. One training topic is your company\'s AI rules: they are built with our free AI use policy template, and the works council step is covered too. Rules for using AI are also part of our AI adoption and strategy service.',
+        answer: 'Yes. One training topic is company AI rules: we go through our free AI use policy template and the works council step. If you want us to set the rules with your team, that is part of our AI adoption and strategy service.',
       },
       {
         question: 'How much does AI training cost?',
-        answer: 'We do not publish a price list. Before any paid work starts, you get a written proposal with the scope and the price, and paid work starts only when you agree to it. The first call and a written note on one sample set are free; the pilot is paid.',
+        answer: 'We do not publish prices for training. Before any paid work starts, you get a written proposal with the scope and the price, and paid work starts only when you agree to it. The first call and a written note on one sample set are free; the pilot is paid.',
       },
       {
         question: 'How do we book AI training?',
-        answer: 'Book a free 30-minute call or write to admin@maxwellsoftwaresolutions.com. In the call we look at which format suits you.',
+        answer: [
+          'Book a ',
+          { link: 'free 30-minute call', href: '/contact' },
+          ' or write to admin@maxwellsoftwaresolutions.com. In the call we look at which format suits you.',
+        ],
       },
     ],
   },
   cta: {
-    id: 'ask-about-ai-training-for-your-company',
-    heading: 'Ask about AI training for your company',
+    id: 'start-with-one-session',
+    heading: 'Start with one session',
     blocks: [
       {
         type: 'p',
         content: [
           'Tell us through the ',
           { link: 'contact page', href: '/contact' },
-          ' which format suits you and who would take part. The first call and a written note on one sample set are free; the pilot is paid.',
+          ' which format suits you, how many people would take part and which AI tools they use. The first call and a written note on one sample set are free; the pilot is paid.',
         ],
       },
     ],

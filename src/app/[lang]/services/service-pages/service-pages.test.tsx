@@ -7,6 +7,8 @@ import type { ReactElement } from 'react';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import { BILINGUAL_PATHS, localizedHref } from '@/lib/localize';
 import { BLOG_POSTS, PAGES, SERVICES } from '@/lib/seo/data';
+import { GLOSSARY_TERM_IDS } from '../../ai-glossary';
+import { AI_POST_CONTENT } from '../../blog/ai-posts';
 import { HUB_CONTENT } from '../hub-content';
 import {
   SERVICE_PAGE_ANCHOR,
@@ -87,6 +89,7 @@ function allText(slug: ServicePageSlug, lang: ServicePageLang): string[] {
     );
   return [
     ...content.intro.map(plain),
+    ...(content.introList ?? []).map(plain),
     ...content.sections.flatMap((section) => [section.heading, ...blocks(section.blocks)]),
     content.cta.heading,
     ...blocks(content.cta.blocks),
@@ -102,6 +105,7 @@ function copyLinks(slug: ServicePageSlug, lang: ServicePageLang): string[] {
   const content = SERVICE_PAGE_CONTENT[slug][lang];
   const runs: Inline[] = [
     ...content.intro.flat(),
+    ...(content.introList ?? []).flat(),
     ...[...content.sections.flatMap((section) => section.blocks), ...content.cta.blocks].flatMap((block) =>
       block.type === 'p' ? block.content : block.type === 'figure' ? [] : block.items.flat()
     ),
@@ -190,7 +194,7 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
       expect(text).toContain(item.answer);
     }
     expect(text).toContain(FREE_RULE[lang]);
-    // at least 150 words in the body, in each language (scorecard 9b)
+    // more than 800 words on the page, in each language (scorecard 9b)
     expect(text.split(' ').filter(Boolean).length).toBeGreaterThan(800);
   });
 
@@ -220,11 +224,18 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
     for (const href of hrefs) {
       expect(href.startsWith('/')).toBe(true);
       const target = href.replace(/[?#].*$/, '');
+      const hash = href.includes('#') ? href.slice(href.indexOf('#') + 1) : '';
       // a page of the registry with its route file: an app page under src/app/[lang]
       expect(registry.has(target)).toBe(true);
       expect(existsSync(join(process.cwd(), 'src', 'app', '[lang]', target, 'page.tsx'))).toBe(true);
       // the Lithuanian version links Lithuanian versions, the English one plain paths
-      expect(href).toBe(localizedHref(target, lang));
+      expect(href).toBe(localizedHref(hash ? `${target}#${hash}` : target, lang));
+      // a link to a part of a page leads to an id that page has: a glossary term or a heading of the post's version
+      if (hash && target === '/ai-glossary') expect(GLOSSARY_TERM_IDS).toContain(hash);
+      else if (hash) {
+        const post = AI_POST_CONTENT[target.replace('/blog/', '') as keyof typeof AI_POST_CONTENT][lang];
+        expect(post.body.some((block) => 'id' in block && block.id === hash)).toBe(true);
+      }
     }
     // every link written in the copy is on the page
     for (const href of copyLinks(slug, lang)) expect(hrefs).toContain(localizedHref(href, lang));

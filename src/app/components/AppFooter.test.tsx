@@ -149,6 +149,7 @@ describe('AppFooter provider details', () => {
       '/services/document-checking?lang=lt',
       '/services/ai-strategy?lang=lt',
       '/services/ai-product-development?lang=lt',
+      '/services/ai-training?lang=lt',
       '/services?lang=lt',
       '/case-studies?lang=lt',
       '/services?lang=lt#process-heading',
@@ -163,7 +164,7 @@ describe('AppFooter provider details', () => {
     ]);
   });
 
-  it('links the six AI service pages from every page, in the page language', () => {
+  it('links the AI service pages, AI training included, from every page, in the page language', () => {
     const pages: Array<[string, string, string]> = [
       ['/services/custom-ai-solutions', 'Custom AI solutions', 'Individualūs DI sprendimai'],
       ['/services/ai-agents', 'AI agents and automation', 'DI agentai ir automatizavimas'],
@@ -171,6 +172,7 @@ describe('AppFooter provider details', () => {
       ['/services/document-checking', 'Document checking and data extraction', 'Dokumentų tikrinimas ir duomenų išgavimas'],
       ['/services/ai-strategy', 'AI adoption and strategy', 'DI diegimas ir strategija'],
       ['/services/ai-product-development', 'AI product development', 'DI produktų kūrimas'],
+      ['/services/ai-training', 'AI training for companies', 'DI mokymai įmonėms'],
     ];
     const { unmount } = render(<SiteFooter />);
     const english = within(screen.getByRole('navigation', { name: 'AI services' }));
@@ -200,8 +202,8 @@ describe('AppFooter provider details', () => {
     // the style sheet finds the footer by its role
     expect(container.querySelector("footer[role='contentinfo']")).not.toBeNull();
     const css = readFileSync(join(process.cwd(), 'src', 'app', 'globals.css'), 'utf8').replace(/\r\n/g, '\n');
-    expect(css).toContain("footer[role='contentinfo'] {\n  content-visibility: auto;\n  contain-intrinsic-height: auto 1600px;\n}");
-    expect(css).toMatch(/@media \(min-width: 640px\) \{\n  footer\[role='contentinfo'\] \{ contain-intrinsic-height: auto 1450px; \}/);
+    expect(css).toContain("footer[role='contentinfo'] {\n  content-visibility: auto;\n  contain-intrinsic-height: auto 1650px;\n}");
+    expect(css).toMatch(/@media \(min-width: 640px\) \{\n  footer\[role='contentinfo'\] \{ contain-intrinsic-height: auto 1470px; \}/);
     // From 1024px it renders as it always did (a 1px text offset under the paint containment otherwise)
     expect(css).toMatch(
       /@media \(min-width: 1024px\) \{\n  footer\[role='contentinfo'\] \{ content-visibility: visible; contain-intrinsic-height: none; \}/

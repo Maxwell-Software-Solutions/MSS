@@ -110,7 +110,8 @@ const content: ServicePageContent = {
               ': kas ką tvirtina, kokius duomenis galima naudoti ir kaip tikrinami rezultatai.',
             ],
             [
-              'Mokymus jūsų komandai, kaip dirbti naujais įrankiais ir pagal naujus procesus, kad žinios liktų jūsų įmonėje.',
+              { link: 'Mokymus jūsų komandai', href: '/services/ai-training' },
+              ', kaip dirbti naujais įrankiais ir pagal naujus procesus, kad žinios liktų jūsų įmonėje.',
             ],
             [
               'Jei pirmiausia reikia pakeisti programinę įrangą, kodo ir pasirengimo diegti DI auditą, kuris parodo, ką sutvarkyti prieš diegiant DI.',

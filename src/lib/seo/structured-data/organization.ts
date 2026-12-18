@@ -95,8 +95,10 @@ export function generateOrganizationSchema(): JsonLdNode {
       'AI document checking and data extraction',
       'AI adoption and strategy',
       'AI product development',
+      'AI training for companies',
       'Dirbtinio intelekto sprendimai verslui',
       'Verslo procesų automatizavimas',
+      'Dirbtinio intelekto mokymai įmonėms',
     ],
     sameAs: PROFILES,
   };

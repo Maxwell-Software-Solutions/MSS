@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, CONTACT_EMAIL_MAILTO, CONTACT_PHONE, CONTACT_PHONE_TEL }
 import { useLanguage } from '@/lib/LanguageContext';
 import { COMPANY } from '@/lib/legal/company';
 
-/** The six AI service pages; each has a Lithuanian version, so LocalLink adds ?lang=lt on Lithuanian pages */
+/** The AI service pages, AI training last; each has a Lithuanian version, so LocalLink adds ?lang=lt on Lithuanian pages */
 const serviceLinks = [
   { href: '/services/custom-ai-solutions', labelKey: 'footer.service.customAiSolutions' },
   { href: '/services/ai-agents', labelKey: 'footer.service.aiAgents' },
@@ -15,6 +15,7 @@ const serviceLinks = [
   { href: '/services/document-checking', labelKey: 'footer.service.documentChecking' },
   { href: '/services/ai-strategy', labelKey: 'footer.service.aiStrategy' },
   { href: '/services/ai-product-development', labelKey: 'footer.service.aiProductDevelopment' },
+  { href: '/services/ai-training', labelKey: 'footer.service.aiTraining' },
 ];
 
 const primaryLinks = [

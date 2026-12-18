@@ -303,6 +303,7 @@ const content: GlossaryContent = {
     '/services/document-checking': 'AI document checking and data extraction',
     '/services/ai-strategy': 'AI adoption and strategy',
     '/services/ai-product-development': 'AI product development',
+    '/services/ai-training': 'AI training for companies',
     '/blog/ai-context-engineering': 'Context engineering: AI context for business',
     '/blog/working-with-ai': 'Working with AI',
     '/blog/ai-security-risks': 'AI security risks: the OWASP LLM Top 10',

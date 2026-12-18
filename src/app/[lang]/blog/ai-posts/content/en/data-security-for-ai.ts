@@ -278,7 +278,9 @@ const content: AiPostContent = {
       content: [
         'A company that uses AI systems at work is usually a ',
         { link: 'deployer', href: '/ai-glossary#provider-and-deployer' },
-        ' under the AI Act, so the AI literacy duty already applies. As reworded in July 2026, providers and deployers must "take measures to support the development of AI literacy of their staff", without having to guarantee any specific level. Start with a short staff session on which data may go into which tool. If you use AI in employment or another Annex III area, prepare before December 2027.',
+        ' under the AI Act, so the AI literacy duty already applies. As reworded in July 2026, providers and deployers must "take measures to support the development of AI literacy of their staff", without having to guarantee any specific level. Start with a ',
+        { link: 'short staff session', href: '/services/ai-training' },
+        ' on which data may go into which tool. If you use AI in employment or another Annex III area, prepare before December 2027.',
       ],
     },
     {

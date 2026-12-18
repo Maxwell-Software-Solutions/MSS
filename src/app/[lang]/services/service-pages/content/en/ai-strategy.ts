@@ -110,7 +110,8 @@ const content: ServicePageContent = {
               ': who approves what, which data may be used and how results are checked.',
             ],
             [
-              'Training for your team on the new tools and processes, so the knowledge stays in your company.',
+              { link: 'Training for your team', href: '/services/ai-training' },
+              ' on the new tools and processes, so the knowledge stays in your company.',
             ],
             [
               'Where your software has to change first, a code and AI readiness audit that shows what to fix before AI goes in.',

@@ -84,9 +84,9 @@ interface ServicePageProps {
 }
 
 /**
- * One AI service page in one language, rendered on the server with the hub's layout: the H1 and lead with a contact
- * button, each H2 section beside its heading, the FAQ (also FAQPage JSON-LD from the same items) and the closing band
- * with the contact button. JSON-LD: BreadcrumbList, WebPage, Service, FAQPage.
+ * One AI service page in one language, rendered on the server with the hub's layout: the H1, the lead and any short
+ * list under it with a contact button, each H2 section beside its heading, the FAQ (also FAQPage JSON-LD from the same
+ * items) and the closing band with the contact button. JSON-LD: BreadcrumbList, WebPage, Service, FAQPage.
  */
 export default function ServicePage({ slug, lang }: ServicePageProps): ReactElement {
   const content = SERVICE_PAGE_CONTENT[slug][lang];
@@ -105,6 +105,16 @@ export default function ServicePage({ slug, lang }: ServicePageProps): ReactElem
         {moreIntro.map((paragraph, index) => (
           <p key={index}>{renderInline(paragraph)}</p>
         ))}
+        {content.introList && (
+          <ul className="checks mt-5">
+            {content.introList.map((item, index) => (
+              <li key={index}>
+                <CheckIcon />
+                <span>{renderInline(item)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="page-actions">
           <ButtonLink href={contact} size="lg">
             {cta}

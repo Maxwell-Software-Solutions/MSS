@@ -410,7 +410,7 @@ export const PAGES: Record<string, PageMetadata> = {
     lt: {
       title: 'Dirbtinio intelekto mokymai įmonėms ir vadovams',
       description:
-        'Dirbtinio intelekto mokymai įmonėms gyvai nuotoliu: saugus DI naudojimas, įmonės DI taisyklės, DI vadovams ir praktika. 2 valandų arba pusės dienos formatas.',
+        'Dirbtinio intelekto mokymai įmonėms gyvai nuotoliu: saugus DI naudojimas, įmonės DI taisyklės, DI vadovams ir praktika. Trukmė: 2 valandos arba pusė dienos.',
     },
   },
   contact: {
@@ -458,7 +458,8 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinio intelekto terminai',
     ],
     canonical: '/ai-glossary',
-    modifiedTime: '2026-12-17',
+    // 18 Dec 2026: the AI literacy term links the AI training page first
+    modifiedTime: '2026-12-18',
     lt: {
       title: 'Dirbtinio intelekto terminų žodynas verslui',
       description:
@@ -878,7 +879,7 @@ export const SERVICES: Readonly<Record<ServiceKey, ServiceOffering>> = {
   },
   // Outside the catalog of six (MORE_SERVICE_KEYS); the owner's facts of 18 Dec 2026
   'ai-training': {
-    serviceType: 'AI training',
+    serviceType: 'AI literacy training for employees',
     pageKey: 'aiTraining',
     en: {
       name: 'AI training for companies',
@@ -888,7 +889,7 @@ export const SERVICES: Readonly<Record<ServiceKey, ServiceOffering>> = {
     lt: {
       name: 'Dirbtinio intelekto mokymai įmonėms',
       description:
-        'Gyvi nuotoliniai mokymai vaizdo skambučiu: saugus DI naudojimas darbe, įmonės DI naudojimo taisyklės, DI vadovams ir praktika. 2 valandų užsiėmimas visiems darbuotojams arba pusės dienos dirbtuvės vadovams ar vienai komandai.',
+        'Gyvi nuotoliniai mokymai vaizdo skambučiu: saugus DI naudojimas darbe, įmonės DI naudojimo taisyklės, DI vadovams ir praktika. Formatai: 2 valandų užsiėmimas visiems darbuotojams arba pusės dienos dirbtuvės vadovams ar vienai komandai.',
     },
   },
 };

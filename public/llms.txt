@@ -1,8 +1,8 @@
 # Maxwell Software Solutions
 
-> Maxwell Software Solutions (legal name Maxwell software solutions, MB; Lithuanian company code 307462076) is an AI software development company in Vilnius, Lithuania, registered on 3 October 2025. It builds custom AI solutions and automation for businesses in Lithuania and the EU: AI agents that work inside a company's own systems, business process automation, AI document checking and data extraction, AI adoption and strategy, and AI products. Works in Lithuanian and English.
+> Maxwell Software Solutions (legal name Maxwell software solutions, MB; Lithuanian company code 307462076) is an AI software development company in Vilnius, Lithuania, registered on 3 October 2025. It builds custom AI solutions and automation for businesses in Lithuania and the EU: AI agents that work inside a company's own systems, business process automation, AI document checking and data extraction, AI adoption and strategy, and AI products. It also runs AI training for staff. Works in Lithuanian and English.
 
-Lietuviškai: Maxwell software solutions, MB (įmonės kodas 307462076) yra dirbtinio intelekto (DI) programinės įrangos kūrimo įmonė Vilniuje, įregistruota 2025 m. spalio 3 d. Kuriame individualius DI sprendimus verslui: DI agentus, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą bei DI produktus, taip pat padedame parengti DI diegimo strategiją. Su įmonėmis Lietuvoje ir ES dirbame lietuvių bei anglų kalbomis.
+Lietuviškai: Maxwell software solutions, MB (įmonės kodas 307462076) yra dirbtinio intelekto (DI) programinės įrangos kūrimo įmonė Vilniuje, įregistruota 2025 m. spalio 3 d. Kuriame individualius DI sprendimus verslui: DI agentus, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą bei DI produktus, taip pat padedame parengti DI diegimo strategiją ir rengiame DI mokymus darbuotojams. Su įmonėmis Lietuvoje ir ES dirbame lietuvių bei anglų kalbomis.
 
 ## Services
 
@@ -48,7 +48,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [Dokumentų tikrinimas dirbtiniu intelektu](https://www.maxwellsoftwaresolutions.com/services/document-checking?lang=lt): sąskaitos, važtaraščiai, CMR. Rastus nesutapimus patvirtina arba atmeta vardu nurodytas žmogus.
 - [Dirbtinio intelekto diegimas įmonėje](https://www.maxwellsoftwaresolutions.com/services/ai-strategy?lang=lt): randame, kur DI atsiperka, įvertiname duomenis, sudarome veiksmų planą ir mokome komandą. Tinka ir MVĮ.
 - [DI produktų kūrimas](https://www.maxwellsoftwaresolutions.com/services/ai-product-development?lang=lt): idėją per kelias savaites išbandote veikiančiu prototipu, o paleidus produktą svarbius žingsnius tvirtina žmonės.
-- [Dirbtinio intelekto mokymai įmonėms](https://www.maxwellsoftwaresolutions.com/services/ai-training?lang=lt): gyvi nuotoliniai mokymai vaizdo skambučiu. Temos: saugus DI naudojimas darbe, įmonės DI naudojimo taisyklės, DI vadovams ir praktika. 2 valandų užsiėmimas visiems darbuotojams arba pusės dienos dirbtuvės vadovams ar vienai komandai.
+- [Dirbtinio intelekto mokymai įmonėms](https://www.maxwellsoftwaresolutions.com/services/ai-training?lang=lt): gyvi nuotoliniai mokymai vaizdo skambučiu. Temos: saugus DI naudojimas darbe, įmonės DI naudojimo taisyklės, DI vadovams ir praktika. Formatai: 2 valandų užsiėmimas visiems darbuotojams arba pusės dienos dirbtuvės vadovams ar vienai komandai.
 - [Dokumentų sutikrinimas](https://www.maxwellsoftwaresolutions.com/lt/dokumentu-sutikrinimas): DI palygina sąskaitas, važtaraščius, CMR ir sertifikatus
 - [Sąrašų palyginimas](https://www.maxwellsoftwaresolutions.com/lt/sarasu-palyginimas): nemokamas įrankis naršyklėje
 - [Atvejų studijos](https://www.maxwellsoftwaresolutions.com/case-studies?lang=lt)
