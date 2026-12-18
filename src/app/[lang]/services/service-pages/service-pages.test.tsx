@@ -13,6 +13,7 @@ import {
   SERVICE_PAGE_CONTENT,
   SERVICE_PAGE_CTA,
   SERVICE_PAGE_SLUGS,
+  inlineText,
   servicePageKey,
   type ServicePageLang,
   type ServicePageSlug,
@@ -24,6 +25,7 @@ import ProcessAutomationPage, { generateMetadata as processAutomationMetadata } 
 import DocumentCheckingPage, { generateMetadata as documentCheckingMetadata } from '../document-checking/page';
 import AiStrategyPage, { generateMetadata as aiStrategyMetadata } from '../ai-strategy/page';
 import AiProductDevelopmentPage, { generateMetadata as aiProductDevelopmentMetadata } from '../ai-product-development/page';
+import AiTrainingPage, { generateMetadata as aiTrainingMetadata } from '../ai-training/page';
 
 expect.extend(toHaveNoViolations);
 
@@ -40,6 +42,7 @@ const PAGE_MODULES: Record<ServicePageSlug, PageModule> = {
   'document-checking': [DocumentCheckingPage, documentCheckingMetadata],
   'ai-strategy': [AiStrategyPage, aiStrategyMetadata],
   'ai-product-development': [AiProductDevelopmentPage, aiProductDevelopmentMetadata],
+  'ai-training': [AiTrainingPage, aiTrainingMetadata],
 };
 
 const SITE = 'https://www.maxwellsoftwaresolutions.com';
@@ -90,7 +93,11 @@ function allText(slug: ServicePageSlug, lang: ServicePageLang): string[] {
   ];
 }
 
-/** Every internal link written in the copy */
+/** Every question and answer of a page version, answers as plain text: what the page shows */
+const faqText = (slug: ServicePageSlug, lang: ServicePageLang): Array<{ question: string; answer: string }> =>
+  SERVICE_PAGE_CONTENT[slug][lang].faq.items.map((item) => ({ question: item.question, answer: inlineText(item.answer) }));
+
+/** Every internal link written in the copy, the answers included */
 function copyLinks(slug: ServicePageSlug, lang: ServicePageLang): string[] {
   const content = SERVICE_PAGE_CONTENT[slug][lang];
   const runs: Inline[] = [
@@ -98,6 +105,7 @@ function copyLinks(slug: ServicePageSlug, lang: ServicePageLang): string[] {
     ...[...content.sections.flatMap((section) => section.blocks), ...content.cta.blocks].flatMap((block) =>
       block.type === 'p' ? block.content : block.type === 'figure' ? [] : block.items.flat()
     ),
+    ...content.faq.items.flatMap((item) => (typeof item.answer === 'string' ? [] : item.answer)),
   ];
   return runs.flatMap((run) => (typeof run !== 'string' && 'href' in run ? [run.href] : []));
 }
@@ -125,17 +133,33 @@ describe('service page registry', () => {
       'documentChecking',
       'aiStrategy',
       'aiProductDevelopment',
+      'aiTraining',
     ]);
   });
 
   it('labels the contact button as the hub section does wherever the hub section leads to /contact', () => {
     for (const slug of SERVICE_PAGE_SLUGS) {
       for (const lang of LANGS) {
-        const section = HUB_CONTENT[lang].sections.find((item) => item.id === SERVICE_PAGE_ANCHOR[slug])!;
+        const section = HUB_CONTENT[lang].sections.find((item) => item.id === SERVICE_PAGE_ANCHOR[slug]);
+        if (!section) {
+          // AI training has no hub section of its own: the AI strategy section links it beside its call to action
+          const more = HUB_CONTENT[lang].sections.find((item) => item.id === 'ai-strategy')!.more ?? [];
+          expect(more.map((link) => link.href)).toContain(`/services/${slug}`);
+          continue;
+        }
         if (section.cta.href === '/contact') expect(SERVICE_PAGE_CTA[slug][lang]).toBe(section.cta.text);
         // and the hub links the page itself
         expect(section.page.href).toBe(`/services/${slug}`);
       }
+    }
+  });
+
+  it('links AI training from the training question of the AI strategy page, in both languages', () => {
+    for (const lang of LANGS) {
+      const links = SERVICE_PAGE_CONTENT['ai-strategy'][lang].faq.items.flatMap((item) =>
+        typeof item.answer === 'string' ? [] : item.answer.flatMap((run) => (typeof run !== 'string' && 'href' in run ? [run.href] : []))
+      );
+      expect(links).toEqual(['/services/ai-training']);
     }
   });
 });
@@ -161,7 +185,7 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
     const { container } = await renderPage(slug, lang);
     const text = visibleText(container);
     for (const piece of allText(slug, lang)) expect(text).toContain(piece);
-    for (const item of content.faq.items) {
+    for (const item of faqText(slug, lang)) {
       expect(text).toContain(item.question);
       expect(text).toContain(item.answer);
     }
@@ -177,7 +201,7 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
       question: item.querySelector('h3')!.textContent,
       answer: item.querySelector('p')!.textContent,
     }));
-    expect(visible).toEqual(content.faq.items);
+    expect(visible).toEqual(faqText(slug, lang));
     const faqPage = jsonLd(container).find((node) => node['@type'] === 'FAQPage') as {
       '@id': string;
       inLanguage: string;

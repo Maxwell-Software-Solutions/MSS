@@ -9,7 +9,7 @@ import {
 } from '@/lib/seo/structured-data';
 import { SERVICE_PAGE_ANCHOR, SERVICE_PAGE_CONTENT, SERVICE_PAGE_TEXT, servicePageKey } from '.';
 import type { ServicePageSlug } from './slugs';
-import type { ServicePageLang } from './types';
+import { inlineText, type ServicePageLang } from './types';
 
 /** The site path of a page version: /services/<slug>, with ?lang=lt on the Lithuanian one */
 export function servicePagePath(slug: ServicePageSlug, lang: ServicePageLang): string {
@@ -19,7 +19,8 @@ export function servicePagePath(slug: ServicePageSlug, lang: ServicePageLang): s
 /**
  * JSON-LD of a page version: BreadcrumbList (Home > Services > the service), the WebPage with the Service as its main
  * entity and the page's own picture, if it shows one, as its main image, the Service node (the same `@id` as in the
- * catalog on the home page and the hub) and the FAQPage built from the questions the page shows.
+ * catalog on the home page and the hub, for the six core services) and the FAQPage built from the questions the page
+ * shows, each answer as plain text.
  */
 export function servicePageSchemas(slug: ServicePageSlug, lang: ServicePageLang): JsonLdNode[] {
   const anchor = SERVICE_PAGE_ANCHOR[slug];
@@ -44,7 +45,10 @@ export function servicePageSchemas(slug: ServicePageSlug, lang: ServicePageLang)
     mainEntity: serviceId(anchor),
     image: figure && { url: `${SITE_CONFIG.url}${figure.src}`, width: figure.width, height: figure.height },
   });
-  const faq = generateFAQSchema(content.faq.items, { id: `${SITE_CONFIG.url}${path}#faq`, lang });
+  const faq = generateFAQSchema(
+    content.faq.items.map((item) => ({ question: item.question, answer: inlineText(item.answer) })),
+    { id: `${SITE_CONFIG.url}${path}#faq`, lang }
+  );
 
   return [breadcrumb, webPage, service, faq];
 }

@@ -223,7 +223,11 @@ const content: ServicePageContent = {
       },
       {
         question: 'Ar mokote mūsų komandą naudotis DI?',
-        answer: 'Taip. Mokymai yra šios paslaugos dalis: mokome jūsų komandą dirbti naujais įrankiais ir pagal naujus procesus, kad žinios liktų jūsų įmonėje. Be to, kiekvieną projektą užbaigiame mokymais ir dokumentacija žmonėms, kurie naudosis sprendimu.',
+        answer: [
+          'Taip. Mokymai yra šios paslaugos dalis: mokome jūsų komandą dirbti naujais įrankiais ir pagal naujus procesus, kad žinios liktų jūsų įmonėje. Be to, kiekvieną projektą užbaigiame mokymais ir dokumentacija žmonėms, kurie naudosis sprendimu. Rengiame ir atskirus ',
+          { link: 'dirbtinio intelekto mokymus įmonėms', href: '/services/ai-training' },
+          '.',
+        ],
       },
       {
         question: 'Kas išlaiko kontrolę, kai DI jau naudojamas?',

@@ -7,7 +7,7 @@ import { GET } from '@/app/llms-full.txt/route';
 import { COMPANY } from '@/lib/legal/company';
 import { isBilingualPath } from '@/lib/localize';
 import { AI_BLOG_POSTS, AI_POST_SLUGS, AI_POSTS_AUTHOR, isAiPostSlug } from './blog-ai-posts';
-import { BLOG_POSTS, PAGES, SERVICES, SERVICE_ANCHORS, SITE_CONFIG } from './data';
+import { BLOG_POSTS, MORE_SERVICE_KEYS, PAGES, SERVICES, SERVICE_ANCHORS, SITE_CONFIG } from './data';
 import { buildLlmsFull } from './llms-full';
 
 const SITE = SITE_CONFIG.url;
@@ -50,7 +50,7 @@ describe('/llms-full.txt', () => {
   });
 
   it('lists every AI service with its description, in English and Lithuanian, and the engineering services', () => {
-    for (const anchor of SERVICE_ANCHORS) {
+    for (const anchor of [...SERVICE_ANCHORS, ...MORE_SERVICE_KEYS]) {
       const service = SERVICES[anchor];
       const path = PAGES[service.pageKey]!.canonical;
       expect(text).toContain(`### [${service.en.name}](${SITE}${path})\n\n${service.en.description}`);

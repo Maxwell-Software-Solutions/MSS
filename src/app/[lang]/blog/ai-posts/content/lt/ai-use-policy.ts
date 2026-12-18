@@ -412,7 +412,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'DI naudojimo taisyklės yra mūsų DI diegimo ir strategijos paslaugos dalis. Kartu su jūsų komanda nustatome, kas ką tvirtina, kokius duomenis galima naudoti ir kaip tikrinami rezultatai, ir mokome žmones dirbti su DI. Teisinį vertinimą atlieka jūsų teisininkas ar duomenų apsaugos pareigūnas. Taip pat kuriame individualius DI sprendimus įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą bei DI produktus. Teikiame ir programinės įrangos inžinerijos paslaugas. Peržiūrėkite mūsų ',
+        'DI naudojimo taisyklės yra mūsų DI diegimo ir strategijos paslaugos dalis. Kartu su jūsų komanda nustatome, kas ką tvirtina, kokius duomenis galima naudoti ir kaip tikrinami rezultatai, ir ',
+        { link: 'mokome žmones dirbti su DI', href: '/services/ai-training' },
+        '. Teisinį vertinimą atlieka jūsų teisininkas ar duomenų apsaugos pareigūnas. Taip pat kuriame individualius DI sprendimus įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą bei DI produktus. Teikiame ir programinės įrangos inžinerijos paslaugas. Peržiūrėkite mūsų ',
         { link: 'DI diegimo ir strategijos paslaugą', href: '/services/ai-strategy' },
         ' arba ',
         { link: 'susisiekite su mumis', href: '/contact' },

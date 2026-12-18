@@ -397,7 +397,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Rules for using AI are part of our AI adoption and strategy service. With your team we set who approves what, which data may be used and how results are checked, and we train people to work with AI. Your lawyer or data protection officer owns the legal assessment. We also build custom AI solutions for companies in Lithuania and the EU: AI agents and automation, business process automation, document checking and data extraction, and AI products. We provide software engineering services too. See our ',
+        'Rules for using AI are part of our AI adoption and strategy service. With your team we set who approves what, which data may be used and how results are checked, and we ',
+        { link: 'train people to work with AI', href: '/services/ai-training' },
+        '. Your lawyer or data protection officer owns the legal assessment. We also build custom AI solutions for companies in Lithuania and the EU: AI agents and automation, business process automation, document checking and data extraction, and AI products. We provide software engineering services too. See our ',
         { link: 'AI adoption and strategy service', href: '/services/ai-strategy' },
         ' or ',
         { link: 'contact us', href: '/contact' },

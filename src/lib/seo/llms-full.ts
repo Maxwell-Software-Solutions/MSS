@@ -20,7 +20,7 @@ import { COMPANY } from '@/lib/legal/company';
 import { localizedHref } from '@/lib/localize';
 import { serverTranslations } from '@/lib/server-translations';
 import { AI_BLOG_POSTS, AI_POST_SLUGS, AI_POSTS_AUTHOR, isAiPostSlug } from './blog-ai-posts';
-import { BLOG_POSTS, PAGES, SERVICES, SERVICE_ANCHORS, SITE_CONFIG } from './data';
+import { BLOG_POSTS, MORE_SERVICE_KEYS, PAGES, SERVICES, SERVICE_ANCHORS, SITE_CONFIG } from './data';
 import { founderAnchor } from './structured-data';
 import { OPENING_HOURS } from './structured-data/ids';
 
@@ -124,7 +124,8 @@ function companyFacts(): string {
 }
 
 function services(): string {
-  const ai = SERVICE_ANCHORS.map((anchor) => {
+  // The six core services, then those with their own page outside the catalog (AI training)
+  const ai = [...SERVICE_ANCHORS, ...MORE_SERVICE_KEYS].map((anchor) => {
     const service = SERVICES[anchor];
     const path = PAGES[service.pageKey]!.canonical;
     return [

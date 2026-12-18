@@ -1,6 +1,7 @@
 /**
- * Typed content of the six AI service pages. Each page's text lives in content/<lang>/<slug>.ts, converted word for word
- * from the reviewed Markdown at development time, so the pages render it on the server with no Markdown parser.
+ * Typed content of the AI service pages. Each page's text lives in content/<lang>/<slug>.ts, converted word for word
+ * from the reviewed Markdown at development time (AI training: written there, reviewed as built HTML), so the pages
+ * render it on the server with no Markdown parser.
  */
 import type { ServicePageSlug } from './slugs';
 
@@ -33,8 +34,17 @@ export interface ServicePageSection {
 
 export interface FaqItem {
   question: string;
-  /** Plain text: the visible answer and the FAQPage JSON-LD answer are the same string */
-  answer: string;
+  /**
+   * Plain text, or runs with links to other pages. The FAQPage JSON-LD answer is its plain text (inlineText), the
+   * same words the page shows.
+   */
+  answer: string | Inline[];
+}
+
+/** Inline runs as plain text: a link and bold text keep their words */
+export function inlineText(runs: string | readonly Inline[]): string {
+  if (typeof runs === 'string') return runs;
+  return runs.map((run) => (typeof run === 'string' ? run : 'strong' in run ? run.strong : run.link)).join('');
 }
 
 export interface ServicePageContent {

@@ -8,7 +8,7 @@ import { localizedHref } from '@/lib/localize';
 import { SERVICE_PAGE_CONTENT, SERVICE_PAGE_CTA, SERVICE_PAGE_TEXT } from '.';
 import { servicePageSchemas } from './seo';
 import type { ServicePageSlug } from './slugs';
-import type { Block, Inline, ServicePageLang } from './types';
+import { inlineText, type Block, type Inline, type ServicePageLang } from './types';
 
 /** Inline runs to React. Links go through LocalLink, so the Lithuanian version links the Lithuanian pages. */
 function renderInline(runs: readonly Inline[]): ReactNode[] {
@@ -123,8 +123,17 @@ export default function ServicePage({ slug, lang }: ServicePageProps): ReactElem
         </section>
       ))}
 
-      {/* The FAQPage structured data comes from the same items (servicePageSchemas) */}
-      <FaqSection id="faq" title={content.faq.heading} items={[...content.faq.items]} tone />
+      {/* The FAQPage structured data comes from the same items (servicePageSchemas), each answer as plain text */}
+      <FaqSection
+        id="faq"
+        title={content.faq.heading}
+        items={content.faq.items.map((item) => ({
+          question: item.question,
+          answer: inlineText(item.answer),
+          content: typeof item.answer === 'string' ? undefined : renderInline(item.answer),
+        }))}
+        tone
+      />
 
       <section className="band" aria-labelledby={content.cta.id}>
         <div className="wrap band-split">

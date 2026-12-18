@@ -223,7 +223,11 @@ const content: ServicePageContent = {
       },
       {
         question: 'Do you train our team to work with AI?',
-        answer: 'Yes. Training is part of this service: we train your team to work with the new tools and processes, so the knowledge stays in your company. Every project also ends with training and documentation for the people who use the solution.',
+        answer: [
+          'Yes. Training is part of this service: we train your team to work with the new tools and processes, so the knowledge stays in your company. Every project also ends with training and documentation for the people who use the solution. We also run ',
+          { link: 'AI training for companies', href: '/services/ai-training' },
+          ' on its own.',
+        ],
       },
       {
         question: 'Who stays in control once AI is in use?',

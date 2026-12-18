@@ -55,8 +55,8 @@ const SERVICE_PAGE: Record<ServiceAnchor, string> = {
   'ai-products': '/services/ai-product-development',
 };
 
-/** Links that keep ?lang=lt on the Lithuanian hub: the bilingual pages it links */
-const BILINGUAL_TARGETS = ['/contact', '/case-studies', ...Object.values(SERVICE_PAGE)];
+/** Links that keep ?lang=lt on the Lithuanian hub: the bilingual pages it links, AI training among them */
+const BILINGUAL_TARGETS = ['/contact', '/case-studies', ...Object.values(SERVICE_PAGE), '/services/ai-training'];
 
 /** The page as the server renders it: structured data and the visible page */
 async function renderPage(lang: HubLang): Promise<ReturnType<typeof render>> {
@@ -129,6 +129,15 @@ describe.each(LANGS)('services hub (%s)', (lang) => {
       // a descriptive text, never a bare "Learn more" (Lighthouse link-text audit)
       expect(page.text).toMatch(lang === 'lt' ? /^Daugiau apie \S+/ : /^Learn more about \S+/);
     });
+  });
+
+  it('links the AI training page from the AI strategy section, in the page language', () => {
+    const { container } = render(<ServicesPage lang={lang} />);
+    const section = container.querySelector('section#ai-strategy') as HTMLElement;
+    const link = within(section).getByRole('link', {
+      name: lang === 'lt' ? 'Daugiau apie dirbtinio intelekto mokymus įmonėms' : 'Learn more about AI training for companies',
+    });
+    expect(link).toHaveAttribute('href', lang === 'lt' ? '/services/ai-training?lang=lt' : '/services/ai-training');
   });
 
   it('keeps the How we work heading id the footer links to, with the home page four steps', () => {

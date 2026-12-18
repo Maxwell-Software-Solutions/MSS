@@ -95,7 +95,17 @@ export const SERVICE_ANCHORS = [
 export type ServiceAnchor = (typeof SERVICE_ANCHORS)[number];
 
 /**
- * One core service, in both languages
+ * Services with their own page and Service node (`/#service-<key>`) outside the catalog of six: no section of their own
+ * on /services and not in the OfferCatalog of the home page and the hub. AI training for companies (18 Dec 2026) is
+ * linked from the AI strategy section of the hub.
+ */
+export const MORE_SERVICE_KEYS = ['ai-training'] as const;
+
+/** Any service of the registry: one of the six core services, or one with its own page outside the catalog */
+export type ServiceKey = ServiceAnchor | (typeof MORE_SERVICE_KEYS)[number];
+
+/**
+ * One service, in both languages
  */
 export interface ServiceOffering {
   /** schema.org serviceType (English, the same in both languages) */
@@ -265,7 +275,8 @@ export const PAGES: Record<string, PageMetadata> = {
       'AI agents, process automation, document checking, AI strategy and AI products for companies in Lithuania and the EU, plus code audits and senior developers.',
     keywords: [...KEYWORD_SETS.ai, 'AI agents Vilnius', 'AI services Lithuania', ...KEYWORD_SETS.core, 'code quality audit Vilnius'],
     canonical: '/services',
-    modifiedTime: '2026-12-17',
+    // 18 Dec 2026: the AI strategy section links the AI training page
+    modifiedTime: '2026-12-18',
     lt: {
       title: 'DI ir programinės įrangos kūrimo paslaugos',
       description:
@@ -360,7 +371,8 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinio intelekto diegimas įmonėje',
     ],
     canonical: '/services/ai-strategy',
-    modifiedTime: '2026-12-17',
+    // 18 Dec 2026: the training question links the AI training page
+    modifiedTime: '2026-12-18',
     lt: {
       title: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje',
       description:
@@ -378,6 +390,27 @@ export const PAGES: Record<string, PageMetadata> = {
       title: 'DI produktų kūrimas ir prototipai Lietuvoje ir ES',
       description:
         'DI produktų kūrimas įmonėms Lietuvoje ir ES: idėją per kelias savaites išbandote veikiančiu prototipu, o paleidus produktą svarbius žingsnius tvirtina žmonės.',
+    },
+  },
+  // AI training for companies (/services/ai-training), the same kind of service page, outside the catalog of six. The
+  // metaTitle and metaDescription of its page copy (service-pages/content/{en,lt}/ai-training.ts), written 18 Dec 2026
+  aiTraining: {
+    title: 'AI Training for Companies: Employees and Managers',
+    description:
+      'AI training for companies, live online: safe use of AI at work, company AI rules, AI for managers and hands-on practice, in a 2-hour or half-day format.',
+    keywords: [
+      'AI training for companies',
+      'AI training for employees',
+      'AI training for managers',
+      'AI literacy training',
+      'dirbtinio intelekto mokymai įmonėms',
+    ],
+    canonical: '/services/ai-training',
+    modifiedTime: '2026-12-18',
+    lt: {
+      title: 'Dirbtinio intelekto mokymai įmonėms ir vadovams',
+      description:
+        'Dirbtinio intelekto mokymai įmonėms gyvai nuotoliu: saugus DI naudojimas, įmonės DI taisyklės, DI vadovams ir praktika. 2 valandų arba pusės dienos formatas.',
     },
   },
   contact: {
@@ -754,10 +787,11 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
 // ============================================================================
 
 /**
- * The six core AI services, keyed by their section id on /services. Feeds the Service nodes of the structured data.
+ * The six core AI services, keyed by their section id on /services, then the services outside the catalog
+ * (MORE_SERVICE_KEYS). Feeds the Service nodes of the structured data.
  * @constant
  */
-export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
+export const SERVICES: Readonly<Record<ServiceKey, ServiceOffering>> = {
   'custom-ai-solutions': {
     serviceType: 'Custom AI development',
     pageKey: 'customAiSolutions',
@@ -840,6 +874,21 @@ export const SERVICES: Readonly<Record<ServiceAnchor, ServiceOffering>> = {
       name: 'DI produktų kūrimas',
       description:
         'LLM pagrįstos funkcijos, žinių asistentai ir integracijos su pagrindiniais modelių tiekėjais arba su atviraisiais ir vietoje veikiančiais modeliais.',
+    },
+  },
+  // Outside the catalog of six (MORE_SERVICE_KEYS); the owner's facts of 18 Dec 2026
+  'ai-training': {
+    serviceType: 'AI training',
+    pageKey: 'aiTraining',
+    en: {
+      name: 'AI training for companies',
+      description:
+        'Live online training by video call: safe use of AI at work, company AI rules, AI for managers and hands-on practice, in a 2-hour session for all staff or a half-day workshop for managers or one team.',
+    },
+    lt: {
+      name: 'Dirbtinio intelekto mokymai įmonėms',
+      description:
+        'Gyvi nuotoliniai mokymai vaizdo skambučiu: saugus DI naudojimas darbe, įmonės DI naudojimo taisyklės, DI vadovams ir praktika. 2 valandų užsiėmimas visiems darbuotojams arba pusės dienos dirbtuvės vadovams ar vienai komandai.',
     },
   },
 };

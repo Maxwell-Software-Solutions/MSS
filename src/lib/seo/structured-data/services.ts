@@ -1,9 +1,9 @@
-import { PAGES, SERVICES, SERVICE_ANCHORS, type ServiceAnchor } from '../data';
+import { PAGES, SERVICES, SERVICE_ANCHORS, type ServiceKey } from '../data';
 import { AREA_SERVED, ORG_ID, SERVICES_ID, SITE, ref } from './ids';
 import type { JsonLdNode, SchemaLang } from './types';
 
-/** `@id` of a core service's Service node, for example `https://www.maxwellsoftwaresolutions.com/#service-ai-agents` */
-export function serviceId(anchor: ServiceAnchor): string {
+/** `@id` of a service's Service node, for example `https://www.maxwellsoftwaresolutions.com/#service-ai-agents` */
+export function serviceId(anchor: ServiceKey): string {
   return `${SITE}/#service-${anchor}`;
 }
 
@@ -11,7 +11,7 @@ export function serviceId(anchor: ServiceAnchor): string {
  * The service's own page in the page language: `/services/<slug>` or `/services/<slug>?lang=lt`, absolute. Every
  * Service node points here, on the home page, the services hub and the service page itself.
  */
-export function serviceUrl(anchor: ServiceAnchor, lang: SchemaLang): string {
+export function serviceUrl(anchor: ServiceKey, lang: SchemaLang): string {
   const page = PAGES[SERVICES[anchor].pageKey];
   if (!page) throw new Error(`No registry page for the service "${anchor}"`);
   return `${SITE}${page.canonical}${lang === 'lt' ? '?lang=lt' : ''}`;
@@ -24,15 +24,16 @@ const AUDIENCE: Record<SchemaLang, string> = {
 };
 
 /**
- * One core service in the page language: name (the other language's name as alternateName), description,
- * serviceType, its own page as url, the Organization as provider and Lithuania and the EU as area served. The same
- * node, with the same `@id`, stands in the catalog on the home page and the hub and on the service's own page.
+ * One service in the page language: name (the other language's name as alternateName), description, serviceType,
+ * its own page as url, the Organization as provider and Lithuania and the EU as area served. The same node, with the
+ * same `@id`, stands on the service's own page and, for the six core services, in the catalog on the home page and the
+ * hub.
  *
- * @param anchor - The service (its section id on /services)
+ * @param anchor - The service (a core service's section id on /services, or a key of MORE_SERVICE_KEYS)
  * @param lang - Page language ('en' or 'lt')
  * @returns Service node for JSON-LD
  */
-export function generateServiceSchema(anchor: ServiceAnchor, lang: SchemaLang): JsonLdNode {
+export function generateServiceSchema(anchor: ServiceKey, lang: SchemaLang): JsonLdNode {
   const other: SchemaLang = lang === 'lt' ? 'en' : 'lt';
   return {
     '@context': 'https://schema.org',

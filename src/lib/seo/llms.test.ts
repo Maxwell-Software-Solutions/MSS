@@ -3,7 +3,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { isBilingualPath } from '@/lib/localize';
 import { AI_POST_SLUGS } from './blog-ai-posts';
-import { BLOG_POSTS, PAGES, SERVICES, SERVICE_ANCHORS, SITE_CONFIG } from './data';
+import { BLOG_POSTS, MORE_SERVICE_KEYS, PAGES, SERVICES, SERVICE_ANCHORS, SITE_CONFIG } from './data';
 
 // Line endings as committed (a Windows checkout may turn them into CRLF)
 const text = readFileSync(join(process.cwd(), 'public', 'llms.txt'), 'utf8').replace(/\r\n/g, '\n');
@@ -37,8 +37,8 @@ describe('llms.txt', () => {
     }
   });
 
-  it('lists the six AI service pages and every AI article, in English and Lithuanian', () => {
-    for (const anchor of SERVICE_ANCHORS) {
+  it('lists the AI service pages (the six and AI training) and every AI article, in English and Lithuanian', () => {
+    for (const anchor of [...SERVICE_ANCHORS, ...MORE_SERVICE_KEYS]) {
       const path = PAGES[SERVICES[anchor].pageKey]!.canonical;
       expect(ownLinks).toContain(`${SITE_CONFIG.url}${path}`);
       expect(ownLinks).toContain(`${SITE_CONFIG.url}${path}?lang=lt`);

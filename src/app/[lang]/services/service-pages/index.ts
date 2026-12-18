@@ -13,9 +13,12 @@ import aiStrategyEn from './content/en/ai-strategy';
 import aiStrategyLt from './content/lt/ai-strategy';
 import aiProductDevelopmentEn from './content/en/ai-product-development';
 import aiProductDevelopmentLt from './content/lt/ai-product-development';
+import aiTrainingEn from './content/en/ai-training';
+import aiTrainingLt from './content/lt/ai-training';
 
 export { SERVICE_PAGE_ANCHOR, SERVICE_PAGE_SLUGS, type ServicePageSlug } from './slugs';
 export type { ServicePageContent, ServicePageLang } from './types';
+export { inlineText } from './types';
 
 /** The text of every service page, both languages */
 export const SERVICE_PAGE_CONTENT: Readonly<Record<ServicePageSlug, Readonly<Record<ServicePageLang, ServicePageContent>>>> = {
@@ -25,6 +28,7 @@ export const SERVICE_PAGE_CONTENT: Readonly<Record<ServicePageSlug, Readonly<Rec
   'document-checking': { en: documentCheckingEn, lt: documentCheckingLt },
   'ai-strategy': { en: aiStrategyEn, lt: aiStrategyLt },
   'ai-product-development': { en: aiProductDevelopmentEn, lt: aiProductDevelopmentLt },
+  'ai-training': { en: aiTrainingEn, lt: aiTrainingLt },
 };
 
 /** Fixed words around the reviewed text: the eyebrow over the H1 and the first two breadcrumb names (the hub's) */
@@ -36,7 +40,7 @@ export const SERVICE_PAGE_TEXT: Readonly<Record<ServicePageLang, { eyebrow: stri
 /**
  * The contact button of each page, at the top and in the closing band. The services hub's call to action of the same
  * service, word for word, where that one leads to /contact; the Lithuanian document checking section of the hub leads
- * to /lt/dokumentu-sutikrinimas instead, so its page has its own label.
+ * to /lt/dokumentu-sutikrinimas instead, so its page has its own label, and AI training has no hub section of its own.
  */
 export const SERVICE_PAGE_CTA: Readonly<Record<ServicePageSlug, Readonly<Record<ServicePageLang, string>>>> = {
   'custom-ai-solutions': { en: 'Discuss your AI project', lt: 'Aptarti DI projektą' },
@@ -45,6 +49,7 @@ export const SERVICE_PAGE_CTA: Readonly<Record<ServicePageSlug, Readonly<Record<
   'document-checking': { en: 'Ask about document checking', lt: 'Aptarti dokumentų tikrinimą' },
   'ai-strategy': { en: 'Plan your first AI use case', lt: 'Suplanuoti pirmąjį DI pritaikymą' },
   'ai-product-development': { en: 'Discuss a product idea', lt: 'Aptarti produkto idėją' },
+  'ai-training': { en: 'Ask about AI training', lt: 'Aptarti DI mokymus' },
 };
 
 /** The registry key (PAGES) of a service page: its title, description, canonical and hreflang */

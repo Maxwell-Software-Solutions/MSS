@@ -12,6 +12,7 @@ const PRIORITY: Record<string, number> = {
   documentChecking: 0.8,
   aiStrategy: 0.8,
   aiProductDevelopment: 0.8,
+  aiTraining: 0.8,
   about: 0.8,
   blog: 0.8,
   aiGlossary: 0.7,

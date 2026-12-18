@@ -148,6 +148,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         ],
         cta: { text: 'Plan your first AI use case', href: CONTACT },
         page: { text: 'Learn more about AI adoption strategy', href: '/services/ai-strategy' },
+        more: [{ text: 'Learn more about AI training for companies', href: '/services/ai-training' }],
       },
       {
         id: 'ai-products',
@@ -394,6 +395,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         ],
         cta: { text: 'Suplanuoti pirmąjį DI pritaikymą', href: CONTACT },
         page: { text: 'Daugiau apie DI diegimą įmonėje', href: '/services/ai-strategy' },
+        more: [{ text: 'Daugiau apie dirbtinio intelekto mokymus įmonėms', href: '/services/ai-training' }],
       },
       {
         id: 'ai-products',
