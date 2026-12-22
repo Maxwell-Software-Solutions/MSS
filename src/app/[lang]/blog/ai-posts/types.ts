@@ -64,8 +64,17 @@ export type Block =
 
 export interface FaqItem {
   question: string;
-  /** Plain text: the visible answer and the FAQPage JSON-LD answer are the same string */
-  answer: string;
+  /**
+   * Plain text, or runs with links to the sources. The FAQPage JSON-LD answer is its plain text (inlineText), the same
+   * words the page shows.
+   */
+  answer: string | Inline[];
+}
+
+/** Inline runs as plain text: a link and marked text keep their words */
+export function inlineText(runs: string | readonly Inline[]): string {
+  if (typeof runs === 'string') return runs;
+  return runs.map((run) => (typeof run === 'string' ? run : 'strong' in run ? run.strong : 'em' in run ? run.em : run.link)).join('');
 }
 
 export interface SourceItem {

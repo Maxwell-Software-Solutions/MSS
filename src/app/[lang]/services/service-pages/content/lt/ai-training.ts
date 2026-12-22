@@ -74,13 +74,26 @@ const content: ServicePageContent = {
           content: [
             'Nuo 2025 m. vasario 2 d. ES Dirbtinio intelekto akto (DI akto) 4 straipsnis reikalauja, kad DI sistemų tiekėjai ir diegėjai, įskaitant įmones, kurių darbuotojai darbe naudoja DI įrankius, imtųsi priemonių, susijusių su ',
             { link: 'raštingumu DI srityje', href: '/ai-glossary#ai-literacy' },
-            '. Po 2026 m. liepos pakeitimo tiekėjai ir diegėjai neprivalo garantuoti konkretaus raštingumo lygio. Patys mokymai nėra privalomi, o jų apskaita nenustatyta. Europos Komisija nurodo, kad pareiga rūpintis raštingumu DI srityje taikoma net įmonei, kurios darbuotojai ChatGPT naudoja reklamos tekstams rašyti ar vertimams, kad sertifikato nereikia ir kad mokymų apskaitą organizacija gali tvarkyti pati. Šios pareigos vykdymą nacionalinės institucijos prižiūri nuo 2026 m. rugpjūčio 2 d. (2026 m. gruodžio duomenimis).',
+            '. Po 2026 m. liepos pakeitimo tiekėjai ir diegėjai neprivalo garantuoti konkretaus raštingumo lygio. Patys mokymai nėra privalomi, o jų apskaita nenustatyta.',
           ],
         },
         {
           type: 'p',
           content: [
-            'Mokymai yra geroji praktika: juos rengti pataria Ryšių reguliavimo tarnyba (RRT), o Nacionalinis kibernetinio saugumo centras (NKSC) siūlo kartoti bent kartą per metus. Mūsų DI naudojimo tvarkos šablono 7 taisyklė numato, kad darbuotojas, prieš pradėdamas naudoti DI įrankius, dalyvauja trumpuose mokymuose apie DI naudojimo tvarką, būdingas DI klaidas ir duomenų taisykles, o mokymai rengiami bent kartą per metus ir dalyvavimas registruojamas. Gera pradžia: trumpi praktiniai mokymai, pritaikyti jūsų užduotims, įrankiams ir duomenų naudojimo taisyklėms.',
+            { link: 'Europos Komisija', href: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers' },
+            ' nurodo, kad pareiga rūpintis raštingumu DI srityje taikoma net įmonei, kurios darbuotojai ChatGPT naudoja reklamos tekstams rašyti ar vertimams, kad sertifikato nereikia ir kad mokymų apskaitą organizacija gali tvarkyti pati. Komisija taip pat nurodo, kad šios pareigos laikymąsi nuo 2026 m. rugpjūčio 2 d. prižiūri ir užtikrina nacionalinės rinkos priežiūros institucijos. Lietuvos ',
+            { link: 'įstatyme Nr. XV-1250', href: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f' },
+            ', galiojančiame nuo 2026 m. gruodžio 1 d., rinkos priežiūros institucijos išvardytos, bet nenurodyta, kuri iš jų prižiūri šios pareigos laikymąsi. Pareiga vis tiek galioja, o kiekvienas, turintis pagrindo manyti, kad DI aktas pažeistas, gali pateikti skundą rinkos priežiūros institucijai (įstatymo 14 straipsnis).',
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Mokymai yra geroji praktika: juos rengti pataria ',
+            { link: 'Ryšių reguliavimo tarnyba (RRT)', href: 'https://rrt.lt/veiklos-sritys/skaitmenine-erdve/di-informacija/di-veiklos-vykdytojams' },
+            ', o ',
+            { link: 'Nacionalinis kibernetinio saugumo centras (NKSC)', href: 'https://www.nksc.lt/doc/biuleteniai/R7-leidinys.pdf' },
+            ' siūlo kartoti bent kartą per metus. Mūsų DI naudojimo tvarkos šablono 7 taisyklė numato, kad darbuotojas, prieš pradėdamas naudoti DI įrankius, dalyvauja trumpuose mokymuose apie DI naudojimo tvarką, būdingas DI klaidas ir duomenų taisykles, o mokymai rengiami bent kartą per metus ir dalyvavimas registruojamas. Gera pradžia: trumpi praktiniai mokymai, pritaikyti jūsų užduotims, įrankiams ir duomenų naudojimo taisyklėms.',
           ],
         },
       ],
@@ -281,7 +294,11 @@ const content: ServicePageContent = {
       },
       {
         question: 'Ar reikia sertifikato ir kokią mokymų apskaitą vesti?',
-        answer: 'Ne. Europos Komisija nurodo, kad sertifikato nereikia, o mokymų apskaitą organizacija gali tvarkyti pati. Mūsų DI naudojimo tvarkos šablonas numato registruoti, kas dalyvavo mokymuose, o dalyvių sąrašą gausite iš mūsų.',
+        answer: [
+          'Ne. ',
+          { link: 'Europos Komisija', href: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers' },
+          ' nurodo, kad sertifikato nereikia, o mokymų apskaitą organizacija gali tvarkyti pati. Mūsų DI naudojimo tvarkos šablonas numato registruoti, kas dalyvavo mokymuose, o dalyvių sąrašą gausite iš mūsų.',
+        ],
       },
       {
         question: 'Ar padedate parengti įmonės DI naudojimo tvarką?',

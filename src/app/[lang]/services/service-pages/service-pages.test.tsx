@@ -220,7 +220,8 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
     const faq = container.querySelector('section#faq') as HTMLElement;
     const visible = Array.from(faq.querySelectorAll('.qa-item')).map((item) => ({
       question: item.querySelector('h3')!.textContent,
-      answer: item.querySelector('p')!.textContent,
+      // Without the hidden "opens in a new tab" note of a source link
+      answer: Array.from(item.querySelector('p')!.childNodes, (node) => (node.firstChild ?? node).textContent).join(''),
     }));
     expect(visible).toEqual(faqText(slug, lang));
     const faqPage = jsonLd(container).find((node) => node['@type'] === 'FAQPage') as {

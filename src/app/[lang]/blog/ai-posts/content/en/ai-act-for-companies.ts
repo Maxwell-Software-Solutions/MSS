@@ -612,6 +612,7 @@ const content: AiPostContent = {
           'There is no obligation to measure staff knowledge, and Article 4 does not require an AI officer or any specific governance structure.',
         ],
         ['In many cases, simply asking staff to read the instructions for use may be ineffective.'],
+        ['National market surveillance authorities supervise and enforce the duty from 2 August 2026.'],
       ],
     },
     {
@@ -628,7 +629,7 @@ const content: AiPostContent = {
           link: "RRT's website",
           href: 'https://rrt.lt/veiklos-sritys/skaitmenine-erdve/di-informacija/di-reguliavimas',
         },
-        ' names it as Inovacijų agentūra, the Innovation Agency). For state and municipal bodies, the State Digital Solutions Agency does this. The law does not say which authority supervises compliance with the AI literacy duty itself.',
+        ' names it as Inovacijų agentūra, the Innovation Agency). For state and municipal bodies, the State Digital Solutions Agency does this. The law does not say which of Lithuania\'s market surveillance authorities supervises compliance with the AI literacy duty itself.',
       ],
     },
     {
@@ -663,7 +664,11 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'The AI literacy duty.' },
-          ' The law does not name an authority that supervises compliance with the AI literacy duty (Article 4 of the AI Act).',
+          ' The ',
+          { link: 'European Commission', href: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers' },
+          ' says national market surveillance authorities supervise and enforce Article 4 of the AI Act from 2 August 2026. ',
+          { link: 'Law No XV-1250', href: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f' },
+          ' does not say which of them does so in Lithuania, but the duty still applies.',
         ],
         [
           { strong: 'Advice.' },
@@ -796,11 +801,11 @@ const content: AiPostContent = {
       },
       {
         question: 'Is there a fine for not meeting the AI literacy duty?',
-        answer: "Article 4 is not among the breaches listed in Article 99(3), (4) and (5) of the AI Act, which set the maximum fines. Under Article 99(1), the member states lay down the rules on penalties for any infringement of the Regulation. Lithuania's Law No XV-1250 does not name an authority that supervises Article 4. The sanctions it provides are for the breaches listed in Article 99(3), (4) and (5) of the AI Act, for failing to provide information or obstructing an authority, and for not complying with a market surveillance authority's decisions, including binding instructions (Article 23(1)). The duty itself applies, so it is worth recording what you do: the date, participants and topics.",
+        answer: "Article 4 is not among the breaches listed in Article 99(3), (4) and (5) of the AI Act, which set the maximum fines. Under Article 99(1), the member states lay down the rules on penalties for any infringement of the Regulation. The European Commission says national market surveillance authorities supervise and enforce Article 4 from 2 August 2026 and could impose penalties based on national laws. Lithuania's Law No XV-1250 does not say which authority supervises Article 4. The sanctions it provides are for the breaches listed in Article 99(3), (4) and (5) of the AI Act, for failing to provide information or obstructing an authority, and for not complying with a market surveillance authority's decisions, including binding instructions (Article 23(1)). The duty itself applies, so it is worth recording what you do: the date, participants and topics.",
       },
       {
         question: 'Who supervises the AI Act in Lithuania?',
-        answer: 'Under Law No XV-1250, in force since 1 December 2026, Ryšių reguliavimo tarnyba (RRT, the Communications Regulatory Authority) is the single point of contact and supervises the transparency rules in Article 50. Market surveillance of high-risk AI is split by area: for example, the State Labour Inspectorate for employment, the State Data Protection Inspectorate for biometrics, and the Bank of Lithuania for credit scoring and insurance systems used by the financial market participants it supervises. The law does not name an authority that supervises the AI literacy duty (Article 4).',
+        answer: 'Under Law No XV-1250, in force since 1 December 2026, Ryšių reguliavimo tarnyba (RRT, the Communications Regulatory Authority) is the single point of contact and supervises the transparency rules in Article 50. Market surveillance of high-risk AI is split by area: for example, the State Labour Inspectorate for employment, the State Data Protection Inspectorate for biometrics, and the Bank of Lithuania for credit scoring and insurance systems used by the financial market participants it supervises. The European Commission says national market surveillance authorities supervise the AI literacy duty (Article 4) from 2 August 2026, but the law does not say which of them does so in Lithuania.',
       },
       {
         question: 'What are the fines under the EU AI Act?',

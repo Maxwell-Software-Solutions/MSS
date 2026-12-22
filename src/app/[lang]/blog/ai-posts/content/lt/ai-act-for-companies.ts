@@ -632,6 +632,7 @@ const content: AiPostContent = {
         [
           'Daugeliu atvejų vien paprašyti darbuotojų perskaityti naudojimo instrukcijas gali būti neveiksminga.',
         ],
+        ['Šios pareigos laikymąsi nuo 2026 m. rugpjūčio 2 d. prižiūri ir užtikrina nacionalinės rinkos priežiūros institucijos.'],
       ],
     },
     {
@@ -648,7 +649,7 @@ const content: AiPostContent = {
           link: 'RRT svetainėje',
           href: 'https://rrt.lt/veiklos-sritys/skaitmenine-erdve/di-informacija/di-reguliavimas',
         },
-        ' nurodyta, kad tai Inovacijų agentūra), o valstybės ir savivaldybių institucijoms Valstybės skaitmeninių sprendimų agentūra. Kuri institucija prižiūri, kaip laikomasi pačios DI raštingumo pareigos, įstatyme nenurodyta.',
+        ' nurodyta, kad tai Inovacijų agentūra), o valstybės ir savivaldybių institucijoms Valstybės skaitmeninių sprendimų agentūra. Kuri iš Lietuvos rinkos priežiūros institucijų prižiūri, kaip laikomasi pačios DI raštingumo pareigos, įstatyme nenurodyta.',
       ],
     },
     {
@@ -683,7 +684,11 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'DI raštingumo pareiga.' },
-          ' Įstatyme nenurodyta, kuri institucija prižiūri DI raštingumo pareigos (DI akto 4 straipsnis) laikymąsi.',
+          ' ',
+          { link: 'Europos Komisija', href: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers' },
+          ' nurodo, kad DI akto 4 straipsnio laikymąsi nuo 2026 m. rugpjūčio 2 d. prižiūri ir užtikrina nacionalinės rinkos priežiūros institucijos. Kuri iš jų tai daro Lietuvoje, ',
+          { link: 'įstatyme Nr. XV-1250', href: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f' },
+          ' nenurodyta, tačiau pareiga vis tiek galioja.',
         ],
         [
           { strong: 'Konsultacijos.' },
@@ -816,11 +821,11 @@ const content: AiPostContent = {
       },
       {
         question: 'Ar už DI raštingumo pareigos nevykdymą gresia bauda?',
-        answer: 'DI akto 99 straipsnio 3, 4 ir 5 dalyse, kuriose nustatytos didžiausios baudos, 4 straipsnis nenurodytas. Pagal 99 straipsnio 1 dalį taisykles dėl sankcijų už bet kokius reglamento pažeidimus nustato valstybės narės. Lietuvos įstatyme Nr. XV-1250 nenurodyta, kuri institucija prižiūri 4 straipsnio laikymąsi. Sankcijos jame numatytos už DI akto 99 straipsnio 3, 4 ir 5 dalyse nurodytus pažeidimus, už informacijos nepateikimą ar trukdymą institucijai ir už rinkos priežiūros institucijos sprendimų, įskaitant privalomuosius nurodymus, nevykdymą (23 straipsnio 1 dalis). Pati pareiga galioja, todėl verta užfiksuoti, ką darote: datą, dalyvius ir temas.',
+        answer: 'DI akto 99 straipsnio 3, 4 ir 5 dalyse, kuriose nustatytos didžiausios baudos, 4 straipsnis nenurodytas. Pagal 99 straipsnio 1 dalį taisykles dėl sankcijų už bet kokius reglamento pažeidimus nustato valstybės narės. Europos Komisija nurodo, kad 4 straipsnio laikymąsi nuo 2026 m. rugpjūčio 2 d. prižiūri ir užtikrina nacionalinės rinkos priežiūros institucijos, kurios galėtų taikyti sankcijas pagal nacionalinę teisę. Lietuvos įstatyme Nr. XV-1250 nenurodyta, kuri institucija prižiūri 4 straipsnio laikymąsi. Sankcijos jame numatytos už DI akto 99 straipsnio 3, 4 ir 5 dalyse nurodytus pažeidimus, už informacijos nepateikimą ar trukdymą institucijai ir už rinkos priežiūros institucijos sprendimų, įskaitant privalomuosius nurodymus, nevykdymą (23 straipsnio 1 dalis). Pati pareiga galioja, todėl verta užfiksuoti, ką darote: datą, dalyvius ir temas.',
       },
       {
         question: 'Kas Lietuvoje prižiūri, kaip laikomasi DI akto?',
-        answer: 'Pagal 2026 m. gruodžio 1 d. įsigaliojusį įstatymą Nr. XV-1250 Ryšių reguliavimo tarnyba yra bendrasis kontaktinis punktas ir prižiūri 50 straipsnio skaidrumo reikalavimų laikymąsi. Didelės rizikos DI sistemų rinkos priežiūra paskirstyta pagal sritis: pavyzdžiui, užimtumo srityje tai Valstybinė darbo inspekcija, biometrijos srityje Valstybinė duomenų apsaugos inspekcija, o finansų rinkos dalyvių kreditingumo ir draudimo sistemoms Lietuvos bankas. Kuri institucija prižiūri DI raštingumo pareigos (4 straipsnis) laikymąsi, įstatyme nenurodyta.',
+        answer: 'Pagal 2026 m. gruodžio 1 d. įsigaliojusį įstatymą Nr. XV-1250 Ryšių reguliavimo tarnyba yra bendrasis kontaktinis punktas ir prižiūri 50 straipsnio skaidrumo reikalavimų laikymąsi. Didelės rizikos DI sistemų rinkos priežiūra paskirstyta pagal sritis: pavyzdžiui, užimtumo srityje tai Valstybinė darbo inspekcija, biometrijos srityje Valstybinė duomenų apsaugos inspekcija, o finansų rinkos dalyvių kreditingumo ir draudimo sistemoms Lietuvos bankas. Europos Komisija nurodo, kad DI raštingumo pareigos (4 straipsnis) laikymąsi nuo 2026 m. rugpjūčio 2 d. prižiūri nacionalinės rinkos priežiūros institucijos, tačiau įstatyme nenurodyta, kuri iš jų tai daro Lietuvoje.',
       },
       {
         question: 'Kokios baudos gresia pagal DI aktą?',

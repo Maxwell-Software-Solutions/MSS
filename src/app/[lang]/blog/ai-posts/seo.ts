@@ -12,7 +12,7 @@ import {
 import { languageAlternates } from '@/lib/seo/utils';
 import { AI_POST_ART, AI_POST_CONTENT } from '.';
 import { adoptionDataSchemas } from './adoption-data';
-import type { FaqItem, PostLang } from './types';
+import { inlineText, type FaqItem, type PostLang } from './types';
 
 /** Open Graph locale of each version */
 const LOCALE: Record<PostLang, string> = { en: SITE_CONFIG.locale, lt: SITE_CONFIG.alternateLocale };
@@ -185,7 +185,10 @@ export function aiPostSchemas(slug: AiPostSlug, lang: PostLang, faq: readonly Fa
     ...subject(slug, lang),
   };
 
-  const faqPage = generateFAQSchema(faq, { id: `${url}#faq`, lang });
+  const faqPage = generateFAQSchema(
+    faq.map((item) => ({ question: item.question, answer: inlineText(item.answer) })),
+    { id: `${url}#faq`, lang }
+  );
 
   const data = slug === 'ai-adoption-lithuania' ? adoptionDataSchemas(lang, url, aiPostUrl(slug, 'en')) : [];
 

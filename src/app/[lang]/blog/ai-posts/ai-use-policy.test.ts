@@ -4,7 +4,7 @@ import { GET as lithuanianFile } from '@/app/data/di-naudojimo-tvarka.docx/route
 import { DOCX_TYPE } from '@/lib/docx';
 import { AI_POST_CONTENT } from '.';
 import { POLICY_DOCX, policyDocx } from './policy-docx';
-import type { AiPostContent, Block, Inline, PostLang } from './types';
+import { inlineText, type AiPostContent, type Block, type Inline, type PostLang } from './types';
 
 /**
  * The AI use policy post (/blog/ai-use-policy): checks that keep the corrections of the legal and editorial reviews of
@@ -49,7 +49,7 @@ describe('AI use policy post', () => {
     expect(numbers(en.summary.items.map(plain).join(' '))).toEqual(numbers(lt.summary.items.map(plain).join(' ')));
     expect(sections(en).map(numbers)).toEqual(sections(lt).map(numbers));
     expect(en.keyPoints.items.map(numbers)).toEqual(lt.keyPoints.items.map(numbers));
-    expect(en.faq.items.map((item) => numbers(item.answer))).toEqual(lt.faq.items.map((item) => numbers(item.answer)));
+    expect(en.faq.items.map((item) => numbers(inlineText(item.answer)))).toEqual(lt.faq.items.map((item) => numbers(inlineText(item.answer))));
   });
 
   it.each(langs)('%s: numbers the ten rules in their own text, so a plain-text paste keeps them', (lang) => {

@@ -515,7 +515,11 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Raštingumas DI srityje.' },
-          ' Nuo 2025 m. vasario 2 d. DI sistemų tiekėjai ir diegėjai turi pareigą rūpintis savo darbuotojų raštingumu DI srityje. Reglamentu (ES) 2026/1744, kuriuo 2026 m. liepą iš dalies pakeistas DI aktas, ši pareiga performuluota: reikia imtis priemonių, padedančių ugdyti darbuotojų ir kitų asmenų, kurie jūsų vardu naudoja DI sistemas, raštingumą DI srityje, tačiau konkretaus lygio užtikrinti neprivaloma. Europos Komisija nurodo, kad sertifikato nereikia, o nuo 2026 m. rugpjūčio 2 d. šios pareigos vykdymą prižiūri ir užtikrina nacionalinės rinkos priežiūros institucijos. Pasirūpinkite, kad agentą prižiūrintys žmonės žinotų, ką jis daro ir kur gali suklysti.',
+          ' Nuo 2025 m. vasario 2 d. DI sistemų tiekėjai ir diegėjai turi pareigą rūpintis savo darbuotojų raštingumu DI srityje. Reglamentu (ES) 2026/1744, kuriuo 2026 m. liepą iš dalies pakeistas DI aktas, ši pareiga performuluota: reikia imtis priemonių, padedančių ugdyti darbuotojų ir kitų asmenų, kurie jūsų vardu naudoja DI sistemas, raštingumą DI srityje, tačiau konkretaus lygio užtikrinti neprivaloma. ',
+          { link: 'Europos Komisija', href: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers' },
+          ' nurodo, kad sertifikato nereikia ir kad šios pareigos laikymąsi nuo 2026 m. rugpjūčio 2 d. prižiūri ir užtikrina nacionalinės rinkos priežiūros institucijos. Lietuvos ',
+          { link: 'įstatyme Nr. XV-1250', href: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f' },
+          ', galiojančiame nuo 2026 m. gruodžio 1 d., rinkos priežiūros institucijos išvardytos, bet nenurodyta, kuri iš jų prižiūri šios pareigos laikymąsi. Pareiga vis tiek galioja, o kiekvienas, turintis pagrindo manyti, kad DI aktas pažeistas, gali pateikti skundą rinkos priežiūros institucijai (įstatymo 14 straipsnis). Pasirūpinkite, kad agentą prižiūrintys žmonės žinotų, ką jis daro ir kur gali suklysti.',
         ],
         [
           { strong: 'Didelės rizikos sritys.' },
@@ -766,6 +770,10 @@ const content: AiPostContent = {
       {
         title: 'AI Literacy: Questions & Answers, Europos Komisija, atnaujinta 2026-11-26',
         url: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers',
+      },
+      {
+        title: 'Lietuvos Respublikos įstatymas dėl Europos Sąjungos Dirbtinio intelekto akto įgyvendinimo Nr. XV-1250, Teisės aktų registras, 2026-11-16, Nr. 2026-18063',
+        url: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f',
       },
       {
         title: 'AI Act, Europos Komisija, atnaujinta 2026-11-27',

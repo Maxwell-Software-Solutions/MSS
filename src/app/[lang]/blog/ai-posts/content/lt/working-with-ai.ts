@@ -338,13 +338,19 @@ const content: AiPostContent = {
       },
       {
         question: 'Ar prieš naudojant DI darbe reikia mokyti darbuotojus?',
-        answer: 'Taip, rekomenduojame, nors pagal ES Dirbtinio intelekto akto (DI akto) 4 straipsnį patys mokymai nėra privalomi. Nuo 2025 m. vasario 2 d. šis straipsnis reikalauja, kad DI sistemų tiekėjai ir diegėjai, įskaitant įmones, kurių darbuotojai darbe naudoja DI įrankius, imtųsi priemonių, susijusių su raštingumu DI srityje. Po 2026 m. liepos pakeitimo jie turi imtis priemonių, kurios padėtų ugdyti darbuotojų raštingumą DI srityje, tačiau konkretaus lygio garantuoti neprivalo. Europos Komisija nurodo, kad sertifikato nereikia, o šios pareigos vykdymą nacionalinės institucijos prižiūri nuo 2026 m. rugpjūčio 2 d. (2026 m. gruodžio duomenimis). Gera pradžia: trumpi praktiniai mokymai, pritaikyti jūsų užduotims, įrankiams ir duomenų naudojimo taisyklėms.',
+        answer: [
+          'Taip, rekomenduojame, nors pagal ES Dirbtinio intelekto akto (DI akto) 4 straipsnį patys mokymai nėra privalomi. Nuo 2025 m. vasario 2 d. šis straipsnis reikalauja, kad DI sistemų tiekėjai ir diegėjai, įskaitant įmones, kurių darbuotojai darbe naudoja DI įrankius, imtųsi priemonių, susijusių su raštingumu DI srityje. Po 2026 m. liepos pakeitimo jie turi imtis priemonių, kurios padėtų ugdyti darbuotojų raštingumą DI srityje, tačiau konkretaus lygio garantuoti neprivalo. ',
+          { link: 'Europos Komisija', href: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers' },
+          ' nurodo, kad sertifikato nereikia ir kad šios pareigos laikymąsi nuo 2026 m. rugpjūčio 2 d. prižiūri ir užtikrina nacionalinės rinkos priežiūros institucijos. Lietuvos ',
+          { link: 'įstatyme Nr. XV-1250', href: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f' },
+          ', galiojančiame nuo 2026 m. gruodžio 1 d., rinkos priežiūros institucijos išvardytos, bet nenurodyta, kuri iš jų prižiūri šios pareigos laikymąsi. Pareiga vis tiek galioja, o kiekvienas, turintis pagrindo manyti, kad DI aktas pažeistas, gali pateikti skundą rinkos priežiūros institucijai (įstatymo 14 straipsnis). Gera pradžia: trumpi praktiniai mokymai, pritaikyti jūsų užduotims, įrankiams ir duomenų naudojimo taisyklėms.',
+        ],
       },
     ],
   },
   sources: {
     heading: 'Šaltiniai',
-    note: 'Visi šaltiniai patikrinti 2026 m. gruodžio 9 d.',
+    note: 'Šaltiniai patikrinti 2026 m. gruodžio 9 ir 22 d.',
     items: [
       {
         title: 'Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity, METR, 2025 m. liepos 10 d.',
@@ -389,6 +395,10 @@ const content: AiPostContent = {
       {
         title: 'AI Literacy: Questions & Answers, Europos Komisija, atnaujinta 2026 m. lapkričio 26 d.',
         url: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers',
+      },
+      {
+        title: 'Lietuvos Respublikos įstatymas dėl Europos Sąjungos Dirbtinio intelekto akto įgyvendinimo Nr. XV-1250, Teisės aktų registras, 2026 m. lapkričio 16 d., Nr. 2026-18063',
+        url: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f',
       },
     ],
   },

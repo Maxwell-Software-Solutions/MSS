@@ -325,13 +325,19 @@ const content: AiPostContent = {
       },
       {
         question: 'Do we need to train staff before using AI at work?',
-        answer: 'Yes, we recommend it, although training as such is not compulsory under Article 4 of the EU AI Act. Since 2 February 2025 that article has required providers and deployers of AI systems, which include companies whose staff use AI tools at work, to take AI literacy measures. Since the July 2026 amendment, they must take measures that support the development of staff AI literacy, without having to guarantee any specific level. The European Commission says no certificate is needed, and national authorities supervise the rule from 2 August 2026 (as of December 2026). Short, practical training on your own tasks, tools and data rules is a good start.',
+        answer: [
+          'Yes, we recommend it, although training as such is not compulsory under Article 4 of the EU AI Act. Since 2 February 2025 that article has required providers and deployers of AI systems, which include companies whose staff use AI tools at work, to take AI literacy measures. Since the July 2026 amendment, they must take measures that support the development of staff AI literacy, without having to guarantee any specific level. The ',
+          { link: 'European Commission', href: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers' },
+          " says no certificate is needed, and that national market surveillance authorities supervise and enforce the duty from 2 August 2026. Lithuania's ",
+          { link: 'Law No XV-1250', href: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f' },
+          ' (in Lithuanian), in force since 1 December 2026, names market surveillance authorities but does not say which of them supervises this duty. The duty still applies, and anyone with grounds to suspect a breach can complain to a market surveillance authority (Article 14 of the law). Short, practical training on your own tasks, tools and data rules is a good start.',
+        ],
       },
     ],
   },
   sources: {
     heading: 'Sources',
-    note: 'All sources were checked on 9 December 2026.',
+    note: 'Sources checked on 9 and 22 December 2026.',
     items: [
       {
         title: 'Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity, METR, 10 July 2025',
@@ -376,6 +382,10 @@ const content: AiPostContent = {
       {
         title: 'AI Literacy: Questions & Answers, European Commission, last updated 26 November 2026',
         url: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers',
+      },
+      {
+        title: 'Law of the Republic of Lithuania on the Implementation of the European Union Artificial Intelligence Act, No XV-1250, Register of Legal Acts, 16 November 2026, No 2026-18063 (in Lithuanian)',
+        url: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f',
       },
     ],
   },

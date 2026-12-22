@@ -10,7 +10,8 @@ import { localizedHref } from '@/lib/localize';
 import { GLOSSARY_TERM_IDS } from '../../ai-glossary/structure';
 import { AI_POST_ART, AI_POST_CONTENT } from '.';
 import { englishPart } from './AiPost';
-import type { Inline, PostLang } from './types';
+import { inlineText, type Inline, type PostLang } from './types';
+import { SERVICE_PAGE_CONTENT } from '../../services/service-pages';
 import ActPage, { generateMetadata as actMetadata } from '../ai-act-for-companies/page';
 import AdoptionPage, { generateMetadata as adoptionMetadata } from '../ai-adoption-lithuania/page';
 import AgentsPage, { generateMetadata as agentsMetadata } from '../ai-agents-for-business/page';
@@ -341,9 +342,10 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
     const { container } = await renderPost(slug, lang);
     const items = Array.from(container.querySelectorAll('.qa-item')).map((item) => ({
       question: item.querySelector('h3')?.textContent,
-      answer: item.querySelector('p')?.textContent,
+      // Without the hidden "opens in a new tab" note of a source link
+      answer: Array.from(item.querySelector('p')!.childNodes, (node) => (node.firstChild ?? node).textContent).join(''),
     }));
-    expect(items).toEqual(content.faq.items);
+    expect(items).toEqual(content.faq.items.map((item) => ({ question: item.question, answer: inlineText(item.answer) })));
     const faq = jsonLd(container).find((node) => node['@type'] === 'FAQPage');
     expect(faq).toMatchObject({ '@id': `${url}#faq`, inLanguage: lang });
     expect(faq?.['mainEntity']).toEqual(
@@ -537,6 +539,35 @@ describe('what the AI Act and AI tool choice posts are about, in BlogPosting', (
     const node = await posting('choosing-ai-tools-for-business', lang);
     expect(node['mentions']).toEqual(['ChatGPT', 'Claude', 'Microsoft Copilot', 'Gemini'].map((name) => ({ '@type': 'Thing', name })));
     expect(JSON.stringify(node)).not.toMatch(/Review|Rating/);
+  });
+});
+
+/**
+ * Who supervises the AI literacy duty has two halves: the Commission says national authorities do, the Lithuanian law
+ * does not say which one. A page that gives one half must give the other, each with its source (22 Dec 2026).
+ */
+describe.each(['en', 'lt'] as const)('who supervises the AI literacy duty (%s)', (lang) => {
+  const pages: Array<[string, unknown]> = [
+    ...AI_POST_SLUGS.map((slug): [string, unknown] => [slug, AI_POST_CONTENT[slug][lang]]),
+    ['services/ai-training', SERVICE_PAGE_CONTENT['ai-training'][lang]],
+  ];
+  const commission = lang === 'en' ? /national market surveillance authorities supervise/ : /nacionalinės rinkos priežiūros institucijos/;
+  const law = lang === 'en' ? /does not say which (of them|authority) (supervises|does)/ : /nenurodyta, kuri (iš jų|institucija)/;
+  const giving = (half: RegExp): string[] => pages.filter(([, content]) => half.test(JSON.stringify(content))).map(([name]) => name);
+
+  it('gives both halves on every page that speaks of it, with links to both sources in the text', () => {
+    expect(giving(commission).sort()).toEqual(['ai-act-for-companies', 'ai-agents-for-business', 'services/ai-training', 'working-with-ai']);
+    expect(giving(law).sort()).toEqual(giving(commission).sort());
+    for (const [name, content] of pages.filter(([page]) => giving(law).includes(page))) {
+      const links = [...JSON.stringify(content).matchAll(/"href":"([^"]+)"/g)].map((match) => match[1]);
+      expect([name, links]).toEqual([
+        name,
+        expect.arrayContaining([
+          'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers',
+          'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f',
+        ]),
+      ]);
+    }
   });
 });
 

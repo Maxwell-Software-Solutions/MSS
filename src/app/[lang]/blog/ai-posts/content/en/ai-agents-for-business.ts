@@ -503,7 +503,11 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'AI literacy.' },
-          ' Since 2 February 2025, providers and deployers have had an AI literacy duty towards their staff. The July 2026 amendment, Regulation (EU) 2026/1744, reworded it: take measures to support the AI literacy of staff and others who operate AI systems on your behalf, without having to guarantee any specific level. The European Commission says no certificate is needed, and national market surveillance authorities supervise and enforce the rule from 2 August 2026. For an agent, make sure the people who supervise it know what it does and where it fails.',
+          ' Since 2 February 2025, providers and deployers have had an AI literacy duty towards their staff. The July 2026 amendment, Regulation (EU) 2026/1744, reworded it: take measures to support the AI literacy of staff and others who operate AI systems on your behalf, without having to guarantee any specific level. The ',
+          { link: 'European Commission', href: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers' },
+          " says no certificate is needed, and that national market surveillance authorities supervise and enforce the duty from 2 August 2026. Lithuania's ",
+          { link: 'Law No XV-1250', href: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f' },
+          ' (in Lithuanian), in force since 1 December 2026, names market surveillance authorities but does not say which of them supervises this duty. The duty still applies, and anyone with grounds to suspect a breach can complain to a market surveillance authority (Article 14 of the law). For an agent, make sure the people who supervise it know what it does and where it fails.',
         ],
         [
           { strong: 'High-risk uses.' },
@@ -751,6 +755,10 @@ const content: AiPostContent = {
       {
         title: 'AI Literacy: Questions & Answers, European Commission, updated 26 Nov 2026',
         url: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers',
+      },
+      {
+        title: 'Law of the Republic of Lithuania on the Implementation of the EU Artificial Intelligence Act, No XV-1250, Register of Legal Acts, 16 Nov 2026, No 2026-18063 (in Lithuanian)',
+        url: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f',
       },
       {
         title: 'AI Act, European Commission, updated 27 Nov 2026',

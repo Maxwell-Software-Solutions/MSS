@@ -68,13 +68,27 @@ const content: ServicePageContent = {
           content: [
             'Since 2 February 2025, Article 4 of the EU AI Act has required providers and deployers of AI systems, which include companies whose staff use AI tools at work, to take ',
             { link: 'AI literacy', href: '/ai-glossary#ai-literacy' },
-            ' measures. Since the July 2026 amendment, providers and deployers do not have to guarantee any specific level of AI literacy. Training as such is not compulsory and no record of it is prescribed. The European Commission says the duty applies even to a company whose employees use ChatGPT to write advertising text or translate, that no certificate is needed and that organisations can keep an internal record. National authorities have supervised the rule since 2 August 2026 (as of December 2026).',
+            ' measures. Since the July 2026 amendment, providers and deployers do not have to guarantee any specific level of AI literacy. Training as such is not compulsory and no record of it is prescribed.',
           ],
         },
         {
           type: 'p',
           content: [
-            'Training is good practice: Lithuania\'s Communications Regulatory Authority (RRT) advises organising it, and the National Cyber Security Centre (NKSC) suggests repeating it at least once a year. Rule 7 of our AI use policy template says that before using AI tools, an employee takes a short training session on the policy, typical AI mistakes and the data rules, and that the training runs at least once a year with a record of who attended. Short, practical training on your own tasks, tools and data rules is a good start.',
+            'The ',
+            { link: 'European Commission', href: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers' },
+            ' says the duty applies even to a company whose employees use ChatGPT to write advertising text or translate, that no certificate is needed and that organisations can keep an internal record. It also says national market surveillance authorities supervise and enforce the duty from 2 August 2026. Lithuania\'s ',
+            { link: 'Law No XV-1250', href: 'https://www.e-tar.lt/portal/lt/legalAct/e2429c72e1c111f1ab45d33e859b1b3f' },
+            ' (in Lithuanian), in force since 1 December 2026, names market surveillance authorities but does not say which of them supervises this duty. The duty still applies, and anyone with grounds to suspect a breach can complain to a market surveillance authority (Article 14 of the law).',
+          ],
+        },
+        {
+          type: 'p',
+          content: [
+            'Training is good practice: Lithuania\'s ',
+            { link: 'Communications Regulatory Authority (RRT)', href: 'https://rrt.lt/veiklos-sritys/skaitmenine-erdve/di-informacija/di-veiklos-vykdytojams' },
+            ' advises organising it, and the ',
+            { link: 'National Cyber Security Centre (NKSC)', href: 'https://www.nksc.lt/doc/biuleteniai/R7-leidinys.pdf' },
+            ' suggests repeating it at least once a year (both sources in Lithuanian). Rule 7 of our AI use policy template says that before using AI tools, an employee takes a short training session on the policy, typical AI mistakes and the data rules, and that the training runs at least once a year with a record of who attended. Short, practical training on your own tasks, tools and data rules is a good start.',
           ],
         },
       ],
@@ -275,7 +289,11 @@ const content: ServicePageContent = {
       },
       {
         question: 'Do we need a certificate, and what should we keep on file?',
-        answer: 'No. The European Commission says no certificate is needed and organisations can keep an internal record of the training. Our AI use policy template asks for a record of who attended, and we give your company an attendance list.',
+        answer: [
+          'No. The ',
+          { link: 'European Commission', href: 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers' },
+          ' says no certificate is needed and organisations can keep an internal record of the training. Our AI use policy template asks for a record of who attended, and we give your company an attendance list.',
+        ],
       },
       {
         question: 'Can you help us with our company\'s AI use policy?',

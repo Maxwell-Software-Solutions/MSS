@@ -265,7 +265,7 @@ export default function AiPost({ slug, lang }: AiPostProps): ReactElement {
         {content.faq.items.map((item) => (
           <div key={item.question} className="qa-item">
             <h3>{item.question}</h3>
-            <p>{item.answer}</p>
+            <p>{typeof item.answer === 'string' ? item.answer : renderInline(item.answer, lang)}</p>
           </div>
         ))}
 
