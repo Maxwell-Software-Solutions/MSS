@@ -265,7 +265,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Maxwell software solutions, MB is an AI software company in Vilnius, Lithuania, founded in 2025. Meet the founders and see our company facts.',
     keywords: [...KEYWORD_SETS.ai, 'AI engineers Vilnius', 'AI development team Lithuania', 'software consultancy Vilnius'],
     canonical: '/about',
-    modifiedTime: '2026-12-17',
+    modifiedTime: '2026-12-22',
     lt: {
       title: 'Dirbtinio intelekto įmonė Vilniuje: apie mus',
       description:
@@ -574,7 +574,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Senior technical advice on a monthly subscription: async video reviews, a monthly strategy call and quick answers on Slack or e-mail. Cancel anytime.',
     keywords: ['fractional CTO', 'startup CTO advisory', 'async technical advisory', 'CTO as a service', ...KEYWORD_SETS.core],
     canonical: '/advisory',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: '2026-12-22',
   },
   codeHealthScore: {
     title: 'Code Health Score: Free Self-Assessment Quiz',
@@ -582,7 +582,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Rate your codebase in 2 minutes: 15 questions on testing, deployment, security and engineering practice, with an instant score and next steps.',
     keywords: ['code health score', 'codebase assessment', 'engineering practices quiz', 'technical debt assessment', ...KEYWORD_SETS.core],
     canonical: '/code-health-score',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-22',
   },
   // The three engineering service pages Google had not indexed by 17 Dec 2026; expanded on 18 Dec (when, how it
   // works, related services and articles, more questions)
@@ -616,7 +616,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Scan any website for free. Get instant scores for performance (Core Web Vitals), security headers, SEO, and accessibility. Powered by Google PageSpeed Insights.',
     keywords: ['website scanner', 'website health check', 'site speed test', 'security headers check', 'SEO audit tool', 'web performance', ...KEYWORD_SETS.core],
     canonical: '/website-scanner',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-22',
   },
   // Lithuanian-only page on its own /lt/ address; the title is used whole (no brand suffix), see the page file
   documentCrossCheckLt: {
@@ -746,7 +746,8 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     ogType: 'article',
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-22T00:00:00.000Z',
-    modifiedTime: '2026-12-17',
+    // 22 Dec 2026: sources, the 2016 DevOps report sentence and today's DORA metrics
+    modifiedTime: '2026-12-22',
     readTime: '6 min read',
     category: 'DevOps & Automation',
     tags: ['CI/CD', 'DevOps', 'Automation', 'Deployment'],
@@ -766,7 +767,8 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     ogType: 'article',
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-20T00:00:00.000Z',
-    modifiedTime: CONTENT_UPDATED,
+    // 22 Dec 2026: sources for REST and the status codes, 422 under its current name
+    modifiedTime: '2026-12-22',
     readTime: '4 min read',
     category: 'API Development',
     tags: ['API Design', 'REST', 'Web Services', 'Best Practices'],
