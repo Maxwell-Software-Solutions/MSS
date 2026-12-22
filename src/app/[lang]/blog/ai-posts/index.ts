@@ -1,11 +1,15 @@
 import type { AiPostSlug } from '@/lib/seo/blog-ai-posts';
 import type { AiPostContent, PostLang } from './types';
+import actEn from './content/en/ai-act-for-companies';
+import actLt from './content/lt/ai-act-for-companies';
 import adoptionEn from './content/en/ai-adoption-lithuania';
 import adoptionLt from './content/lt/ai-adoption-lithuania';
 import agentsEn from './content/en/ai-agents-for-business';
 import agentsLt from './content/lt/ai-agents-for-business';
 import automationEn from './content/en/ai-business-process-automation';
 import automationLt from './content/lt/ai-business-process-automation';
+import choosingEn from './content/en/choosing-ai-tools-for-business';
+import choosingLt from './content/lt/choosing-ai-tools-for-business';
 import contextEn from './content/en/ai-context-engineering';
 import contextLt from './content/lt/ai-context-engineering';
 import softwareEn from './content/en/ai-in-software-development';
@@ -23,6 +27,8 @@ import policyLt from './content/lt/ai-use-policy';
 
 /** The text of every AI post, both languages */
 export const AI_POST_CONTENT: Readonly<Record<AiPostSlug, Readonly<Record<PostLang, AiPostContent>>>> = {
+  'ai-act-for-companies': { en: actEn, lt: actLt },
+  'choosing-ai-tools-for-business': { en: choosingEn, lt: choosingLt },
   'ai-use-policy': { en: policyEn, lt: policyLt },
   'ai-adoption-lithuania': { en: adoptionEn, lt: adoptionLt },
   'ai-context-engineering': { en: contextEn, lt: contextLt },
@@ -45,6 +51,20 @@ export interface PostArt {
 
 /** Hero and card art of the AI posts */
 export const AI_POST_ART: Readonly<Record<AiPostSlug, PostArt>> = {
+  'ai-act-for-companies': {
+    src: '/images/blog/ai/ai-act-for-companies.svg',
+    alt: {
+      en: 'Abstract decision flow from one AI tool to four risk levels, the top one closed off and the others with gold check marks, representing what a company needs to do under the EU AI Act',
+      lt: 'Abstrakti sprendimų schema nuo vieno DI įrankio iki keturių rizikos lygių: aukščiausias užtvertas, kiti su auksinėmis varnelėmis; simbolizuoja, ką įmonei reikia padaryti pagal DI aktą',
+    },
+  },
+  'choosing-ai-tools-for-business': {
+    src: '/images/blog/ai/choosing-ai-tools-for-business.svg',
+    alt: {
+      en: 'Abstract table of four equal columns with one row framed in gold, representing a comparison of ChatGPT, Claude, Microsoft Copilot and Gemini plans for business',
+      lt: 'Abstrakti keturių vienodų stulpelių lentelė su viena auksu įrėminta eilute, simbolizuojanti ChatGPT, Claude, Microsoft Copilot ir Gemini planų verslui palyginimą',
+    },
+  },
   'ai-use-policy': {
     src: '/images/blog/ai/ai-use-policy.svg',
     alt: {

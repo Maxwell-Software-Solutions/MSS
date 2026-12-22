@@ -57,6 +57,7 @@ export type Block =
   | { type: 'h2' | 'h3'; id: string; text: string }
   | { type: 'p'; content: Inline[] }
   | { type: 'ul' | 'ol'; items: Inline[][] }
+  /** An empty first header cell is the blank corner over a column of row labels */
   | { type: 'table'; head: string[]; rows: string[][]; caption?: string }
   | BarChartBlock
   | ImageBlock;
@@ -68,6 +69,8 @@ export interface FaqItem {
 }
 
 export interface SourceItem {
+  /** Starts a group of sources: the label shown over this source and the ones after it ("OpenAI") */
+  group?: string;
   /** Title, publisher and date as the post cites them */
   title: string;
   url: string;

@@ -325,6 +325,8 @@ const content: GlossaryContent = {
     '/services/ai-strategy': 'DI diegimas ir strategija',
     '/services/ai-product-development': 'DI produktų kūrimas',
     '/services/ai-training': 'Dirbtinio intelekto mokymai įmonėms',
+    '/blog/ai-act-for-companies': 'DI aktas įmonėms',
+    '/blog/choosing-ai-tools-for-business': 'Kurį DI įrankį rinktis įmonei',
     '/blog/ai-context-engineering': 'Konteksto inžinerijos vadovas',
     '/blog/working-with-ai': 'Darbas su dirbtiniu intelektu',
     '/blog/ai-security-risks': 'DI saugumas: OWASP LLM Top 10',

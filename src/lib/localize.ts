@@ -30,6 +30,8 @@ export const BILINGUAL_PATHS: ReadonlySet<string> = new Set([
   // AI training for companies, a service page outside the six
   '/services/ai-training',
   // The AI posts
+  '/blog/ai-act-for-companies',
+  '/blog/choosing-ai-tools-for-business',
   '/blog/ai-use-policy',
   '/blog/ai-adoption-lithuania',
   '/blog/ai-context-engineering',

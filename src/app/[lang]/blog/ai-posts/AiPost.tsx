@@ -1,4 +1,4 @@
-import type { ReactElement, ReactNode } from 'react';
+import { Fragment, type ReactElement, type ReactNode } from 'react';
 import LocalLink from '@/app/components/LocalLink';
 import RelatedArticles from '@/app/components/RelatedArticles';
 import StructuredData from '@/app/components/StructuredData';
@@ -9,7 +9,7 @@ import { founderAnchor } from '@/lib/seo/structured-data';
 import { AI_POST_ART, AI_POST_CONTENT } from '.';
 import BarChart, { DataTable } from './BarChart';
 import { aiPostSchemas } from './seo';
-import type { Block, Inline, PostLang } from './types';
+import type { Block, Inline, PostLang, SourceItem } from './types';
 
 /** Fixed words around the post text, per language */
 const TEXT: Record<PostLang, { contents: string; newTab: string; fullSize: string }> = {
@@ -111,11 +111,16 @@ function renderBlock(block: Block, index: number, lang: PostLang): ReactElement 
             {block.caption && <caption className="sr-only">{block.caption}</caption>}
             <thead>
               <tr>
-                {block.head.map((cell, cellIndex) => (
-                  <th key={cellIndex} scope="col">
-                    {cell}
-                  </th>
-                ))}
+                {block.head.map((cell, cellIndex) =>
+                  // The blank corner over the row labels is no header: screen readers would announce an empty one
+                  cell ? (
+                    <th key={cellIndex} scope="col">
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={cellIndex} />
+                  )
+                )}
               </tr>
             </thead>
             <tbody>
@@ -169,6 +174,15 @@ interface AiPostProps {
 /** A contents entry for each H2 among the blocks */
 function headings(blocks: readonly Block[]): Array<{ href: string; label: string }> {
   return blocks.flatMap((block) => (block.type === 'h2' ? [{ href: `#${block.id}`, label: block.text }] : []));
+}
+
+/** The sources in runs, a new one at each source that names a group; a post without groups has one run */
+function sourceGroups(items: readonly SourceItem[]): SourceItem[][] {
+  return items.reduce<SourceItem[][]>((groups, item) => {
+    if (item.group || groups.length === 0) groups.push([]);
+    groups[groups.length - 1]!.push(item);
+    return groups;
+  }, []);
 }
 
 /**
@@ -257,25 +271,34 @@ export default function AiPost({ slug, lang }: AiPostProps): ReactElement {
 
         <h2 id="sources">{content.sources.heading}</h2>
         {content.sources.note && <p>{content.sources.note}</p>}
-        <ul>
-          {content.sources.items.map((source, index) => {
-            const english = englishPart(source.title, englishSources.get(source.url));
-            return (
-              <li key={index}>
-                <OutsideLink href={source.url} lang={lang}>
-                  {english ? (
-                    <>
-                      <span lang="en">{english}</span>
-                      {source.title.slice(english.length)}
-                    </>
-                  ) : (
-                    source.title
-                  )}
-                </OutsideLink>
-              </li>
-            );
-          })}
-        </ul>
+        {sourceGroups(content.sources.items).map((group, groupIndex) => (
+          <Fragment key={groupIndex}>
+            {group[0]?.group && (
+              <p>
+                <strong>{group[0].group}</strong>
+              </p>
+            )}
+            <ul>
+              {group.map((source, index) => {
+                const english = englishPart(source.title, englishSources.get(source.url));
+                return (
+                  <li key={index}>
+                    <OutsideLink href={source.url} lang={lang}>
+                      {english ? (
+                        <>
+                          <span lang="en">{english}</span>
+                          {source.title.slice(english.length)}
+                        </>
+                      ) : (
+                        source.title
+                      )}
+                    </OutsideLink>
+                  </li>
+                );
+              })}
+            </ul>
+          </Fragment>
+        ))}
 
         <RelatedArticles currentSlug={slug} lang={lang} />
       </BlogPostLayout>

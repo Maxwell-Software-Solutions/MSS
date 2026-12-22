@@ -28,11 +28,16 @@ export const AI_ADOPTION_LITHUANIA_PUBLISHED = '2026-12-11';
 /** Publication day of the AI use policy post: the day it goes live (never a future day). */
 export const AI_USE_POLICY_PUBLISHED = '2026-12-17';
 
+/** Publication day of the AI Act and AI tool choice posts: the day they go live (never a future day). */
+export const AI_ACT_AND_TOOLS_PUBLISHED = '2026-12-22';
+
 /** Author of the AI posts: his Person node and card are on /about (#mantas-maxwell-brasiunas). */
 export const AI_POSTS_AUTHOR = 'Mantas Maxwell Brasiunas';
 
 /** Slugs of the AI posts, newest first (this is the blog index order). */
 export const AI_POST_SLUGS = [
+  'ai-act-for-companies',
+  'choosing-ai-tools-for-business',
   'ai-use-policy',
   'ai-adoption-lithuania',
   'ai-context-engineering',
@@ -91,8 +96,105 @@ const common = (slug: AiPostSlug, published: string = AI_POSTS_PUBLISHED) =>
  * @constant
  */
 export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
+  'ai-act-for-companies': {
+    ...common('ai-act-for-companies', AI_ACT_AND_TOOLS_PUBLISHED),
+    title: 'EU AI Act for Companies: What You Actually Need to Do',
+    seoTitle: 'EU AI Act for Companies: What You Need to Do',
+    description:
+      'What the EU AI Act means for a company using ChatGPT, Copilot or its own AI: your role, risk tier, AI literacy, transparency and supervision in Lithuania.',
+    excerpt:
+      'A practical checklist for companies that use AI: whether you are a provider or a deployer, which risk tier your use falls into, what to do now, what to document, what you do not need to do, and who supervises compliance with the AI Act in Lithuania from 1 December 2026.',
+    keywords: [
+      'EU AI Act for companies',
+      'AI Act obligations for deployers',
+      'AI Act Article 4 AI literacy',
+      'AI Act Article 50 transparency',
+      'AI Act Annex III high-risk',
+      'AI Act postponed',
+      'AI Act penalties',
+      'AI Act market surveillance authority Lithuania',
+      'provider or deployer AI Act',
+      'Digital Omnibus on AI',
+    ],
+    readTime: '21 min read',
+    category: 'AI for Business',
+    tags: ['EU AI Act', 'AI literacy', 'High-risk AI', 'Transparency obligations', 'Compliance', 'Lithuania'],
+    lt: {
+      title: 'DI aktas įmonėms: ką tikrai reikia padaryti',
+      seoTitle: 'ES DI aktas įmonėms: ką tikrai reikia padaryti',
+      description:
+        'ES dirbtinio intelekto aktas įmonėms: ar esate diegėjas, kas privaloma jau dabar ir nuo 2027 m., ko daryti nereikia ir kas tai prižiūri Lietuvoje.',
+      excerpt:
+        'Praktinis kontrolinis sąrašas Lietuvos įmonei: ar esate DI tiekėjas, ar diegėjas, kuriam rizikos lygiui priklauso jūsų DI naudojimas, ką reikia padaryti jau dabar, ką dokumentuoti, ko daryti nereikia ir kas Lietuvoje prižiūri DI akto laikymąsi nuo 2026 m. gruodžio 1 d.',
+      category: 'DI verslui',
+      readTime: '19 min. skaitymo',
+      tags: ['DI aktas', 'DI raštingumas', 'Didelės rizikos DI', 'Skaidrumo pareigos', 'Atitiktis', 'Lietuva'],
+      keywords: [
+        'DI aktas įmonėms',
+        'dirbtinio intelekto aktas įmonėms',
+        'DI aktas',
+        'ES dirbtinio intelekto aktas',
+        'dirbtinio intelekto aktas',
+        'DI raštingumas',
+        'aukštos rizikos DI sistemos',
+        'didelės rizikos DI sistemos',
+        'DI akto įgyvendinimo įstatymas',
+        'DI tiekėjas ir diegėjas',
+        'DI akto baudos',
+        'DI akto 50 straipsnis',
+      ],
+    },
+  },
+  'choosing-ai-tools-for-business': {
+    ...common('choosing-ai-tools-for-business', AI_ACT_AND_TOOLS_PUBLISHED),
+    title: 'Choosing an AI Tool for Your Company: ChatGPT, Copilot, Gemini or Claude',
+    seoTitle: 'ChatGPT, Copilot, Gemini or Claude for Business',
+    description:
+      'How to choose ChatGPT, Copilot, Gemini or Claude for your company: business accounts, model training, chat retention, EU data, admin controls and Lithuanian.',
+    excerpt:
+      'A practical guide for companies: what OpenAI, Anthropic, Microsoft and Google say about their plans for business, model training, chat retention, EU data location, admin controls, Microsoft 365, Google Workspace and Lithuanian.',
+    keywords: [
+      'choosing an AI tool for business',
+      'ChatGPT vs Copilot vs Gemini vs Claude for business',
+      'ChatGPT Business',
+      'Microsoft Copilot Chat vs Microsoft 365 Copilot',
+      'Gemini in Google Workspace',
+      'Claude Team and Enterprise',
+      'AI tools EU data residency',
+      'do AI tools train on company data',
+      'AI use policy',
+    ],
+    readTime: '18 min read',
+    category: 'AI for Business',
+    tags: ['AI tools', 'ChatGPT', 'Microsoft Copilot', 'Gemini', 'Claude', 'Data protection', 'Lithuania'],
+    lt: {
+      title: 'Kurį DI įrankį rinktis įmonei: ChatGPT, Copilot, Gemini ar Claude',
+      seoTitle: 'ChatGPT, Copilot, Gemini ar Claude verslui',
+      description:
+        'Kaip įmonei rinktis ChatGPT, Copilot, Gemini ar Claude: verslo paskyros, modelių mokymas, pokalbių saugojimas, duomenys ES, administravimas ir lietuvių kalba.',
+      excerpt:
+        'Praktinis vadovas įmonei: ką OpenAI, Anthropic, Microsoft ir Google patys rašo apie verslui skirtus planus, modelių mokymą, pokalbių saugojimą, duomenis ES, administravimą, Microsoft 365, Google Workspace ir lietuvių kalbą.',
+      category: 'DI verslui',
+      readTime: '15 min. skaitymo',
+      tags: ['DI įrankiai', 'ChatGPT', 'Microsoft Copilot', 'Gemini', 'Claude', 'Duomenų apsauga', 'Lietuva'],
+      keywords: [
+        'kurį DI įrankį rinktis įmonei',
+        'DI įrankiai įmonei',
+        'ChatGPT verslui',
+        'Microsoft Copilot kas tai',
+        'Copilot Chat ir Microsoft 365 Copilot',
+        'Gemini Google Workspace',
+        'Claude Team ir Enterprise',
+        'DI įrankiai ir duomenys ES',
+        'DI įrankiai lietuviškai',
+        'DI naudojimo tvarka',
+      ],
+    },
+  },
   'ai-use-policy': {
     ...common('ai-use-policy', AI_USE_POLICY_PUBLISHED),
+    // Links to the AI Act and AI tool choice posts added
+    modifiedTime: '2026-12-22',
     title: 'AI Use Policy for a Company: A Template You Can Adapt',
     seoTitle: 'AI Use Policy Template for Companies',
     description:

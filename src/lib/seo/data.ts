@@ -433,8 +433,8 @@ export const PAGES: Record<string, PageMetadata> = {
       'Practical articles on putting AI to work in a business and on building reliable software: AI agents, data security, testing, refactoring and CI/CD.',
     keywords: ['AI for business', 'AI agents', 'data security for AI', ...KEYWORD_SETS.architecture, ...KEYWORD_SETS.testing, 'software engineering blog'],
     canonical: '/blog',
-    // 17 Dec 2026: the AI adoption data post's card, with Eurostat's 2026 figures
-    modifiedTime: '2026-12-17',
+    // 22 Dec 2026: the cards of the AI Act and AI tool choice posts
+    modifiedTime: '2026-12-22',
     lt: {
       title: 'Straipsniai apie DI ir programinės įrangos kūrimą',
       description:
@@ -458,7 +458,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinio intelekto terminai',
     ],
     canonical: '/ai-glossary',
-    // 18 Dec 2026: the AI literacy term links the AI training page first
+    // 22 Dec 2026: links to the AI training page and to the AI Act and AI tool choice posts
     modifiedTime: '2026-12-22',
     lt: {
       title: 'Dirbtinio intelekto terminų žodynas verslui',

@@ -208,7 +208,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Vendor settings cover only what the vendor keeps. The copies in your own systems are your responsibility.',
+        'Vendor settings cover only what the vendor keeps. The copies in your own systems are your responsibility. These are the terms of the business APIs; for the chat tools your staff use, see our article ',
+        { link: 'Choosing an AI tool for your company', href: '/blog/choosing-ai-tools-for-business' },
+        '.',
       ],
     },
     {
@@ -412,7 +414,9 @@ const content: AiPostContent = {
         { link: 'deployer', href: '/ai-glossary#provider-and-deployer' },
         ' under the AI Act, so the AI literacy duty already applies. As reworded in July 2026, providers and deployers must "take measures to support the development of AI literacy of their staff", without having to guarantee any specific level. Start with a ',
         { link: 'short staff session', href: '/services/ai-training' },
-        ' on which data may go into which tool. If you use AI in employment or another Annex III area, prepare before December 2027.',
+        ' on which data may go into which tool. If you use AI in employment or another Annex III area, prepare before December 2027. What the AI Act means for a company and what to do now is in our article ',
+        { link: 'EU AI Act for companies: what you actually need to do', href: '/blog/ai-act-for-companies' },
+        '.',
       ],
     },
     {

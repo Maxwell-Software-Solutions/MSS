@@ -4,10 +4,22 @@ import type { PostLang } from './types';
 /**
  * A 40 to 70 word description of each AI post, per language, used only in /llms-full.txt (the pages do not show it).
  * It says what the post covers; the claims AI assistants may quote come from the post itself ("In short" and the key
- * points). Written with the key points on 11 Dec 2026, the two with Eurostat figures updated on 17 Dec 2026; keep it
- * in step when a post's scope changes.
+ * points). Written with the key points on 11 Dec 2026, the two with Eurostat figures updated on 17 Dec 2026; the AI Act
+ * and AI tool choice ones are the posts' approved excerpts. Keep it in step when a post's scope changes.
  */
 export const AI_POST_SUMMARIES: Readonly<Record<AiPostSlug, Readonly<Record<PostLang, string>>>> = {
+  'ai-act-for-companies': {
+    en:
+      'A practical checklist for companies that use AI: whether you are a provider or a deployer, which risk tier your use falls into, what to do now, what to document, what you do not need to do, and who supervises compliance with the AI Act in Lithuania from 1 December 2026.',
+    lt:
+      'Praktinis kontrolinis sąrašas Lietuvos įmonei: ar esate DI tiekėjas, ar diegėjas, kuriam rizikos lygiui priklauso jūsų DI naudojimas, ką reikia padaryti jau dabar, ką dokumentuoti, ko daryti nereikia ir kas Lietuvoje prižiūri DI akto laikymąsi nuo 2026 m. gruodžio 1 d.',
+  },
+  'choosing-ai-tools-for-business': {
+    en:
+      'A practical guide for companies: what OpenAI, Anthropic, Microsoft and Google say about their plans for business, model training, chat retention, EU data location, admin controls, Microsoft 365, Google Workspace and Lithuanian. When you choose an AI tool for your company, start with two questions: where will your data live, and who will manage the tool?',
+    lt:
+      'Praktinis vadovas įmonei: ką OpenAI, Anthropic, Microsoft ir Google patys rašo apie verslui skirtus planus, modelių mokymą, pokalbių saugojimą, duomenis ES, administravimą, Microsoft 365, Google Workspace ir lietuvių kalbą. Rinkdamiesi dirbtinio intelekto (DI) įrankį įmonei, pradėkite nuo dviejų klausimų: kur bus jūsų duomenys ir kas valdys įrankį.',
+  },
   'ai-use-policy': {
     en:
       'Ten rules for using AI in a company, as a template to copy or download and adapt, each with an example and a reason. It explains what employers in Lithuania must do before the policy takes effect (inform and consult the works council, publish it), what changes on 1 January 2027 for automated monitoring of employees, and how to keep a list of approved AI tools. Not legal advice.',

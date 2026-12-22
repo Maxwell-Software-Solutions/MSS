@@ -304,6 +304,8 @@ const content: GlossaryContent = {
     '/services/ai-strategy': 'AI adoption and strategy',
     '/services/ai-product-development': 'AI product development',
     '/services/ai-training': 'AI training for companies',
+    '/blog/ai-act-for-companies': 'EU AI Act for companies',
+    '/blog/choosing-ai-tools-for-business': 'Choosing an AI tool for your company',
     '/blog/ai-context-engineering': 'Context engineering: AI context for business',
     '/blog/working-with-ai': 'Working with AI',
     '/blog/ai-security-risks': 'AI security risks: the OWASP LLM Top 10',

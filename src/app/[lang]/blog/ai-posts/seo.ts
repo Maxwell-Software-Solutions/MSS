@@ -10,7 +10,7 @@ import {
   type JsonLdNode,
 } from '@/lib/seo/structured-data';
 import { languageAlternates } from '@/lib/seo/utils';
-import { AI_POST_ART } from '.';
+import { AI_POST_ART, AI_POST_CONTENT } from '.';
 import { adoptionDataSchemas } from './adoption-data';
 import type { FaqItem, PostLang } from './types';
 
@@ -87,10 +87,47 @@ export function aiPostMetadata(slug: AiPostSlug, lang: PostLang): Metadata {
 }
 
 /**
+ * What a post is about, for its BlogPosting node: the AI Act post names the two laws it explains and cites its sources;
+ * the tool choice post names the four products it compares (names only: no Review or rating, the post ranks nothing).
+ */
+function subject(slug: AiPostSlug, lang: PostLang): Record<string, unknown> {
+  if (slug === 'ai-act-for-companies') {
+    return {
+      about: [
+        {
+          '@type': 'Legislation',
+          name:
+            lang === 'lt'
+              ? 'Reglamentas (ES) 2024/1689 (Dirbtinio intelekto aktas)'
+              : 'Regulation (EU) 2024/1689 (Artificial Intelligence Act)',
+          legislationIdentifier: '32024R1689',
+          legislationJurisdiction: 'EU',
+          sameAs: 'http://data.europa.eu/eli/reg/2024/1689/oj',
+        },
+        {
+          '@type': 'Legislation',
+          name: 'Įstatymas dėl Europos Sąjungos Dirbtinio intelekto akto įgyvendinimo',
+          legislationIdentifier: 'XV-1250',
+          legislationDate: '2026-11-05',
+          legislationJurisdiction: 'LT',
+          sameAs: 'https://data.e-tar.lt/eli/valst/ist/tar/2026/18063/op',
+        },
+      ],
+      citation: AI_POST_CONTENT[slug][lang].sources.items.map(({ title, url }) => ({ '@type': 'CreativeWork', name: title, url })),
+    };
+  }
+  if (slug === 'choosing-ai-tools-for-business') {
+    return { mentions: ['ChatGPT', 'Claude', 'Microsoft Copilot', 'Gemini'].map((name) => ({ '@type': 'Thing', name })) };
+  }
+  return {};
+}
+
+/**
  * JSON-LD of an AI post version: BreadcrumbList (Lithuanian names and addresses on the Lithuanian version), the
  * WebPage (as on the site's other bilingual pages: its language, breadcrumb, main picture and the other language
  * version), BlogPosting with the Person author and the version's language as the page's main entity, and FAQPage from
- * the FAQ items the page shows. The data post adds its chart (ImageObject) and its data file (Dataset).
+ * the FAQ items the page shows. The data post adds its chart (ImageObject) and its data file (Dataset); the AI Act and
+ * tool choice posts say in BlogPosting what they are about.
  *
  * BlogPosting comes from the registry's generator; the Lithuanian version swaps in its own address, headline,
  * description, section, keywords and language. Both nodes name the post's hero art as their picture, not the share image:
@@ -145,6 +182,7 @@ export function aiPostSchemas(slug: AiPostSlug, lang: PostLang, faq: readonly Fa
     articleSection: category,
     keywords: tags,
     image: { '@type': 'ImageObject', ...art },
+    ...subject(slug, lang),
   };
 
   const faqPage = generateFAQSchema(faq, { id: `${url}#faq`, lang });

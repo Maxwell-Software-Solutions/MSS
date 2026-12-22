@@ -11,9 +11,11 @@ import { GLOSSARY_TERM_IDS } from '../../ai-glossary/structure';
 import { AI_POST_ART, AI_POST_CONTENT } from '.';
 import { englishPart } from './AiPost';
 import type { Inline, PostLang } from './types';
+import ActPage, { generateMetadata as actMetadata } from '../ai-act-for-companies/page';
 import AdoptionPage, { generateMetadata as adoptionMetadata } from '../ai-adoption-lithuania/page';
 import AgentsPage, { generateMetadata as agentsMetadata } from '../ai-agents-for-business/page';
 import AutomationPage, { generateMetadata as automationMetadata } from '../ai-business-process-automation/page';
+import ChoosingPage, { generateMetadata as choosingMetadata } from '../choosing-ai-tools-for-business/page';
 import ContextPage, { generateMetadata as contextMetadata } from '../ai-context-engineering/page';
 import SoftwarePage, { generateMetadata as softwareMetadata } from '../ai-in-software-development/page';
 import SecurityPage, { generateMetadata as securityMetadata } from '../ai-security-risks/page';
@@ -37,6 +39,8 @@ jest.mock('@/lib/seo/data', () => {
 type PageProps = { params: Promise<{ lang: string }> };
 
 const pages: Record<AiPostSlug, [(props: PageProps) => Promise<ReactElement>, (props: PageProps) => Promise<Metadata>]> = {
+  'ai-act-for-companies': [ActPage, actMetadata],
+  'choosing-ai-tools-for-business': [ChoosingPage, choosingMetadata],
   'ai-use-policy': [PolicyPage, policyMetadata],
   'ai-adoption-lithuania': [AdoptionPage, adoptionMetadata],
   'ai-agents-for-business': [AgentsPage, agentsMetadata],
@@ -60,6 +64,8 @@ type PublishedDay = '2026-12-10' | '2026-12-11' | '2026-12-17' | '2026-12-22';
 const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = {
   'ai-adoption-lithuania': '2026-12-11',
   'ai-use-policy': '2026-12-17',
+  'ai-act-for-companies': '2026-12-22',
+  'choosing-ai-tools-for-business': '2026-12-22',
 };
 const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-12-10';
 /**
@@ -69,13 +75,15 @@ const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-1
  * 13 platforms; AI in software development AI-assisted coding and the lifecycle; context engineering prompt
  * engineering, tools and memory and long tasks; working with AI a section on
  * agents; and the three security posts the AI Guard facts and ratings (Datadog), the EU rules (AI security risks) and
- * the data processing agreement and transfers (data security).
+ * the data processing agreement and transfers (data security). The AI use policy gained links to the AI Act and AI tool
+ * choice posts.
  */
 const UPDATED: Partial<Record<AiPostSlug, PublishedDay>> = {
   'ai-adoption-lithuania': '2026-12-17',
   'ai-agents-for-business': '2026-12-22',
   'ai-business-process-automation': '2026-12-22',
   'ai-security-risks': '2026-12-22',
+  'ai-use-policy': '2026-12-22',
   'data-security-for-ai': '2026-12-22',
   'datadog-ai-security-monitoring': '2026-12-22',
   'working-with-ai': '2026-12-22',
@@ -94,6 +102,8 @@ const SHOWN_DATE: Record<PublishedDay, Record<PostLang, string>> = {
 
 /** The service page each post's "/services" link leads to */
 const SERVICE_PAGE: Record<AiPostSlug, string> = {
+  'ai-act-for-companies': '/services/ai-strategy',
+  'choosing-ai-tools-for-business': '/services/ai-strategy',
   'ai-use-policy': '/services/ai-strategy',
   'ai-adoption-lithuania': '/services/ai-strategy',
   'ai-agents-for-business': '/services/ai-agents',
@@ -188,6 +198,15 @@ describe('AI post registry entries', () => {
       expect(terms(slug, 'lt')).toEqual(terms(slug, 'en'));
       for (const term of terms(slug, 'en')) expect(GLOSSARY_TERM_IDS).toContain(term);
     }
+  });
+
+  it.each(versions)('%s (%s): links to parts of other AI posts lead to headings that exist there', (slug, lang) => {
+    const links = [...JSON.stringify(AI_POST_CONTENT[slug][lang]).matchAll(/"href":"\/blog\/([a-z0-9-]+)#([a-z0-9-]+)"/g)];
+    const missing = links.filter(([, post, id]) => {
+      const { body } = AI_POST_CONTENT[post as AiPostSlug][lang];
+      return !body.some((block) => 'id' in block && block.id === id);
+    });
+    expect(missing.map(([link]) => link)).toEqual([]);
   });
 
   it('gives every version its own title and description', () => {
@@ -295,6 +314,10 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
     expect(text).toContain(content.keyPoints.heading);
     for (const item of content.keyPoints.items) expect(text).toContain(item);
     for (const source of content.sources.items) expect(text).toContain(source.title);
+    // The labels of grouped sources, in order, each right over a list
+    const labels = Array.from(container.querySelectorAll('h2#sources ~ p > strong:only-child'));
+    expect(labels.map((label) => label.textContent)).toEqual(content.sources.items.flatMap(({ group }) => group ?? []));
+    for (const label of labels) expect(label.parentElement?.nextElementSibling?.tagName).toBe('UL');
     expect(container.querySelector('.article-art img')).toHaveAttribute('src', AI_POST_ART[slug].src);
     expect(container.querySelector('.article-art img')).toHaveAttribute('alt', AI_POST_ART[slug].alt[lang]);
     expect(container.querySelector('.article-art img')).toHaveAttribute('fetchpriority', 'high');
@@ -492,6 +515,28 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
   it('has no accessibility violations', async () => {
     const { container } = await renderPost(slug, lang);
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('what the AI Act and AI tool choice posts are about, in BlogPosting', () => {
+  const posting = async (slug: AiPostSlug, lang: PostLang): Promise<Record<string, unknown>> =>
+    jsonLd((await renderPost(slug, lang)).container).find((node) => node['@type'] === 'BlogPosting')!;
+
+  it.each(['en', 'lt'] as const)('AI Act (%s): names the regulation and the Lithuanian law, and cites the sources shown', async (lang) => {
+    const node = await posting('ai-act-for-companies', lang);
+    expect(node['about']).toMatchObject([
+      { '@type': 'Legislation', legislationIdentifier: '32024R1689', legislationJurisdiction: 'EU' },
+      { '@type': 'Legislation', legislationIdentifier: 'XV-1250', legislationDate: '2026-11-05', legislationJurisdiction: 'LT' },
+    ]);
+    expect(node['citation']).toEqual(
+      AI_POST_CONTENT['ai-act-for-companies'][lang].sources.items.map(({ title, url }) => ({ '@type': 'CreativeWork', name: title, url }))
+    );
+  });
+
+  it.each(['en', 'lt'] as const)('AI tool choice (%s): names the four products and carries no review or rating', async (lang) => {
+    const node = await posting('choosing-ai-tools-for-business', lang);
+    expect(node['mentions']).toEqual(['ChatGPT', 'Claude', 'Microsoft Copilot', 'Gemini'].map((name) => ({ '@type': 'Thing', name })));
+    expect(JSON.stringify(node)).not.toMatch(/Review|Rating/);
   });
 });
 

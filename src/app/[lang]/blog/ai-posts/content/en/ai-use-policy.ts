@@ -6,6 +6,7 @@ import type { AiPostContent } from '../../types';
  * legal statements were read on 17 Dec 2026 in the official texts listed under `sources`; where the page gives our
  * reading of the law, it says so. The text to copy runs from the H3 to the next H2: numbered paragraphs (the numbers
  * survive a plain-text paste), no links and no references. policy-docx.ts builds the Word file from the same blocks.
+ * On 22 Dec 2026: links to the AI Act post ("Training") and the AI tool choice post ("Check the vendor's terms").
  */
 const content: AiPostContent = {
   lang: 'en',
@@ -195,7 +196,9 @@ const content: AiPostContent = {
           { strong: 'Training.' },
           ' The AI Act requires measures that support the ',
           { link: 'AI literacy', href: '/ai-glossary#ai-literacy' },
-          " of staff, but sets neither a form of training nor a level of knowledge. The European Commission says no certificate is needed and organisations can keep an internal record. Training is good practice: Lithuania's Communications Regulatory Authority (RRT) advises organising it, and NKSC suggests repeating it at least once a year.",
+          " of staff, but sets neither a form of training nor a level of knowledge. The European Commission says no certificate is needed and organisations can keep an internal record. Training is good practice: Lithuania's Communications Regulatory Authority (RRT) advises organising it, and NKSC suggests repeating it at least once a year. What else the AI Act asks of a company is in our article ",
+          { link: 'EU AI Act for companies: what you actually need to do', href: '/blog/ai-act-for-companies' },
+          '.',
         ],
         [
           { strong: 'Mistakes and incidents.' },
@@ -259,6 +262,8 @@ const content: AiPostContent = {
           { strong: "Check the vendor's terms:" },
           ' whether data is used to train models, how long it is kept and where it is processed. We compare the large vendors in our ',
           { link: 'article on data security', href: '/blog/data-security-for-ai' },
+          '. How to choose the tool itself is in our article ',
+          { link: 'Choosing an AI tool for your company', href: '/blog/choosing-ai-tools-for-business' },
           '.',
         ],
         [

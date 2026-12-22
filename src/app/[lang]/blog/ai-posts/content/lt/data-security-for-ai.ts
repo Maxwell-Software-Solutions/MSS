@@ -227,7 +227,11 @@ const content: AiPostContent = {
     },
     {
       type: 'p',
-      content: ['Tiekėjo nustatymai apima tik tai, ką saugo tiekėjas. Už kopijas jūsų pačių sistemose atsakote jūs.'],
+      content: [
+        'Tiekėjo nustatymai apima tik tai, ką saugo tiekėjas. Už kopijas jūsų pačių sistemose atsakote jūs. Čia aprašytos verslui skirtų API sąlygos, o apie pokalbių įrankius, kuriais naudojasi darbuotojai, rašome straipsnyje ',
+        { link: 'Kurį DI įrankį rinktis įmonei', href: '/blog/choosing-ai-tools-for-business' },
+        '.',
+      ],
     },
     {
       type: 'h2',
@@ -430,7 +434,9 @@ const content: AiPostContent = {
         { link: 'diegėju', href: '/ai-glossary#provider-and-deployer' },
         ', todėl pareiga rūpintis raštingumu DI srityje jai jau taikoma. Pagal 2026 m. liepą pakeistą formuluotę tiekėjai ir diegėjai turi imtis priemonių, kurios padėtų jų darbuotojams ugdyti raštingumą DI srityje, tačiau neprivalo užtikrinti konkretaus lygio. Pradėkite nuo ',
         { link: 'trumpo darbuotojų mokymo', href: '/services/ai-training' },
-        ' apie tai, kokius duomenis į kurį įrankį galima įkelti. Jei DI naudojate užimtumo ar kitoje III priedo srityje, pasirenkite iki 2027 m. gruodžio.',
+        ' apie tai, kokius duomenis į kurį įrankį galima įkelti. Jei DI naudojate užimtumo ar kitoje III priedo srityje, pasirenkite iki 2027 m. gruodžio. Ką DI aktas reiškia įmonei ir ką padaryti dabar, rašome straipsnyje ',
+        { link: 'DI aktas įmonėms: ką tikrai reikia padaryti', href: '/blog/ai-act-for-companies' },
+        '.',
       ],
     },
     {

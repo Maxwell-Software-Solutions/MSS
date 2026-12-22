@@ -6,6 +6,7 @@ import type { AiPostContent } from '../../types';
  * official texts listed under `sources`; where the page gives our reading of the law, it says so. The text to copy
  * runs from the H3 to the next H2: numbered paragraphs (the numbers survive a plain-text paste), no links and no
  * references. policy-docx.ts builds the Word file from the same blocks.
+ * On 22 Dec 2026: links to the AI Act post ("Mokymai") and the AI tool choice post ("Patikrinkite tiekėjo sąlygas").
  */
 const content: AiPostContent = {
   lang: 'lt',
@@ -203,7 +204,9 @@ const content: AiPostContent = {
           { strong: 'Mokymai.' },
           ' DI aktas reikalauja imtis priemonių, kurios padėtų ugdyti darbuotojų ',
           { link: 'raštingumą DI srityje', href: '/ai-glossary#ai-literacy' },
-          ', bet nenustato nei mokymų formos, nei žinių lygio. Europos Komisija nurodo, kad sertifikato nereikia, o mokymų apskaitą organizacija gali tvarkyti pati. Mokymai yra geroji praktika: juos rengti pataria Ryšių reguliavimo tarnyba (RRT), o NKSC siūlo kartoti bent kartą per metus.',
+          ', bet nenustato nei mokymų formos, nei žinių lygio. Europos Komisija nurodo, kad sertifikato nereikia, o mokymų apskaitą organizacija gali tvarkyti pati. Mokymai yra geroji praktika: juos rengti pataria Ryšių reguliavimo tarnyba (RRT), o NKSC siūlo kartoti bent kartą per metus. Kokias dar pareigas DI aktas nustato įmonei, rašome straipsnyje ',
+          { link: 'DI aktas įmonėms: ką tikrai reikia padaryti', href: '/blog/ai-act-for-companies' },
+          '.',
         ],
         [
           { strong: 'Klaidos ir incidentai.' },
@@ -270,6 +273,8 @@ const content: AiPostContent = {
           { strong: 'Patikrinkite tiekėjo sąlygas:' },
           ' ar duomenys naudojami modeliams mokyti, kiek laiko jie saugomi ir kur tvarkomi. Didžiųjų tiekėjų sąlygas palyginome ',
           { link: 'straipsnyje apie duomenų saugumą', href: '/blog/data-security-for-ai' },
+          '. Kaip pasirinkti patį įrankį, rašome straipsnyje ',
+          { link: 'Kurį DI įrankį rinktis įmonei', href: '/blog/choosing-ai-tools-for-business' },
           '.',
         ],
         [
