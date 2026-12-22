@@ -55,7 +55,7 @@ const PERSON_ID = `${SITE}/about#mantas-maxwell-brasiunas`;
 const DASHES = /[–—]/;
 
 /** A day the AI posts were published or changed on */
-type PublishedDay = '2026-12-10' | '2026-12-11' | '2026-12-17' | '2026-12-18';
+type PublishedDay = '2026-12-10' | '2026-12-11' | '2026-12-17' | '2026-12-22';
 /** Publication day of each AI post: the first eight share 10 December 2026 */
 const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = {
   'ai-adoption-lithuania': '2026-12-11',
@@ -71,12 +71,12 @@ const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-1
  */
 const UPDATED: Partial<Record<AiPostSlug, PublishedDay>> = {
   'ai-adoption-lithuania': '2026-12-17',
-  'ai-agents-for-business': '2026-12-18',
-  'ai-business-process-automation': '2026-12-18',
+  'ai-agents-for-business': '2026-12-22',
+  'ai-business-process-automation': '2026-12-22',
   'data-security-for-ai': '2026-12-17',
-  'working-with-ai': '2026-12-18',
-  'ai-context-engineering': '2026-12-18',
-  'ai-in-software-development': '2026-12-18',
+  'working-with-ai': '2026-12-22',
+  'ai-context-engineering': '2026-12-22',
+  'ai-in-software-development': '2026-12-22',
 };
 const updated = (slug: AiPostSlug): PublishedDay => UPDATED[slug] ?? published(slug);
 
@@ -85,7 +85,7 @@ const SHOWN_DATE: Record<PublishedDay, Record<PostLang, string>> = {
   '2026-12-10': { en: 'December 10, 2026', lt: '2026 m. gruodžio 10 d.' },
   '2026-12-11': { en: 'December 11, 2026', lt: '2026 m. gruodžio 11 d.' },
   '2026-12-17': { en: 'December 17, 2026', lt: '2026 m. gruodžio 17 d.' },
-  '2026-12-18': { en: 'December 18, 2026', lt: '2026 m. gruodžio 18 d.' },
+  '2026-12-22': { en: 'December 22, 2026', lt: '2026 m. gruodžio 22 d.' },
 };
 
 /** The service page each post's "/services" link leads to */

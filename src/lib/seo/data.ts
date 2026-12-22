@@ -276,7 +276,7 @@ export const PAGES: Record<string, PageMetadata> = {
     keywords: [...KEYWORD_SETS.ai, 'AI agents Vilnius', 'AI services Lithuania', ...KEYWORD_SETS.core, 'code quality audit Vilnius'],
     canonical: '/services',
     // 18 Dec 2026: the AI strategy section links the AI training page
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
     lt: {
       title: 'DI ir programinės įrangos kūrimo paslaugos',
       description:
@@ -315,7 +315,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'DI agentų kūrimas verslui',
     ],
     canonical: '/services/ai-agents',
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
     lt: {
       title: 'DI agentų kūrimas verslui Lietuvoje ir ES',
       description:
@@ -335,7 +335,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'verslo procesų automatizavimas su DI',
     ],
     canonical: '/services/process-automation',
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
     lt: {
       title: 'Verslo procesų automatizavimo paslaugos su DI',
       description:
@@ -372,7 +372,7 @@ export const PAGES: Record<string, PageMetadata> = {
     ],
     canonical: '/services/ai-strategy',
     // 18 Dec 2026: the training question links the AI training page
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
     lt: {
       title: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje',
       description:
@@ -406,7 +406,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinio intelekto mokymai įmonėms',
     ],
     canonical: '/services/ai-training',
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
     lt: {
       title: 'Dirbtinio intelekto mokymai įmonėms ir vadovams',
       description:
@@ -459,7 +459,7 @@ export const PAGES: Record<string, PageMetadata> = {
     ],
     canonical: '/ai-glossary',
     // 18 Dec 2026: the AI literacy term links the AI training page first
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
     lt: {
       title: 'Dirbtinio intelekto terminų žodynas verslui',
       description:
@@ -538,7 +538,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Compare five software engineering packages: Code Health Audit, Sprint-in-a-Box, Engineering Partner Retainer, CI/CD Accelerator and Fractional CTO.',
     keywords: ['engineering service packages', 'code audit package', 'software retainer', ...KEYWORD_SETS.core],
     canonical: '/services/packages',
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
   },
   advisory: {
     title: 'CTO-in-a-Box: Async Advice for Startup Founders',
@@ -564,7 +564,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Independent code audit of architecture, tests, CI/CD, security, performance and technical debt. Written report and prioritised roadmap in 5 business days.',
     keywords: ['code audit services', 'code review service', 'technical debt assessment', 'code quality review', ...KEYWORD_SETS.core],
     canonical: '/services/code-audit',
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
   },
   fractionalCTO: {
     title: 'Fractional CTO Services in Lithuania and the EU',
@@ -572,7 +572,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Part-time CTO for startups and scale-ups in Lithuania and the EU: architecture, hiring, vendor choices and investor due diligence, from 4 hours a week.',
     keywords: ['fractional cto europe', 'fractional cto lithuania', 'part-time cto startup', 'fractional cto services', ...KEYWORD_SETS.core],
     canonical: '/services/fractional-cto',
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
   },
   hireDeveloper: {
     title: 'Hire Senior React and Node.js Developers in the EU',
@@ -580,7 +580,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'Add senior React, Next.js and Node.js engineers from Lithuania to your team without recruitment fees. Start in 1 to 2 weeks, on a sprint or monthly retainer.',
     keywords: ['hire react developer lithuania', 'hire next.js developer', 'outsource development europe', 'hire senior developer', ...KEYWORD_SETS.core],
     canonical: '/services/hire-developer',
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
   },
   websiteScanner: {
     title: 'Free Website Scanner: Performance, Security, SEO',

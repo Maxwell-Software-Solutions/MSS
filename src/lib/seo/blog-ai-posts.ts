@@ -179,7 +179,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   'ai-context-engineering': {
     ...common('ai-context-engineering'),
     // Comparison with prompt engineering, tools and memory, four techniques for long agent tasks and their sources added
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
     title: 'Context Engineering: A Practical Guide to AI Context for Business',
     seoTitle: 'What Is Context Engineering? A Guide for Business',
     description:
@@ -230,7 +230,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   'working-with-ai': {
     ...common('working-with-ai'),
     // Working with AI agents, asking what is missing, and the AI adoption and strategy service added
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
     title: 'Working With AI: How to Use AI at Work in Business and Software Teams',
     seoTitle: 'Working With AI: How to Use AI at Work',
     description:
@@ -414,7 +414,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   },
   'ai-business-process-automation': {
     ...common('ai-business-process-automation'),
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
     title: 'AI Business Process Automation: Which Processes to Automate First',
     seoTitle: 'AI Business Process Automation: Tools and Examples',
     description:
@@ -470,7 +470,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   },
   'ai-agents-for-business': {
     ...common('ai-agents-for-business'),
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
     title: 'AI Agents for Business: What They Can Do and How to Start',
     seoTitle: 'AI Agents for Business: Uses, Risks and Approvals',
     description:
@@ -526,7 +526,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
   'ai-in-software-development': {
     ...common('ai-in-software-development'),
     // What AI-assisted coding is, AI across the lifecycle and two FAQ items added; titles name AI-assisted coding
-    modifiedTime: '2026-12-18',
+    modifiedTime: '2026-12-22',
     title: 'AI in Software Development: Responsible AI-Assisted Coding for Teams',
     seoTitle: 'AI in Software Development: AI-Assisted Coding',
     description:

@@ -365,7 +365,7 @@ describe('WebPage', () => {
       publisher: ORG,
       primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/opengraph-image`, width: 1200, height: 630 },
       breadcrumb: { '@id': `${SITE}/services?lang=lt#breadcrumb` },
-      dateModified: '2026-12-18T00:00:00.000Z',
+      dateModified: '2026-12-22T00:00:00.000Z',
       translationOfWork: { '@id': `${SITE}/services#webpage` },
     });
   });
