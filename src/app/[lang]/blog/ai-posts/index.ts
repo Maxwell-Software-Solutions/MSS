@@ -55,7 +55,7 @@ export const AI_POST_ART: Readonly<Record<AiPostSlug, PostArt>> = {
     src: '/images/blog/ai/ai-act-for-companies.svg',
     alt: {
       en: 'Abstract decision flow from one AI tool to four risk levels, the top one closed off and the others with gold check marks, representing what a company needs to do under the EU AI Act',
-      lt: 'Abstrakti sprendimų schema nuo vieno DI įrankio iki keturių rizikos lygių: aukščiausias užtvertas, kiti su auksinėmis varnelėmis; simbolizuoja, ką įmonei reikia padaryti pagal DI aktą',
+      lt: 'Abstrakti sprendimų schema nuo vieno DI įrankio iki keturių rizikos lygių: aukščiausias užtvertas, kiti su auksinėmis varnelėmis. Ji simbolizuoja, ką įmonei reikia padaryti pagal DI aktą',
     },
   },
   'choosing-ai-tools-for-business': {
