@@ -98,7 +98,7 @@ const olderCards: OlderCard[] = [
 interface Card {
   slug: string;
   href: string;
-  /** Set on a Lithuanian page when the card opens an English-only post */
+  /** Set on a Lithuanian page when the card opens an English-only post; the card then says "(anglų k.)" */
   hrefLang?: 'en';
   published: string;
   readTime: string;
@@ -215,6 +215,7 @@ export default function BlogIndexContent({ lang, translations }: BlogIndexConten
                   <p>{card.excerpt}</p>
                   <div className="more">
                     {t('blog.readMore')}
+                    {card.hrefLang && ' (anglų k.)'}
                     <LineIcon name="arrow" />
                   </div>
                 </div>

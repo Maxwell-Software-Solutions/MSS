@@ -703,7 +703,7 @@ const content: AiPostContent = {
             link: 'Google Workspace jungtis',
             href: 'https://support.claude.com/en/articles/10166901-use-google-workspace-connectors',
           },
-          ' (Gmail, Google Calendar, Google Drive). Team ir Enterprise planuose Microsoft 365 jungtį organizacijai įjungia savininkas, o Google Workspace jungtys daugelyje naujų organizacijų jau būna įjungtos (jei ne, jas įjungia savininkas). Ar Claude per Microsoft 365 jungtį gali ne tik ieškoti, bet ir siųsti laiškus ar kurti failus, sprendžia administratorius: kiekvienam tokiam veiksmui jis parenka „Always allow“, „Always ask“ arba „Blocked“, o anksčiau pagal numatytuosius nustatymus užblokuoti veiksmai 2026 m. gruodžio 9 d. ar vėliau pereina į „Always ask“, nebent užblokuota visa jungtis.',
+          ' (Gmail, Google Calendar, Google Drive). Team ir Enterprise planuose Microsoft 365 jungtį organizacijai įjungia savininkas, o Google Workspace jungtys daugelyje naujų organizacijų jau būna įjungtos (jei ne, jas įjungia savininkas). Ar Claude per Microsoft 365 jungtį gali ne tik ieškoti, bet ir siųsti laiškus ar kurti failus, sprendžia administratorius: kiekvienam tokiam veiksmui jis parenka „Always allow“ (visada leisti), „Always ask“ (kaskart klausti leidimo) arba „Blocked“ (užblokuota), o anksčiau pagal numatytuosius nustatymus užblokuoti veiksmai 2026 m. gruodžio 9 d. ar vėliau pereina į „Always ask“, nebent užblokuota visa jungtis.',
         ],
       ],
     },

@@ -182,7 +182,7 @@ describe('Blog page (Lithuanian)', () => {
       'href',
       '/blog/solid-principles'
     );
-    expect(screen.getAllByText(lt['blog.readMore'])).toHaveLength(CARD_COUNT);
+    expect(screen.getAllByText(new RegExp(`^${lt['blog.readMore']}`))).toHaveLength(CARD_COUNT);
     expect(screen.getAllByText('2026 m. gruodžio 10 d.')).toHaveLength(AI_POST_SLUGS.length - 4);
     expect(screen.getAllByText('2026 m. gruodžio 11 d.')).toHaveLength(1);
     expect(screen.getAllByText('2026 m. gruodžio 17 d.')).toHaveLength(1);
@@ -212,12 +212,14 @@ describe('Blog page (Lithuanian)', () => {
     });
   });
 
-  it('marks the cards that open English-only posts', async () => {
+  it('marks the cards that open English-only posts, for the reader and in hreflang', async () => {
     const { container } = await renderBlog('lt');
     container.querySelectorAll('a.post').forEach((link) => {
       // The AI posts open in Lithuanian (?lang=lt); the older posts are English only
-      if (link.getAttribute('href')?.includes('lang=lt')) expect(link).not.toHaveAttribute('hreflang');
-      else expect(link).toHaveAttribute('hreflang', 'en');
+      const english = !link.getAttribute('href')?.includes('lang=lt');
+      if (english) expect(link).toHaveAttribute('hreflang', 'en');
+      else expect(link).not.toHaveAttribute('hreflang');
+      expect(link.querySelector('.more')?.textContent).toBe(`${lt['blog.readMore']}${english ? ' (anglų k.)' : ''}`);
     });
     for (const slug of OLDER_SLUGS) {
       expect(container.querySelector(`a.post[href="/blog/${slug}"]`)).toHaveAttribute('hreflang', 'en');
