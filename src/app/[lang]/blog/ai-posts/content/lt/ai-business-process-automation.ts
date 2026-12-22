@@ -307,9 +307,9 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Kaip tokį sprendimą kuriame jūsų sąskaitoms, aprašome puslapyje ',
+        'Kaip tokį sprendimą kuriame jūsų sąskaitoms, aprašome puslapyje „',
         { link: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI', href: '/services/invoice-checking' },
-        '.',
+        '“.',
       ],
     },
     { type: 'h2', id: 'kaip-pasirinkti-pirmaji-procesa', text: 'Kaip pasirinkti pirmąjį procesą' },

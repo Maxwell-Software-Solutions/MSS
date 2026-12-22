@@ -74,9 +74,9 @@ const questions: Array<{ question: string; answer: AnswerPart[] }> = [
   {
     question: 'Ar tai sąskaitų nuskaitymas?',
     answer: [
-      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje ',
+      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje „',
       { text: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI', href: '/services/invoice-checking?lang=lt' },
-      '.',
+      '“.',
     ],
   },
   {

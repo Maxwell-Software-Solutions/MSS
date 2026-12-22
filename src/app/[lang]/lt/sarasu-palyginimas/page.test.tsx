@@ -127,7 +127,7 @@ describe('Lithuanian list-compare page', () => {
     const link = screen.getByRole('link', { name: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI' });
     expect(link).toHaveAttribute('href', '/services/invoice-checking?lang=lt');
     expect(link.closest('p')!.textContent).toBe(
-      'Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI.'
+      'Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje „Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI“.'
     );
     expect(link.closest('section')).toContainElement(screen.getByRole('link', { name: /Dokumentų sutikrinimas su DI agentu/ }));
   });

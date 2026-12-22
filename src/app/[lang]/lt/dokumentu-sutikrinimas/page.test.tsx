@@ -107,7 +107,7 @@ describe('Lithuanian document cross-check page', () => {
     render(<Page />);
     const answer = screen.getByRole('heading', { name: 'Ar tai sąskaitų nuskaitymas?' }).nextElementSibling as HTMLElement;
     expect(answer.textContent).toBe(
-      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI.'
+      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje „Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI“.'
     );
     expect(within(answer).getByRole('link', { name: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI' })).toHaveAttribute(
       'href',
