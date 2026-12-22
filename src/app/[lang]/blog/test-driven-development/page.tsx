@@ -25,7 +25,6 @@ export default function TDDPost(): ReactElement {
         <ArticleHeader
           title="Test-Driven Development: Building Business Confidence Through Code Quality"
           {...postByline(SLUG)}
-          readTime="10 min read"
           category="Business Value"
         />
 

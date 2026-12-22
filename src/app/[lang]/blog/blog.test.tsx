@@ -88,7 +88,7 @@ describe('Blog page (English)', () => {
     const solidPost = screen.getByRole('link', { name: /SOLID Principles/i });
     expect(solidPost).toHaveAttribute('href', '/blog/solid-principles');
     expect(screen.getByText(/Master the five SOLID principles/i)).toBeInTheDocument();
-    expect(within(solidPost).getByText(/8 min read/i)).toBeInTheDocument();
+    expect(within(solidPost).getByText(BLOG_POSTS['solid-principles']!.readTime)).toBeInTheDocument();
     expect(within(solidPost).getByText('Software Architecture')).toBeInTheDocument();
   });
 

@@ -30,7 +30,6 @@ export default function APIDesignPost(): ReactElement {
     <BlogPostLayout
       title="API Design Best Practices: Building RESTful APIs That Scale"
       {...postByline(SLUG)}
-      readTime="10 min read"
       category="API Development"
       heroImage="/images/blog/api-design-hero.svg"
       heroAlt="API Design illustration showing RESTful endpoints and HTTP methods"

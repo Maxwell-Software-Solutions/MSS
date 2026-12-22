@@ -21,7 +21,6 @@ export default function TwoWeekSprintPost(): ReactElement {
     <BlogPostLayout
       title="What to Expect From a 2-Week Software Sprint (And When It Makes Sense)"
       {...postByline(SLUG)}
-      readTime="8 min read"
       category="Rapid Development"
       heroImage="/images/blog/card-sprint.svg"
       heroAlt="Abstract kanban board with growing velocity bars representing a sprint"

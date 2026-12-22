@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { BLOG_POSTS } from '@/lib/seo/data';
 import RefactoringLegacyCodePost from './RefactoringLegacyCodePost';
 
 expect.extend(toHaveNoViolations);
@@ -24,7 +25,7 @@ describe('Refactoring Legacy Code blog post', () => {
   it('renders the post metadata', () => {
     render(<RefactoringLegacyCodePost />);
     expect(screen.getByText('December 19, 2024')).toBeInTheDocument();
-    expect(screen.getByText('12 min read')).toBeInTheDocument();
+    expect(screen.getByText(BLOG_POSTS['refactoring-legacy-code']!.readTime)).toBeInTheDocument();
     expect(screen.getByText('Software Modernization')).toBeInTheDocument();
   });
 

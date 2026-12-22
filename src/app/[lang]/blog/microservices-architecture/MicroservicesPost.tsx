@@ -25,7 +25,6 @@ export default function MicroservicesPost(): ReactElement {
     <BlogPostLayout
       title="Microservices Architecture: When to Use & How to Succeed"
       {...postByline(SLUG)}
-      readTime="12 min read"
       category="Software Architecture"
       heroImage="/images/blog/microservices-hero.svg"
       heroAlt="Microservices architecture diagram showing independent services communicating"

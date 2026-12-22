@@ -34,7 +34,6 @@ export default function CICDPost(): ReactElement {
     <BlogPostLayout
       title="Modern CI/CD Pipelines: Automating Your Software Delivery"
       {...postByline(SLUG)}
-      readTime="11 min read"
       category="DevOps & Automation"
       heroImage="/images/blog/cicd-hero.svg"
       heroAlt="CI/CD pipeline diagram showing automated build, test, and deployment stages"

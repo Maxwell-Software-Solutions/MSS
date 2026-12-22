@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { BLOG_POSTS } from '@/lib/seo/data';
 import TDDPost from './TDDPost';
 
 expect.extend(toHaveNoViolations);
@@ -24,7 +25,7 @@ describe('Test-Driven Development blog post', () => {
   it('renders the post metadata', () => {
     render(<TDDPost />);
     expect(screen.getByText('December 19, 2024')).toBeInTheDocument();
-    expect(screen.getByText('10 min read')).toBeInTheDocument();
+    expect(screen.getByText(BLOG_POSTS['test-driven-development']!.readTime)).toBeInTheDocument();
     expect(screen.getByText('Business Value')).toBeInTheDocument();
   });
 

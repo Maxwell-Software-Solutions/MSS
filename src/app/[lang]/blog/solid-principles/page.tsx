@@ -25,7 +25,6 @@ export default function SOLIDPrinciplesPost(): ReactElement {
         <ArticleHeader
           title="SOLID Principles: The Foundation of Clean Code"
           {...postByline(SLUG)}
-          readTime="8 min read"
           category="Software Architecture"
         />
 

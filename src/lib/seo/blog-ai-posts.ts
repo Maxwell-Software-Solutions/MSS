@@ -116,7 +116,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'provider or deployer AI Act',
       'Digital Omnibus on AI',
     ],
-    readTime: '21 min read',
+    readTime: '28 min read',
     category: 'AI for Business',
     tags: ['EU AI Act', 'AI literacy', 'High-risk AI', 'Transparency obligations', 'Compliance', 'Lithuania'],
     lt: {
@@ -127,7 +127,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Praktinis kontrolinis sąrašas Lietuvos įmonei: ar esate DI tiekėjas, ar diegėjas, kuriam rizikos lygiui priklauso jūsų DI naudojimas, ką reikia padaryti jau dabar, ką dokumentuoti, ko daryti nereikia ir kas Lietuvoje prižiūri DI akto laikymąsi nuo 2026 m. gruodžio 1 d.',
       category: 'DI verslui',
-      readTime: '19 min. skaitymo',
+      readTime: '24 min. skaitymo',
       tags: ['DI aktas', 'DI raštingumas', 'Didelės rizikos DI', 'Skaidrumo pareigos', 'Atitiktis', 'Lietuva'],
       keywords: [
         'DI aktas įmonėms',
@@ -164,7 +164,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'do AI tools train on company data',
       'AI use policy',
     ],
-    readTime: '18 min read',
+    readTime: '24 min read',
     category: 'AI for Business',
     tags: ['AI tools', 'ChatGPT', 'Microsoft Copilot', 'Gemini', 'Claude', 'Data protection', 'Lithuania'],
     lt: {
@@ -175,7 +175,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Praktinis vadovas įmonei: ką OpenAI, Anthropic, Microsoft ir Google patys rašo apie verslui skirtus planus, modelių mokymą, pokalbių saugojimą, duomenis ES, administravimą, Microsoft 365, Google Workspace ir lietuvių kalbą.',
       category: 'DI verslui',
-      readTime: '15 min. skaitymo',
+      readTime: '21 min. skaitymo',
       tags: ['DI įrankiai', 'ChatGPT', 'Microsoft Copilot', 'Gemini', 'Claude', 'Duomenų apsauga', 'Lietuva'],
       keywords: [
         'kurį DI įrankį rinktis įmonei',
@@ -211,7 +211,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'list of approved AI tools',
       'works council Lithuania',
     ],
-    readTime: '15 min read',
+    readTime: '19 min read',
     category: 'AI for Business',
     tags: ['AI policy', 'AI adoption', 'AI literacy', 'EU AI Act', 'GDPR', 'Lithuania'],
     lt: {
@@ -222,7 +222,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Dešimt DI naudojimo taisyklių, kurias įmonė gali nusikopijuoti arba atsisiųsti kaip Word failą ir pritaikyti: leidžiami įrankiai, duomenys, rezultatų tikrinimas, sprendimai, kuriuos priima tik žmogus, mokymai ir incidentai. Prie kiekvienos taisyklės rasite pavyzdį ir paaiškinimą. Taip pat aprašome, kaip informuoti darbo tarybą ir kaip sudaryti leidžiamų įrankių sąrašą.',
       category: 'DI verslui',
-      readTime: '12 min. skaitymo',
+      readTime: '16 min. skaitymo',
       tags: ['DI naudojimo tvarka', 'DI diegimas', 'Raštingumas DI srityje', 'DI aktas', 'BDAR', 'Lietuva'],
       keywords: [
         'DI naudojimo tvarka',
@@ -254,7 +254,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'AI use by company size',
       'AI in Baltic companies',
     ],
-    readTime: '12 min read',
+    readTime: '18 min read',
     category: 'AI for Business',
     tags: ['AI adoption', 'Lithuania', 'AI statistics', 'Eurostat', 'SMEs', 'AI for business'],
     lt: {
@@ -265,7 +265,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Oficialūs Eurostato ir Valstybės duomenų agentūros duomenys apie DI naudojimą Lietuvos įmonėse: 2026 m. DI naudojo 34,7 proc. įmonių, turinčių 10 ar daugiau darbuotojų, o visoje ES 32,5 proc. Palyginimas su Estija, Latvija, Lenkija ir Suomija, sritys, kuriose Lietuva išsiskiria, DI naudojimas pagal įmonės dydį ir sektorių, pagrindinės kliūtys ir patarimai, nuo ko pradėti.',
       category: 'DI verslui',
-      readTime: '12 min. skaitymo',
+      readTime: '17 min. skaitymo',
       tags: ['DI diegimas', 'Lietuva', 'DI statistika', 'Eurostatas', 'MVĮ', 'DI verslui'],
       keywords: [
         'DI naudojimas Lietuvos įmonėse',
@@ -301,7 +301,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'MCP',
       'prompt engineering',
     ],
-    readTime: '11 min read',
+    readTime: '14 min read',
     category: 'AI Engineering',
     tags: ['context engineering', 'RAG', 'Model Context Protocol', 'AI agents', 'AI for business'],
     lt: {
@@ -312,7 +312,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Kas yra konteksto inžinerija, kuo ji skiriasi nuo užklausų kūrimo ir kaip parengti tinkamą DI kontekstą verslui: instrukcijos, pavyzdžiai, įmonės dokumentai, įrankiai ir atmintis, paieška (RAG), būdai ilgoms agentų užduotims ir saugus sistemų prijungimas per MCP, taip pat praktinis kontrolinis sąrašas.',
       category: 'DI inžinerija',
-      readTime: '13 min. skaitymo',
+      readTime: '14 min. skaitymo',
       tags: ['konteksto inžinerija', 'RAG', 'Model Context Protocol', 'DI agentai', 'DI verslui'],
       keywords: [
         'kontekstas dirbtiniam intelektui',
@@ -350,7 +350,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'human in the loop',
       'AI literacy',
     ],
-    readTime: '10 min read',
+    readTime: '12 min read',
     category: 'AI for Business',
     tags: ['AI adoption', 'AI productivity', 'AI assistants', 'Human oversight', 'AI literacy'],
     lt: {
@@ -361,7 +361,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Kaip verslo ir IT komandoms gauti realios naudos iš DI darbe, nuo pokalbių asistentų iki DI agentų: aiškios užduotys, geras kontekstas, patikra pagal riziką, žmogaus patvirtinimas svarbiems žingsniams ir objektyvus rezultatų matavimas. Kiekvieną įprotį pagrindžiame tyrimais.',
       category: 'DI verslui',
-      readTime: '10 min. skaitymo',
+      readTime: '12 min. skaitymo',
       tags: ['DI diegimas', 'DI ir produktyvumas', 'DI asistentai', 'Žmogaus atliekama priežiūra', 'Raštingumas DI srityje'],
       keywords: [
         'darbas su dirbtiniu intelektu',
@@ -397,7 +397,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'sensitive information disclosure',
       'AI Act cybersecurity requirements',
     ],
-    readTime: '11 min read',
+    readTime: '15 min read',
     category: 'AI Security',
     tags: ['AI security', 'LLM security', 'OWASP', 'prompt injection', 'AI agents'],
     lt: {
@@ -408,7 +408,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Įvesties manipuliacija, duomenų nutekėjimas, per daug galių turintys agentai, rizikingi papildiniai ir nepatikrinta išvestis: ką 2026 m. OWASP LLM Top 10 reiškia jūsų įmonei, kokias apsaugos priemones taikyti ir ko saugumo srityje reikalauja ES DI aktas.',
       category: 'DI saugumas',
-      readTime: '12 min. skaitymo',
+      readTime: '15 min. skaitymo',
       tags: ['DI saugumas', 'LLM saugumas', 'OWASP', 'įvesties manipuliacija', 'DI agentai'],
       keywords: [
         'dirbtinio intelekto saugumas',
@@ -448,7 +448,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'AI training opt-out',
       'EU AI Act timeline',
     ],
-    readTime: '15 min read',
+    readTime: '19 min read',
     category: 'AI Security',
     tags: ['Data security', 'GDPR', 'EU AI Act', 'DPIA', 'Data residency', 'Lithuania'],
     lt: {
@@ -459,7 +459,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Kaip apsaugoti įmonės duomenis ir laikytis reikalavimų naudojant DI: ko reikalauja BDAR, ką turi apimti duomenų tvarkymo sutartis su DI tiekėju, duomenų tvarkymo vieta ir perdavimas už EEE ribų, tiekėjų nustatymai ir ES DI akto padėtis 2026 m. gruodį. Pabaigoje rasite kontrolinį sąrašą.',
       category: 'DI saugumas',
-      readTime: '16 min. skaitymo',
+      readTime: '20 min. skaitymo',
       tags: [
         'Duomenų saugumas',
         'BDAR',
@@ -503,7 +503,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'OpenTelemetry GenAI semantic conventions',
       'Langfuse',
     ],
-    readTime: '12 min read',
+    readTime: '16 min read',
     category: 'AI Security',
     tags: ['AI security', 'Datadog', 'LLM observability', 'AI agents', 'OpenTelemetry'],
     lt: {
@@ -514,7 +514,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Ką Datadog siūlo DI saugumui 2026 m. gruodį: Agent Observability, vertinimai, AI Guard patikros vykdymo metu ir Cloud SIEM taisyklės, kaip platformą vertina naudotojai ir analitikai, svarbiausi įspėjimai, ES duomenų apsaugos patikra ir patikimos alternatyvos.',
       category: 'DI saugumas',
-      readTime: '13 min. skaitymo',
+      readTime: '16 min. skaitymo',
       tags: ['DI saugumas', 'Datadog', 'LLM stebėsena', 'DI agentai', 'OpenTelemetry'],
       keywords: [
         'Datadog DI saugumas',
@@ -550,7 +550,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'AI business process automation tools',
       'AI business process automation examples',
     ],
-    readTime: '14 min read',
+    readTime: '18 min read',
     category: 'AI for Business',
     tags: ['AI automation', 'Business process automation', 'SMEs', 'Document processing', 'Human oversight', 'Lithuania'],
     lt: {
@@ -561,7 +561,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Kuo verslo procesų automatizavimas su DI skiriasi nuo RPA, nuo kurių procesų ir įrankių pradėti, pavyzdžiai pagal skyrius, kaip įvertinti bandomąjį projektą ir kur kontrolę turi išlaikyti žmonės.',
       category: 'DI verslui',
-      readTime: '14 min. skaitymo',
+      readTime: '18 min. skaitymo',
       tags: [
         'DI automatizavimas',
         'Verslo procesų automatizavimas',
@@ -606,7 +606,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'AI agent approval steps',
       'human approval for AI agents',
     ],
-    readTime: '16 min read',
+    readTime: '20 min read',
     category: 'AI for Business',
     tags: ['AI agents', 'custom AI agents', 'AI for business', 'human in the loop', 'business automation', 'EU AI Act'],
     lt: {
@@ -617,7 +617,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Kas yra DI agentas, kuo jis skiriasi nuo pokalbių roboto ir įprasto automatizavimo, ką jis gali atlikti jūsų CRM ir ERP sistemose, el. pašte ir dokumentuose, kuriose platformose yra patvirtinimo žingsnis, kur klysta, kokios ES taisyklės taikomos ir kaip pradėti nuo vieno agento.',
       category: 'DI verslui',
-      readTime: '16 min. skaitymo',
+      readTime: '20 min. skaitymo',
       tags: [
         'DI agentai',
         'individualūs DI agentai',
@@ -662,7 +662,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'AI code review',
       'developer productivity with AI',
     ],
-    readTime: '13 min read',
+    readTime: '16 min read',
     category: 'AI Engineering',
     tags: [
       'AI in software development',
@@ -681,7 +681,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Kas yra programavimas su DI, kaip komandos naudoja DI visame programinės įrangos kūrimo cikle, ką 2025 ir 2026 m. tyrimai rodo apie spartą ir saugumą ir kokios šešios praktikos padeda išlaikyti kokybę: kontekstas, mažos užduotys, testai, peržiūra, skenavimas ir atsakomybė.',
       category: 'DI inžinerija',
-      readTime: '13 min. skaitymo',
+      readTime: '17 min. skaitymo',
       tags: [
         'DI kuriant programinę įrangą',
         'Programavimas su DI',

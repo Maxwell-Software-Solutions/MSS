@@ -74,7 +74,7 @@ export interface BlogPostMeta extends PageMetadata {
   author: string;
   /** ISO 8601 publication date (required for articles) */
   publishedTime: string;
-  /** Estimated reading time */
+  /** Reading time: the words of the rendered post body divided by 220, rounded up (blog/reading-time.test.tsx) */
   readTime: string;
   /** Primary category */
   category: string;
@@ -675,7 +675,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-19T00:00:00.000Z',
     modifiedTime: CONTENT_UPDATED,
-    readTime: '8 min read',
+    readTime: '3 min read',
     category: 'Software Architecture',
     tags: ['SOLID', 'Clean Code', 'Architecture', 'Design Patterns'],
   },
@@ -693,7 +693,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-19T00:00:00.000Z',
     modifiedTime: '2026-12-11',
-    readTime: '10 min read',
+    readTime: '4 min read',
     category: 'Business Value',
     tags: ['TDD', 'Testing', 'Quality Assurance', 'Best Practices'],
   },
@@ -710,7 +710,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-19T00:00:00.000Z',
     modifiedTime: '2026-12-17',
-    readTime: '12 min read',
+    readTime: '6 min read',
     category: 'Software Modernization',
     tags: ['Refactoring', 'Legacy Code', 'Technical Debt', 'Code Quality'],
   },
@@ -728,7 +728,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-21T00:00:00.000Z',
     modifiedTime: CONTENT_UPDATED,
-    readTime: '12 min read',
+    readTime: '5 min read',
     category: 'Software Architecture',
     tags: ['Microservices', 'Architecture', 'Distributed Systems', 'Scalability'],
   },
@@ -747,7 +747,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-22T00:00:00.000Z',
     modifiedTime: '2026-12-17',
-    readTime: '11 min read',
+    readTime: '6 min read',
     category: 'DevOps & Automation',
     tags: ['CI/CD', 'DevOps', 'Automation', 'Deployment'],
   },
@@ -767,7 +767,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     author: 'Maxwell Software Solutions',
     publishedTime: '2024-12-20T00:00:00.000Z',
     modifiedTime: CONTENT_UPDATED,
-    readTime: '10 min read',
+    readTime: '4 min read',
     category: 'API Development',
     tags: ['API Design', 'REST', 'Web Services', 'Best Practices'],
   },
@@ -785,7 +785,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     author: 'Maxwell Software Solutions',
     publishedTime: '2026-03-28T00:00:00.000Z',
     modifiedTime: CONTENT_UPDATED,
-    readTime: '9 min read',
+    readTime: '6 min read',
     category: 'Code Health',
     tags: ['Code Health', 'Technical Debt', 'Code Quality'],
   },
@@ -803,7 +803,7 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     author: 'Maxwell Software Solutions',
     publishedTime: '2026-03-28T00:00:00.000Z',
     modifiedTime: CONTENT_UPDATED,
-    readTime: '8 min read',
+    readTime: '6 min read',
     category: 'Rapid Development',
     tags: ['Sprint', 'MVP', 'Rapid Development'],
   },

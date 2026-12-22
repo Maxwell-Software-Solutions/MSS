@@ -21,7 +21,6 @@ export default function CodeHealthAuditPost(): ReactElement {
     <BlogPostLayout
       title="How to Know When Your Codebase Is Slowing Down Your Business"
       {...postByline(SLUG)}
-      readTime="9 min read"
       category="Code Health"
       heroImage="/images/blog/card-code-health.svg"
       heroAlt="Abstract heartbeat pulse over circuit board pattern representing code health"

@@ -25,7 +25,6 @@ export default function RefactoringLegacyCodePost(): ReactElement {
         <ArticleHeader
           title="Refactoring Legacy Code: Complete Guide to Modernizing Your Software Architecture"
           {...postByline(SLUG)}
-          readTime="12 min read"
           category="Software Modernization"
         />
 

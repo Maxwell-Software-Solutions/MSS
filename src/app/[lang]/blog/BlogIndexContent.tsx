@@ -141,7 +141,7 @@ function cardsFor(lang: Lang, t: (key: string) => string): Card[] {
         href: post.canonical,
         ...(lang === 'lt' ? { hrefLang: 'en' as const } : {}),
         published: post.publishedTime,
-        readTime: `${t(`blog.${card.key}.duration`)} ${t('blog.minRead')}`,
+        readTime: `${Number.parseInt(post.readTime, 10)} ${t('blog.minRead')}`,
         category: t(`blog.${card.key}.category`),
         title: t(`blog.${card.key}.title`),
         excerpt: t(`blog.${card.key}.excerpt`),
