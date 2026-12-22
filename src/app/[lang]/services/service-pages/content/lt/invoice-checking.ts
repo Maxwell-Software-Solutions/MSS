@@ -104,7 +104,7 @@ const content: ServicePageContent = {
         {
           type: 'p',
           content: [
-            'Be pastabų patikrinta sąskaita keliauja į apskaitos programą kaip juodraštis, o kitos patenka į išimčių eilę su nurodyta priežastimi.',
+            'Be pastabų patikrinta sąskaita keliauja į apskaitos programą kaip juodraštis, o kitos patenka į peržiūros eilę su nurodyta priežastimi.',
           ],
         },
       ],
@@ -212,7 +212,7 @@ const content: ServicePageContent = {
               { strong: 'Skenuotos ir nufotografuotos sąskaitos.' },
               ' Pirmiausia atpažįstamas tekstas (',
               { link: 'optinis simbolių atpažinimas, OCR', href: '/ai-glossary#ocr' },
-              '), tada nuskaitomi reikiami duomenys. Prastai nuskaitytos ar ranka taisytos sąskaitos patenka į išimčių eilę.',
+              '), tada nuskaitomi reikiami duomenys. Prastai nuskaitytos ar ranka taisytos sąskaitos patenka į peržiūros eilę.',
             ],
             [
               { strong: 'Struktūrizuotos e. sąskaitos (XML).' },
