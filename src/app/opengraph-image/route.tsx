@@ -3,11 +3,12 @@ import { OG_SIZE, OgFrame, ogFonts } from '@/lib/brand/og';
 import { SITE_CONFIG } from '@/lib/seo/data';
 
 /**
- * The site's share image at /opengraph-image: the brand frame and the site title (1200 x 630 PNG).
+ * The site's share image at /opengraph-image: the brand frame and the site title (1200 x 630 PNG). Pages and posts have
+ * their own (src/app/og, blog/[slug]/opengraph-image.tsx); this one serves links shared before that, the company's
+ * markup and the pages outside the registry.
  *
  * A route handler, not an `opengraph-image.tsx` file: a metadata image file here would belong to the root segment
- * above the [lang] root layout, which has no metadataBase, and every non-Vercel build would warn about it. Pages name
- * this image themselves with an absolute URL (SITE_OG_IMAGE in @/lib/seo/utils).
+ * above the [lang] root layout, which has no metadataBase, and every non-Vercel build would warn about it.
  */
 
 export const runtime = 'edge';

@@ -9,6 +9,7 @@
 
 import type { Metadata } from 'next';
 import { SITE_CONFIG, PAGES, BLOG_POSTS, isValidPageKey, isValidBlogSlug, type BlogPostMeta } from './data';
+import { pageImage } from './page-image';
 
 // ============================================================================
 // Error Classes
@@ -30,15 +31,6 @@ export class SEODataNotFoundError extends Error {
 
 /** Absolute URL of a site path: "/" gives "https://www.maxwellsoftwaresolutions.com/" */
 const absolute = (path: string): string => `${SITE_CONFIG.url}${path}`;
-
-/** The site's share image, absolute. A page's own openGraph replaces the layout's, so every page names it. */
-export const SITE_OG_IMAGE = {
-  url: absolute('/opengraph-image'),
-  width: 1200,
-  height: 630,
-  alt: `${SITE_CONFIG.name}: ${SITE_CONFIG.title}`,
-  type: 'image/png',
-};
 
 /** English and Lithuanian URLs of a page with a Lithuanian version (the same path with ?lang=lt) */
 export function languageAlternates(canonical: string): { en: string; lt: string; 'x-default': string } {
@@ -84,6 +76,7 @@ export function generateMetadata(pageKey: string, lang?: string): Metadata {
       : undefined;
   const url = lang === 'lt' && bilingual ? languageAlternates(page.canonical).lt : absolute(page.canonical);
   const locale = isLt ? SITE_CONFIG.alternateLocale : SITE_CONFIG.locale;
+  const image = pageImage(page, lang);
 
   return {
     metadataBase: null,
@@ -103,7 +96,7 @@ export function generateMetadata(pageKey: string, lang?: string): Metadata {
       locale,
       // Only pages that exist in both languages name the other locale
       ...(bilingual ? { alternateLocale: [isLt ? SITE_CONFIG.locale : SITE_CONFIG.alternateLocale] } : {}),
-      images: [SITE_OG_IMAGE],
+      images: [image],
       ...(page.publishedTime ? { publishedTime: page.publishedTime } : {}),
       modifiedTime: page.modifiedTime,
     },
@@ -112,7 +105,7 @@ export function generateMetadata(pageKey: string, lang?: string): Metadata {
       site: SITE_CONFIG.social.twitter,
       title,
       description,
-      images: [SITE_OG_IMAGE.url],
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }

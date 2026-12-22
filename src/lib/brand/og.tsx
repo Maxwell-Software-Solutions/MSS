@@ -13,13 +13,19 @@ export const OG_COLORS = {
 };
 
 // IBM Plex Sans, renamed subsets. See fonts/OFL.txt. Fetched when an image is drawn, not when the module loads: the build
-// reads this module for the image size, and a fetch started then fails with "Failed to parse URL".
-const font = (url: URL): Promise<ArrayBuffer> => fetch(url).then((res) => res.arrayBuffer());
+// reads this module for the image size, and a fetch started then fails with "Failed to parse URL". The edge routes fetch
+// the bundled file; images drawn at build time run in Node, whose fetch does not open files, and read it from the source.
+const font = async (url: URL, file: string): Promise<ArrayBuffer | Buffer> =>
+  process.env.NEXT_RUNTIME === 'nodejs'
+    ? (await import('node:fs/promises')).readFile(`${process.cwd()}/src/lib/brand/fonts/${file}`)
+    : (await fetch(url)).arrayBuffer();
 
-export async function ogFonts(): Promise<Array<{ name: string; data: ArrayBuffer; weight: 400 | 500; style: 'normal' }>> {
+export async function ogFonts(): Promise<
+  Array<{ name: string; data: ArrayBuffer | Buffer; weight: 400 | 500; style: 'normal' }>
+> {
   const [regularData, mediumData] = await Promise.all([
-    font(new URL('./fonts/MaxwellOGSans-Regular.ttf', import.meta.url)),
-    font(new URL('./fonts/MaxwellOGSans-Medium.ttf', import.meta.url)),
+    font(new URL('./fonts/MaxwellOGSans-Regular.ttf', import.meta.url), 'MaxwellOGSans-Regular.ttf'),
+    font(new URL('./fonts/MaxwellOGSans-Medium.ttf', import.meta.url), 'MaxwellOGSans-Medium.ttf'),
   ]);
   return [
     { name: 'Maxwell OG Sans', data: regularData, weight: 400, style: 'normal' },

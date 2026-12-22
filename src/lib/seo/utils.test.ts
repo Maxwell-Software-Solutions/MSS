@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { resolveAlternates } from 'next/dist/lib/metadata/resolvers/resolve-basics';
 import { resolveOpenGraph } from 'next/dist/lib/metadata/resolvers/resolve-opengraph';
 import { BLOG_POSTS, PAGES } from './data';
-import { SEODataNotFoundError, SITE_OG_IMAGE, generateBlogMetadata, generateMetadata } from './utils';
+import { PAGE_CARDS } from './page-image';
+import { SEODataNotFoundError, generateBlogMetadata, generateMetadata } from './utils';
 
 const SITE = 'https://www.maxwellsoftwaresolutions.com';
 const CONTEXT = { trailingSlash: false, isStaticMetadataRouteFile: false };
@@ -53,12 +54,30 @@ describe('generateMetadata (genMeta)', () => {
     }
   });
 
-  it('names the absolute site share image in Open Graph and Twitter', () => {
-    expect(SITE_OG_IMAGE.url).toBe(`${SITE}/opengraph-image`);
-    expect(SITE_OG_IMAGE.alt).not.toMatch(/[\u2013\u2014]/);
+  it("names each page version's own share image in Open Graph and Twitter, with its alt text", () => {
+    const url = `${SITE}/og/lt/services.png`;
+    const alt = 'Maxwell Software Solutions: DI ir programinės įrangos kūrimo paslaugos';
     const meta = generateMetadata('services', 'lt');
-    expect(og(meta).images).toEqual([SITE_OG_IMAGE]);
-    expect((meta.twitter as { images?: unknown }).images).toEqual([`${SITE}/opengraph-image`]);
+    expect(og(meta).images).toEqual([{ url, width: 1200, height: 630, alt, type: 'image/png' }]);
+    expect((meta.twitter as { images?: unknown }).images).toEqual([{ url, alt }]);
+  });
+
+  it('gives every indexed page address an image of its own, each drawn by the /og route', () => {
+    const versions = Object.entries(PAGES).flatMap(([key, page]) => (page.lt ? [[key], [key, 'lt']] : [[key]]));
+    const urls = versions.map(([key, lang]) => (og(generateMetadata(key!, lang)).images as Array<{ url: string }>)[0]!.url);
+    expect(new Set(urls).size).toBe(versions.length);
+    expect(urls.sort()).toEqual(PAGE_CARDS.map(({ lang, name }) => `${SITE}/og/${lang}/${name}.png`).sort());
+    for (const url of urls) expect(url).toMatch(/\/og\/(en|lt)\/[a-z-]+\.png$/);
+    expect(urls).toContain(`${SITE}/og/en/home.png`);
+    expect(urls).toContain(`${SITE}/og/lt/dokumentu-sutikrinimas.png`);
+  });
+
+  it('keeps the words on the page images without the brand and inside the letters of the image font', () => {
+    for (const { title } of PAGE_CARDS) {
+      expect(title).toMatch(/^[A-Za-z0-9ĄČĘĖĮŠŲŪŽąčęėįšųūž .,:&-]+$/);
+      expect(title).not.toContain('Maxwell');
+      expect(title.length).toBeLessThanOrEqual(60);
+    }
   });
 
   it('gives hreflang en, lt and x-default to bilingual pages and none to English-only pages', () => {

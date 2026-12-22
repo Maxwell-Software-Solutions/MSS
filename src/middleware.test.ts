@@ -165,6 +165,7 @@ describe('middleware matcher', () => {
 
   it('skips static files, the video folder and the API', () => {
     for (const url of [
+      '/og/lt/home.png',
       '/video/maxwell-film-16x9.mp4',
       '/video/maxwell-film.en.vtt',
       '/llms.txt',

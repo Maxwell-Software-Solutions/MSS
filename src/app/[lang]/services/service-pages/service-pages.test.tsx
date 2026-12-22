@@ -302,7 +302,7 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
     );
     const page = PAGES[servicePageKey(slug)]!;
     const webPage = nodes.find((node) => node['@type'] === 'WebPage') as Record<string, unknown>;
-    // The page's own picture where it shows one, else the site's share card
+    // The page's own picture where it shows one, else the share image of this version
     const figure = content.sections.flatMap((section) => section.blocks).find((block) => block.type === 'figure');
     expect(webPage).toMatchObject({
       '@id': `${url}#webpage`,
@@ -314,7 +314,7 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
       mainEntity: { '@id': `${SITE}/#service-${SERVICE_PAGE_ANCHOR[slug]}` },
       primaryImageOfPage: figure
         ? { '@type': 'ImageObject', url: `${SITE}${figure.src}`, width: figure.width, height: figure.height }
-        : { '@type': 'ImageObject', url: `${SITE}/opengraph-image`, width: 1200, height: 630 },
+        : { '@type': 'ImageObject', url: `${SITE}/og/${lang}/services-${slug}.png`, width: 1200, height: 630 },
     });
     expect(service).toMatchObject({
       '@id': `${SITE}/#service-${SERVICE_PAGE_ANCHOR[slug]}`,

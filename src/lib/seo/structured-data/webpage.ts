@@ -1,4 +1,5 @@
 import { PAGES } from '../data';
+import { pageImage } from '../page-image';
 import { toSchemaDateTime } from './date';
 import { ORG_ID, SITE_IMAGE_URL, WEBSITE_ID, absoluteUrl, ref } from './ids';
 import type { JsonLdNode, SchemaLang } from './types';
@@ -18,7 +19,7 @@ export interface WebPageSchemaInput {
   dateModified?: string | undefined;
   /** `@id` of the node the page is chiefly about, such as a service page's Service node */
   mainEntity?: string | undefined;
-  /** The page's main picture: absolute address and size in pixels; defaults to the site's share card */
+  /** The page's main picture: absolute address and size in pixels; defaults to the page's own share image */
   image?: { url: string; width: number; height: number } | undefined;
 }
 
@@ -35,6 +36,7 @@ export function generateWebPageSchema(input: WebPageSchemaInput): JsonLdNode {
   const page = Object.values(PAGES).find((entry) => entry.canonical === basePath);
   const isHome = basePath === '/';
   const dateModified = input.dateModified ?? page?.modifiedTime;
+  const share = { url: page ? pageImage(page, input.lang).url : SITE_IMAGE_URL, width: 1200, height: 630 };
   // Bilingual pages: the English version names its Lithuanian translation, and the other way round
   const translation = page?.lt
     ? input.lang === 'lt'
@@ -53,7 +55,7 @@ export function generateWebPageSchema(input: WebPageSchemaInput): JsonLdNode {
     isPartOf: ref(WEBSITE_ID),
     about: ref(ORG_ID),
     publisher: ref(ORG_ID),
-    primaryImageOfPage: { '@type': 'ImageObject', ...(input.image ?? { url: SITE_IMAGE_URL, width: 1200, height: 630 }) },
+    primaryImageOfPage: { '@type': 'ImageObject', ...(input.image ?? share) },
     ...(isHome ? {} : { breadcrumb: ref(`${url}#breadcrumb`) }),
     ...(input.mainEntity ? { mainEntity: ref(input.mainEntity) } : {}),
     ...(dateModified ? { dateModified: toSchemaDateTime(dateModified) } : {}),
