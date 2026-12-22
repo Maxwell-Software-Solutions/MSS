@@ -99,6 +99,15 @@ describe('About page', () => {
     expect(container.textContent).not.toMatch(DASHES);
   });
 
+  it.each([
+    ['en', 'What we do', 'AI training for companies', '/services/ai-training'],
+    ['lt', 'Veikla', 'DI mokymai įmonėms', '/services/ai-training?lang=lt'],
+  ] as const)('links AI training from what the company does (%s)', (lang, label, name, href) => {
+    render(<AboutPage lang={lang} />);
+    const entry = screen.getByText(label).nextElementSibling as HTMLElement;
+    expect(within(entry).getByRole('link', { name })).toHaveAttribute('href', href);
+  });
+
   it('gives each founder card the id of their Person node', () => {
     const { container } = render(<AboutPage />);
     expect(founders.map((founder) => founderAnchor(founder.name))).toEqual([

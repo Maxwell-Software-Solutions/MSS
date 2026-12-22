@@ -35,7 +35,7 @@ export default function CodeAuditPage(): ReactElement {
 
   const processSteps = [
     {
-      title: ht('codeAudit.process.step1.title', 'Free 15-minute call'),
+      title: ht('codeAudit.process.step1.title', 'Free 30-minute call'),
       body: ht(
         'codeAudit.process.step1.body',
         'You tell us about the system, the stack and what worries you. We tell you whether an audit is the right next step.'
@@ -136,7 +136,7 @@ export default function CodeAuditPage(): ReactElement {
     },
     {
       question: ht('codeAudit.faq.q2', 'What access do you need?'),
-      answer: ht('codeAudit.faq.a2', 'Read-only access to your repository (GitHub, GitLab, or Bitbucket). We sign an NDA before any code is shared. All data is encrypted and deleted after delivery.'),
+      answer: ht('codeAudit.faq.a2', 'Read-only access to your repository (GitHub, GitLab, or Bitbucket). We sign an NDA before any code is shared. When the project ends, we delete or return your material, as you choose, except what the law requires us to keep.'),
     },
     {
       question: ht('codeAudit.faq.q5', 'Do you change our code during the audit?'),
@@ -184,7 +184,7 @@ export default function CodeAuditPage(): ReactElement {
             rel="noopener noreferrer"
             suppressHydrationWarning
           >
-            {ht('codeAudit.cta.primary', 'Book free 15-min architecture review')}
+            {ht('codeAudit.cta.primary', 'Book free 30-min architecture review')}
             <ExternalIcon />
           </Link>
           <Link href="/services/packages" className="btn btn-lg" suppressHydrationWarning>
@@ -196,7 +196,7 @@ export default function CodeAuditPage(): ReactElement {
           {[
             ht('codeAudit.trust.price', 'One-time fee'),
             ht('codeAudit.trust.time', 'Report in 5 business days'),
-            ht('codeAudit.trust.free', 'Free 15-min architecture review'),
+            ht('codeAudit.trust.free', 'Free 30-min architecture review'),
           ].map((item, i) => (
             <span key={i} suppressHydrationWarning>
               <CheckIcon />
@@ -331,7 +331,7 @@ export default function CodeAuditPage(): ReactElement {
               )}
             </p>
             <p className="measure mt-4 font-medium text-accent" suppressHydrationWarning>
-              {ht('codeAudit.pricing.free', 'Not sure yet? Book a free 15-minute architecture review to see if an audit is the right fit.')}
+              {ht('codeAudit.pricing.free', 'Not sure yet? Book a free 30-minute architecture review to see if an audit is the right fit.')}
             </p>
             <div className="page-actions">
               <Link
@@ -341,7 +341,7 @@ export default function CodeAuditPage(): ReactElement {
                 rel="noopener noreferrer"
                 suppressHydrationWarning
               >
-                {ht('codeAudit.pricing.cta', 'Book free 15-min architecture review')}
+                {ht('codeAudit.pricing.cta', 'Book free 30-min architecture review')}
                 <ExternalIcon />
               </Link>
             </div>
@@ -395,7 +395,7 @@ export default function CodeAuditPage(): ReactElement {
             rel="noopener noreferrer"
             suppressHydrationWarning
           >
-            {ht('codeAudit.bottomcta.cta', 'Book free 15-min architecture review')}
+            {ht('codeAudit.bottomcta.cta', 'Book free 30-min architecture review')}
             <ExternalIcon />
           </Link>
         </div>

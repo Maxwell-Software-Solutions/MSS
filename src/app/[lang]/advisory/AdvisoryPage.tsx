@@ -40,7 +40,7 @@ export default function AdvisoryPage(): ReactElement {
   const processSteps = [
     {
       step: '01',
-      title: ht('advisory.process.step1.title', 'Book an intro call (free, 15 min)'),
+      title: ht('advisory.process.step1.title', 'Book an intro call (free, 30 min)'),
       body: ht('advisory.process.step1.body', 'We learn about your product, stack, and the technical decisions keeping you up at night. No commitment.'),
     },
     {
@@ -70,7 +70,7 @@ export default function AdvisoryPage(): ReactElement {
     },
     {
       question: ht('advisory.faq.q4', 'What if I need more than 4 reviews in a month?'),
-      answer: ht('advisory.faq.a4', 'Additional reviews are available at an hourly rate, or you can upgrade to the Engineering Partner Retainer for unlimited access.'),
+      answer: ht('advisory.faq.a4', 'Additional reviews are available at an hourly rate, or you can upgrade to the Engineering Partner Retainer: a dedicated senior engineer, 3 to 5 days a week.'),
     },
   ];
 
@@ -225,7 +225,7 @@ export default function AdvisoryPage(): ReactElement {
           <p suppressHydrationWarning>
             {ht(
               'advisory.bottomcta.body',
-              'No hiring risk. No long-term contracts. Cancel anytime. Book a free 15-minute intro call and see if it is a fit.'
+              'No hiring risk. No long-term contracts. Cancel anytime. Book a free 30-minute intro call and see if it is a fit.'
             )}
           </p>
           <Link

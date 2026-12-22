@@ -1,10 +1,12 @@
 import type { ReactElement, ReactNode } from 'react';
 import Image from 'next/image';
 import { founders } from './founders-data';
+import Link from '@/app/components/IntentLink';
 import { CheckIcon } from '@/app/components/ui';
 import { CONTACT_EMAIL, CONTACT_EMAIL_MAILTO, CONTACT_PHONE, CONTACT_PHONE_TEL } from '../contact/contact.constants';
 import { COMPANY } from '@/lib/legal/company';
 import { founderAnchor } from '@/lib/seo/structured-data';
+import { localizedHref } from '@/lib/localize';
 import { serverTranslations } from '@/lib/server-translations';
 
 interface AboutPageProps {
@@ -37,7 +39,18 @@ export default function AboutPage({ lang = 'en' }: AboutPageProps): ReactElement
         </span>
       )),
     },
-    { label: t('about.facts.services'), value: t('about.facts.servicesList') },
+    {
+      label: t('about.facts.services'),
+      value: (
+        <>
+          {t('about.facts.servicesList.before')}
+          <Link className="link" href={localizedHref('/services/ai-training', lang)}>
+            {t('about.facts.servicesList.training')}
+          </Link>
+          {t('about.facts.servicesList.after')}
+        </>
+      ),
+    },
     { label: t('about.facts.languages'), value: t('about.facts.languagesList') },
     {
       label: t('about.facts.contact'),

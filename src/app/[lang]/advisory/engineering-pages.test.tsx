@@ -188,6 +188,31 @@ it('promises the NDA before any code or data, in both languages', () => {
   }
 });
 
+it('offers free calls of 30 minutes, the length of the booking page, in both languages', () => {
+  for (const dictionary of [EN, LT]) {
+    const short = Object.entries(dictionary).filter(([, value]) => /\b15[- ]?min/.test(value));
+    expect(short).toEqual([]);
+  }
+  for (const [page] of [[() => <AdvisoryPage />], [() => <CodeAuditPage />], [() => <CodeHealthScorePage />]] as const) {
+    expect(html(page, 'en', EN)).not.toMatch(/\b15[- ]?min/);
+  }
+});
+
+it('says on the code audit page what /security says about client material, in both languages', () => {
+  const audit = (dictionary: Dictionary, lang: 'en' | 'lt'): string => text(html(() => <CodeAuditPage />, lang, dictionary));
+  expect(audit(EN, 'en')).toContain('we delete or return your material, as you choose, except what the law requires us to keep');
+  expect(audit(LT, 'lt')).toContain('ištriname arba grąžiname, kaip pasirinksite, išskyrus tai, ką privalome saugoti pagal teisės aktus');
+  expect(audit(EN, 'en')).not.toMatch(/encrypted/);
+  expect(audit(LT, 'lt')).not.toMatch(/šifruojam/);
+});
+
+it('describes the retainer on /advisory as the packages page does, in both languages', () => {
+  expect(EN['packages.retainer.include1']).toBe('Dedicated senior engineer, 3 to 5 days/week');
+  expect(EN['advisory.faq.a4']).toMatch(/dedicated senior engineer, 3 to 5 days a week/);
+  expect(LT['packages.retainer.include1']).toBe('Skirtas vyresnysis inžinierius, 3-5 dienos/savaitę');
+  expect(LT['advisory.faq.a4']).toMatch(/3-5 dienas per savaitę dirba jums skirtas vyresnysis inžinierius/);
+});
+
 it('gives CTO-in-a-Box and Fractional CTO different h1s', () => {
   expect(PAGES[0]?.[2]).not.toBe(PAGES[4]?.[2]);
 });
