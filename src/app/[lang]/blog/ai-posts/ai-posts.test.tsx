@@ -64,16 +64,20 @@ const PUBLISHED: Partial<Record<AiPostSlug, PublishedDay>> = {
 const published = (slug: AiPostSlug): PublishedDay => PUBLISHED[slug] ?? '2026-12-10';
 /**
  * Last change of each AI post. On 17 December 2026 the data post moved to Eurostat's 2026 figures, data security was
- * brought up to date and working with AI corrected on what the AI Act asks about training. On 18 December 2026
+ * brought up to date and working with AI corrected on what the AI Act asks about training. On 22 December 2026
  * automation gained AI against RPA, examples by department and the kinds of tools; agents the approval steps of
  * 13 platforms; AI in software development AI-assisted coding and the lifecycle; context engineering prompt
- * engineering, tools and memory and long tasks; and working with AI a section on agents.
+ * engineering, tools and memory and long tasks; working with AI a section on
+ * agents; and the three security posts the AI Guard facts and ratings (Datadog), the EU rules (AI security risks) and
+ * the data processing agreement and transfers (data security).
  */
 const UPDATED: Partial<Record<AiPostSlug, PublishedDay>> = {
   'ai-adoption-lithuania': '2026-12-17',
   'ai-agents-for-business': '2026-12-22',
   'ai-business-process-automation': '2026-12-22',
-  'data-security-for-ai': '2026-12-17',
+  'ai-security-risks': '2026-12-22',
+  'data-security-for-ai': '2026-12-22',
+  'datadog-ai-security-monitoring': '2026-12-22',
   'working-with-ai': '2026-12-22',
   'ai-context-engineering': '2026-12-22',
   'ai-in-software-development': '2026-12-22',
@@ -99,7 +103,7 @@ const SERVICE_PAGE: Record<AiPostSlug, string> = {
   'ai-context-engineering': '/services/custom-ai-solutions',
   'ai-in-software-development': '/services/ai-strategy',
   'working-with-ai': '/services/ai-strategy',
-  'datadog-ai-security-monitoring': '/services',
+  'datadog-ai-security-monitoring': '/services/ai-product-development',
 };
 
 async function renderPost(slug: AiPostSlug, lang: PostLang): Promise<ReturnType<typeof render>> {

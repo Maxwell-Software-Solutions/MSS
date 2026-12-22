@@ -1,17 +1,17 @@
 import type { AiPostContent } from '../../types';
 
 /**
- * Lithuanian text of /blog/ai-security-risks?lang=lt, converted word for word on 10 Dec 2026 from the
- * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-security-risks/lt.md.
- * One change: the link to /services points at /services/ai-strategy, the matching service page.
- * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * Lithuanian text of /blog/ai-security-risks?lang=lt. Source: the fact-checked, native-reviewed Markdown
+ * marketing/seo-2026-12/content/posts/ai-security-risks/lt.md, which since 18 Dec 2026 holds the whole page text,
+ * key points and links included; keep the two identical.
+ * `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
   title: 'Dirbtinio intelekto saugumas: OWASP LLM Top 10 (2026) ir kaip mažinti rizikas',
   intro: [
     [
-      'Jei jūsų įmonė naudoja dirbtinio intelekto (DI) asistentus, didžiųjų kalbos modelių (LLM) pagrindu sukurtas programas ar DI agentus, jai kyla penkios didžiausios DI saugumo rizikos. Tai įvesties manipuliacija (angl. prompt injection), jautrių duomenų nutekėjimas, per daug galių turintys agentai, silpnosios DI tiekimo grandinės grandys ir be patikros kitoms sistemoms perduodama modelio išvestis. Visos penkios rizikos įtrauktos į OWASP Top 10 sąrašą LLM programoms (2026 m. leidimas, naujausias 2026 m. gruodžio duomenimis), o pirmosios keturios jame užima keturias aukščiausias vietas. Dirbtinio intelekto saugumas užtikrinamas jau projektuojant sistemą: ribokite, ką DI gali matyti ir daryti, tikrinkite, kas į jį patenka ir kas iš jo išeina, o svarbius veiksmus palikite žmogaus sprendimui.',
+      'Jei jūsų įmonė naudoja dirbtinio intelekto (DI) asistentus, didžiųjų kalbos modelių (LLM) pagrindu sukurtas programas ar DI agentus, jai kyla penkios didžiausios DI saugumo rizikos. Tai įvesties manipuliacija (angl. prompt injection), jautrių duomenų nutekėjimas, per daug galių turintys agentai, silpnosios DI tiekimo grandinės grandys ir be patikros kitoms sistemoms perduodama modelio išvestis. Visos penkios rizikos įtrauktos į OWASP Top 10 sąrašą LLM programoms (2026 m. leidimas, tebėra naujausias 2026 m. gruodžio 18 d.), o pirmosios keturios jame užima keturias aukščiausias vietas. Dirbtinio intelekto saugumas užtikrinamas jau projektuojant sistemą: ribokite, ką DI gali matyti ir daryti, tikrinkite, kas į jį patenka ir kas iš jo išeina, o svarbius veiksmus palikite žmogaus sprendimui. Be to, ES DI aktas nustato kibernetinio saugumo reikalavimus didelės rizikos DI sistemoms: III priede nurodytiems naudojimo atvejams jie bus taikomi nuo 2027 m. gruodžio 2 d.',
     ],
   ],
   summary: {
@@ -27,6 +27,9 @@ const content: AiPostContent = {
       ],
       [
         'Prieš perduodami modelio išvestį naršyklei, duomenų bazei ar komandinei eilutei, laikykite ją nepatikima.',
+      ],
+      [
+        'Pagal DI aktą didelės rizikos DI sistemos turi būti atsparios klaidingų duomenų įrašymui (angl. data poisoning), priešiškiems pavyzdžiams ir konfidencialumo pažeidimo išpuoliams; III priedo naudojimo atvejams tai privaloma nuo 2027 m. gruodžio 2 d. (15 straipsnis).',
       ],
     ],
   },
@@ -261,6 +264,64 @@ const content: AiPostContent = {
     },
     {
       type: 'h2',
+      id: 'ko-es-teise-reikalauja-di-saugumo-srityje',
+      text: 'Ko ES teisė reikalauja DI saugumo srityje',
+    },
+    {
+      type: 'p',
+      content: [
+        'ES DI aktas įsigaliojo 2024 m. rugpjūčio 1 d. Nuo 2026 m. liepos 27 d. galiojantis ',
+        { link: 'Reglamentas (ES) 2026/1744', href: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj' },
+        ' (Bendrasis skaitmeninės srities dokumentų rinkinys dėl dirbtinio intelekto, angl. Digital Omnibus on AI) perkėlė kelis jo terminus. Saugumui svarbūs DI akto terminai 2026 m. gruodžio 18 d. duomenimis:',
+      ],
+    },
+    {
+      type: 'table',
+      head: ['Data', 'Kas taikoma'],
+      rows: [
+        [
+          '2025 m. vasario 2 d.',
+          'Tam tikros DI praktikos draudimai; pareiga rūpintis raštingumu DI srityje (nuo 2026 m. liepos tiekėjai ir diegėjai „imasi priemonių, kad padėtų ugdyti“ savo darbuotojų raštingumą DI srityje)',
+        ],
+        [
+          '2025 m. rugpjūčio 2 d.',
+          'Bendrosios paskirties DI modelių taisyklės: sisteminės rizikos modelių tiekėjai turi atlikti modelio atsparumo kenksmingiems veiksmams bandymus ir užtikrinti tinkamą modelio kibernetinio saugumo apsaugą (55 straipsnis); iki šios datos rinkai pateiktiems modeliams terminas yra 2027 m. rugpjūčio 2 d.',
+        ],
+        [
+          '2027 m. gruodžio 2 d.',
+          'Tikslumo, patvarumo ir kibernetinio saugumo reikalavimai (15 straipsnis) ir kitos didelės rizikos taisyklės III priede nurodytiems naudojimo atvejams, pavyzdžiui, darbuotojų atrankai ar kreditingumo vertinimui',
+        ],
+        [
+          '2028 m. rugpjūčio 2 d.',
+          'Tos pačios didelės rizikos taisyklės DI, integruotam į I priede nurodytus produktus',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        { link: '15 straipsnyje', href: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02024R1689-20260727#art_15' },
+        ' išvardyti išpuoliai, kuriems turi atsispirti ',
+        { link: 'didelės rizikos DI sistemos', href: '/ai-glossary#high-risk-ai-system' },
+        '. Kai tinkama, techniniai sprendimai turi apimti „priemones, padedančias išvengti, aptikti, reaguoti ir rasti sprendimą dėl išpuolių, kuriais bandoma manipuliuoti mokymo duomenų rinkiniu (klaidingų duomenų įrašymo), arba iš anksto išmokytų komponentų, kurie naudojami mokyme (klaidingų modelių įrašymo)“, taip pat priemones dėl priešiškų pavyzdžių arba modelio vengimo, konfidencialumo pažeidimo išpuolių ir modelių trūkumų. Šiuos reikalavimus su savaisiais jau sieja pats Kibernetinio atsparumo aktas, o nuo 2026 m. liepos pakeitimo tai nurodyta ir DI akte: didelės rizikos DI sistema, kuriai taikomas Kibernetinio atsparumo aktas ir kuri atitinka jo 12 straipsnio 1 dalies sąlygas, laikoma atitinkančia šiuos kibernetinio saugumo reikalavimus (',
+        { link: '42 straipsnio 3 dalis', href: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02024R1689-20260727#art_42' },
+        ').',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'DI įrankius naudojanti įmonė paprastai laikoma diegėju, o ne tiekėju. Biuro asistentas ar pokalbių robotas nėra didelės rizikos sistema, nebent naudojamas III priede nurodytam tikslui, pavyzdžiui, kandidatų paraiškoms atrinkti. Jei bendrosios paskirties DI įrankį tokiam tikslui pritaikote patys, pagal DI akto ',
+        { link: '25 straipsnio 1 dalies c punktą', href: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02024R1689-20260727#art_25' },
+        ' galite būti laikomi didelės rizikos DI sistemos tiekėju ir 15 straipsnio reikalavimai tampa jūsų pareiga. Daugumai įmonių jau dabar taikoma BDAR saugumo pareiga: ',
+        { link: '32 straipsnis', href: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02016R0679-20160504#art_32' },
+        ' reikalauja, kad tvarkydami asmens duomenis duomenų valdytojas ir duomenų tvarkytojas įgyvendintų „tinkamas technines ir organizacines priemones, kad būtų užtikrintas pavojų atitinkančio lygio saugumas“. BDAR reikalavimus ir visus DI akto terminus aptariame straipsnyje apie ',
+        { link: 'duomenų saugumą naudojant DI', href: '/blog/data-security-for-ai' },
+        '.',
+      ],
+    },
+    {
+      type: 'h2',
       id: 'dirbtinio-intelekto-saugumas-imoneje-kontrolinis-sarasas',
       text: 'Dirbtinio intelekto saugumas įmonėje: kontrolinis sąrašas',
     },
@@ -310,6 +371,10 @@ const content: AiPostContent = {
           { strong: 'Mokykite darbuotojus' },
           ' atpažinti įvesties manipuliacijos bandymus ir kritiškai vertinti patvirtinimo prašymus, kurių jie nesupranta. Nacionalinis kibernetinio saugumo centras (NKSC) 2025 m. lapkritį paskelbė rekomendacijas, kaip organizacijoje saugiai naudoti DI sprendimus. Jose aptariama ir įvesties manipuliacija (šį terminą vartojame ir mes).',
         ],
+        [
+          { strong: 'Patikrinkite ES reikalavimus' },
+          ' kiekvienam naudojimo atvejui: pareiga rūpintis darbuotojų raštingumu DI srityje taikoma jau dabar, o jei tiekiate didelės rizikos DI sistemą, 15 straipsnio saugumo reikalavimai III priede nurodytiems naudojimo atvejams bus taikomi nuo 2027 m. gruodžio 2 d., o DI, integruotam į I priede nurodytus produktus, nuo 2028 m. rugpjūčio 2 d.',
+        ],
       ],
     },
     { type: 'h2', id: 'kaip-galime-padeti', text: 'Kaip galime padėti' },
@@ -353,6 +418,10 @@ const content: AiPostContent = {
         question: 'Nuo ko mažai įmonei pradėti rūpintis DI saugumu?',
         answer: 'Pradėkite nuo visų naudojamų DI įrankių, asistentų ir agentų sąrašo, įskaitant tuos, kuriuos darbuotojai pradėjo naudoti savo iniciatyva. Prie kiekvieno užrašykite, kokius duomenis jis mato ir kokius veiksmus gali atlikti. Tada panaikinkite nereikalingas teises, negrįžtamiems veiksmams įveskite patvirtinimą, registruokite užklausas ir įrankių iškvietimus, o prieš paleidimą patikrinkite atsparumą įvesties manipuliacijai.',
       },
+      {
+        question: 'Ar ES DI aktas reikalauja DI saugumo priemonių?',
+        answer: 'Taip, kai kurioms sistemoms ir modeliams. Didelės rizikos DI sistemų tiekėjai III priedo naudojimo atvejais nuo 2027 m. gruodžio 2 d. turės atitikti 15 straipsnio tikslumo, patvarumo ir kibernetinio saugumo reikalavimus, įskaitant apsaugą nuo klaidingų duomenų įrašymo ir priešiškų pavyzdžių. Sisteminės rizikos bendrosios paskirties DI modelių tiekėjų kibernetinio saugumo pareigos nustatytos 55 straipsnyje. Įmonėms, kurios DI įrankius tik naudoja, jau dabar taikoma BDAR 32 straipsnio saugumo pareiga, kai jos tvarko asmens duomenis.',
+      },
     ],
   },
   sources: {
@@ -363,7 +432,7 @@ const content: AiPostContent = {
         url: 'https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/',
       },
       {
-        title: 'GenAI LLM Top 10 project README (2026 m. sąrašas ir paskelbimo data), OWASP GenAI Security Project, GitHub, žiūrėta 2026-12-09',
+        title: 'GenAI LLM Top 10 project README (2026 m. sąrašas ir paskelbimo data), OWASP GenAI Security Project, GitHub, žiūrėta 2026-12-18',
         url: 'https://github.com/GenAI-Security-Project/GenAI-LLM-Top10',
       },
       {
@@ -429,6 +498,22 @@ const content: AiPostContent = {
       {
         title: 'Rekomendacijos saugiam dirbtinio intelekto (DI) sprendimų naudojimui organizacijoje, Nacionalinis kibernetinio saugumo centras (NKSC), 2025 m. lapkritis',
         url: 'https://www.nksc.lt/doc/biuleteniai/R7-leidinys.pdf',
+      },
+      {
+        title: 'Reglamentas (ES) 2024/1689 (Dirbtinio intelekto aktas), suvestinė redakcija, 2026-07-27, 4, 15, 25, 42, 55, 111 ir 113 straipsniai bei III priedas, EUR-Lex',
+        url: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02024R1689-20260727',
+      },
+      {
+        title: 'Reglamentas (ES) 2026/1744 (Bendrasis skaitmeninės srities dokumentų rinkinys dėl dirbtinio intelekto), Europos Sąjungos oficialusis leidinys, 2026-07-24',
+        url: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj',
+      },
+      {
+        title: 'Reglamentas (ES) 2024/2847 (Kibernetinio atsparumo aktas), 12 straipsnis, Europos Sąjungos oficialusis leidinys, 2024-11-20',
+        url: 'https://eur-lex.europa.eu/eli/reg/2024/2847/oj',
+      },
+      {
+        title: 'Reglamentas (ES) 2016/679 (Bendrasis duomenų apsaugos reglamentas), 32 straipsnis, Europos Sąjungos oficialusis leidinys, 2016-05-04',
+        url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj',
       },
     ],
   },

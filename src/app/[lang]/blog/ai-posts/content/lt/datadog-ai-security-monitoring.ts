@@ -1,17 +1,17 @@
 import type { AiPostContent } from '../../types';
 
 /**
- * Lithuanian text of /blog/datadog-ai-security-monitoring?lang=lt, converted word for word on 10 Dec 2026 from the
- * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/datadog-ai-security-monitoring/lt.md.
- * Nothing changed.
- * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * Lithuanian text of /blog/datadog-ai-security-monitoring?lang=lt. Source: the fact-checked, native-reviewed Markdown
+ * marketing/seo-2026-12/content/posts/datadog-ai-security-monitoring/lt.md, which since 18 Dec 2026 holds the whole
+ * page text, key points and links included; keep the two identical.
+ * `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
-  title: 'DI sistemų stebėsena: kaip naudoti Datadog dirbtinio intelekto saugumui',
+  title: 'Datadog ir DI saugumas: AI Guard, Agent Observability ir naudotojų įvertinimai',
   intro: [
     [
-      'Dirbtinio intelekto (DI) saugumui Datadog siūlo keturias funkcijų grupes. Agent Observability seka kiekvieną užklausą, atsakymą ir įrankio iškvietimą jūsų didžiųjų kalbos modelių (LLM) programose ir DI agentuose. Vertinimai ir Sensitive Data Scanner pažymi rizikingus atsakymus ir užmaskuoja jautrius duomenis. AI Guard vykdymo metu tikrina užklausas, atsakymus bei įrankių iškvietimus ir gali juos blokuoti. Cloud SIEM taisyklės aptinka požymius, rodančius, kad kažkas piktnaudžiauja jūsų Amazon Bedrock paskyra. Kad ir kokį įrankį pasirinktumėte, DI sistemų stebėsena apima tuos pačius darbus: užfiksuoti, ką DI matė ir darė; įvertinti, ar tai buvo saugu ir teisinga; blokuoti akivaizdžiausias grėsmes; įspėti žmogų, kai kas nors nutinka ne taip. Datadog tinka komandoms, kurios jau jį naudoja, o didelę dalį tų pačių darbų atlieka ir OpenTelemetry pagrindu sukurti įrankiai, kuriuos galima įdiegti savo serveriuose.',
+      'Dirbtinio intelekto (DI) saugumui Datadog siūlo keturias funkcijų grupes. Agent Observability seka kiekvieną užklausą, atsakymą ir įrankio iškvietimą jūsų didžiųjų kalbos modelių (LLM) programose ir DI agentuose. Vertinimai ir Sensitive Data Scanner pažymi rizikingus atsakymus ir užmaskuoja jautrius duomenis. AI Guard, visuotinai prieinamas nuo 2026 m. lapkričio 2 d., vykdymo metu tikrina užklausas, atsakymus bei įrankių iškvietimus ir gali juos blokuoti. Cloud SIEM taisyklės aptinka požymius, rodančius, kad kažkas piktnaudžiauja jūsų Amazon Bedrock paskyra. Datadog skelbia, kad Gartner ir Forrester šią platformą priskiria lyderiams, o PeerSpot naudotojams patinka, kad metrikos, žurnalai ir sekimo įrašai matomi vienoje vietoje, tačiau jie norėtų labiau nuspėjamų kainų. Prieš leisdami AI Guard tikrinti asmens duomenis, atkreipkite dėmesį, kad visus vertinimus jis atlieka JAV, nesvarbu, kurį Datadog regioną naudojate. Datadog tinka komandoms, kurios jau jį naudoja, o didelę dalį tų pačių darbų atlieka ir OpenTelemetry pagrindu sukurti įrankiai, kuriuos galima įdiegti savo serveriuose.',
     ],
   ],
   summary: {
@@ -24,7 +24,7 @@ const content: AiPostContent = {
         'Atsakymus vertinkite automatiškai, dalį jų reguliariai peržiūrėkite patys, o asmens duomenis užmaskuokite, kol jie dar nepaliko jūsų tinklo.',
       ],
       [
-        'Patikras vykdymo metu pirmiausia paleiskite tik stebėjimo režimu, o tada blokuokite akivaizdžiausias grėsmes.',
+        'Patikras vykdymo metu pirmiausia paleiskite tik stebėjimo režimu, išbandykite jas su tikromis užklausomis jūsų naudotojų kalbomis, o tada blokuokite akivaizdžiausias grėsmes.',
       ],
       [
         'Įspėjimai turi apimti ne tik tai, ar sistema veikia, bet ir jos elgseną: užblokuotus kreipinius, duomenų nutekėjimą, nepatvirtintus įrankių iškvietimus, išlaidų šuolius.',
@@ -40,6 +40,12 @@ const content: AiPostContent = {
       type: 'h2',
       id: 'kodel-di-sistemu-stebesena-yra-saugumo-klausimas',
       text: 'Kodėl DI sistemų stebėsena yra saugumo klausimas',
+    },
+    {
+      type: 'p',
+      content: [
+        'Kad ir kokį įrankį pasirinktumėte, DI sistemų stebėsena apima tuos pačius darbus: užfiksuoti, ką DI matė ir darė; įvertinti, ar tai buvo saugu ir teisinga; blokuoti akivaizdžiausias grėsmes; įspėti žmogų, kai kas nors nutinka ne taip.',
+      ],
     },
     {
       type: 'p',
@@ -115,19 +121,25 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'AI Guard yra vykdymo metu veikiantis saugumo sluoksnis. Jis realiuoju laiku vertina užklausas, modelio atsakymus ir įrankių iškvietimus, atsižvelgdamas į visą pokalbį, įskaitant sisteminę užklausą (angl. system prompt), ir grąžina sprendimą ALLOW (leisti) arba DENY (atmesti), nurodydamas jo priežastį. Tarp jo aptinkamų grėsmių yra įvesties manipuliacija ir modelio apribojimų apėjimas (angl. jailbreaking), netiesioginė įvesties manipuliacija (nurodymai, paslėpti dokumentuose, el. laiškuose ar tinklalapiuose, kuriuos skaito DI), duomenų nutekinimas ir žalingas įrankių naudojimas, pavyzdžiui, veikiančių sistemų duomenų ištrynimas.',
+        'AI Guard yra vykdymo metu veikiantis saugumo sluoksnis. Jis realiuoju laiku vertina užklausas, modelio atsakymus ir įrankių iškvietimus, atsižvelgdamas į visą pokalbį, įskaitant sisteminę užklausą (angl. system prompt), ir grąžina sprendimą ALLOW (leisti) arba DENY (atmesti), nurodydamas jo priežastį. Tarp AI Guard tikrinamų atakų kategorijų yra bandymai apeiti nustatytas taisykles (pavyzdžiui, modelio apribojimų apėjimas, angl. jailbreaking), netiesioginė įvesties manipuliacija (nurodymai, paslėpti dokumentuose, el. laiškuose, tinklalapiuose ar įrankių rezultatuose, kuriuos skaito DI), prisijungimo duomenų išgavimas, duomenų nutekinimas, teisių išplėtimas, žalingi veiksmai (pavyzdžiui, svarbių duomenų ištrynimas) ir atminties ar RAG dokumentų užnuodijimas. Naudojant SDK arba HTTP API, AI Guard taip pat gali užmaskuoti užklausose ir atsakymuose aptiktus jautrius duomenis.',
       ],
     },
     {
       type: 'p',
       content: [
-        'Pagal numatytuosius nustatymus AI Guard veikia tik stebėjimo režimu: praneša savo sprendimą, bet nieko neblokuoja, todėl patikras galite suderinti prieš įjungdami blokavimą. Programinės įrangos kūrimo rinkiniai (SDK) skirti Python, Node.js, Java ir Ruby kalboms, o kitomis kalbomis parašytos programos gali naudoti HTTP API. Tarp automatinių integracijų yra LangChain, OpenAI ir Anthropic SDK bei AI SDK. AI Guard apdoroja tik tekstą ir vaizdus, todėl, pavyzdžiui, PDF dokumentus pirmiausia reikia paversti tekstu arba vaizdais.',
+        'Pagal numatytuosius nustatymus AI Guard veikia tik stebėjimo režimu: praneša savo sprendimą, bet nieko neblokuoja, todėl patikras galite suderinti prieš įjungdami blokavimą. Programinės įrangos kūrimo rinkiniai (SDK) skirti Python, Node.js, Java ir Ruby kalboms, o kitomis kalbomis parašytos programos gali naudoti HTTP API. Tarp automatinių integracijų yra LangChain, OpenAI ir Anthropic SDK bei AI SDK. AI Guard apdoroja tik tekstą ir vaizdus, todėl, pavyzdžiui, PDF dokumentus pirmiausia reikia paversti tekstu arba vaizdais. Datadog teigimu, vienas vertinimas paprastai užtrunka mažiau nei 100 ms.',
       ],
     },
     {
       type: 'p',
       content: [
-        '2026 m. gruodžio duomenimis, Datadog nurodo, kad AI Guard, skirtas jūsų pačių sukurtiems agentams apsaugoti, yra visuotinai prieinamas, o programavimo agentų, tokių kaip Claude Code, Cursor ir Codex, apsauga dar yra išankstinės peržiūros (angl. preview) etape. Datadog dokumentacijoje taip pat rašoma, kad AI Guard visus vertinimus atlieka JAV, nesvarbu, kurį Datadog regioną naudojate. ES įmonės šį klausimą turėtų suderinti su už duomenų apsaugą atsakingu asmeniu, kol AI Guard dar nepradėjo tikrinti asmens duomenų (žr. 3 žingsnį toliau).',
+        'Saugumui svarbios dar dvi detalės. Vienai Datadog organizacijai AI Guard per minutę įvertina ne daugiau kaip 14 mln. žetonų ir 700 kreipinių; viršijus šias ribas, automatinės ir rankinės integracijos modelio ar įrankio iškvietimą praleidžia be vertinimo, o tiesiogiai naudojant SDK grąžinama klaida, pagal kurią jūsų kodas gali iškvietimą sustabdyti, todėl palyginkite ribas su savo didžiausiu srautu ir prireikus paprašykite Datadog jas padidinti. Be to, Datadog teigia, kad AI Guard palaiko daugumą kalbų, tačiau nurodo tik tas, kuriomis patikrino atakų aptikimą: tarp jų yra anglų, vokiečių, prancūzų ir lenkų, o lietuvių kalbos sąraše nėra (tikrinta 2026 m. gruodžio 18 d.), todėl AI Guard išbandykite su užklausomis jūsų naudotojų kalbomis.',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Visuotinį AI Guard prieinamumą Datadog paskelbė 2026 m. lapkričio 2 d. 2026 m. gruodžio duomenimis, jis visuotinai prieinamas jūsų pačių sukurtiems agentams apsaugoti, o programavimo agentų, tokių kaip Claude Code, Cursor ir Codex, apsauga dar yra išankstinės peržiūros (angl. preview) etape. Datadog dokumentacijoje taip pat rašoma, kad AI Guard visus vertinimus atlieka JAV, nesvarbu, kurį Datadog regioną naudojate. ES įmonės šį klausimą turėtų suderinti su už duomenų apsaugą atsakingu asmeniu, kol AI Guard dar nepradėjo tikrinti asmens duomenų (žr. 3 žingsnį toliau).',
       ],
     },
     {
@@ -139,6 +151,50 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'Kai kurios atakos su užklausomis visai nesusijusios. Pavogęs debesijos prieigos raktus, užpuolikas gali naudotis modeliais jūsų sąskaita. Datadog Cloud SIEM turi iš anksto paruoštų taisyklių, aptinkančių piktnaudžiavimą Amazon Bedrock paslauga. Jos, pavyzdžiui, fiksuoja atmestus bandymus ilgalaikiais prieigos raktais išsiaiškinti, kokie Bedrock modeliai ar mokymo užduotys yra paskyroje, ir InvokeModel kreipinius keliuose regionuose. InvokeModel taisyklės apraše pažymima, kad užpuolikai taikosi į Bedrock, norėdami aukos ištekliais teikti savo LLM paslaugą.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'ka-apie-datadog-di-funkcijas-sako-naudotojai-ir-analitikai',
+      text: 'Ką apie Datadog DI funkcijas sako naudotojai ir analitikai',
+    },
+    {
+      type: 'p',
+      content: [
+        'Nepriklausomų vertinimų, skirtų vien Datadog DI funkcijoms, nedaug, o nepriklausomo AI Guard vertinimo kol kas neradome: visuotinai prieinamas jis tapo tik 2026 m. lapkričio 2 d. Dauguma paskelbtų įvertinimų apima visą platformą. 2026 m. gruodžio 22 d. duomenimis:',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Nepriklausomas vertinimas:' },
+          ' ',
+          { link: 'Thoughtworks Technology Radar', href: 'https://www.thoughtworks.com/radar/platforms/datadog-llm-observability' },
+          ' 2025 m. lapkritį priskyrė Datadog LLM Observability (dabar Agent Observability) kategorijai „Trial“ (verta išbandyti projekte). Pasak Thoughtworks, įmonėms, kurios jau naudoja Datadog, ši funkcija gali būti paprastas būdas matyti, kaip veikia DI sistemos, jei jas galima prijungti prie stebėsenos, tačiau LLM stebėsenos priemones konfigūruoti ir naudoti reikia atidžiai.',
+        ],
+        [
+          { strong: 'Analitikai:' },
+          ' Datadog skelbia, kad Gartner šeštus metus iš eilės pripažino bendrovę lydere ',
+          { link: 'stebėsenos platformų Magic Quadrant ataskaitoje', href: 'https://www.datadoghq.com/newsroom/press-releases/datadog-named-a-leader-in-the-2026-gartner-magic-quadrant-for-observability-platforms/' },
+          ' (2026 m. liepa), o ',
+          { link: 'AI Vendor Race tyrime', href: 'https://www.datadoghq.com/blog/datadog-observability-platforms-gartner-ai-vendor-race-2026/' },
+          ' (2026 m. rugpjūtis) ją pavadino stebėsenos platformų rinkos lydere, kurią kiti turi aplenkti (angl. Company to Beat). Datadog taip pat skelbia, kad Forrester pripažino ją lydere ',
+          { link: 'AIOps platformų Wave ataskaitoje', href: 'https://www.datadoghq.com/newsroom/press-releases/datadog-named-a-leader-in-the-forrester-wave-aiops-platforms-q4-2026/' },
+          ' (2026 m. IV ketvirtis), o jos plėtros planą įvertino kaip orientuotą į nuolatinį pažangių DI funkcijų kūrimą. Tai Datadog pateikiamos ataskaitų santraukos, o ne mūsų vertinimas.',
+        ],
+        [
+          { strong: 'Naudotojai:' },
+          ' verslo programinės įrangos atsiliepimų svetainėje ',
+          { link: 'PeerSpot', href: 'https://www.peerspot.com/products/datadog-reviews' },
+          ' Datadog vidutinis įvertinimas yra 4,3 iš 5 pagal 213 atsiliepimų, o 97 proc. atsiliepimų autorių šią platformą rekomenduotų (puslapis atnaujintas 2026 m. gruodžio 20 d.). PeerSpot DI stebėsenos (AI Observability) ir AIOps sprendimų reitinguose Datadog taip pat yra pirmoje vietoje, tačiau šie reitingai remiasi tais pačiais atsiliepimais apie visą platformą. PeerSpot apibendrinime rašoma, kad komandos vertina vieną bendrą metrikų, žurnalų ir sekimo įrašų vaizdą, tačiau norėtų labiau nuspėjamų kainų, aiškesnių sąskaitų ir griežtesnės išlaidų kontrolės.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Ką tai reiškia jums: įvertinimai rodo, kad Datadog yra stipri stebėsenos platforma, tačiau beveik nieko nesako apie tai, kaip gerai AI Guard aptinka atakas jūsų sraute. Prieš juo pasikliaudami, paleiskite jį tik stebėjimo režimu su tikromis užklausomis, palyginkite jo sprendimus su savo pačių peržiūros rezultatais ir įvertinkite kainą pagal numatomą srautą.',
       ],
     },
     { type: 'h2', id: 'ka-stebeti-ir-kada-siusti-ispejimus', text: 'Ką stebėti ir kada siųsti įspėjimus' },
@@ -294,7 +350,9 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Reikia ne tik stebėti, bet ir blokuoti?' },
-          ' Palyginkite AI Guard su apsauginių patikrų biblioteka, pavyzdžiui, NeMo Guardrails: kokias programavimo kalbas ir karkasus jie palaiko, kur vykdomos patikros ir kiek delsos jos prideda.',
+          ' Palyginkite AI Guard su ',
+          { link: 'apsaugos priemonių', href: '/ai-glossary#guardrails' },
+          ' (angl. guardrails) biblioteka, pavyzdžiui, NeMo Guardrails: kokias programavimo kalbas ir karkasus jie palaiko, kur vykdomos patikros ir kiek delsos jos prideda.',
         ],
         [
           { strong: 'Maža komanda?' },
@@ -333,8 +391,8 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         'Kuriame individualius DI sprendimus (dar vadinamus AI sprendimais) įmonėms Lietuvoje ir ES: DI agentus ir automatizavimą, verslo procesų automatizavimą, dokumentų tikrinimą ir duomenų išgavimą, DI diegimą ir strategiją bei DI produktus. Įvykių registravimą, stebėseną ir saugumą numatome nuo pat projekto pradžios. Taip pat teikiame programinės įrangos inžinerijos paslaugas: kodo auditą, ne visu etatu dirbančio technologijų vadovo (CTO) pagalbą ir programinės įrangos kūrimą. Kodo auditas gali apimti ir esamos DI funkcijos žurnalų, įspėjimų ir kontrolės priemonių patikrą. Peržiūrėkite mūsų ',
-        { link: 'paslaugas', href: '/services' },
-        ' arba ',
+        { link: 'DI produktų kūrimo paslaugą', href: '/services/ai-product-development' },
+        ', kuri apima kokybės, delsos ir sąnaudų stebėseną, arba ',
         { link: 'susisiekite su mumis', href: '/contact' },
         '.',
       ],
@@ -346,7 +404,7 @@ const content: AiPostContent = {
       'DI sistemų stebėsena apima keturis darbus: užfiksuoti, ką DI matė ir darė; įvertinti, ar tai buvo saugu ir teisinga; blokuoti akivaizdžiausias grėsmes; įspėti žmogų.',
       'Datadog DI saugumui siūlo keturis sluoksnius: Agent Observability sekimą, vertinimus su Sensitive Data Scanner, AI Guard patikras vykdymo metu ir Cloud SIEM taisykles.',
       'Microsoft DI raudonoji komanda nustatė, kad nuosekliausiai išnaudojama veikiančių agentų silpnoji vieta buvo žmogaus patvirtinimo apėjimas, todėl siųskite įspėjimą, kai tvirtintojas patvirtina beveik viską.',
-      'DI stebėsenos skydeliai nėra apsauga: stebėsena parodo, kas įvyko, o tai, kas gali įvykti, riboja teisės, patvirtinimai ir patikros vykdymo metu.',
+      'Datadog skelbia, kad Gartner ir Forrester šią platformą priskiria lyderiams; PeerSpot naudotojai ją vertina 4,3 iš 5 ir norėtų labiau nuspėjamų kainų.',
       'Langfuse ir Arize Phoenix, Datadog alternatyvos, gali veikti jūsų serveriuose, tad DI sekimo įrašai lieka įmonėje, bet jų priežiūra, atnaujinimai ir atsarginės kopijos tenka jums.',
     ],
   },
@@ -358,12 +416,16 @@ const content: AiPostContent = {
         answer: 'Datadog Agent Observability (anksčiau LLM Observability) seka kiekvieną LLM programos ar DI agento žingsnį. Vertinimai ir Sensitive Data Scanner pažymi rizikingus atsakymus ir užmaskuoja jautrius duomenis, AI Guard vykdymo metu tikrina užklausas, atsakymus bei įrankių iškvietimus ir grąžina sprendimą ALLOW arba DENY, o Cloud SIEM taisyklės aptinka piktnaudžiavimą Amazon Bedrock paslauga.',
       },
       {
+        question: 'Kaip Datadog DI funkcijas vertina naudotojai ir analitikai?',
+        answer: 'Nepriklausomų vertinimų, skirtų vien šioms funkcijoms, nedaug. Thoughtworks Technology Radar 2025 m. lapkritį priskyrė Datadog LLM Observability (dabar Agent Observability) kategorijai „Trial“, o nepriklausomo AI Guard įvertinimo 2026 m. gruodžio duomenimis neradome. Visą platformą PeerSpot atsiliepimų autoriai vertina 4,3 iš 5 (213 atsiliepimų) ir norėtų labiau nuspėjamų kainų; tais pačiais atsiliepimais remiasi ir PeerSpot DI stebėsenos (AI Observability) sprendimų reitingas, kuriame Datadog yra pirmoje vietoje. Datadog skelbia, kad 2026 m. Gartner ir Forrester pripažino bendrovę lydere. Prieš pasikliaudami AI Guard, išbandykite jį su savo srautu.',
+      },
+      {
         question: 'Apie ką turėtų įspėti DI sistemų stebėsena?',
         answer: 'Pradėkite nuo atakų ir duomenų nutekėjimo požymių: užblokuotų ar pažymėtų kreipinių, jautrių duomenų atsakymuose ir didelio poveikio įrankių iškvietimų be patvirtinimo įrašo. Tada pridėkite išlaidų ir kokybės signalus, pavyzdžiui, žetonų skaičiaus šuolius, agento vykdymus, pasiekusius žingsnių ribą, ir krentančius vertinimų balus. Kiekvienam įspėjimui paskirkite atsakingą asmenį.',
       },
       {
         question: 'Ar Datadog AI Guard jau visuotinai prieinamas?',
-        answer: '2026 m. gruodžio duomenimis, Datadog nurodo, kad AI Guard, skirtas jūsų pačių sukurtiems agentams apsaugoti vykdymo metu, yra visuotinai prieinamas, o programavimo agentų, tokių kaip Claude Code, Cursor ir Codex, apsauga dar yra išankstinės peržiūros etape. Pagal numatytuosius nustatymus AI Guard veikia tik stebėjimo režimu, todėl jo sprendimus galite peržiūrėti, kol jis dar nieko neblokuoja.',
+        answer: 'Taip, jūsų pačių sukurtiems agentams: visuotinį prieinamumą Datadog paskelbė 2026 m. lapkričio 2 d. Programavimo agentų, tokių kaip Claude Code, Cursor ir Codex, apsauga 2026 m. gruodžio duomenimis dar yra išankstinės peržiūros etape. Pagal numatytuosius nustatymus AI Guard veikia tik stebėjimo režimu, todėl jo sprendimus galite peržiūrėti, kol jis dar nieko neblokuoja.',
       },
       {
         question: 'Ar DI agentų stebėsenai būtinas Datadog?',
@@ -379,7 +441,7 @@ const content: AiPostContent = {
     heading: 'Šaltiniai',
     items: [
       {
-        title: 'Agent Observability, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 9 d.',
+        title: 'Agent Observability, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 18 d.',
         url: 'https://docs.datadoghq.com/llm_observability/',
       },
       {
@@ -391,19 +453,19 @@ const content: AiPostContent = {
         url: 'https://www.datadoghq.com/newsroom/press-releases/datadog-llm-observability-is-now-generally-available-to-help-businesses-monitor-improve-and-secure-generative-ai-applications/',
       },
       {
-        title: 'Evaluations, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 9 d.',
-        url: 'https://docs.datadoghq.com/llm_observability/evaluations/',
+        title: 'Evaluations, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 18 d.',
+        url: 'https://docs.datadoghq.com/llm_observability/investigate/evaluations/',
       },
       {
-        title: 'Managed evaluations, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 9 d.',
-        url: 'https://docs.datadoghq.com/llm_observability/evaluations/managed_evaluations/',
+        title: 'Managed evaluations, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 18 d.',
+        url: 'https://docs.datadoghq.com/llm_observability/investigate/evaluations/managed_evaluations/',
       },
       {
         title: 'Data security and RBAC, Agent Observability, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 9 d.',
         url: 'https://docs.datadoghq.com/llm_observability/data_security_and_rbac/',
       },
       {
-        title: 'AI Guard, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 9 d.',
+        title: 'AI Guard, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 18 d.',
         url: 'https://docs.datadoghq.com/security/ai_guard/',
       },
       {
@@ -411,7 +473,11 @@ const content: AiPostContent = {
         url: 'https://www.datadoghq.com/blog/ai-guard/',
       },
       {
-        title: 'AI Guard for Security, Datadog produkto puslapis, žiūrėta 2026 m. gruodžio 9 d.',
+        title: 'Agents make decisions at runtime: your security controls should too, Datadog tinklaraštis, 2026 m. lapkričio 2 d.',
+        url: 'https://www.datadoghq.com/blog/runtime-security-for-ai-agents/',
+      },
+      {
+        title: 'AI Guard for Security, Datadog produkto puslapis, žiūrėta 2026 m. gruodžio 18 d.',
         url: 'https://www.datadoghq.com/products/security/ai-guard/',
       },
       {
@@ -427,7 +493,27 @@ const content: AiPostContent = {
         url: 'https://docs.datadoghq.com/security/default_rules/def-000-ynk/',
       },
       {
-        title: 'Datadog sites, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 9 d.',
+        title: 'Datadog Named a Leader in the 2026 Gartner Magic Quadrant For Observability Platforms For Sixth Consecutive Year, Datadog pranešimas spaudai, 2026 m. liepos 15 d.',
+        url: 'https://www.datadoghq.com/newsroom/press-releases/datadog-named-a-leader-in-the-2026-gartner-magic-quadrant-for-observability-platforms/',
+      },
+      {
+        title: 'Datadog named the Company to Beat for observability platforms in 2026 Gartner AI Vendor Race report, Datadog tinklaraštis, 2026 m. rugsėjo 14 d.',
+        url: 'https://www.datadoghq.com/blog/datadog-observability-platforms-gartner-ai-vendor-race-2026/',
+      },
+      {
+        title: 'Datadog Named a Leader in AIOps Platforms Research, Datadog pranešimas spaudai, 2026 m. spalio 29 d.',
+        url: 'https://www.datadoghq.com/newsroom/press-releases/datadog-named-a-leader-in-the-forrester-wave-aiops-platforms-q4-2026/',
+      },
+      {
+        title: 'Datadog Reviews, PeerSpot, atnaujinta 2026 m. gruodžio 20 d., žiūrėta 2026 m. gruodžio 22 d.',
+        url: 'https://www.peerspot.com/products/datadog-reviews',
+      },
+      {
+        title: 'Datadog LLM Observability, Technology Radar (Trial), Thoughtworks, 2025 m. lapkričio 5 d.',
+        url: 'https://www.thoughtworks.com/radar/platforms/datadog-llm-observability',
+      },
+      {
+        title: 'Datadog sites, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 18 d.',
         url: 'https://docs.datadoghq.com/getting_started/site/',
       },
       {

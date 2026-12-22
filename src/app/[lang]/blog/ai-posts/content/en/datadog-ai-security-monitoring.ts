@@ -1,17 +1,17 @@
 import type { AiPostContent } from '../../types';
 
 /**
- * English text of /blog/datadog-ai-security-monitoring, converted word for word on 10 Dec 2026 from the
- * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/datadog-ai-security-monitoring/en.md.
- * Nothing changed.
- * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * English text of /blog/datadog-ai-security-monitoring. Source: the fact-checked, native-reviewed Markdown
+ * marketing/seo-2026-12/content/posts/datadog-ai-security-monitoring/en.md, which since 18 Dec 2026 holds the whole
+ * page text, key points and links included; keep the two identical.
+ * `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'en',
-  title: 'Datadog AI Security: A Practical Guide to Monitoring AI in Production',
+  title: 'Datadog AI Security: AI Guard, Agent Observability and How Users Rate It',
   intro: [
     [
-      "Datadog's AI security features fall into four groups. Agent Observability traces every prompt, response and tool call of your LLM apps and AI agents. Evaluations and Sensitive Data Scanner flag risky output and redact sensitive data. AI Guard checks prompts, responses and tool calls at runtime and can block them. Cloud SIEM rules flag signs that someone is abusing your Amazon Bedrock account. Monitoring AI in production means the same jobs in any tool: record what the AI saw and did, judge whether it was safe and correct, block the clearest threats and alert a person when something goes wrong. Datadog suits teams that already use it; self-hostable tools built on OpenTelemetry cover much of the same ground.",
+      "Datadog's AI security features come in four parts. Agent Observability traces every prompt, response and tool call of your LLM apps and AI agents. Evaluations and Sensitive Data Scanner flag risky output and redact sensitive data. AI Guard, generally available since 2 November 2026, checks prompts, responses and tool calls at runtime and can block them. Cloud SIEM rules flag signs that someone is abusing your Amazon Bedrock account. Datadog reports that Gartner and Forrester place its platform among the leaders, and PeerSpot reviewers value its single view of metrics, logs and traces but want more predictable pricing. Before AI Guard sees personal data, note that it processes all evaluations in the US, whichever Datadog site you use. Datadog suits teams that already use it; self-hostable tools built on OpenTelemetry cover much of the same ground.",
     ],
   ],
   summary: {
@@ -21,7 +21,9 @@ const content: AiPostContent = {
       [
         'Score outputs automatically, review samples by hand and redact personal data before it leaves your network.',
       ],
-      ['Run runtime checks in monitor-only mode first, then block the clearest threats.'],
+      [
+        "Run runtime checks in monitor-only mode on your own traffic first, in your users' languages, then block the clearest threats.",
+      ],
       [
         'Alert on behaviour as well as uptime: blocked requests, data leaks, unapproved tool calls, cost spikes.',
       ],
@@ -36,6 +38,12 @@ const content: AiPostContent = {
       type: 'h2',
       id: 'why-monitoring-ai-in-production-is-a-security-job',
       text: 'Why monitoring AI in production is a security job',
+    },
+    {
+      type: 'p',
+      content: [
+        'Monitoring AI in production means the same jobs in any tool: record what the AI saw and did, judge whether it was safe and correct, block the clearest threats and alert a person when something goes wrong.',
+      ],
     },
     {
       type: 'p',
@@ -109,19 +117,25 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'AI Guard is a runtime security layer. It evaluates prompts, model responses and tool calls in real time against the full conversation, including the system prompt, and returns ALLOW or DENY with a reason. The threats it covers include prompt injection and jailbreaking, indirect prompt injection (instructions hidden in documents, emails or web pages the AI reads), data exfiltration and destructive tool use such as deleting production data.',
+        'AI Guard is a runtime security layer. It evaluates prompts, model responses and tool calls in real time against the full conversation, including the system prompt, and returns ALLOW or DENY with a reason. Its attack categories include policy evasion, such as jailbreak attempts, indirect prompt injection (instructions hidden in documents, emails, web pages or tool output the AI reads), credential access, data exfiltration, privilege escalation, destructive actions such as deleting critical data, and poisoning of memory or RAG documents. With SDK calls or the HTTP API, it can also redact sensitive data it detects in prompts and responses.',
       ],
     },
     {
       type: 'p',
       content: [
-        'Monitor-only is the default mode: AI Guard reports its verdict without blocking, so you can tune it before you switch on blocking. SDKs cover Python, Node.js, Java and Ruby; other languages call an HTTP API. Automatic integrations include LangChain, the OpenAI and Anthropic SDKs and the AI SDK. It handles text and images only, so documents such as PDFs need converting first.',
+        'Monitor-only is the default mode: AI Guard reports its verdict without blocking, so you can tune it before you switch on blocking. SDKs cover Python, Node.js, Java and Ruby; other languages call an HTTP API. Automatic integrations include LangChain, the OpenAI and Anthropic SDKs and the AI SDK. It handles text and images only, so documents such as PDFs need converting first. Datadog says evaluations typically complete in under 100 ms.',
       ],
     },
     {
       type: 'p',
       content: [
-        "As of December 2026, Datadog lists AI Guard as generally available for protecting custom agents; protection for coding agents such as Claude Code, Cursor and Codex is in preview. Datadog's documentation also says AI Guard processes all evaluations in the US, regardless of your Datadog site. For EU companies, settle that with whoever owns data protection before AI Guard sees personal data (see step 3 below).",
+        "Two details matter for security. AI Guard evaluates up to 14 million tokens and 700 requests a minute for each Datadog organisation; above that, automatic and manual integrations let the model or tool call proceed without an evaluation, while direct SDK calls raise an error your code can use to stop the call, so check your peak traffic against these limits and ask Datadog for higher ones if needed. And Datadog says AI Guard supports most languages but lists only those in which it has verified detection, among them English, German, French and Polish; Lithuanian is not on the list (checked 18 December 2026), so test AI Guard on prompts in your users' languages.",
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        "Datadog announced general availability on 2 November 2026. As of December 2026, AI Guard is generally available for protecting custom agents, while protection for coding agents such as Claude Code, Cursor and Codex is in preview. Datadog's documentation also says AI Guard processes all evaluations in the US, regardless of your Datadog site. For EU companies, settle that with whoever owns data protection before AI Guard sees personal data (see step 3 below).",
       ],
     },
     { type: 'h3', id: 'security-signals-around-ai-workloads', text: 'Security signals around AI workloads' },
@@ -129,6 +143,50 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         "Some attacks never touch a prompt. With stolen cloud keys, an attacker can run models at your expense. Datadog Cloud SIEM ships out-of-the-box rules for Amazon Bedrock abuse, such as denied attempts to discover Bedrock models or training jobs with long-term access keys, and InvokeModel calls across multiple regions. The rule description notes that attackers target Bedrock to host their own LLM service using the victim's resources.",
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'what-users-and-analysts-say-about-datadogs-ai-features',
+      text: "What users and analysts say about Datadog's AI features",
+    },
+    {
+      type: 'p',
+      content: [
+        "Independent views of Datadog's AI features on their own are few, and we found none yet for AI Guard, which only became generally available on 2 November 2026. Most published ratings cover the platform as a whole. As of 22 December 2026:",
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Independent assessment:' },
+          ' the ',
+          { link: 'Thoughtworks Technology Radar', href: 'https://www.thoughtworks.com/radar/platforms/datadog-llm-observability' },
+          ' placed Datadog LLM Observability, now Agent Observability, in its "Trial" ring (worth trying on a project) in November 2025. For organisations already using Datadog, it said the feature may be "a straightforward way to gain visibility into AI workloads, assuming those workloads can be instrumented", and that configuring and using LLM instrumentation "requires care".',
+        ],
+        [
+          { strong: 'Analysts:' },
+          ' Datadog reports that Gartner named it a Leader in the ',
+          { link: 'Magic Quadrant for Observability Platforms', href: 'https://www.datadoghq.com/newsroom/press-releases/datadog-named-a-leader-in-the-2026-gartner-magic-quadrant-for-observability-platforms/' },
+          ' for the sixth year in a row (July 2026) and "the Company to Beat for observability platforms" in its ',
+          { link: 'AI Vendor Race research', href: 'https://www.datadoghq.com/blog/datadog-observability-platforms-gartner-ai-vendor-race-2026/' },
+          ' (August 2026). Datadog also reports that Forrester named it a Leader in its ',
+          { link: 'Wave on AIOps platforms', href: 'https://www.datadoghq.com/newsroom/press-releases/datadog-named-a-leader-in-the-forrester-wave-aiops-platforms-q4-2026/' },
+          ' (Q4 2026) and described its roadmap as committed to "the continued delivery of advanced AI features". These are Datadog\'s summaries of the reports, not our own assessment.',
+        ],
+        [
+          { strong: 'Users:' },
+          ' on the business software review site ',
+          { link: 'PeerSpot', href: 'https://www.peerspot.com/products/datadog-reviews' },
+          ', Datadog averages 4.3 out of 5 from 213 reviews, and 97% of reviewers would recommend it (page updated 20 December 2026). PeerSpot also ranks Datadog first in its AI Observability and AIOps categories, drawing on the same 213 reviews of the whole platform. PeerSpot\'s summary says teams value Datadog\'s "unified visibility across metrics, logs, traces" and want "more predictable pricing, clearer billing, stronger spending controls".',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'What this means for you: the ratings describe a strong monitoring platform, but they say little about how well AI Guard catches attacks on your traffic. Run it in monitor-only mode on real requests, compare its verdicts with your own review and check the cost at your expected volume before you rely on it.',
       ],
     },
     { type: 'h2', id: 'what-to-monitor-and-alert-on', text: 'What to monitor and alert on' },
@@ -276,7 +334,9 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Need to block as well as watch?' },
-          ' Compare AI Guard with a guardrails library such as NeMo Guardrails: language and framework support, where the checks run and how much latency they add.',
+          ' Compare AI Guard with a ',
+          { link: 'guardrails', href: '/ai-glossary#guardrails' },
+          ' library such as NeMo Guardrails: language and framework support, where the checks run and how much latency they add.',
         ],
         [{ strong: 'Small team?' }, ' A simple setup someone watches beats a complete one nobody checks.'],
         [{ strong: 'Cost:' }, ' compare at your expected trace volume, including staff time.'],
@@ -306,8 +366,8 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         "We build custom AI solutions for companies in Lithuania and the EU: AI agents and automation, business process automation, document checking and data extraction, AI adoption and strategy, and AI products, with logging, monitoring and security designed in from the start. We also offer software engineering services such as code audits, fractional CTO support and development, and a code audit can include a review of an existing AI feature's logging, alerts and controls. See our ",
-        { link: 'services', href: '/services' },
-        ' or ',
+        { link: 'AI product development service', href: '/services/ai-product-development' },
+        ', which includes monitoring of quality, latency and cost, or ',
         { link: 'contact us', href: '/contact' },
         '.',
       ],
@@ -319,7 +379,7 @@ const content: AiPostContent = {
       'Monitoring AI in production means recording what it saw and did, judging if it was safe and correct, blocking clear threats and alerting a person.',
       'Datadog covers AI security in four layers: Agent Observability tracing, evaluations with Sensitive Data Scanner, AI Guard runtime checks and Cloud SIEM rules.',
       "Microsoft's AI Red Team found bypassing approval was the most consistently exploited failure mode in deployed agents, so alert on approvers who accept almost everything.",
-      'AI monitoring dashboards are not protection: monitoring shows what happened, while permissions, approvals and runtime checks limit what can happen.',
+      "Gartner and Forrester rank Datadog's platform among the leaders, Datadog reports; PeerSpot reviewers rate it 4.3 out of 5 and want more predictable pricing.",
       'Self-hosted Langfuse and Arize Phoenix, alternatives to Datadog, keep AI traces on your servers, but you run, patch and back them up.',
     ],
   },
@@ -331,12 +391,16 @@ const content: AiPostContent = {
         answer: "Datadog's Agent Observability (formerly LLM Observability) traces every step of an LLM app or agent. Evaluations and Sensitive Data Scanner flag risky output and redact sensitive data, AI Guard checks prompts, responses and tool calls at runtime and returns ALLOW or DENY, and Cloud SIEM rules flag abuse of Amazon Bedrock.",
       },
       {
+        question: "How do users and analysts rate Datadog's AI features?",
+        answer: 'Few independent reviews rate them on their own. The Thoughtworks Technology Radar placed Datadog LLM Observability, now Agent Observability, in its "Trial" ring in November 2025; we found no independent rating of AI Guard as of December 2026. For the platform as a whole, PeerSpot reviewers give Datadog 4.3 out of 5 from 213 reviews and want more predictable pricing; PeerSpot\'s first place for Datadog in its AI Observability category draws on the same reviews. Datadog reports Leader placements from Gartner and Forrester in 2026. Test AI Guard on your own traffic before you rely on it.',
+      },
+      {
         question: 'What should you alert on when monitoring AI in production?',
         answer: 'Start with signs of attack or leakage: blocked or flagged requests, sensitive data in responses and high-impact tool calls without an approval record. Then add cost and quality signals, such as token spikes, agent runs hitting their step limit and falling evaluation scores. Give every alert an owner.',
       },
       {
         question: 'Is Datadog AI Guard generally available?',
-        answer: 'As of December 2026, Datadog lists AI Guard as generally available for protecting custom agents at runtime, while protection for coding agents such as Claude Code, Cursor and Codex is in preview. Monitor-only is the default mode, so you can review its verdicts before it blocks anything.',
+        answer: 'Yes, for custom agents: Datadog announced general availability on 2 November 2026. Protection for coding agents such as Claude Code, Cursor and Codex is in preview as of December 2026. Monitor-only is the default mode, so you can review its verdicts before it blocks anything.',
       },
       {
         question: 'Do you need Datadog to monitor AI agents?',
@@ -352,7 +416,7 @@ const content: AiPostContent = {
     heading: 'Sources',
     items: [
       {
-        title: 'Agent Observability, Datadog documentation, accessed 9 Dec 2026',
+        title: 'Agent Observability, Datadog documentation, accessed 18 Dec 2026',
         url: 'https://docs.datadoghq.com/llm_observability/',
       },
       {
@@ -364,19 +428,19 @@ const content: AiPostContent = {
         url: 'https://www.datadoghq.com/newsroom/press-releases/datadog-llm-observability-is-now-generally-available-to-help-businesses-monitor-improve-and-secure-generative-ai-applications/',
       },
       {
-        title: 'Evaluations, Datadog documentation, accessed 9 Dec 2026',
-        url: 'https://docs.datadoghq.com/llm_observability/evaluations/',
+        title: 'Evaluations, Datadog documentation, accessed 18 Dec 2026',
+        url: 'https://docs.datadoghq.com/llm_observability/investigate/evaluations/',
       },
       {
-        title: 'Managed evaluations, Datadog documentation, accessed 9 Dec 2026',
-        url: 'https://docs.datadoghq.com/llm_observability/evaluations/managed_evaluations/',
+        title: 'Managed evaluations, Datadog documentation, accessed 18 Dec 2026',
+        url: 'https://docs.datadoghq.com/llm_observability/investigate/evaluations/managed_evaluations/',
       },
       {
         title: 'Data security and RBAC, Agent Observability, Datadog documentation, accessed 9 Dec 2026',
         url: 'https://docs.datadoghq.com/llm_observability/data_security_and_rbac/',
       },
       {
-        title: 'AI Guard, Datadog documentation, accessed 9 Dec 2026',
+        title: 'AI Guard, Datadog documentation, accessed 18 Dec 2026',
         url: 'https://docs.datadoghq.com/security/ai_guard/',
       },
       {
@@ -384,7 +448,11 @@ const content: AiPostContent = {
         url: 'https://www.datadoghq.com/blog/ai-guard/',
       },
       {
-        title: 'AI Guard for Security, Datadog product page, accessed 9 Dec 2026',
+        title: 'Agents make decisions at runtime: your security controls should too, Datadog blog, 2 Nov 2026',
+        url: 'https://www.datadoghq.com/blog/runtime-security-for-ai-agents/',
+      },
+      {
+        title: 'AI Guard for Security, Datadog product page, accessed 18 Dec 2026',
         url: 'https://www.datadoghq.com/products/security/ai-guard/',
       },
       {
@@ -400,7 +468,27 @@ const content: AiPostContent = {
         url: 'https://docs.datadoghq.com/security/default_rules/def-000-ynk/',
       },
       {
-        title: 'Datadog sites, Datadog documentation, accessed 9 Dec 2026',
+        title: 'Datadog Named a Leader in the 2026 Gartner Magic Quadrant For Observability Platforms For Sixth Consecutive Year, Datadog press release, 15 Jul 2026',
+        url: 'https://www.datadoghq.com/newsroom/press-releases/datadog-named-a-leader-in-the-2026-gartner-magic-quadrant-for-observability-platforms/',
+      },
+      {
+        title: 'Datadog named the Company to Beat for observability platforms in 2026 Gartner AI Vendor Race report, Datadog blog, 14 Sep 2026',
+        url: 'https://www.datadoghq.com/blog/datadog-observability-platforms-gartner-ai-vendor-race-2026/',
+      },
+      {
+        title: 'Datadog Named a Leader in AIOps Platforms Research, Datadog press release, 29 Oct 2026',
+        url: 'https://www.datadoghq.com/newsroom/press-releases/datadog-named-a-leader-in-the-forrester-wave-aiops-platforms-q4-2026/',
+      },
+      {
+        title: 'Datadog Reviews, PeerSpot, updated 20 Dec 2026, accessed 22 Dec 2026',
+        url: 'https://www.peerspot.com/products/datadog-reviews',
+      },
+      {
+        title: 'Datadog LLM Observability, Technology Radar (Trial), Thoughtworks, 5 Nov 2025',
+        url: 'https://www.thoughtworks.com/radar/platforms/datadog-llm-observability',
+      },
+      {
+        title: 'Datadog sites, Datadog documentation, accessed 18 Dec 2026',
         url: 'https://docs.datadoghq.com/getting_started/site/',
       },
       {

@@ -1,17 +1,17 @@
 import type { AiPostContent } from '../../types';
 
 /**
- * Lithuanian text of /blog/data-security-for-ai?lang=lt, converted word for word on 10 Dec 2026 from the
- * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/data-security-for-ai/lt.md.
- * One change: the link to /services points at /services/ai-strategy, the matching service page.
- * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * Lithuanian text of /blog/data-security-for-ai?lang=lt. Source: the fact-checked, native-reviewed Markdown
+ * marketing/seo-2026-12/content/posts/data-security-for-ai/lt.md, which since 18 Dec 2026 holds the whole page text,
+ * key points and links included; keep the two identical.
+ * `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'lt',
-  title: 'Duomenų saugumas naudojant DI: BDAR ir DI akto kontrolinis sąrašas ES įmonėms',
+  title: 'Duomenų saugumas naudojant DI: BDAR, duomenų tvarkymo sutartis ir DI aktas',
   intro: [
     [
-      'Duomenų saugumas naudojant DI (dirbtinį intelektą) reiškia, kad žinote, kokie duomenys patenka į kiekvieną DI įrankį, turite teisinį pagrindą pagal Bendrąjį duomenų apsaugos reglamentą (BDAR), kai tai asmens duomenys, ir siunčiate tik tai, ko reikia užduočiai. Tai taip pat reiškia, kad tiekėjo nustatymus parenkate taip, kad duomenys nebūtų naudojami modeliams mokyti, būtų ištrinami nustatytu laiku ir tvarkomi jūsų pasirinktoje vietoje. Šiame vadove aptariame, kaip BDAR taikomas DI sprendimams 2026 m. gruodį, kokie yra ES Dirbtinio intelekto akto (DI akto) terminai ir ką papildomai nustatė Lietuva, o pabaigoje pateikiame praktinį kontrolinį sąrašą.',
+      'Duomenų saugumas naudojant DI (dirbtinį intelektą) reiškia, kad žinote, kokie duomenys patenka į kiekvieną DI įrankį, turite teisinį pagrindą pagal Bendrąjį duomenų apsaugos reglamentą (BDAR), kai tai asmens duomenys, ir siunčiate tik tai, ko reikia užduočiai. Tai taip pat reiškia, kad su kiekvienu DI tiekėju, kuris asmens duomenis tvarko jūsų vardu, turite rašytinę duomenų tvarkymo sutartį, o tiekėjo nustatymus parenkate taip, kad duomenys nebūtų naudojami modeliams mokyti, būtų ištrinami nustatytu laiku ir tvarkomi jūsų pasirinktoje vietoje. Šiame vadove aptariame, kaip BDAR taikomas DI sprendimams 2026 m. gruodį, ką turi apimti ši sutartis, duomenų tvarkymo vietą ir perdavimą už Europos ekonominės erdvės (EEE) ribų, ES Dirbtinio intelekto akto (DI akto) terminus ir ką papildomai nustatė Lietuva, o pabaigoje pateikiame praktinį kontrolinį sąrašą.',
     ],
   ],
   summary: {
@@ -22,6 +22,9 @@ const content: AiPostContent = {
       ],
       [
         'Kai naudojimas gali kelti didelį pavojų, pavyzdžiui, kai žmonės vertinami automatizuotai ir tai turi reikšmingų pasekmių, iš anksto reikia atlikti poveikio duomenų apsaugai vertinimą (angl. DPIA).',
+      ],
+      [
+        'Su DI tiekėju, kuris asmens duomenis tvarko jūsų vardu, reikia sudaryti rašytinę sutartį su BDAR 28 straipsnyje nurodytomis sąlygomis, o duomenims perduoti už EEE ribų reikia BDAR numatyto pagrindo, pavyzdžiui, sprendimo dėl tinkamumo ar standartinių sutarčių sąlygų.',
       ],
       [
         'OpenAI, Anthropic, Google ir Microsoft teigia, kad per jų mokamas verslo API sąsajas siunčiami duomenys pagal numatytuosius nustatymus nenaudojami modeliams mokyti; saugojimo terminai ir galimybės tvarkyti duomenis ES skiriasi.',
@@ -115,6 +118,25 @@ const content: AiPostContent = {
     },
     {
       type: 'h3',
+      id: 'turimu-duomenu-analize-naudojant-di',
+      text: 'Turimų duomenų analizė naudojant DI',
+    },
+    {
+      type: 'p',
+      content: [
+        'Kai jau turimus duomenis, pavyzdžiui, pardavimų įrašus ar klientų užklausas, analizuojate su DI, dažnai tai būna naujas tikslas. Jei nesiremiate asmens sutikimu ar tai konkrečiai numatančiu ES ar nacionaliniu teisės aktu, ',
+        { link: 'BDAR 6 straipsnio 4 dalis', href: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02016R0679-20160504#art_6' },
+        ' reikalauja įvertinti, ar naujas tikslas suderinamas su pradiniu. Reikia atsižvelgti, be kita ko, į sąsajas tarp tikslų, aplinkybes, kuriomis duomenys buvo surinkti, duomenų pobūdį, galimas pasekmes žmonėms ir „tinkamų apsaugos priemonių, kurios gali apimti šifravimą ar pseudonimų suteikimą, buvimą“. Net jei naujas tikslas suderinamas, prieš pradėdami duomenis tvarkyti nauju tikslu turite apie jį informuoti žmones (13 straipsnio 3 dalis ir 14 straipsnio 4 dalis).',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Praktiškai analizei naudokite duomenis, kuriems suteikti pseudonimai, arba apibendrintus duomenis, o atitikmenų lentelę ar raktą laikykite savo sistemose. BDAR netaikomas visiškai anonimiškai informacijai, tačiau pagal 26 konstatuojamąją dalį reikia atsižvelgti į visas priemones, pavyzdžiui, išskyrimą, kurias, pagrįstai tikėtina, galima panaudoti asmens tapatybei tiesiogiai ar netiesiogiai nustatyti, todėl vien pašalinus vardus duomenys gali ir netapti anonimiški.',
+      ],
+    },
+    {
+      type: 'h3',
       id: 'paprasta-taisykle-kiekvienai-duomenu-klasei',
       text: 'Paprasta taisyklė kiekvienai duomenų klasei',
     },
@@ -179,7 +201,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Tiekėjus palyginkite pagal keturis kriterijus: ar duomenys naudojami modeliams mokyti, kiek laiko jie saugomi, kuriame regione tvarkomi ir ar juos peržiūri žmonės. Štai kaip supratome jų verslo API sąlygas 2026 m. gruodžio 9 d. (jos dažnai keičiasi, todėl prieš jomis remdamiesi pasitikrinkite dar kartą):',
+        'Tiekėjus palyginkite pagal keturis kriterijus: ar duomenys naudojami modeliams mokyti, kiek laiko jie saugomi, kuriame regione tvarkomi ir ar juos peržiūri žmonės. Štai kaip supratome jų verslo API sąlygas, dar kartą patikrintas 2026 m. gruodžio 18 d. (jos dažnai keičiasi, todėl prieš jomis remdamiesi pasitikrinkite dar kartą):',
       ],
     },
     {
@@ -199,7 +221,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Azure parduodami Foundry modeliai (Microsoft, įskaitant Azure OpenAI):' },
-          ' užklausos ir rezultatai neperduodami OpenAI ir be jūsų leidimo nenaudojami baziniams modeliams mokyti. ES valstybėje narėje sukurti „DataZone“ diegimai duomenis tvarko tik ES valstybėse narėse, o EEE diegimų piktnaudžiavimo atvejus peržiūrintys žmonės dirba EEE. Patikrinkite, kurį diegimo tipą pasirenkate.',
+          ' užklausos ir rezultatai neperduodami OpenAI ir be jūsų leidimo nenaudojami baziniams modeliams mokyti. ES valstybėje narėje sukurti „DataZone“ diegimai duomenis tvarko tik ES valstybėse narėse, o EEE diegimų piktnaudžiavimo atvejus peržiūrintys žmonės dirba EEE, nebent taikomos dokumentuotos išimtys. Patikrinkite, kurį diegimo tipą pasirenkate. Microsoft taip pat nurodo, kad modeliams, kurie pirmą kartą bus pasiūlyti 2027 m. sausio 15 d. ar vėliau, nebebus galima pasirinkti pakeistos piktnaudžiavimo stebėsenos (angl. modified abuse monitoring), kuri išjungia užklausų ir rezultatų saugojimą žmonių peržiūrai.',
         ],
       ],
     },
@@ -207,54 +229,168 @@ const content: AiPostContent = {
       type: 'p',
       content: ['Tiekėjo nustatymai apima tik tai, ką saugo tiekėjas. Už kopijas jūsų pačių sistemose atsakote jūs.'],
     },
-    { type: 'h3', id: 'ka-patikrinti-duomenu-tvarkymo-sutartyje', text: 'Ką patikrinti duomenų tvarkymo sutartyje' },
+    {
+      type: 'h2',
+      id: 'duomenu-tvarkymo-sutartis-su-di-tiekeju-ko-reikalauja-bdar-28-straipsnis',
+      text: 'Duomenų tvarkymo sutartis su DI tiekėju: ko reikalauja BDAR 28 straipsnis',
+    },
     {
       type: 'p',
       content: [
-        'Jei DI tiekėjas asmens duomenis tvarko jūsų vardu, pagal BDAR 28 straipsnį su juo reikia sudaryti sutartį. Prieš pasirašydami patikrinkite, ar joje atsakyta į šiuos klausimus:',
+        'Jei DI tiekėjas asmens duomenis tvarko jūsų vardu, jis yra jūsų duomenų tvarkytojas ir pagal ',
+        { link: 'BDAR 28 straipsnį', href: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02016R0679-20160504#art_28' },
+        ' su juo reikia sudaryti jį saistančią sutartį. Tiekėjai ją vadina ',
+        { link: 'duomenų tvarkymo sutartimi', href: '/ai-glossary#data-processing-agreement' },
+        ' arba priedu (angl. DPA), kartais duomenų apsaugos sutartimi; Microsoft savo dokumentą vadina duomenų apsaugos priedu (angl. data protection addendum). Pasitelkti galima tik tuos duomenų tvarkytojus, kurie „pakankamai užtikrina, kad tinkamos techninės ir organizacinės priemonės bus įgyvendintos“ (28 straipsnio 1 dalis), o sutartis turi būti sudaryta „raštu, įskaitant elektronine forma“ (28 straipsnio 9 dalis).',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Pagal 28 straipsnio 3 dalį sutartyje nustatomi „duomenų tvarkymo dalykas ir trukmė, duomenų tvarkymo pobūdis ir tikslas, asmens duomenų rūšis ir duomenų subjektų kategorijos bei duomenų valdytojo prievolės ir teisės“. Joje taip pat turi būti nustatyta, kad tiekėjas:',
+      ],
+    },
+    {
+      type: 'ol',
+      items: [
+        [
+          'asmens duomenis tvarko „tik pagal duomenų valdytojo dokumentais įformintus nurodymus“, įskaitant nurodymus dėl perdavimo už EEE ribų, nebent Sąjungos ar valstybės narės teisė reikalauja kitaip;',
+        ],
+        [
+          'užtikrina, kad duomenis tvarkantys asmenys būtų įsipareigoję užtikrinti konfidencialumą;',
+        ],
+        [
+          'imasi 32 straipsnyje reikalaujamų saugumo priemonių;',
+        ],
+        [
+          'kitus duomenų tvarkytojus pasitelkia tik gavęs jūsų išankstinį rašytinį leidimą ir jiems nustato tas pačias prievoles (28 straipsnio 2 ir 4 dalys);',
+        ],
+        [
+          'padeda jums atsakyti į žmonių prašymus pasinaudoti savo teisėmis;',
+        ],
+        [
+          'padeda jums vykdyti prievoles, susijusias su saugumu, pranešimais apie pažeidimus, poveikio duomenų apsaugai vertinimu ir išankstinėmis konsultacijomis (32-36 straipsniai);',
+        ],
+        [
+          'jūsų pasirinkimu, užbaigus teikti paslaugas, ištrina arba grąžina visus asmens duomenis ir ištrina esamas jų kopijas, nebent teisė reikalauja juos saugoti;',
+        ],
+        [
+          'pateikia visą informaciją, būtiną atitikčiai įrodyti, sudaro sąlygas atlikti auditą, įskaitant patikrinimus, ir padeda jį atlikti.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Europos Komisija yra paskelbusi šiuos reikalavimus atitinkančias standartines sutarčių sąlygas (Įgyvendinimo sprendimas (ES) 2021/915). Jas galite pasiūlyti, jei tiekėjas neturi savo sutarties, tačiau duomenims perduoti už Europos ekonominės erdvės ribų vien jų nepakanka (žr. kitą skyrių).',
+      ],
+    },
+    {
+      type: 'h3',
+      id: 'i-ka-atkreipti-demesi-di-irankio-sutartyje',
+      text: 'Į ką atkreipti dėmesį DI įrankio sutartyje',
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Modelių mokymas:' },
+          ' ar jūsų duomenys naudojami tiekėjo modeliams mokyti arba tobulinti? Tiekėjas, kuris jūsų duomenis naudoja savo tikslais, tai darydamas veikia ne pagal jūsų nurodymus. Pagal 28 straipsnio 10 dalį, jei duomenų tvarkytojas, nustatydamas duomenų tvarkymo tikslus ir priemones, pažeidžia BDAR, „to duomenų tvarkymo atžvilgiu duomenų tvarkytojas yra laikomas duomenų valdytoju“. Pasirūpinkite, kad sutartis modelių mokymą uždraustų arba kad jis būtų išjungtas paskyros nustatymuose, nebent su tuo sutikote atskirai įvertinę.',
+        ],
+        [
+          { strong: 'Saugojimo terminai ir žurnalai:' },
+          ' kiek laiko saugomos užklausos, rezultatai, piktnaudžiavimo stebėsenos žurnalai ir pažymėtas turinys? Anksčiau aptarti tiekėjai rodo, kaip skiriasi terminai: OpenAI API piktnaudžiavimo stebėsenos žurnalus saugo iki 30 dienų, o Anthropic sistemų pažymėtas turinys gali būti saugomas iki 2 metų.',
+        ],
+        [
+          { strong: 'Kiti duomenų tvarkytojai:' },
+          ' kuriuos modelių teikėjus, debesijos paslaugų teikėjus ir pagalbos komandas tiekėjas pasitelkia ir kuriose šalyse? Jei leidimas bendras, tiekėjas turi jus informuoti apie planuojamus pakeitimus, „tokiu būdu suteikdamas duomenų valdytojui galimybę nesutikti su tokiais pakeitimais“ (28 straipsnio 2 dalis).',
+        ],
+        [
+          { strong: 'Vieta ir perdavimas:' },
+          ' kur duomenys saugomi ir tvarkomi, įskaitant atsargines kopijas ir prieigą pagalbos tikslais, ir koks pagrindas taikomas kiekvienai valstybei už EEE ribų?',
+        ],
+        [
+          { strong: 'Pranešimas apie pažeidimą:' },
+          ' tiekėjas, „sužinojęs apie asmens duomenų saugumo pažeidimą, nepagrįstai nedelsdamas apie tai praneša duomenų valdytojui“ (',
+          { link: '33 straipsnio 2 dalis', href: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02016R0679-20160504#art_33' },
+          '). Patikrinkite, ar sutartyje nurodyta, kaip ir per kiek laiko.',
+        ],
+        [
+          { strong: 'Taikymo sritis:' },
+          ' ar sutartis apima būtent tą produktą ir planą, kuriuos naudoja jūsų darbuotojai? Vartotojams skirtoms programėlėms gali galioti kitos sąlygos.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Nacionalinis kibernetinio saugumo centras (NKSC) duomenų tvarkymo sutartį ir duomenų saugojimą ES taip pat mini tarp minimalių DI tiekėjo pasirinkimo kriterijų.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'duomenu-tvarkymo-vieta-es-ir-perdavimas-uz-eee-ribu',
+      text: 'Duomenų tvarkymo vieta ES ir perdavimas už EEE ribų',
+    },
+    {
+      type: 'p',
+      content: [
+        { link: 'Duomenų tvarkymo vieta', href: '/ai-glossary#data-residency' },
+        ', t. y. vieta, kurioje tiekėjas saugo ir tvarko jūsų duomenis, yra svarbi, bet vien ji nelemia, ar taikomos BDAR duomenų perdavimo taisyklės: jos taikomos, kai asmens duomenys perduodami arba tampa prieinami kitai organizacijai valstybėje už EEE ribų. BDAR nereikalauja duomenų tvarkyti tik ES, tačiau pagal ',
+        { link: '44 straipsnį', href: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02016R0679-20160504#art_44' },
+        ' asmens duomenys į valstybę už EEE ribų (BDAR ją vadina trečiąja valstybe) perduodami „tik tuo atveju“, jei duomenų valdytojas ir duomenų tvarkytojas laikosi V skyriuje nustatytų sąlygų, taip pat ir tolesnio perdavimo atveju. Kiekvienam perdavimui reikia V skyriuje numatyto pagrindo; pagrindiniai iš jų:',
       ],
     },
     {
       type: 'ul',
       items: [
         [
-          { strong: 'Tikslas ir trukmė:' },
-          ' kokius duomenis, kokiu tikslu ir kiek laiko tiekėjas tvarkys ir ar tai darys tik pagal jūsų dokumentais įformintus nurodymus?',
+          { strong: 'Sprendimas dėl tinkamumo' },
+          ' (',
+          { link: '45 straipsnis', href: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02016R0679-20160504#art_45' },
+          '): Komisija yra nusprendusi, kad valstybė „užtikrina tinkamo lygio apsaugą“, ir tokiam perdavimui „specialaus leidimo nereikia“. JAV atveju sprendimas dėl ES ir JAV duomenų privatumo sistemos (Įgyvendinimo sprendimas (ES) 2023/1795) taikomas tik organizacijoms, įtrauktoms į JAV prekybos departamento tvarkomą Duomenų privatumo sistemos sąrašą (angl. Data Privacy Framework List), todėl patikrinkite, ar jūsų tiekėjas jame yra. ES Bendrasis Teismas 2025 m. rugsėjo 3 d. atmetė ieškinį dėl šio sprendimo panaikinimo (byla T-553/23); Teisingumo Teisme nagrinėjamas apeliacinis skundas (byla C-703/25 P); 2026 m. gruodžio 18 d. sprendimas šioje byloje dar nebuvo priimtas.',
         ],
         [
-          { strong: 'Modelių mokymas:' },
-          ' ar jūsų duomenys bus naudojami modeliams mokyti? Jei su tuo nesutinkate, pasirūpinkite, kad sutartyje tai būtų uždrausta.',
+          { strong: 'Standartinės sutarčių sąlygos' },
+          ' (',
+          { link: '46 straipsnio 2 dalies c punktas', href: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02016R0679-20160504#art_46' },
+          '): Komisijos patvirtintos duomenų perdavimo sąlygos (Įgyvendinimo sprendimas (ES) 2021/914). Pagal jų 14 sąlygą šalys, t. y. jūs ir tiekėjas, garantuoja, kad „neturi pagrindo manyti“, jog paskirties valstybės įstatymai ir praktika trukdo tiekėjui vykdyti šias sąlygas, ir susitaria šį vertinimą įforminti dokumentais bei priežiūros institucijos prašymu jai pateikti.',
         ],
         [
-          { strong: 'Kiti duomenų tvarkytojai:' },
-          ' ką dar tiekėjas pasitelkia, pavyzdžiui, modelio ar debesijos paslaugų teikėją, ir ar apie pakeitimus praneš iš anksto, kad galėtumėte nesutikti?',
-        ],
-        [
-          { strong: 'Vieta:' },
-          ' ar asmens duomenys perduodami už Europos ekonominės erdvės ribų, o jei taip, kokiu BDAR numatytu pagrindu, pavyzdžiui, sprendimu dėl tinkamumo?',
-        ],
-        [
-          { strong: 'Saugumas:' },
-          ' kokiomis priemonėmis duomenys saugomi ir ar prieigą prie jų turintys žmonės įsipareigoję užtikrinti konfidencialumą?',
-        ],
-        [
-          { strong: 'Pagalba:' },
-          ' ar tiekėjas padės atsakyti į žmonių prašymus dėl jų duomenų, suvaldyti duomenų saugumo pažeidimus ir atlikti poveikio duomenų apsaugai vertinimą?',
-        ],
-        [
-          { strong: 'Paslaugos pabaiga:' },
-          ' ar, pasibaigus paslaugai, duomenys bus ištrinti arba grąžinti, kaip pasirinksite?',
-        ],
-        [
-          { strong: 'Įrodymai:' },
-          ' ar gausite informaciją, įrodančią, kad reikalavimų laikomasi, ir ar galėsite atlikti auditą?',
+          { strong: 'Nukrypti leidžianti nuostata' },
+          ' (',
+          { link: '49 straipsnis', href: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:02016R0679-20160504#art_49' },
+          ') tik tada, kai nėra sprendimo dėl tinkamumo ar kitų tinkamų apsaugos priemonių, pavyzdžiui, standartinių sutarčių sąlygų ar įmonei privalomų taisyklių, ir tik konkrečiais atvejais, pavyzdžiui, kai žmogus aiškiai sutiko su perdavimu po to, kai buvo informuotas apie galimus pavojus.',
         ],
       ],
     },
     {
       type: 'p',
       content: [
-        'Europos Komisija yra paskelbusi 28 straipsnio reikalavimus atitinkančias standartines sutarčių sąlygas (Įgyvendinimo sprendimas (ES) 2021/915). Jas galite pasiūlyti, jei tiekėjas neturi savo sutarties, tačiau duomenims perduoti už Europos ekonominės erdvės ribų vien jų nepakanka. Nacionalinis kibernetinio saugumo centras (NKSC) duomenų tvarkymo sutartį ir duomenų saugojimą ES taip pat mini tarp minimalių DI tiekėjo pasirinkimo kriterijų.',
+        'Pasirinktas ES regionas sumažina perdavimų skaičių, bet savaime klausimo neišsprendžia:',
+      ],
+    },
+    {
+      type: 'ul',
+      items: [
+        [
+          { strong: 'Išimtys.' },
+          ' OpenAI nurodo, kad duomenų tvarkymo vietos nustatymai netaikomi sisteminiams duomenims (angl. system data), kurie gali būti saugomi ir tvarkomi už pasirinkto regiono ribų, o Datadog nurodo, kad AI Guard visus vertinimus atlieka JAV, nesvarbu, kurį Datadog regioną naudojate. Perskaitykite kiekvienos naudojamos funkcijos dokumentaciją.',
+        ],
+        [
+          { strong: 'Nuotolinė prieiga.' },
+          ' EDAV nuotolinę prieigą iš valstybės už EEE ribų, kai tenkinami jos nustatyti kriterijai, laiko duomenų perdavimu net tada, kai asmens duomenys tik rodomi ekrane, pavyzdžiui, teikiant pagalbą (Gairės 05/2021).',
+        ],
+        [
+          { strong: 'Užsienio teisė.' },
+          ' ES įsikūrusiam tiekėjui gali būti taikoma valstybės už EEE ribų teisė. EDAV pažymi, kad gali kilti abejonių dėl duomenų tvarkytojo patikimumo, jei ta teisė gali jam trukdyti vykdyti duomenų tvarkytojo prievoles, o patikimumas svarbus vertinant, ar tvarkytojas pakankamai užtikrina apsaugą, kaip reikalauja 28 straipsnio 1 dalis.',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'Kiekvienam DI įrankiui užfiksuokite, kur duomenys saugomi ir tvarkomi (įskaitant prieigą pagalbos tikslais ir kitus duomenų tvarkytojus), koks perdavimo pagrindas taikomas kiekvienai valstybei už EEE ribų ir kur saugomi tai patvirtinantys dokumentai.',
       ],
     },
     {
@@ -266,7 +402,7 @@ const content: AiPostContent = {
       type: 'p',
       content: [
         { link: 'DI aktas', href: '/ai-glossary#eu-ai-act' },
-        ' įsigaliojo 2024 m. rugpjūčio 1 d. Nuo 2026 m. liepos 27 d. galiojantis Reglamentas (ES) 2026/1744 (skaitmeninis omnibusas dėl DI) perkėlė kelis terminus ir įvedė naujų draudimų:',
+        ' įsigaliojo 2024 m. rugpjūčio 1 d. Nuo 2026 m. liepos 27 d. galiojantis Reglamentas (ES) 2026/1744 (Bendrasis skaitmeninės srities dokumentų rinkinys dėl dirbtinio intelekto) perkėlė kelis terminus ir įvedė naujų draudimų:',
       ],
     },
     {
@@ -278,7 +414,7 @@ const content: AiPostContent = {
         ['2026 m. rugpjūčio 2 d.', 'Dauguma kitų taisyklių, įskaitant 50 straipsnio skaidrumo pareigas'],
         [
           '2026 m. gruodžio 2 d.',
-          'Nauji draudimai, taikomi DI sistemoms, kurios generuoja atpažįstamų žmonių intymius vaizdus be jų sutikimo arba seksualinės prievartos prieš vaikus medžiagą; terminas generatyvinio DI sistemoms, rinkai pateiktoms iki 2026 m. rugpjūčio 2 d., pažymėti DI sugeneruotą turinį kompiuterio skaitomu formatu (50 straipsnio 2 dalis)',
+          'Nauji draudimai, taikomi DI sistemoms, kurios generuoja atpažįstamų žmonių intymius vaizdus, vaizdo ar garso įrašus be jų sutikimo arba seksualinės prievartos prieš vaikus medžiagą; terminas generatyvinio DI sistemoms, rinkai pateiktoms iki 2026 m. rugpjūčio 2 d., pažymėti DI sugeneruotą turinį kompiuterio skaitomu formatu (50 straipsnio 2 dalis)',
         ],
         [
           '2027 m. gruodžio 2 d.',
@@ -300,7 +436,7 @@ const content: AiPostContent = {
     {
       type: 'p',
       content: [
-        'Planuokite pagal dabar galiojantį BDAR: 2026 m. lapkričio 20 d. atskiras skaitmeninio omnibuso pasiūlymas dėl BDAR pakeitimų dar nebuvo priimtas (Taryba derybinius įgaliojimus patvirtino 2026 m. spalio 21 d., o Europos Parlamentas savo pozicijos dar nebuvo priėmęs).',
+        'Planuokite pagal dabar galiojantį BDAR: 2026 m. gruodžio 18 d. atskiras pasiūlymas dėl BDAR pakeitimų (Skaitmeninio sektoriaus bendrasis rinkinys, angl. Digital Omnibus) dar nebuvo priimtas. Taryba derybinius įgaliojimus patvirtino 2026 m. spalio 21 d., o Europos Parlamente pasiūlymas dar laukė komiteto balsavimo.',
       ],
     },
     { type: 'h2', id: 'ka-papildomai-nustate-lietuva', text: 'Ką papildomai nustatė Lietuva' },
@@ -350,7 +486,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Naudokite verslo paskyras arba API' },
-          ' su išjungtu modelių mokymu ir pasirašyta duomenų tvarkymo sutartimi.',
+          ' su išjungtu modelių mokymu ir rašytine duomenų tvarkymo sutartimi, apimančia 28 straipsnio 3 dalies reikalavimus.',
         ],
         [
           { strong: 'Nustatykite saugojimo terminus' },
@@ -358,7 +494,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Regioną pasirinkite kurdami projektą' },
-          ', nes kai kurie tiekėjai jį susieja su projektu ir vėliau pakeisti neleidžia.',
+          ', nes kai kurie tiekėjai jį susieja su projektu ir vėliau pakeisti neleidžia. Užfiksuokite ir perdavimo pagrindą kiekvienai valstybei už EEE ribų.',
         ],
         [
           { strong: 'Ribokite prieigą' },
@@ -397,7 +533,7 @@ const content: AiPostContent = {
       'Rūpintis duomenų saugumu naudojant DI pradėkite nuo visų naudojamų DI įrankių sąrašo, įskaitant nemokamas paskyras, kurias darbuotojai susikūrė patys.',
       'DI įrankiui, kuris reitinguoja kandidatus į darbą, reikėtų poveikio duomenų apsaugai vertinimo, o įrankiui, kuris rengia įprastus laiškus tiekėjams, jo greičiausiai nereikės.',
       'DI užklausų žurnaluose, pokalbių įrašuose, vektoriniuose indeksuose ir stebėsenos duomenyse gali būti asmens duomenų, todėl jiems taikykite tas pačias duomenų kiekio mažinimo ir ištrynimo taisykles.',
-      'DI užklausoms apdoroti Europoje OpenAI siūlo projektus Europos regione reikalavimus atitinkančioms organizacijoms, o Microsoft siūlo ES „DataZone“ diegimus; OpenAI neleidžia vėliau pakeisti projekto regiono.',
+      'ES regionas perdavimų visiškai nepašalina: pagal EDAV gaires nuotolinė prieiga iš valstybės už EEE ribų, net ir teikiant pagalbą, gali būti duomenų perdavimas.',
       'Nuo 2026 m. gruodžio 1 d. Lietuvoje galioja Europos Sąjungos dirbtinio intelekto akto įgyvendinimo įstatymas; rinkos priežiūrą koordinuoja Ryšių reguliavimo tarnyba (RRT).',
     ],
   },
@@ -410,7 +546,7 @@ const content: AiPostContent = {
       },
       {
         question: 'Ar galima užtikrinti, kad DI įrankiai duomenis tvarkytų tik ES?',
-        answer: 'Su kai kuriais tiekėjais galima. OpenAI reikalavimus atitinkančioms organizacijoms siūlo projektus Europos regione (EEE ir Šveicarija), o ES valstybėje narėje sukurti Microsoft „DataZone“ diegimai duomenis tvarko tik ES valstybėse narėse. 2026 m. gruodžio 9 d. tiesiogiai per Anthropic API buvo galima rinktis tik „global“ arba „us“ (JAV) užklausų apdorojimo vietą.',
+        answer: 'Su kai kuriais tiekėjais galima. OpenAI reikalavimus atitinkančioms organizacijoms siūlo projektus Europos regione (EEE ir Šveicarija), o ES valstybėje narėje sukurti Microsoft „DataZone“ diegimai duomenis tvarko tik ES valstybėse narėse. 2026 m. gruodžio 18 d. tiesiogiai per Anthropic API buvo galima rinktis tik „global“ arba „us“ (JAV) užklausų apdorojimo vietą. Taip pat patikrinkite tiekėjo išimtis ir prieigą pagalbos tikslais.',
       },
       {
         question: 'Ar kiekvienam DI įrankiui reikia poveikio duomenų apsaugai vertinimo?',
@@ -422,7 +558,11 @@ const content: AiPostContent = {
       },
       {
         question: 'Kas turi būti duomenų tvarkymo sutartyje su DI tiekėju?',
-        answer: 'Sąrašą nustato BDAR 28 straipsnis: kokie duomenys, kokiu tikslu ir kiek laiko tvarkomi; tvarkymas tik pagal jūsų dokumentais įformintus nurodymus; konfidencialumas ir saugumas; kitų duomenų tvarkytojų pasitelkimas; pagalba atsakant į žmonių prašymus ir suvaldant duomenų saugumo pažeidimus; duomenų ištrynimas arba grąžinimas pasibaigus paslaugai; atitikties įrodymai ir auditai. Atskirai paklauskite, ar jūsų duomenys bus naudojami modeliams mokyti.',
+        answer: 'Sąrašą nustato BDAR 28 straipsnio 3 dalis: duomenų tvarkymo dalykas, trukmė, pobūdis ir tikslas, duomenų rūšys ir žmonių kategorijos; tvarkymas tik pagal jūsų dokumentais įformintus nurodymus; konfidencialumas; 32 straipsnio saugumo priemonės; kitų duomenų tvarkytojų pasitelkimo taisyklės; pagalba atsakant į žmonių prašymus, suvaldant pažeidimus ir atliekant poveikio vertinimą; duomenų ištrynimas arba grąžinimas pasibaigus paslaugai; informacija ir auditai, įrodantys atitiktį. Atskirai paklauskite, ar jūsų duomenys bus naudojami tiekėjo modeliams mokyti.',
+      },
+      {
+        question: 'Ar pakanka pasirinkti ES duomenų regioną, kad būtų laikomasi BDAR?',
+        answer: 'Savaime ne. Patikrinkite tiekėjo išimtis, pavyzdžiui, už regiono ribų saugomus sisteminius duomenis, ir nuotolinę prieigą pagalbos tikslais iš valstybių už EEE ribų, kuri pagal EDAV gaires gali būti duomenų perdavimas. Kiekvienam perdavimui už EEE ribų reikia pagrindo, pavyzdžiui, sprendimo dėl tinkamumo (JAV įmonėms, įtrauktoms į Duomenų privatumo sistemos sąrašą, tai ES ir JAV duomenų privatumo sistema) arba standartinių sutarčių sąlygų.',
       },
     ],
   },
@@ -430,7 +570,7 @@ const content: AiPostContent = {
     heading: 'Šaltiniai',
     items: [
       {
-        title: 'Reglamentas (ES) 2016/679 (Bendrasis duomenų apsaugos reglamentas), 5, 6, 28 ir 35 straipsniai, Europos Sąjungos oficialusis leidinys, 2016 m. gegužės 4 d.',
+        title: 'Reglamentas (ES) 2016/679 (Bendrasis duomenų apsaugos reglamentas), 5, 6, 13, 14, 28, 32, 33, 35, 44-46 ir 49 straipsniai bei 26 konstatuojamoji dalis, Europos Sąjungos oficialusis leidinys, 2016 m. gegužės 4 d.',
         url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj',
       },
       {
@@ -438,23 +578,43 @@ const content: AiPostContent = {
         url: 'https://eur-lex.europa.eu/eli/dec_impl/2021/915/oj',
       },
       {
+        title: 'Komisijos įgyvendinimo sprendimas (ES) 2021/914 dėl standartinių sutarčių sąlygų, kuriomis asmens duomenys perduodami į trečiąsias valstybes, 14 sąlyga, Europos Sąjungos oficialusis leidinys, 2021 m. birželio 7 d.',
+        url: 'https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj',
+      },
+      {
+        title: 'Komisijos įgyvendinimo sprendimas (ES) 2023/1795 dėl tinkamo asmens duomenų apsaugos lygio pagal ES ir JAV duomenų privatumo sistemą, 1 straipsnis, Europos Sąjungos oficialusis leidinys, 2023 m. rugsėjo 20 d.',
+        url: 'https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj',
+      },
+      {
+        title: '2025 m. rugsėjo 3 d. Bendrojo Teismo sprendimas byloje T-553/23 Latombe / Komisija, EUR-Lex',
+        url: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:62023TJ0553',
+      },
+      {
+        title: '2025 m. spalio 31 d. Philippe Latombe pateiktas apeliacinis skundas, byla C-703/25 P, Europos Sąjungos oficialusis leidinys, 2025 m. gruodžio 22 d.',
+        url: 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:62025CN0703',
+      },
+      {
+        title: 'Guidelines 05/2021 on the interplay between the application of Article 3 and the provisions on international transfers as per Chapter V of the GDPR, 2.0 versija, Europos duomenų apsaugos valdyba, 2023 m. vasario 14 d.',
+        url: 'https://www.edpb.europa.eu/documents/guideline/guidelines-052021-on-the-interplay-between-the-application-of-article-3-and-the_en',
+      },
+      {
         title: 'EDPB opinion on AI models: GDPR principles support responsible AI (Opinion 28/2024), Europos duomenų apsaugos valdyba, 2024 m. gruodžio 18 d.',
         url: 'https://www.edpb.europa.eu/news/news/2024/edpb-opinion-ai-models-gdpr-principles-support-responsible-ai_en',
       },
       {
-        title: 'Your data, OpenAI API dokumentacija, žiūrėta 2026 m. gruodžio 9 d.',
+        title: 'Your data, OpenAI API dokumentacija, žiūrėta 2026 m. gruodžio 18 d.',
         url: 'https://developers.openai.com/api/docs/guides/your-data',
       },
       {
-        title: 'Data residency, OpenAI API dokumentacija, žiūrėta 2026 m. gruodžio 9 d.',
+        title: 'Data residency, OpenAI API dokumentacija, žiūrėta 2026 m. gruodžio 18 d.',
         url: 'https://developers.openai.com/api/docs/guides/data-residency',
       },
       {
-        title: 'API and data retention, Claude Platform dokumentacija (Anthropic), žiūrėta 2026 m. gruodžio 9 d.',
+        title: 'API and data retention, Claude Platform dokumentacija (Anthropic), žiūrėta 2026 m. gruodžio 18 d.',
         url: 'https://platform.claude.com/docs/en/manage-claude/api-and-data-retention',
       },
       {
-        title: 'Data residency, Claude Platform dokumentacija (Anthropic), žiūrėta 2026 m. gruodžio 9 d.',
+        title: 'Data residency, Claude Platform dokumentacija (Anthropic), žiūrėta 2026 m. gruodžio 18 d.',
         url: 'https://platform.claude.com/docs/en/manage-claude/data-residency',
       },
       {
@@ -466,8 +626,12 @@ const content: AiPostContent = {
         url: 'https://aistudio.google.com/docs/terms',
       },
       {
-        title: 'Data, privacy, and security for Foundry Models sold by Azure in Microsoft Foundry, Microsoft Learn, žiūrėta 2026 m. gruodžio 9 d.',
-        url: 'https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy',
+        title: 'Data, privacy, and security for Foundry Models sold by Azure in Microsoft Foundry, Microsoft Learn, atnaujinta 2026 m. gruodžio 15 d., žiūrėta 2026 m. gruodžio 18 d.',
+        url: 'https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy',
+      },
+      {
+        title: 'AI Guard, Datadog dokumentacija, žiūrėta 2026 m. gruodžio 18 d.',
+        url: 'https://docs.datadoghq.com/security/ai_guard/',
       },
       {
         title: 'AI Act, Europos Komisija, atnaujinta 2026 m. lapkričio 27 d.',
@@ -480,6 +644,10 @@ const content: AiPostContent = {
       {
         title: 'The Digital Omnibus Regulation Proposal, European Parliament Legislative Train, atnaujinta 2026 m. lapkričio 20 d.',
         url: 'https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-package',
+      },
+      {
+        title: 'Procedure 2025/0360(COD), Digital Omnibus, Legislative Observatory, Europos Parlamentas, žiūrėta 2026 m. gruodžio 18 d.',
+        url: 'https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025%2F0360%28COD%29',
       },
       {
         title: 'Lietuvos Respublikos įstatymas dėl Europos Sąjungos Dirbtinio intelekto akto įgyvendinimo (Nr. XV-1250), Teisės aktų registras (TAR), Nr. 2026-18063, 2026 m. lapkričio 16 d.',

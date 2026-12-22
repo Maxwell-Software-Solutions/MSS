@@ -1,17 +1,17 @@
 import type { AiPostContent } from '../../types';
 
 /**
- * English text of /blog/ai-security-risks, converted word for word on 10 Dec 2026 from the
- * fact-checked, native-reviewed Markdown marketing/seo-2026-12/content/posts/ai-security-risks/en.md.
- * One change: the link to /services points at /services/ai-strategy, the matching service page.
- * Not in the Markdown: `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
+ * English text of /blog/ai-security-risks. Source: the fact-checked, native-reviewed Markdown
+ * marketing/seo-2026-12/content/posts/ai-security-risks/en.md, which since 18 Dec 2026 holds the whole page text,
+ * key points and links included; keep the two identical.
+ * `keyPoints` (added 11 Dec 2026): main answers from this text that "In short" does not give.
  */
 const content: AiPostContent = {
   lang: 'en',
   title: 'AI Security Risks: The 2026 OWASP LLM Top 10 and How to Reduce Them',
   intro: [
     [
-      'The biggest AI security risks for companies that use AI assistants, LLM apps or AI agents are prompt injection, leaks of sensitive data, agents with more power than their task needs, weak links in the AI supply chain, and model output passed to other systems without checks. All five are in the OWASP Top 10 for LLM applications (2026 edition, current as of December 2026), and the first four are its top four. Good LLM security comes from design: limit what the AI can see and do, check what goes in and out, and keep a person in charge of actions that matter.',
+      'The biggest AI security risks for companies that use AI assistants, LLM apps or AI agents are prompt injection, leaks of sensitive data, agents with more power than their task needs, weak links in the AI supply chain, and model output passed to other systems without checks. All five are in the OWASP Top 10 for LLM applications (2026 edition, still the current one on 18 December 2026), and the first four are its top four. Good LLM security comes from design: limit what the AI can see and do, check what goes in and out, and keep a person in charge of actions that matter. In the EU, the AI Act adds cybersecurity requirements for high-risk AI systems, from 2 December 2027 for the uses listed in its Annex III.',
     ],
   ],
   summary: {
@@ -24,6 +24,9 @@ const content: AiPostContent = {
       ['Give agents the fewest tools and rights they need, and have a person approve anything hard to undo.'],
       ['Vet models, plugins, MCP servers and AI-suggested packages like any third-party code.'],
       ['Treat model output as untrusted before it reaches a browser, database or command line.'],
+      [
+        'In the EU, high-risk AI systems must be built to resist data poisoning, adversarial inputs and confidentiality attacks, from 2 December 2027 for Annex III uses (AI Act, Article 15).',
+      ],
     ],
   },
   body: [
@@ -239,6 +242,64 @@ const content: AiPostContent = {
     },
     {
       type: 'h2',
+      id: 'what-eu-law-requires-for-ai-security',
+      text: 'What EU law requires for AI security',
+    },
+    {
+      type: 'p',
+      content: [
+        'The EU AI Act entered into force on 1 August 2024. ',
+        { link: 'Regulation (EU) 2026/1744', href: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj' },
+        ' (the Digital Omnibus on AI), in force since 27 July 2026, moved several of its dates. The dates that matter for AI security, as of 18 December 2026:',
+      ],
+    },
+    {
+      type: 'table',
+      head: ['Date', 'What applies'],
+      rows: [
+        [
+          '2 Feb 2025',
+          'Bans on prohibited AI practices; the AI literacy duty, reworded in July 2026 so that providers and deployers must "take measures to support the development of AI literacy" of their staff',
+        ],
+        [
+          '2 Aug 2025',
+          'Rules for general-purpose AI models: providers of models with systemic risk must test them adversarially and ensure "an adequate level of cybersecurity protection" (Article 55); models already on the market before then have until 2 Aug 2027',
+        ],
+        [
+          '2 Dec 2027',
+          'Accuracy, robustness and cybersecurity requirements (Article 15) and the other high-risk rules for Annex III uses, such as recruitment and credit scoring',
+        ],
+        [
+          '2 Aug 2028',
+          'The same high-risk rules for AI built into products covered by Annex I',
+        ],
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        { link: 'Article 15', href: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727#art_15' },
+        ' names the attacks that ',
+        { link: 'high-risk AI systems', href: '/ai-glossary#high-risk-ai-system' },
+        ' must be built to withstand. Where appropriate, the technical solutions must include measures "to prevent, detect, respond to, resolve and control for attacks trying to manipulate the training data set (data poisoning), or pre-trained components used in training (model poisoning), inputs designed to cause the AI model to make a mistake (adversarial examples or model evasion), confidentiality attacks or model flaws". The Cyber Resilience Act already links the two, and since the July 2026 amendment the AI Act says so too: a high-risk AI system that falls under that act and meets the conditions of its Article 12(1) is deemed to comply with these cybersecurity requirements (',
+        { link: 'Article 42(3)', href: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727#art_42' },
+        ').',
+      ],
+    },
+    {
+      type: 'p',
+      content: [
+        'A company that uses AI tools is usually a deployer, not a provider, and an office assistant or chatbot is not high-risk unless it is used for an Annex III purpose, such as screening job applicants. If you put a general AI tool to such a use yourself, the AI Act can treat you as the provider of a high-risk AI system (',
+        { link: 'Article 25(1)(c)', href: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727#art_25' },
+        "), and the Article 15 requirements become yours. For most companies, the security duty that applies today is the GDPR's: ",
+        { link: 'Article 32', href: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0679-20160504#art_32' },
+        ' requires "appropriate technical and organisational measures to ensure a level of security appropriate to the risk" whenever personal data is processed. Our guide to ',
+        { link: 'data security for AI', href: '/blog/data-security-for-ai' },
+        ' covers the GDPR side and the full AI Act timeline.',
+      ],
+    },
+    {
+      type: 'h2',
       id: 'an-llm-security-checklist-for-your-company',
       text: 'An LLM security checklist for your company',
     },
@@ -279,6 +340,10 @@ const content: AiPostContent = {
         [
           { strong: 'Train your people' },
           ' to spot injection attempts and to question approval requests they do not understand. Lithuania\'s National Cyber Security Centre (NKSC) published recommendations on safe AI use in organisations in November 2025 that also cover prompt injection, which it calls "įvesties manipuliacija".',
+        ],
+        [
+          { strong: 'Check the EU rules' },
+          ' for each use: the AI literacy duty for staff applies now, and if you provide a high-risk AI system, the security requirements of Article 15 apply from 2 December 2027 for Annex III uses and from 2 August 2028 for AI in Annex I products.',
         ],
       ],
     },
@@ -323,6 +388,10 @@ const content: AiPostContent = {
         question: 'Where should a small company start with AI security?',
         answer: 'Start with an inventory of every AI tool, assistant and agent in use, including ones staff adopted on their own, with the data each one sees and the actions each one can take. Then remove permissions they do not need, add approval for irreversible actions, log prompts and tool calls, and test for prompt injection before going live.',
       },
+      {
+        question: 'Does the EU AI Act require AI security measures?',
+        answer: "Yes, for some systems and models. Providers of high-risk AI systems must meet the accuracy, robustness and cybersecurity requirements of Article 15, including defences against data poisoning and adversarial inputs, from 2 December 2027 for Annex III uses. Providers of general-purpose AI models with systemic risk have cybersecurity duties under Article 55. For companies that only use AI tools, the GDPR's security duty in Article 32 already applies when they process personal data.",
+      },
     ],
   },
   sources: {
@@ -333,7 +402,7 @@ const content: AiPostContent = {
         url: 'https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/',
       },
       {
-        title: 'GenAI LLM Top 10 project README (2026 list and release date), OWASP GenAI Security Project on GitHub, accessed 9 Dec 2026',
+        title: 'GenAI LLM Top 10 project README (2026 list and release date), OWASP GenAI Security Project on GitHub, accessed 18 Dec 2026',
         url: 'https://github.com/GenAI-Security-Project/GenAI-LLM-Top10',
       },
       {
@@ -399,6 +468,22 @@ const content: AiPostContent = {
       {
         title: 'Rekomendacijos saugiam dirbtinio intelekto (DI) sprendimų naudojimui organizacijoje, Nacionalinis kibernetinio saugumo centras (NKSC), Nov 2025',
         url: 'https://www.nksc.lt/doc/biuleteniai/R7-leidinys.pdf',
+      },
+      {
+        title: 'Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text of 27 Jul 2026, Articles 4, 15, 25, 42, 55, 111 and 113 and Annex III, EUR-Lex',
+        url: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727',
+      },
+      {
+        title: 'Regulation (EU) 2026/1744 of 8 July 2026 (Digital Omnibus on AI), Official Journal of the European Union, 24 Jul 2026',
+        url: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj',
+      },
+      {
+        title: 'Regulation (EU) 2024/2847 (Cyber Resilience Act), Article 12, Official Journal of the European Union, 20 Nov 2024',
+        url: 'https://eur-lex.europa.eu/eli/reg/2024/2847/oj',
+      },
+      {
+        title: 'Regulation (EU) 2016/679 (General Data Protection Regulation), Article 32, Official Journal of the European Union, 4 May 2016',
+        url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj',
       },
     ],
   },
