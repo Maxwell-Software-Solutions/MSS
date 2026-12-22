@@ -44,7 +44,7 @@ export function pageImage(page: PageMetadata, lang?: string): PageImage {
     url: `${SITE_CONFIG.url}/og/${card.lang}/${card.name}.png`,
     width: 1200,
     height: 630,
-    alt: `${SITE_CONFIG.name}: ${card.title}`,
+    alt: `${SITE_CONFIG.name}. ${card.title}`,
     type: 'image/png',
   };
 }

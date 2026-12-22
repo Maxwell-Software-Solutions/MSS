@@ -127,7 +127,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       excerpt:
         'Praktinis kontrolinis sąrašas Lietuvos įmonei: ar esate DI tiekėjas, ar diegėjas, kuriam rizikos lygiui priklauso jūsų DI naudojimas, ką reikia padaryti jau dabar, ką dokumentuoti, ko daryti nereikia ir kas Lietuvoje prižiūri DI akto laikymąsi nuo 2026 m. gruodžio 1 d.',
       category: 'DI verslui',
-      readTime: '24 min. skaitymo',
+      readTime: '25 min. skaitymo',
       tags: ['DI aktas', 'DI raštingumas', 'Didelės rizikos DI', 'Skaidrumo pareigos', 'Atitiktis', 'Lietuva'],
       keywords: [
         'DI aktas įmonėms',
@@ -606,7 +606,7 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
       'AI agent approval steps',
       'human approval for AI agents',
     ],
-    readTime: '20 min read',
+    readTime: '21 min read',
     category: 'AI for Business',
     tags: ['AI agents', 'custom AI agents', 'AI for business', 'human in the loop', 'business automation', 'EU AI Act'],
     lt: {

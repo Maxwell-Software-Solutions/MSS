@@ -8,7 +8,7 @@ const content: ServicePageContent = {
   slug: 'ai-strategy',
   lang: 'lt',
   h1: 'Dirbtinio intelekto diegimas įmonėje: strategija verslui Lietuvoje ir ES',
-  metaTitle: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje',
+  metaTitle: 'Dirbtinio intelekto diegimas Lietuvos įmonėse',
   metaDescription: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje ir ES: randame, kur DI atsiperka, įvertiname duomenis, sudarome veiksmų planą ir mokome komandą. Tinka ir MVĮ.',
   primaryKeyword: 'dirbtinio intelekto diegimas įmonėje',
   intro: [

@@ -56,7 +56,7 @@ describe('generateMetadata (genMeta)', () => {
 
   it("names each page version's own share image in Open Graph and Twitter, with its alt text", () => {
     const url = `${SITE}/og/lt/services.png`;
-    const alt = 'Maxwell Software Solutions: DI ir programinės įrangos kūrimo paslaugos';
+    const alt = 'Maxwell Software Solutions. DI ir programinės įrangos kūrimo paslaugos';
     const meta = generateMetadata('services', 'lt');
     expect(og(meta).images).toEqual([{ url, width: 1200, height: 630, alt, type: 'image/png' }]);
     expect((meta.twitter as { images?: unknown }).images).toEqual([{ url, alt }]);
@@ -126,7 +126,7 @@ describe('generateBlogMetadata', () => {
       modifiedTime: post.modifiedTime,
       images: [{ url: image, width: 1200, height: 630, alt: post.title }],
     });
-    expect(meta.twitter).toMatchObject({ card: 'summary_large_image', images: [image] });
+    expect(meta.twitter).toMatchObject({ card: 'summary_large_image', images: [{ url: image, alt: post.title }] });
   });
 
   it('throws for a slug that is not in the registry', () => {

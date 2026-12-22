@@ -8,7 +8,7 @@ const content: ServicePageContent = {
   slug: 'ai-product-development',
   lang: 'lt',
   h1: 'DI produktų kūrimas ir prototipai įmonėms Lietuvoje ir ES',
-  metaTitle: 'DI produktų kūrimas ir prototipai Lietuvoje ir ES',
+  metaTitle: 'DI produktų ir prototipų kūrimas Lietuvoje ir ES',
   metaDescription: 'DI produktų kūrimas įmonėms Lietuvoje ir ES: idėją per kelias savaites išbandote veikiančiu prototipu, o paleidus produktą svarbius žingsnius tvirtina žmonės.',
   primaryKeyword: 'DI produktų kūrimas',
   intro: [

@@ -358,7 +358,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'dokumentų tikrinimas dirbtiniu intelektu',
     ],
     canonical: '/services/document-checking',
-    modifiedTime: '2026-12-17',
+    modifiedTime: '2026-12-22',
     lt: {
       title: 'Dokumentų tikrinimas dirbtiniu intelektu',
       description:
@@ -402,7 +402,7 @@ export const PAGES: Record<string, PageMetadata> = {
     // 18 Dec 2026: the training question links the AI training page
     modifiedTime: '2026-12-22',
     lt: {
-      title: 'Dirbtinio intelekto diegimas įmonėje Lietuvoje',
+      title: 'Dirbtinio intelekto diegimas Lietuvos įmonėse',
       description:
         'Dirbtinio intelekto diegimas įmonėje Lietuvoje ir ES: randame, kur DI atsiperka, įvertiname duomenis, sudarome veiksmų planą ir mokome komandą. Tinka ir MVĮ.',
     },
@@ -413,9 +413,9 @@ export const PAGES: Record<string, PageMetadata> = {
       'AI product development for companies in Lithuania and the EU: test your idea with a working prototype in weeks, then go live with people approving key steps.',
     keywords: ['AI product development', 'AI prototyping', 'LLM integration', 'DI produktų kūrimas'],
     canonical: '/services/ai-product-development',
-    modifiedTime: '2026-12-17',
+    modifiedTime: '2026-12-22',
     lt: {
-      title: 'DI produktų kūrimas ir prototipai Lietuvoje ir ES',
+      title: 'DI produktų ir prototipų kūrimas Lietuvoje ir ES',
       description:
         'DI produktų kūrimas įmonėms Lietuvoje ir ES: idėją per kelias savaites išbandote veikiančiu prototipu, o paleidus produktą svarbius žingsnius tvirtina žmonės.',
     },
@@ -545,9 +545,9 @@ export const PAGES: Record<string, PageMetadata> = {
       'AI development company Vilnius',
     ],
     canonical: '/case-studies',
-    modifiedTime: PHASE2_UPDATED,
+    modifiedTime: '2026-12-22',
     lt: {
-      title: 'Tikras DI darbas: atvejų studijos',
+      title: 'Tikri DI projektai: atvejų studijos',
       description:
         'Ką esame sukūrę naudodami DI: dokumentų apdorojimas, DI agentas veikiančioje svetainėje ir kelių DI modelių orkestravimas.',
     },
@@ -558,7 +558,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'A focused 2-week development sprint for founders and product teams: discovery call, written scope, tested code and full handoff, at a fixed price.',
     keywords: ['sprint delivery', 'fixed price sprint', 'engineering sprint', ...KEYWORD_SETS.core],
     canonical: '/start-a-sprint',
-    modifiedTime: CONTENT_UPDATED,
+    modifiedTime: '2026-12-22',
   },
   servicesPackages: {
     title: 'Software Engineering Packages: Audit, Sprint, CTO',
@@ -632,11 +632,11 @@ export const PAGES: Record<string, PageMetadata> = {
       'dirbtinis intelektas verslui',
     ],
     canonical: '/lt/dokumentu-sutikrinimas',
-    modifiedTime: '2026-12-17',
+    modifiedTime: '2026-12-22',
   },
   // Free in-browser tool, Lithuanian only, same /lt/ rules as the page above
   listCompareLt: {
-    title: 'Nemokamas sąrašų palyginimas iš Excel ir PDF | Maxwell',
+    title: 'Nemokamas Excel ir PDF sąrašų palyginimas | Maxwell',
     description:
       'Įklijuokite du sąrašus iš Excel ar PDF ir iš karto pamatykite, kurie kodai ar kiekiai nesutampa. Veikia naršyklėje, duomenys niekur nesiunčiami.',
     keywords: [
@@ -647,7 +647,7 @@ export const PAGES: Record<string, PageMetadata> = {
       'nemokamas įrankis',
     ],
     canonical: '/lt/sarasu-palyginimas',
-    modifiedTime: '2026-12-17',
+    modifiedTime: '2026-12-22',
   },
 };
 

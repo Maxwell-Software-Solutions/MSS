@@ -10,7 +10,7 @@ import { localizedHref } from '@/lib/localize';
 import { GLOSSARY_TERM_IDS } from '../../ai-glossary/structure';
 import { AI_POST_ART, AI_POST_CONTENT } from '.';
 import { englishPart } from './AiPost';
-import { inlineText, type Inline, type PostLang } from './types';
+import { inlineText, type AiPostContent, type Inline, type PostLang } from './types';
 import { SERVICE_PAGE_CONTENT } from '../../services/service-pages';
 import ActPage, { generateMetadata as actMetadata } from '../ai-act-for-companies/page';
 import AdoptionPage, { generateMetadata as adoptionMetadata } from '../ai-adoption-lithuania/page';
@@ -423,6 +423,7 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
         if (block.type === 'ul' || block.type === 'ol') return block.items.flatMap(internalHrefs);
         return block.type === 'image' ? [block.src] : [];
       }),
+      ...content.faq.items.flatMap(({ answer }) => (typeof answer === 'string' ? [] : internalHrefs(answer))),
     ];
     expect(expected).toContain(SERVICE_PAGE[slug]);
     const rendered = Array.from(container.querySelectorAll('.prose-flow a[href^="/"]'))
@@ -506,7 +507,7 @@ describe.each(versions)('%s (%s)', (slug, lang) => {
       tags: version.tags,
       images: [{ url: image, width: 1200, height: 630, alt: version.title, type: 'image/png' }],
     });
-    expect(metadata.twitter).toMatchObject({ card: 'summary_large_image', title: version.title, images: [image] });
+    expect(metadata.twitter).toMatchObject({ card: 'summary_large_image', title: version.title, images: [{ url: image, alt: version.title }] });
   });
 
   it('shows no en or em dash', async () => {
@@ -544,16 +545,26 @@ describe('what the AI Act and AI tool choice posts are about, in BlogPosting', (
 
 /**
  * Who supervises the AI literacy duty has two halves: the Commission says national authorities do, the Lithuanian law
- * does not say which one. A page that gives one half must give the other, each with its source (22 Dec 2026).
+ * does not say which one. A page that gives one half must give the other, each with its source, and so must each FAQ
+ * answer, which search engines read on its own (22 Dec 2026).
  */
 describe.each(['en', 'lt'] as const)('who supervises the AI literacy duty (%s)', (lang) => {
-  const pages: Array<[string, unknown]> = [
-    ...AI_POST_SLUGS.map((slug): [string, unknown] => [slug, AI_POST_CONTENT[slug][lang]]),
+  const pages: Array<[string, Pick<AiPostContent, 'faq'>]> = [
+    ...AI_POST_SLUGS.map((slug): [string, Pick<AiPostContent, 'faq'>] => [slug, AI_POST_CONTENT[slug][lang]]),
     ['services/ai-training', SERVICE_PAGE_CONTENT['ai-training'][lang]],
   ];
-  const commission = lang === 'en' ? /national market surveillance authorities supervise/ : /nacionalinės rinkos priežiūros institucijos/;
+  const commission = lang === 'en' ? /national market surveillance authorities have been responsible for supervising/i : /nacionalinės rinkos priežiūros institucijos/;
   const law = lang === 'en' ? /does not say which (of them|authority) (supervises|does)/ : /nenurodyta, kuri (iš jų|institucija)/;
   const giving = (half: RegExp): string[] => pages.filter(([, content]) => half.test(JSON.stringify(content))).map(([name]) => name);
+
+  it('gives both halves in every FAQ answer that says the law names no authority for it', () => {
+    // The present wording and the one of the first release, which gave this half alone
+    const gap = lang === 'en' ? /does not (say which|name an)[^.]*(supervises|does so)/ : /nenurodyta, kuri |kuri [^.]*prižiūri[^.]*nenurodyta/i;
+    const answers = pages.flatMap(([name, { faq }]) => faq.items.map((item) => [name, inlineText(item.answer)] as const));
+    const named = answers.filter(([, answer]) => gap.test(answer));
+    expect(named.map(([name]) => name).sort()).toEqual(['ai-act-for-companies', 'ai-act-for-companies', 'working-with-ai']);
+    for (const [, answer] of named) expect(answer).toMatch(commission);
+  });
 
   it('gives both halves on every page that speaks of it, with links to both sources in the text', () => {
     expect(giving(commission).sort()).toEqual(['ai-act-for-companies', 'ai-agents-for-business', 'services/ai-training', 'working-with-ai']);

@@ -81,7 +81,7 @@ export function aiPostMetadata(slug: AiPostSlug, lang: PostLang): Metadata {
       site: SITE_CONFIG.social.twitter,
       title,
       description,
-      images: [image.url],
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }

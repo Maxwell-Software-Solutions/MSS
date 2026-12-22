@@ -696,7 +696,7 @@ const content: AiPostContent = {
         ],
         [
           { strong: 'Skundai.' },
-          ' Bet kuris asmuo, turintis pagrindo manyti, kad DI aktas pažeistas, gali pateikti skundą rinkos priežiūros institucijai (14 straipsnis). Priimtas skundas turi būti išnagrinėtas per 4 mėnesius, o pratęsus terminą, ne vėliau kaip per 6 mėnesius nuo jo gavimo (18 straipsnis).',
+          ' Bet kuris asmuo, turintis pagrindo manyti, kad DI aktas pažeistas, gali pateikti skundą rinkos priežiūros institucijai (14 straipsnis). Priimtas skundas turi būti išnagrinėtas per 4 mėnesius, o pratęsus terminą, ne vėliau kaip per 6 mėnesius nuo jo gavimo (18 straipsnis). Skundą atsisakoma nagrinėti, jei skundžiami veiksmai nepriklauso nė vienos rinkos priežiūros institucijos kompetencijai (15 straipsnio 6 dalies 1 punktas).',
         ],
       ],
     },

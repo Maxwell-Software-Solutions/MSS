@@ -169,7 +169,7 @@ export function generateBlogMetadata(slug: string): Metadata {
       site: SITE_CONFIG.social.twitter,
       title: post.title,
       description: post.description,
-      images: [image.url],
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }

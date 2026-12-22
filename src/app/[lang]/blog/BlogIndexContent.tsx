@@ -12,7 +12,7 @@ type Lang = 'en' | 'lt';
 interface OlderCard {
   /** Key of BLOG_POSTS: link, publication date */
   slug: string;
-  /** Translation keys blog.<key>.duration, .category, .title, .excerpt */
+  /** Translation keys blog.<key>.category, .title, .excerpt */
   key: string;
   imageSrc: string;
   imageAlt: Record<Lang, string>;
