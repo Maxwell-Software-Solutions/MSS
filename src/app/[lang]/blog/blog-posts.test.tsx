@@ -173,6 +173,11 @@ describe('blog posts', () => {
       );
     });
 
+    it('names the pattern in its hero art as the text does', () => {
+      const svg = readFileSync(join(process.cwd(), 'public/images/blog/refactoring-legacy-code.svg'), 'utf8');
+      expect(svg).toContain('Strangler Fig Pattern');
+    });
+
     it('no longer loads the split-out stub sections', () => {
       const dir = join(process.cwd(), 'src', 'app', '[lang]', 'blog', 'refactoring-legacy-code');
       expect(readFileSync(join(dir, 'page.tsx'), 'utf8')).not.toMatch(/next\/dynamic|\.\/sections\//);
