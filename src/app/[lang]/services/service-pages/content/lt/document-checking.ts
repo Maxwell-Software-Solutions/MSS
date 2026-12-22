@@ -246,9 +246,9 @@ const content: ServicePageContent = {
       {
         question: 'Ar dokumentų tikrinimas dirbtiniu intelektu tinka buhalterijai?',
         answer: [
-          'Taip. DI sutikrina sąskaitas su važtaraščiais, sutartimis ar jūsų sąrašais, išgauna sąskaitų duomenis ir suveda juos į jūsų apskaitos programą. Kiekvieną pažymėtą eilutę patvirtina arba atmeta vardu nurodytas žmogus. Kaip tikrinamos gaunamos tiekėjų sąskaitos faktūros ir kaip jų duomenys patenka į apskaitą bei i.SAF, rašome puslapyje ',
+          'Taip. DI sutikrina sąskaitas su važtaraščiais, sutartimis ar jūsų sąrašais, išgauna sąskaitų duomenis ir suveda juos į jūsų apskaitos programą. Kiekvieną pažymėtą eilutę patvirtina arba atmeta vardu nurodytas žmogus. Kaip tikrinamos gaunamos tiekėjų sąskaitos faktūros ir kaip jų duomenys patenka į apskaitą bei i.SAF, rašome puslapyje „',
           { link: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI', href: '/services/invoice-checking' },
-          '.',
+          '“.',
         ],
       },
     ],
