@@ -176,6 +176,10 @@ const content: ServicePageContent = {
           type: 'ul',
           items: [
             [
+              { link: 'AI invoice processing and checking', href: '/services/invoice-checking' },
+              ': supplier invoice data, VAT number, duplicates, totals and the purchase order.',
+            ],
+            [
               { link: 'Business process automation with AI', href: '/services/process-automation' },
               ': the whole process around your documents, from e-mail to ERP.',
             ],
@@ -234,7 +238,11 @@ const content: ServicePageContent = {
       },
       {
         question: 'Is AI document checking useful for accounting?',
-        answer: 'Yes. The AI compares invoices with delivery notes, contracts or your own lists, extracts the invoice data and enters it into your accounting software. A named person approves or rejects every flagged line.',
+        answer: [
+          'Yes. The AI compares invoices with delivery notes, contracts or your own lists, extracts the invoice data and enters it into your accounting software. A named person approves or rejects every flagged line. How incoming supplier invoices are checked and how their data reaches your books and i.SAF is on our ',
+          { link: 'AI invoice processing and checking', href: '/services/invoice-checking' },
+          ' page.',
+        ],
       },
     ],
   },

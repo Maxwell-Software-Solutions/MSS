@@ -20,11 +20,12 @@ export const BILINGUAL_PATHS: ReadonlySet<string> = new Set([
   '/privacy',
   '/terms',
   '/security',
-  // The six AI service pages
+  // The six AI service pages, and the invoice page that is part of document checking
   '/services/custom-ai-solutions',
   '/services/ai-agents',
   '/services/process-automation',
   '/services/document-checking',
+  '/services/invoice-checking',
   '/services/ai-strategy',
   '/services/ai-product-development',
   // AI training for companies, a service page outside the six

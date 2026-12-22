@@ -122,6 +122,16 @@ describe('Lithuanian list-compare page', () => {
     expect(screen.getByRole('link', { name: /Dokumentų sutikrinimas su DI agentu/ })).toHaveAttribute('href', '/lt/dokumentu-sutikrinimas');
   });
 
+  it('points to the invoice checking page in Lithuanian, beside the call to action', () => {
+    render(<Page />);
+    const link = screen.getByRole('link', { name: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI' });
+    expect(link).toHaveAttribute('href', '/services/invoice-checking?lang=lt');
+    expect(link.closest('p')!.textContent).toBe(
+      'Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI.'
+    );
+    expect(link.closest('section')).toContainElement(screen.getByRole('link', { name: /Dokumentų sutikrinimas su DI agentu/ }));
+  });
+
   // Client and employer names are not listed in this test: the repository is public
   it('carries no price or dash, and sends nothing anywhere', () => {
     const fetchSpy = jest.fn();

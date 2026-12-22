@@ -281,6 +281,10 @@ const content: ServicePageContent = {
               ': dokumentų sutikrinimas tarpusavyje arba pagal jūsų taisykles.',
             ],
             [
+              { link: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI', href: '/services/invoice-checking' },
+              ': tiekėjų sąskaitų duomenys, PVM mokėtojo kodas, dublikatai, sumos ir užsakymas.',
+            ],
+            [
               { link: 'DI diegimas įmonėje: strategija ir mokymai', href: '/services/ai-strategy' },
               ': padedame nuspręsti, kuriuos procesus automatizuoti pirmiausia.',
             ],

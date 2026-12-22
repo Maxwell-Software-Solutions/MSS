@@ -30,7 +30,7 @@ export interface HubSection {
   cta: HubLink;
   /** The service's own page (/services/<slug>), linked beside the call to action */
   page: HubLink;
-  /** Further links shown beside the call to action */
+  /** Further links shown beside the call to action, such as a page that goes deeper into part of the service */
   more?: readonly HubLink[];
 }
 
@@ -136,7 +136,10 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         ],
         cta: { text: 'Ask about document checking', href: CONTACT },
         page: { text: 'Learn more about AI document checking and data extraction', href: '/services/document-checking' },
-        more: [{ text: 'More about document checking (in Lithuanian)', href: '/lt/dokumentu-sutikrinimas' }],
+        more: [
+          { text: 'Learn more about AI invoice processing and checking', href: '/services/invoice-checking' },
+          { text: 'More about document checking (in Lithuanian)', href: '/lt/dokumentu-sutikrinimas' },
+        ],
       },
       {
         id: 'ai-strategy',
@@ -384,6 +387,7 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
         ],
         cta: { text: 'Peržiūrėti sutikrinimo pavyzdžius', href: '/lt/dokumentu-sutikrinimas' },
         page: { text: 'Daugiau apie dokumentų tikrinimą ir duomenų išgavimą', href: '/services/document-checking' },
+        more: [{ text: 'Daugiau apie sąskaitų faktūrų skaitmenizavimą ir tikrinimą su DI', href: '/services/invoice-checking' }],
       },
       {
         id: 'ai-strategy',

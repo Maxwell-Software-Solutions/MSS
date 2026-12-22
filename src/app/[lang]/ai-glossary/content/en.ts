@@ -301,6 +301,7 @@ const content: GlossaryContent = {
     '/services/ai-agents': 'AI agents and automation',
     '/services/process-automation': 'Business process automation with AI',
     '/services/document-checking': 'AI document checking and data extraction',
+    '/services/invoice-checking': 'AI invoice processing and checking',
     '/services/ai-strategy': 'AI adoption and strategy',
     '/services/ai-product-development': 'AI product development',
     '/services/ai-training': 'AI training for companies',

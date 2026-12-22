@@ -322,6 +322,7 @@ const content: GlossaryContent = {
     '/services/ai-agents': 'DI agentai ir automatizavimas',
     '/services/process-automation': 'Verslo procesų automatizavimas su DI',
     '/services/document-checking': 'Dokumentų tikrinimas ir duomenų išgavimas su DI',
+    '/services/invoice-checking': 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI',
     '/services/ai-strategy': 'DI diegimas ir strategija',
     '/services/ai-product-development': 'DI produktų kūrimas',
     '/services/ai-training': 'Dirbtinio intelekto mokymai įmonėms',

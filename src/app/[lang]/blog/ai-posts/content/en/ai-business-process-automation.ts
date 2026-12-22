@@ -276,6 +276,14 @@ const content: AiPostContent = {
         ],
       ],
     },
+    {
+      type: 'p',
+      content: [
+        'How we build this for your invoices is on our ',
+        { link: 'AI invoice processing and checking', href: '/services/invoice-checking' },
+        ' page.',
+      ],
+    },
     { type: 'h2', id: 'how-to-pick-your-first-process', text: 'How to pick your first process' },
     { type: 'p', content: ['Pick a process that scores well on most of these:'] },
     {

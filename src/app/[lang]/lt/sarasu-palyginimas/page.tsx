@@ -57,6 +57,13 @@ export default function ListComparePage(): ReactElement {
             Pirmas pokalbis ir rašytinė pastaba dėl vieno pavyzdinio rinkinio nemokami; bandomasis projektas mokamas.
             Prieš gaudami jūsų dokumentus, pasirašome konfidencialumo sutartį.
           </p>
+          <p className="measure mt-4 text-secondary">
+            Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje{' '}
+            <Link href="/services/invoice-checking?lang=lt" className="link">
+              Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI
+            </Link>
+            .
+          </p>
           <div className="band-actions">
             <Link href="/lt/dokumentu-sutikrinimas" className="btn btn-accent btn-lg">
               Dokumentų sutikrinimas su DI agentu

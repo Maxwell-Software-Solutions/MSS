@@ -8,7 +8,10 @@ import type { ServicePageSlug } from './slugs';
 /** Language of a page version: English at /services/<slug>, Lithuanian at /services/<slug>?lang=lt */
 export type ServicePageLang = 'en' | 'lt';
 
-/** A run of inline text: plain, bold, or a link to a site path (every link in the copy is internal) */
+/**
+ * A run of inline text: plain, bold, or a link. A link to a site path starts with "/"; a link to another site (a
+ * source cited in the text) starts with https:// and opens in a new tab.
+ */
 export type Inline = string | { strong: string } | { link: string; href: string };
 
 /** A picture with its caption: a file under /public, its size in pixels, and what it shows in words */
@@ -47,6 +50,15 @@ export function inlineText(runs: string | readonly Inline[]): string {
   return runs.map((run) => (typeof run === 'string' ? run : 'strong' in run ? run.strong : run.link)).join('');
 }
 
+/** A source the page cites, listed after the FAQ */
+export interface SourceItem {
+  /** Title, publisher and date as the page cites them */
+  title: string;
+  url: string;
+  /** On the Lithuanian version: the English title at the start of the line, marked lang="en" for screen readers */
+  en?: string;
+}
+
 export interface ServicePageContent {
   slug: ServicePageSlug;
   lang: ServicePageLang;
@@ -60,9 +72,15 @@ export interface ServicePageContent {
   intro: Inline[][];
   /** A short list under the opening paragraphs, before the contact button (the formats on the AI training page) */
   introList?: Inline[][];
+  /** A box of short points after the contact button, under its bold label ("In short"), as on the AI posts */
+  summary?: { label: string; items: Inline[][] };
+  /** Paragraphs after the summary box, still before the first H2 */
+  afterSummary?: Inline[][];
   /** The H2 sections between the opening and the FAQ, related services included */
   sections: ServicePageSection[];
   faq: { heading: string; items: FaqItem[] };
+  /** The sources cited in the text, as outside links, after the FAQ */
+  sources?: { heading: string; items: SourceItem[] };
   /** The closing call to action: the last H2 and its paragraphs (with the link to /contact) */
   cta: { id: string; heading: string; blocks: Block[] };
 }

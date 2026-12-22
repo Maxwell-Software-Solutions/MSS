@@ -13,8 +13,8 @@ import { generateMetadata as genMeta } from '@/lib/seo/utils';
  * Lithuanian landing page for document cross-checking.
  *
  * Plain invoice scanning is already offered in Lithuania, so the pitch is the check between documents:
- * an AI flags what does not match, and a named person approves each line, all remotely. Moving data from invoices
- * and orders into a client's systems is offered too; the document checking service page describes it.
+ * an AI flags what does not match, and a named person approves each line, all remotely. Reading and checking incoming
+ * invoices is offered too; the first question links the invoice checking service page.
  *
  * Its own /lt/ address (not the site's cookie or `?lang=` switch) so search engines and shared links always get
  * Lithuanian text. The middleware serves /lt/ addresses from the Lithuanian build, which renders <html lang="lt">.
@@ -74,8 +74,8 @@ const questions: Array<{ question: string; answer: AnswerPart[] }> = [
   {
     question: 'Ar tai sąskaitų nuskaitymas?',
     answer: [
-      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Duomenis iš sąskaitų ir užsakymų į jūsų sistemas taip pat perkeliame, žr. ',
-      { text: 'dokumentų tikrinimo ir duomenų išgavimo paslaugą', href: '/services/document-checking?lang=lt' },
+      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje ',
+      { text: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI', href: '/services/invoice-checking?lang=lt' },
       '.',
     ],
   },

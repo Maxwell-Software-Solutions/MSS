@@ -272,6 +272,10 @@ const content: ServicePageContent = {
               ': documents checked against each other or your rules.',
             ],
             [
+              { link: 'AI invoice processing and checking', href: '/services/invoice-checking' },
+              ': supplier invoice data, VAT number, duplicates, totals and the purchase order.',
+            ],
+            [
               { link: 'AI consultancy: adoption, strategy and training', href: '/services/ai-strategy' },
               ': which processes to automate first.',
             ],

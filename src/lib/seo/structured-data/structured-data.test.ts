@@ -3,7 +3,7 @@ import { founders } from '@/app/[lang]/about/founders-data';
 import { CONTACT_EMAIL, CONTACT_PHONE } from '@/app/[lang]/contact/contact.constants';
 import { COMPANY } from '@/lib/legal/company';
 import ltDictionary from '@/lib/translations/lt.json';
-import { BLOG_POSTS, PAGES, SERVICES, SERVICE_ANCHORS } from '../data';
+import { BLOG_POSTS, MORE_SERVICE_KEYS, PAGES, SERVICES, SERVICE_ANCHORS } from '../data';
 import { toSchemaDateTime } from './date';
 import {
   founderAnchor,
@@ -31,6 +31,7 @@ const allNodes = (): JsonLdNode[] => [
   generateLocalBusinessSchema(),
   ...generateServiceCatalogSchema('en'),
   ...generateServiceCatalogSchema('lt'),
+  ...MORE_SERVICE_KEYS.flatMap((key) => [generateServiceSchema(key, 'en'), generateServiceSchema(key, 'lt')]),
   ...generatePersonSchemas(),
   ...Object.keys(BLOG_POSTS).map(generateBlogPostingSchema),
   generateWebPageSchema({ path: '/about', name: 'About', description: 'About us', lang: 'en', type: 'AboutPage' }),
@@ -215,6 +216,45 @@ describe('Service catalog', () => {
       expect(PAGES[key]).toBeDefined();
       expect(PAGES[key]!.lt).toBeDefined();
     }
+  });
+
+  it.each(['en', 'lt'] as const)('%s: invoice checking has its own Service node outside the catalog, related to document checking', (lang) => {
+    const catalog = generateServiceCatalogSchema(lang);
+    for (const id of ['invoice-checking'] as const) {
+      const service = SERVICES[id];
+      const page = PAGES[service.pageKey]!;
+      const node = generateServiceSchema(id, lang);
+      expect(catalog.map((item) => item['@id'])).not.toContain(`${SITE}/#service-${id}`);
+      expect(node).toEqual({
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        '@id': `${SITE}/#service-${id}`,
+        name: service[lang].name,
+        alternateName: service[lang === 'lt' ? 'en' : 'lt'].name,
+        serviceType: service.serviceType,
+        description: service[lang].description,
+        url: `${SITE}${page.canonical}${lang === 'lt' ? '?lang=lt' : ''}`,
+        provider: ORG,
+        areaServed: [
+          { '@type': 'Country', name: 'Lithuania' },
+          { '@type': 'Place', name: 'European Union' },
+        ],
+        audience: expect.objectContaining({ '@type': 'BusinessAudience' }),
+        // schema.org has availableLanguage on ServiceChannel, not on Service
+        availableChannel: {
+          '@type': 'ServiceChannel',
+          serviceUrl: `${SITE}/contact${lang === 'lt' ? '?lang=lt' : ''}`,
+          availableLanguage: ['lt', 'en'],
+        },
+        isRelatedTo: { '@id': `${SITE}/#service-${service.partOf}` },
+      });
+      // the page's own meta description, and a bilingual page of its own
+      expect(service[lang].description).toBe(lang === 'lt' ? page.lt!.description : page.description);
+      expect(service.partOf).toBe('document-checking');
+    }
+    // AI training names neither (its released node is unchanged)
+    expect(generateServiceSchema('ai-training', lang)).not.toHaveProperty('isRelatedTo');
+    expect(generateServiceSchema('ai-training', lang)).not.toHaveProperty('availableChannel');
   });
 
   it('writes the Lithuanian catalog in Lithuanian', () => {

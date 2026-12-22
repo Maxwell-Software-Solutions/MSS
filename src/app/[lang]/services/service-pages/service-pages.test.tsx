@@ -15,6 +15,7 @@ import {
   SERVICE_PAGE_CONTENT,
   SERVICE_PAGE_CTA,
   SERVICE_PAGE_SLUGS,
+  SERVICE_PAGE_TEXT,
   inlineText,
   servicePageKey,
   type ServicePageLang,
@@ -28,6 +29,7 @@ import DocumentCheckingPage, { generateMetadata as documentCheckingMetadata } fr
 import AiStrategyPage, { generateMetadata as aiStrategyMetadata } from '../ai-strategy/page';
 import AiProductDevelopmentPage, { generateMetadata as aiProductDevelopmentMetadata } from '../ai-product-development/page';
 import AiTrainingPage, { generateMetadata as aiTrainingMetadata } from '../ai-training/page';
+import InvoiceCheckingPage, { generateMetadata as invoiceCheckingMetadata } from '../invoice-checking/page';
 
 expect.extend(toHaveNoViolations);
 
@@ -45,6 +47,7 @@ const PAGE_MODULES: Record<ServicePageSlug, PageModule> = {
   'ai-strategy': [AiStrategyPage, aiStrategyMetadata],
   'ai-product-development': [AiProductDevelopmentPage, aiProductDevelopmentMetadata],
   'ai-training': [AiTrainingPage, aiTrainingMetadata],
+  'invoice-checking': [InvoiceCheckingPage, invoiceCheckingMetadata],
 };
 
 const SITE = 'https://www.maxwellsoftwaresolutions.com';
@@ -73,10 +76,10 @@ function jsonLd(container: HTMLElement): Array<Record<string, unknown>> {
   );
 }
 
-/** Visible text: everything except the structured data, whitespace collapsed */
+/** Visible text: everything except the structured data and the notes only screen readers get, whitespace collapsed */
 function visibleText(container: HTMLElement): string {
   const copy = container.cloneNode(true) as HTMLElement;
-  copy.querySelectorAll('script').forEach((node) => node.remove());
+  copy.querySelectorAll('script, .sr-only').forEach((node) => node.remove());
   return (copy.textContent ?? '').replace(/\s+/g, ' ');
 }
 
@@ -93,7 +96,10 @@ function allText(slug: ServicePageSlug, lang: ServicePageLang): string[] {
   return [
     ...content.intro.map(plain),
     ...(content.introList ?? []).map(plain),
+    ...(content.summary ? [content.summary.label, ...content.summary.items.map(plain)] : []),
+    ...(content.afterSummary ?? []).map(plain),
     ...content.sections.flatMap((section) => [section.heading, ...blocks(section.blocks)]),
+    ...(content.sources ? [content.sources.heading, ...content.sources.items.map((source) => source.title)] : []),
     content.cta.heading,
     ...blocks(content.cta.blocks),
   ];
@@ -103,12 +109,14 @@ function allText(slug: ServicePageSlug, lang: ServicePageLang): string[] {
 const faqText = (slug: ServicePageSlug, lang: ServicePageLang): Array<{ question: string; answer: string }> =>
   SERVICE_PAGE_CONTENT[slug][lang].faq.items.map((item) => ({ question: item.question, answer: inlineText(item.answer) }));
 
-/** Every internal link written in the copy, the answers included */
+/** Every link written in the copy, the answers included: site paths, and sources on other sites (https) */
 function copyLinks(slug: ServicePageSlug, lang: ServicePageLang): string[] {
   const content = SERVICE_PAGE_CONTENT[slug][lang];
   const runs: Inline[] = [
     ...content.intro.flat(),
     ...(content.introList ?? []).flat(),
+    ...(content.summary?.items.flat() ?? []),
+    ...(content.afterSummary?.flat() ?? []),
     ...[...content.sections.flatMap((section) => section.blocks), ...content.cta.blocks].flatMap((block) =>
       block.type === 'p' ? block.content : block.type === 'figure' ? [] : block.items.flat()
     ),
@@ -141,6 +149,7 @@ describe('service page registry', () => {
       'aiStrategy',
       'aiProductDevelopment',
       'aiTraining',
+      'invoiceChecking',
     ]);
   });
 
@@ -149,8 +158,10 @@ describe('service page registry', () => {
       for (const lang of LANGS) {
         const section = HUB_CONTENT[lang].sections.find((item) => item.id === SERVICE_PAGE_ANCHOR[slug]);
         if (!section) {
-          // AI training has no hub section of its own: the AI strategy section links it beside its call to action
-          const more = HUB_CONTENT[lang].sections.find((item) => item.id === 'ai-strategy')!.more ?? [];
+          // AI training and invoice checking have no hub section of their own: the AI strategy section and the section of
+          // the core service a page is part of (document checking) link them beside their call to action
+          const parent = SERVICES[SERVICE_PAGE_ANCHOR[slug]].partOf ?? 'ai-strategy';
+          const more = HUB_CONTENT[lang].sections.find((item) => item.id === parent)!.more ?? [];
           expect(more.map((link) => link.href)).toContain(`/services/${slug}`);
           continue;
         }
@@ -225,9 +236,18 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
 
   it('links only pages that exist, in the page language, and leads to the contact page', async () => {
     const { container } = await renderPage(slug, lang);
-    const hrefs = Array.from(container.querySelectorAll('a')).map((link) => link.getAttribute('href') ?? '');
+    const links = Array.from(container.querySelectorAll('a'));
+    const hrefs = links.map((link) => link.getAttribute('href') ?? '');
     const registry = new Set([...Object.values(PAGES), ...Object.values(BLOG_POSTS)].map((page) => page.canonical));
-    for (const href of hrefs) {
+    const written = copyLinks(slug, lang);
+    for (const [index, href] of hrefs.entries()) {
+      if (href.startsWith('https://')) {
+        // another site: only the sources the copy cites, opened in a new tab
+        expect([...written, ...(content.sources?.items.map((source) => source.url) ?? [])]).toContain(href);
+        expect(links[index]).toHaveAttribute('target', '_blank');
+        expect(links[index]!.getAttribute('rel')).toBe('noopener noreferrer');
+        continue;
+      }
       expect(href.startsWith('/')).toBe(true);
       const target = href.replace(/[?#].*$/, '');
       const hash = href.includes('#') ? href.slice(href.indexOf('#') + 1) : '';
@@ -244,7 +264,7 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
       }
     }
     // every link written in the copy is on the page
-    for (const href of copyLinks(slug, lang)) expect(hrefs).toContain(localizedHref(href, lang));
+    for (const href of written) expect(hrefs).toContain(localizedHref(href, lang));
     // the contact button at the top and in the closing band
     const contact = localizedHref('/contact', lang);
     const buttons = Array.from(container.querySelectorAll('a.btn'));
@@ -301,6 +321,17 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
       url,
       provider: { '@id': `${SITE}/#organization` },
     });
+    // a service that is part of a core service names it, and gives its languages through the contact page
+    const { partOf, availableLanguage } = SERVICES[SERVICE_PAGE_ANCHOR[slug]];
+    if (partOf) expect(service.isRelatedTo).toEqual({ '@id': `${SITE}/#service-${partOf}` });
+    else expect(service).not.toHaveProperty('isRelatedTo');
+    if (availableLanguage) {
+      expect(service.availableChannel).toEqual({
+        '@type': 'ServiceChannel',
+        serviceUrl: `${SITE}${localizedHref('/contact', lang)}`,
+        availableLanguage: [...availableLanguage],
+      });
+    } else expect(service).not.toHaveProperty('availableChannel');
     expect(nodes.map((node) => node['@type'])).toEqual(['BreadcrumbList', 'WebPage', 'Service', 'FAQPage']);
   });
 
@@ -353,3 +384,101 @@ describe.each(CASES)('/services/%s (%s)', (slug, lang) => {
   });
 });
 
+describe.each(LANGS)('/services/invoice-checking (%s): the parts only this page has', (lang) => {
+  const content = SERVICE_PAGE_CONTENT['invoice-checking'][lang];
+  const english = SERVICE_PAGE_CONTENT['invoice-checking'].en;
+
+  it('shows the "In short" box under the contact button, with a bold label that is not a heading, then the scope paragraph', async () => {
+    const { container } = await renderPage('invoice-checking', lang);
+    const header = container.querySelector('header.page-head') as HTMLElement;
+    const box = header.querySelector('.note') as HTMLElement;
+    expect(box.querySelector('strong')!.textContent).toBe(content.summary!.label);
+    expect(box.querySelector('h2, h3')).toBeNull();
+    expect(Array.from(box.querySelectorAll('li'), (item) => item.textContent)).toEqual(content.summary!.items.map(inlineText));
+    expect(content.summary!.items).toHaveLength(5);
+    // the lead, the contact button, the box and the scope paragraph, in that order
+    const lead = header.querySelector('p.lead')!;
+    const button = header.querySelector('a.btn')!;
+    const scope = box.nextElementSibling as HTMLElement;
+    expect(lead.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(button.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(scope.textContent).toBe(inlineText(content.afterSummary![0]!));
+    expect(scope.querySelector('a')).toHaveAttribute('href', localizedHref('/services/document-checking', lang));
+  });
+
+  it('lists its sources after the FAQ and before the closing band, each opening in a new tab', async () => {
+    const { container } = await renderPage('invoice-checking', lang);
+    const heading = container.querySelector('h2#sources') as HTMLElement;
+    expect(heading.textContent).toBe(lang === 'lt' ? 'Šaltiniai' : 'Sources');
+    const section = heading.closest('section')!;
+    const faq = container.querySelector('section#faq')!;
+    const band = container.querySelector('section.band')!;
+    expect(faq.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(section.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const links = Array.from(section.querySelectorAll('a'));
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(content.sources!.items.map((source) => source.url));
+    for (const link of links) {
+      expect(link.getAttribute('href')).toMatch(/^https:\/\//);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(link.querySelector('.sr-only')!.textContent).toBe(` ${SERVICE_PAGE_TEXT[lang].newTab}`);
+    }
+    // 15 sources, each address listed once, as many in both languages (the Lithuanian version cites Lithuanian EU texts)
+    const urls = content.sources!.items.map((source) => source.url);
+    expect(urls).toHaveLength(15);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(urls).toHaveLength(english.sources!.items.length);
+    // the body cites sources in the text too, each as an outside link
+    expect(copyLinks('invoice-checking', lang).filter((href) => href.startsWith('https://')).length).toBeGreaterThanOrEqual(14);
+  });
+
+  it('marks the English titles of its Lithuanian source lines as English, and nothing on the English version', async () => {
+    const { container } = await renderPage('invoice-checking', lang);
+    const marked = Array.from(container.querySelectorAll('h2#sources ~ ul a span[lang="en"]'), (span) => span.textContent);
+    if (lang === 'en') {
+      expect(marked).toEqual([]);
+      expect(content.sources!.items.some((source) => source.en)).toBe(false);
+      return;
+    }
+    const englishTitles = new Map(english.sources!.items.map((source) => [source.url, source.title]));
+    const expected = content.sources!.items.flatMap((source) => (source.en ? [source.en] : []));
+    expect(marked).toEqual(expected);
+    expect(marked.length).toBe(3);
+    for (const source of content.sources!.items.filter((item) => item.en)) {
+      // the words both versions cite for the same address, never a Lithuanian word
+      expect(source.title.startsWith(source.en!)).toBe(true);
+      expect(englishTitles.get(source.url)!.startsWith(source.en!)).toBe(true);
+      expect(source.en).not.toMatch(/[ąčęėįšųūž]/i);
+    }
+  });
+
+  it('dates the page by the day it went live, and its "what applies now" section by the day its facts were checked', () => {
+    expect(PAGES.invoiceChecking!.modifiedTime).toBe('2026-12-22');
+    const day = lang === 'lt' ? '2026 m. gruodžio 18 d.' : '18 December 2026';
+    const dated = content.sections.find((section) =>
+      section.blocks.some((block) => block.type === 'p' && inlineText(block.content).includes(day))
+    );
+    expect(dated?.id).toBe(lang === 'lt' ? 'kas-galioja-dabar-e-saskaitos-fakturos-ir-i-saf' : 'what-applies-now-e-invoicing-and-i-saf');
+  });
+});
+
+describe('pages that link the invoice checking page', () => {
+  it.each(LANGS)('document checking (%s): the accounting answer and the related services link it, in the page language', async (lang) => {
+    const { container } = await renderPage('document-checking', lang);
+    const href = localizedHref('/services/invoice-checking', lang);
+    const name = SERVICES['invoice-checking'][lang].name;
+    const answer = Array.from(container.querySelectorAll('#faq .qa-item p')).find((p) => p.querySelector(`a[href="${href}"]`));
+    expect(answer!.querySelector('a')!.textContent).toBe(name);
+    const related = container.querySelector(`#${lang === 'lt' ? 'susijusios-paslaugos' : 'related-services'}`)!.closest('section')!;
+    expect(Array.from(related.querySelectorAll('li a'), (link) => link.getAttribute('href'))[0]).toBe(href);
+  });
+
+  it.each(LANGS)('process automation (%s): the related services list links it, in the page language', async (lang) => {
+    const { container } = await renderPage('process-automation', lang);
+    const related = container.querySelector(`#${lang === 'lt' ? 'susijusios-paslaugos' : 'related-services'}`)!.closest('section')!;
+    const link = Array.from(related.querySelectorAll('li a')).find(
+      (item) => item.getAttribute('href') === localizedHref('/services/invoice-checking', lang)
+    );
+    expect(link!.textContent).toBe(SERVICES['invoice-checking'][lang].name);
+  });
+});

@@ -27,7 +27,8 @@ const AUDIENCE: Record<SchemaLang, string> = {
  * One service in the page language: name (the other language's name as alternateName), description, serviceType,
  * its own page as url, the Organization as provider and Lithuania and the EU as area served. The same node, with the
  * same `@id`, stands on the service's own page and, for the six core services, in the catalog on the home page and the
- * hub.
+ * hub. A service that is part of a core service names it (isRelatedTo); one with its languages in the registry gives
+ * them through the contact page as its channel (schema.org has availableLanguage on ServiceChannel, not on Service).
  *
  * @param anchor - The service (a core service's section id on /services, or a key of MORE_SERVICE_KEYS)
  * @param lang - Page language ('en' or 'lt')
@@ -35,6 +36,7 @@ const AUDIENCE: Record<SchemaLang, string> = {
  */
 export function generateServiceSchema(anchor: ServiceKey, lang: SchemaLang): JsonLdNode {
   const other: SchemaLang = lang === 'lt' ? 'en' : 'lt';
+  const { partOf, availableLanguage } = SERVICES[anchor];
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -47,6 +49,16 @@ export function generateServiceSchema(anchor: ServiceKey, lang: SchemaLang): Jso
     provider: ref(ORG_ID),
     areaServed: AREA_SERVED,
     audience: { '@type': 'BusinessAudience', audienceType: AUDIENCE[lang] },
+    ...(availableLanguage
+      ? {
+          availableChannel: {
+            '@type': 'ServiceChannel',
+            serviceUrl: `${SITE}${PAGES.contact!.canonical}${lang === 'lt' ? '?lang=lt' : ''}`,
+            availableLanguage: [...availableLanguage],
+          },
+        }
+      : {}),
+    ...(partOf ? { isRelatedTo: ref(serviceId(partOf)) } : {}),
   };
 }
 

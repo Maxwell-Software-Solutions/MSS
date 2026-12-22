@@ -97,9 +97,10 @@ export type ServiceAnchor = (typeof SERVICE_ANCHORS)[number];
 /**
  * Services with their own page and Service node (`/#service-<key>`) outside the catalog of six: no section of their own
  * on /services and not in the OfferCatalog of the home page and the hub. AI training for companies (18 Dec 2026) is
- * linked from the AI strategy section of the hub.
+ * linked from the AI strategy section of the hub; AI invoice processing and checking (22 Dec 2026), part of document
+ * checking, from the document checking section.
  */
-export const MORE_SERVICE_KEYS = ['ai-training'] as const;
+export const MORE_SERVICE_KEYS = ['ai-training', 'invoice-checking'] as const;
 
 /** Any service of the registry: one of the six core services, or one with its own page outside the catalog */
 export type ServiceKey = ServiceAnchor | (typeof MORE_SERVICE_KEYS)[number];
@@ -114,6 +115,10 @@ export interface ServiceOffering {
   pageKey: string;
   en: { name: string; description: string };
   lt: { name: string; description: string };
+  /** For a service outside the catalog that is part of a core service: that service (its Service node, isRelatedTo) */
+  partOf?: ServiceAnchor;
+  /** The languages (BCP 47) it is offered in, given on its Service node through the contact page as its channel */
+  availableLanguage?: readonly string[];
 }
 
 /**
@@ -358,6 +363,29 @@ export const PAGES: Record<string, PageMetadata> = {
       title: 'Dokumentų tikrinimas dirbtiniu intelektu',
       description:
         'Dokumentų tikrinimas dirbtiniu intelektu ir duomenų išgavimas: sąskaitos, važtaraščiai, CMR. Rastus nesutapimus patvirtina arba atmeta vardu nurodytas žmogus.',
+    },
+  },
+  // Part of document checking, outside the catalog of six (MORE_SERVICE_KEYS): incoming supplier invoices, from the
+  // reviewed copy marketing/seo-2026-12/content/wave2/invoice-checking/{en,lt}.md. Dated by the day it went live; its
+  // "what applies now" section names the day its facts were checked (18 Dec 2026).
+  invoiceChecking: {
+    title: 'AI Invoice Processing and Checking in Lithuania',
+    description:
+      'AI reads and checks supplier invoices before they reach your books: supplier and VAT number, duplicates, totals and the order. PDFs, scans and e-invoices.',
+    keywords: [
+      'AI invoice processing',
+      'AI invoice checking',
+      'invoice data extraction',
+      'supplier invoice verification',
+      'sąskaitų faktūrų skaitmenizavimas',
+      'sąskaitų faktūrų tikrinimas',
+    ],
+    canonical: '/services/invoice-checking',
+    modifiedTime: '2026-12-22',
+    lt: {
+      title: 'Sąskaitų skaitmenizavimas ir tikrinimas su DI',
+      description:
+        'Sąskaitų faktūrų atpažinimas ir tikrinimas su DI: tiekėjas, PVM kodas, dublikatai, sumos ir užsakymas. PDF, skenuotos ir e. sąskaitos. Sprendžia žmogus.',
     },
   },
   aiStrategy: {
@@ -890,6 +918,22 @@ export const SERVICES: Readonly<Record<ServiceKey, ServiceOffering>> = {
       name: 'Dirbtinio intelekto mokymai įmonėms',
       description:
         'Gyvi nuotoliniai mokymai vaizdo skambučiu, lietuvių arba anglų kalba: saugus DI naudojimas darbe, įmonės DI naudojimo taisyklės, DI vadovams ir praktika. Formatai: 2 valandų užsiėmimas visiems darbuotojams arba pusės dienos dirbtuvės vadovams ar vienai komandai.',
+    },
+  },
+  // Outside the catalog of six (MORE_SERVICE_KEYS), part of document checking. Name: the page's service and breadcrumb
+  // name; description: the page's meta description
+  'invoice-checking': {
+    serviceType: 'Invoice processing and checking',
+    pageKey: 'invoiceChecking',
+    partOf: 'document-checking',
+    availableLanguage: ['lt', 'en'],
+    en: {
+      name: 'AI invoice processing and checking',
+      description: PAGES.invoiceChecking!.description,
+    },
+    lt: {
+      name: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI',
+      description: PAGES.invoiceChecking!.lt!.description,
     },
   },
 };

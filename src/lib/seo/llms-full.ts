@@ -124,7 +124,7 @@ function companyFacts(): string {
 }
 
 function services(): string {
-  // The six core services, then those with their own page outside the catalog (AI training)
+  // The six core services, then those with their own page outside the catalog (AI training, invoice checking)
   const ai = [...SERVICE_ANCHORS, ...MORE_SERVICE_KEYS].map((anchor) => {
     const service = SERVICES[anchor];
     const path = PAGES[service.pageKey]!.canonical;

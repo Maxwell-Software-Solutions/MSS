@@ -37,7 +37,7 @@ describe('llms.txt', () => {
     }
   });
 
-  it('lists the AI service pages (the six and AI training) and every AI article, in English and Lithuanian', () => {
+  it('lists the AI service pages (the six, AI training and invoice checking) and every AI article, in English and Lithuanian', () => {
     for (const anchor of [...SERVICE_ANCHORS, ...MORE_SERVICE_KEYS]) {
       const path = PAGES[SERVICES[anchor].pageKey]!.canonical;
       expect(ownLinks).toContain(`${SITE_CONFIG.url}${path}`);

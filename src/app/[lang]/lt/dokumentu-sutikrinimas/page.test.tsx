@@ -103,15 +103,15 @@ describe('Lithuanian document cross-check page', () => {
     expect(link.closest('.doc-hero-copy')).toContainElement(screen.getAllByRole('link', { name: CTA })[0]!);
   });
 
-  it('says that data extraction is offered too and links to the document checking service page', () => {
+  it('says that invoice reading and checking is a service of its own and links to its page in Lithuanian', () => {
     render(<Page />);
     const answer = screen.getByRole('heading', { name: 'Ar tai sąskaitų nuskaitymas?' }).nextElementSibling as HTMLElement;
     expect(answer.textContent).toBe(
-      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Duomenis iš sąskaitų ir užsakymų į jūsų sistemas taip pat perkeliame, žr. dokumentų tikrinimo ir duomenų išgavimo paslaugą.'
+      'Ne, šiame puslapyje kalbame apie dokumentų sutikrinimą: lyginame dokumentus tarpusavyje ir ieškome, kas nesutampa. Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI.'
     );
-    expect(within(answer).getByRole('link', { name: 'dokumentų tikrinimo ir duomenų išgavimo paslaugą' })).toHaveAttribute(
+    expect(within(answer).getByRole('link', { name: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI' })).toHaveAttribute(
       'href',
-      '/services/document-checking?lang=lt'
+      '/services/invoice-checking?lang=lt'
     );
   });
 
