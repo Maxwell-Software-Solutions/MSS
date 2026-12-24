@@ -35,7 +35,7 @@ export default function ListComparePage(): ReactElement {
         <div className="eyebrow">Nemokamas įrankis</div>
         <h1>Palyginkite du sąrašus ir pamatykite, kas nesutampa</h1>
         <p className="lead">
-          Įklijuokite du sąrašus, nukopijuotus iš Excel ar PDF, pavyzdžiui, sąskaitos ir važtaraščio eilutes. Iš karto
+          Įklijuokite du sąrašus, nukopijuotus iš „Excel“ ar PDF, pavyzdžiui, sąskaitos ir važtaraščio eilutes. Iš karto
           matysite, kurie kodai ar kiekiai skiriasi.
         </p>
       </header>
@@ -62,7 +62,7 @@ export default function ListComparePage(): ReactElement {
                 <code>=IF(COUNTIF(B:B;A2)=0;&quot;nėra&quot;;&quot;yra&quot;)</code>
               </p>
               <p className="mt-4 measure text-secondary">
-                Prie kiekvieno A stulpelio kodo matysite, ar jis yra B stulpelyje. Funkciją COUNTIF ir jos apribojimus aprašo{' '}
+                Prie kiekvieno A stulpelio kodo matysite, ar jis yra B stulpelyje. Jei „Excel“ formulės nepriima, vietoj kabliataškių rašykite kablelius. Funkciją COUNTIF ir jos apribojimus aprašo{' '}
                 <a
                   href="https://support.microsoft.com/lt-lt/excel/get-started/use-the-countif-function-in-microsoft-excel"
                   target="_blank"
@@ -74,8 +74,8 @@ export default function ListComparePage(): ReactElement {
                 .
               </p>
               <p className="mt-4 measure text-secondary">
-                Formulė parodo tik tai, ar kodas yra. Ar sutampa kiekiai, ji nepasako, o dėl tarpo kodo pradžioje ar gale
-                gali suklysti. Įrankis šio puslapio viršuje palygina ir kodus, ir kiekius.
+                Formulė parodo tik tai, ar A stulpelio kodas yra B stulpelyje. Didžiųjų ir mažųjų raidžių ji neskiria, kodus 00451 ir 451 laiko vienodais, o dėl tarpo kodo pradžioje ar gale gali parašyti „nėra“, nors kodas yra. Kiekių ji nelygina.
+                Įrankis šio puslapio viršuje palygina ir kodus, ir kiekius, o tarpų kodo pradžioje ir gale nepaiso.
               </p>
             </div>
           </div>

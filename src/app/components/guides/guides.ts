@@ -146,7 +146,9 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         blocks: [
           ul(
             [
-              link('GAMA 119 ar naujesnė versija ir versijų prieigos sutartis arba GAMA-2 paketas', API),
+              link('GAMA 119 ar naujesnė versija ir versijų prieigos sutartis', API),
+              ' arba ',
+              link('GAMA-2 paketas', 'https://www.rivile.lt/kainos/gama/nuoma'),
               ', duomenų bazė SQL Server 2008 R2, Sybase 11 arba naujesnė.',
             ],
             [
@@ -300,7 +302,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
       {
         question: 'Kiek kainuoja „Rivilės“ API?',
         answer:
-          'Pagal „Rivilės“ kainoraštį 2026 m. gruodžio 23 d. „Rivile GAMA“ API kaina per mėnesį tokia: mažiau nei 100 užklausų nemokamai (vienam duomenų bazės raktui), mažiau nei 1 000 už 18 EUR, mažiau nei 10 000 už 36 EUR. „Rivile ERP“ API: iki 100 užklausų pirmam raktui nemokamai, iki 1 000 už 15 EUR, iki 10 000 už 30 EUR.',
+          'Pagal „Rivilės“ kainoraštį 2026 m. gruodžio 23 d. „Rivile GAMA“ API kaina per mėnesį tokia: mažiau nei 100 užklausų nemokamai (vienam duomenų bazės raktui), mažiau nei 1 000 už 18 EUR, mažiau nei 10 000 už 36 EUR. „Rivile ERP“ API: iki 100 užklausų pirmam raktui nemokamai, iki 1 000 už 15 EUR, iki 10 000 už 30 EUR. Ar į kainas įskaičiuotas PVM, „Rivilės“ puslapiuose nenurodyta.',
       },
       {
         question: 'Ar užsakymus galima importuoti iš „Excel“?',
@@ -649,7 +651,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             ],
             [
               b('Failas neatpažįstamas.'),
-              ' Toje pačioje instrukcijoje rašoma, kad .xls failų, sukurtų su „OpenOffice“ ar „LibreOffice“, importas neatpažįsta.',
+              ' Toje pačioje instrukcijoje rašoma, kad .xls failų, sukurtų „OpenOffice“ ar „LibreOffice“ programa, importas neatpažįsta.',
             ]
           ),
         ],
@@ -690,7 +692,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
           p(
             'Todėl paklauskite „Finvaldos“, kas įeina į jūsų versiją. ',
             link('„Finvalda WEB“', 'https://finvalda.lt/vvs-finvalda-web-versija/'),
-            ' kaina kainoraštyje 2026 m. gruodžio 23 d. buvo 15 EUR per mėnesį be PVM.'
+            ' nuomos kaina jos puslapyje 2026 m. gruodžio 23 d. buvo 15 EUR per mėnesį be PVM.'
           ),
         ],
       },
@@ -753,7 +755,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
     h1: 'Užsakymų priėmimas ir valdymas: nuo el. laiško iki sistemos',
     intro: [
       [
-        'Klientai užsako taip, kaip jiems patogu: laišku, PDF, „Excel“ failu ar telefonu. Čia rasite, kuo skiriasi užsakymų priėmimo būdai, kada kuris tinka, ir užsakymo formos pavyzdį, kurį galite atsisiųsti.',
+        'Klientai užsako taip, kaip jiems patogu: laišku, PDF, „Excel“ failu ar telefonu. Čia palyginome užsakymų priėmimo būdus, parašėme, kada kuris tinka, ir įdėjome užsakymo formos pavyzdį, kurį galite atsisiųsti.',
       ],
     ],
     sections: [
@@ -769,7 +771,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
               ['Laisvos formos laiškas', 'Užsakymų nedaug, klientus gerai pažįstate', 'Nieko, bet kažkas viską perrašo ranka'],
               ['Jūsų užsakymo forma', 'Klientai užsako nuolat ir sutinka ją pildyti', 'Pildyti formą su jūsų prekių kodais'],
               ['Savitarna internete (B2B)', 'Klientai užsako dažnai ir patys renkasi iš asortimento', 'Prisijungti ir užsakyti pačiam'],
-              ['EDI', 'Dideli prekybos tinklai ir nuolatiniai dideli kiekiai', 'Turėti EDI ir susitarti dėl formato'],
+              ['EDI (elektroniniai duomenų mainai)', 'Dideli prekybos tinklai ir nuolatiniai dideli kiekiai', 'Turėti EDI ir susitarti dėl formato'],
               ['Laiškai, kuriuos perskaito dirbtinis intelektas (DI)', 'Daug klientų, kiekvienas rašo savaip', 'Nieko, klientas užsako kaip visada'],
             ],
           },
@@ -809,7 +811,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             ['jūsų prekės kodo kiekvienai eilutei;'],
             ['kiekio tuo mato vienetu, kuriuo prekę skaičiuoja sistema;'],
             ['sandėlio ar padalinio ir datos;'],
-            ['kliento užsakymo numerio, kad vėliau rastumėte atsakymą į klausimą „kur mano užsakymas?“.']
+            ['kliento užsakymo numerio, kad klientui paklausus „Kur mano užsakymas?“ greitai rastumėte atsakymą.']
           ),
           p(
             'Kaip tai atrodo konkrečiose programose, aprašėme atskirai: ',
@@ -829,7 +831,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             link('duomenų importas iš PDF', 'https://support.microsoft.com/lt-lt/excel/import-data-from-data-sources-power-query'),
             ' yra ',
             link('„Microsoft 365“ versijoje, skirtoje „Windows“', 'https://support.microsoft.com/lt-lt/excel/power-query-data-sources-in-excel-versions'),
-            ', meniu „Duomenys“, „Gauti duomenis“, „Iš failo“, „Iš PDF“. Su nuotrauka ar skenuotu lapu tai gali nepavykti.'
+            ', meniu „Duomenys“, „Gauti duomenis“, „iš failo“, „iš PDF“. Su nuotrauka ar skenuotu lapu tai gali nepavykti.'
           ),
           p('Tai tinka failams su tvarkinga, vienodai sudaryta lentele. Prekių kodų „Excel“ nesuranda ir pakuočių neperskaičiuoja, o kitaip sudarytą PDF teks tvarkyti atskirai.'),
           p('Kitus būdus ir dažnas klaidas aprašėme atskirai: ', link('kaip konvertuoti PDF į „Excel“', '/lt/pdf-i-excel'), '.'),
@@ -906,7 +908,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             link('įprastame Lietuvoje parduodamame blanke', LINAVA),
             '. Kituose blankuose ta pati informacija gali būti pažymėta kitu numeriu: pavyzdžiui, vežėjo pastabos čia yra 18 langelyje, o ',
             link('IRU 2007 m. pavyzdyje', IRU_MODEL),
-            ' 8 langelyje. Todėl žiūrėkite į langelio pavadinimą.'
+            ' jos rašomos 8 langelyje. Todėl žiūrėkite į langelio pavadinimą.'
           ),
           {
             type: 'table',
@@ -946,7 +948,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
               ['Iš viso', '9', '', '2 307', '13,20'],
             ],
           },
-          p('Tarifų langeliai (27-29) pavyzdyje praleisti. 18 langelis pildomas pakraunant, 24 langelis iškraunant, o ne iš anksto. Įrašas „Sąjungos prekės, muitinės formalumų nėra“ tinka tik Sąjungos prekėms, vežamoms ES viduje.'),
+          p('Statistiniai numeriai čia yra tik pavyzdys: savo prekės kodą pasitikrinkite, nes jis priklauso nuo konkrečios prekės. Tarifų langeliai (27-29) pavyzdyje praleisti. 18 langelis pildomas pakraunant, 24 langelis iškraunant, o ne iš anksto. Įrašas „Sąjungos prekės, muitinės formalumų nėra“ tinka tik Sąjungos prekėms, vežamoms ES viduje.'),
           p('Tuščią formą išspausdinkite trimis egzemplioriais, kiekvieną pasirašo siuntėjas ir vežėjas. Pavojingiems kroviniams ji netinka be papildomų duomenų.'),
         ],
       },
@@ -986,7 +988,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             link('konvencija nenustato', IRU_FAQ),
             ', o Lietuvos Aukščiausiasis Teismas yra nurodęs, kad ',
             link('ne visi blanko langeliai privalo būti užpildyti', LAT),
-            '. PVM kodo, tūrio ir „Incoterms“ 6 straipsnio sąraše nėra, bet jie padeda susieti CMR su sąskaita. Vilkiko numerio ten taip pat nėra, bet jį įrašykite visada: mokesčių administratorius pagal jį tikrina, ar prekės tikrai išvežtos.'
+            '. Konvencijos 6 straipsnio sąraše nėra PVM kodo, tūrio ir „Incoterms“ sąlygos, bet šie duomenys padeda susieti CMR su sąskaita. Vilkiko numerio ten taip pat nėra, bet jį įrašykite visada: mokesčių administratorius pagal jį tikrina, ar prekės tikrai išvežtos.'
           ),
           p(
             'Jei formą darotės patys, būtinai įrašykite sakinį, kad vežimui, nepaisant jokių priešingų susitarimų, taikoma CMR konvencija. Jei jo nėra, už nuostolius, kurie dėl to atsirado, atsako vežėjas (7 straipsnis). Mūsų tuščioje formoje šis sakinys yra.'
@@ -1081,7 +1083,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
           p(
             'ES taisyklėse yra ir ',
             link('prezumpcija', EU_1912),
-            ', pagal kurią laikoma, kad prekės išgabentos: kai jas išgabena pardavėjas, reikia bent dviejų vienas kitam neprieštaraujančių reglamente nurodytų dokumentų, kuriuos išdavė du skirtingi asmenys, nepriklausomi vienas nuo kito, nuo pardavėjo ir nuo pirkėjo. Pavyzdžiui, pasirašyto CMR ir banko dokumento, kad už vežimą sumokėta. To paties vežėjo CMR ir sąskaitos prezumpcijai nepakanka, nes abu dokumentus išdavė ta pati įmonė. Kai vežimu rūpinasi pirkėjas, reikia ir jo raštiško patvirtinimo.'
+            ', pagal kurią laikoma, kad prekės išgabentos: kai jas išgabena pardavėjas, reikia bent dviejų vienas kitam neprieštaraujančių reglamente nurodytų dokumentų, kuriuos išdavė du skirtingi asmenys, nepriklausomi vienas nuo kito, nuo pardavėjo ir nuo pirkėjo. Tarp tokių dokumentų reglamente nurodyti pasirašytas CMR, vežėjo sąskaita ir banko dokumentas, kad už vežimą sumokėta. Dviejų dokumentų, kuriuos išdavė ta pati įmonė, prezumpcijai nepakanka. Kas laikomas CMR išdavusiu asmeniu, kai jį pildo pardavėjas, o pasirašo ir vežėjas, VMI komentare nepaaiškinta. Kai vežimu rūpinasi pirkėjas, reikia ir jo raštiško patvirtinimo.'
           ),
           p(
             'Prezumpciją mokesčių administratorius gali nuginčyti. O jei jos sąlygų neatitinkate, 0 proc. tarifą dar galite pagrįsti ',
@@ -1100,8 +1102,8 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
               ' reikalingas, kai krovinys vežamas už atlygį, o pakrovimo ir pristatymo vietos yra skirtingose šalyse (konvencijos 1 straipsnis).',
             ],
             [
-              b('Vietinis važtaraštis'),
-              ' reikalingas vežant Lietuvoje, jo formą rasite ',
+              b('Vietinis krovinio važtaraštis'),
+              ' naudojamas vežant Lietuvoje, jo formą rasite ',
               link('atskirame gide', '/lt/krovinio-vaztarastis'),
               '. Pagal ',
               link('Kelių transporto kodekso', KTK),
@@ -1109,8 +1111,8 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             ],
             [
               b('i.VAZ.'),
-              ' Vietinio važtaraščio duomenys i.VAZ paprastai teikiami, kai krovinys pakraunamas ir vežamas tik Lietuvoje, o siuntėjas ir gavėjas vykdo ekonominę veiklą. Pateikti reikia ne vėliau kaip iki važtaraštyje nurodyto išgabenimo laiko. Jei prekės iš užsienio atvyko su CMR, o Lietuvos sandėlyje perkraunamos ir toliau vežamos su nauju važtaraščiu, jo duomenis ',
-              link('privaloma pateikti i.VAZ', IVAZ),
+              ' Vietinio važtaraščio duomenys į i.VAZ paprastai teikiami, kai krovinys pakraunamas ir vežamas tik Lietuvoje, o siuntėjas ir gavėjas vykdo ekonominę veiklą. Pateikti reikia ne vėliau kaip iki važtaraštyje nurodyto išgabenimo laiko. Jei prekės iš užsienio atvyko su CMR, o Lietuvos sandėlyje perkraunamos ir toliau vežamos su nauju važtaraščiu, jo duomenis ',
+              link('privaloma pateikti į i.VAZ', IVAZ),
               '. Jei jos toliau vežamos su tuo pačiu CMR, teikti nereikia. Kitos išimtys surašytos ',
               link('i.VAZ taisyklių', IVAZ_RULES),
               ' 11 punkte.',
@@ -1130,7 +1132,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
           p(
             'Nuo 2027 m. liepos 9 d. ES valstybių institucijos ',
             link('turės priimti elektroninius krovinių duomenis', EFTI),
-            ', pateiktus per sertifikuotas eFTI platformas. Tai pareiga institucijoms.'
+            ', pateiktus per sertifikuotas eFTI platformas. Tai institucijų pareiga.'
           ),
         ],
       },
@@ -1152,7 +1154,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
       {
         question: 'Ar CMR galioja, jei jame yra klaida?',
         answer:
-          'Vežimo sutartis galioja ir tada, kai važtaraščio nėra arba jis užpildytas neteisingai (konvencijos 4 straipsnis). Tačiau dėl klaidos gali kilti ginčas su vežėju ar mokesčių administratoriumi. Taisykite ją kartu su vežėju, kol visi egzemplioriai dar vietoje: seną įrašą perbraukite taip, kad liktų įskaitomas, naują įrašykite visuose egzemplioriuose, o siuntėjas ir vežėjas prie jo pasirašo ir nurodo datą. Jei krovinys jau išvežtas ar pristatytas, savo egzemplioriaus netaisykite: surašykite atskirą abiejų pasirašytą paaiškinimą.',
+          'Vežimo sutartis galioja ir tada, kai važtaraščio nėra arba jis užpildytas neteisingai (konvencijos 4 straipsnis). Tačiau dėl klaidos gali kilti ginčas su vežėju ar mokesčių administratoriumi. Kaip taisyti popierinį važtaraštį, konvencija nenurodo, ji tik reikalauja trijų siuntėjo ir vežėjo pasirašytų egzempliorių (5 straipsnis). Todėl patariame klaidą taisyti kartu su vežėju, kol visi egzemplioriai dar vietoje: seną įrašą perbraukti taip, kad liktų įskaitomas, naują įrašyti visuose egzemplioriuose, o šalia abiem pasirašyti ir nurodyti datą. Jei krovinys jau išvežtas ar pristatytas, savo egzemplioriaus patariame netaisyti, o surašyti atskirą abiejų pasirašytą paaiškinimą.',
       },
     ],
     sources: [
@@ -1160,7 +1162,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
       { title: 'CMR konvencijos tekstas anglų kalba, legislation.gov.uk', url: CMR_EN },
       { title: 'Lietuvos Aukščiausiasis Teismas, 2018 m. balandžio 20 d. nutartis Nr. e3K-3-166-421/2018', url: LAT },
       { title: 'Mokestinių ginčų komisija, 2025 m. rugsėjo 12 d. sprendimas Nr. S-156 (7-2025/98)', url: MGK },
-      { title: 'PVM įstatymo komentaras, 56 straipsnis, VMI, 2026 m. rugsėjo 23 d. redakcija', url: VMI_COMMENT },
+      { title: 'PVM įstatymo komentaras, 56 straipsnis, VMI, 2026 m. lapkričio 25 d. redakcija', url: VMI_COMMENT },
       { title: 'Kelių transporto kodeksas, Teisės aktų registras', url: KTK },
       { title: 'Dažni klausimai apie CMR, IRU (anglų kalba)', url: IRU_FAQ },
     ],
@@ -1176,16 +1178,16 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
     h1: 'Krovinio važtaraštis: forma, užpildytas pavyzdys ir i.VAZ',
     intro: [
       [
-        'Čia rasite užpildytą krovinio važtaraščio pavyzdį, tuščią formą ir trumpai surašyta, kas jame privaloma, kiek egzempliorių reikia ir kada duomenis teikti į i.VAZ. ',
+        'Čia rasite užpildytą krovinio važtaraščio pavyzdį, tuščią formą ir sužinosite, kas važtaraštyje privaloma, kiek egzempliorių reikia ir kada duomenis teikti į i.VAZ. ',
         link('Atsisiųskite formą ir pavyzdį PDF', '/data/krovinio-vaztarastis.pdf'),
         ' arba ',
         link('„Excel“ formatu', '/data/krovinio-vaztarastis.xlsx'),
         '.',
       ],
       [
-        'Šis važtaraštis naudojamas krovinius vežant Lietuvoje. Kai krovinys už atlygį vežamas į kitą šalį arba iš jos, naudojamas ',
+        'Šis važtaraštis naudojamas krovinius vežant Lietuvoje. Kai krovinys keliais už atlygį vežamas iš Lietuvos į kitą šalį arba iš kitos šalies į Lietuvą, paprastai naudojamas ',
         link('CMR važtaraštis', '/lt/cmr-vaztarastis'),
-        '. Informaciją rinkome iš įstatymų ir institucijų puslapių 2026 m. gruodžio 23 d. Tai bendra informacija, o ne teisinė konsultacija.',
+        '. Informaciją 2026 m. gruodžio 24 d. patikrinome teisės aktuose ir institucijų puslapiuose. Čia minimi Kelių transporto kodekso straipsniai 2027 m. redakcijoje liko tokie patys. Tai bendra informacija, o ne teisinė konsultacija.',
       ],
     ],
     sections: [
@@ -1193,25 +1195,29 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         id: 'uzpildytas-vaztarascio-pavyzdys',
         heading: 'Užpildytas pavyzdys',
         blocks: [
-          p('Vilniaus įmonė siunčia 3 paletes prekių klientui Kaune, veža samdytas vežėjas. Įmonės, adresai ir numeriai išgalvoti.'),
+          p('Vilniaus įmonė siunčia 3 paletes prekių klientui Kaune, krovinį veža samdytas vežėjas. Įmonės, asmenys, transporto priemonės, adresai ir numeriai išgalvoti. Parašų pavyzdyje nėra: siuntėjas, vežėjas ir gavėjas ant išspausdinto važtaraščio pasirašo ranka.'),
           {
             type: 'table',
-            caption: 'Užpildytas krovinio važtaraštis',
+            caption: 'Užpildytas krovinio važtaraščio pavyzdys (be parašų)',
             head: ['Laukas', 'Įrašas'],
             rows: [
               ['Važtaraščio serija ir numeris', 'VZ Nr. 0015'],
               ['Surašymo vieta ir data', 'Vilnius, 2027-01-14'],
-              ['Siuntėjas (pavadinimas, adresas, įmonės kodas)', 'UAB „Pavyzdžio lentynos“, Pavyzdžio g. 1, Vilnius; įmonės kodas'],
-              ['Gavėjas (pavadinimas, adresas, įmonės kodas)', 'UAB „Pavyzdžio prekyba“, Pavyzdžio g. 3, Kaunas; įmonės kodas'],
-              ['Vežėjas (pavadinimas, adresas, įmonės kodas)', 'UAB „Pavyzdžio vežimai“, Pavyzdžio g. 2, Kaunas; įmonės kodas'],
-              ['Transporto priemonės markė ir valstybinis numeris', 'Vilkiko ir puspriekabės markės ir numeriai'],
+              ['Siuntėjas (pavadinimas, adresas, įmonės kodas)', 'UAB „Pavyzdžio lentynos“, Pavyzdžio g. 1, Vilnius; įmonės kodas 000000001'],
+              ['Gavėjas (pavadinimas, adresas, įmonės kodas)', 'UAB „Pavyzdžio prekyba“, Pavyzdžio g. 3, Kaunas; įmonės kodas 000000002'],
+              ['Vežėjas (pavadinimas, adresas, įmonės kodas)', 'UAB „Pavyzdžio vežimai“, Pavyzdžio g. 2, Kaunas; įmonės kodas 000000003'],
+              ['Transporto priemonės markė ir valstybinis numeris', 'Vilkikas „Pavyzdys“, PVZ 0000; puspriekabė „Pavyzdys“, PVP 0000'],
               ['Pakrovimo vieta ir laikas', 'Pavyzdžio g. 1, Vilnius; 2027-01-14, 8.30 val.'],
               ['Iškrovimo vieta', 'Pavyzdžio g. 3, Kaunas'],
-              ['Krovinio pavadinimas ir kiekis', 'Metalinės sandėlio lentynos, 48 vnt., 2 pal.; plastikinės dėžės, 120 vnt., 1 pal.'],
-              ['Svoris bruto', '869 kg, 3 paletės'],
+              ['Krovinio pavadinimas, kiekis ir svoris bruto', 'Metalinės sandėlio lentynos, 48 vnt., 2 paletės, 674 kg; plastikinės dėžės, 120 vnt., 1 paletė, 195 kg'],
+              ['Iš viso', '3 paletės, svoris bruto 869 kg'],
               ['Mokestis už vežimą ir suteiktas paslaugas', '90,00 EUR, moka siuntėjas'],
               ['Pavojingas krovinys: klasė ir numeris', 'Nepavojingas'],
-              ['Gavėjas gavo', '2027-01-14, 10.40 val. Gautos 3 paletės. Vardas, pavardė, parašas'],
+              ['Pridedami dokumentai', 'PVM sąskaita faktūra PAV Nr. 0131, 2027-01-14'],
+              ['Vežėjo pastabos priimant krovinį', 'Pastabų nėra'],
+              ['Siuntėjas perdavė (vardas, pavardė, parašas)', 'Jonas Pavyzdys, sandėlininkas (pasirašo ranka)'],
+              ['Vežėjas priėmė (vardas, pavardė, parašas)', 'Petras Pavyzdys, vairuotojas (pasirašo ranka)'],
+              ['Gavėjas gavo (data, laikas, vardas, pavardė, parašas)', '2027-01-14, 10.40 val. Gautos 3 paletės. Rūta Pavyzdienė, sandėlininkė (pasirašo ranka)'],
             ],
           },
           p('Vienos formos, kurią privaloma naudoti, Kelių transporto kodekso 29 straipsnyje nėra: svarbu, kad būtų visi privalomi duomenys.'),
@@ -1224,7 +1230,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
           p('Pagal ', link('Kelių transporto kodekso', KTK), ' 29 straipsnį siuntėjas nurodo:'),
           ul(
             ['važtaraščio numerį (arba seriją ir numerį), surašymo vietą ir datą;'],
-            ['siuntėjo, gavėjo ir vežėjo pavadinimus ir adresus;'],
+            ['siuntėjo ir gavėjo pavadinimus (fizinių asmenų vardus ir pavardes), vežėjo pavadinimą ir visų trijų adresus;'],
             ['transporto priemonės markę ir valstybinį numerį;'],
             ['krovinio pavadinimą, svorį ar kiekį;'],
             ['pakrovimo vietą ir laiką, iškrovimo vietą;'],
@@ -1243,11 +1249,11 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         heading: 'Egzemplioriai ir parašai',
         blocks: [
           ul(
-            [b('Popierinis.'), ' Surašomi trys egzemplioriai: siuntėjui, gavėjui ir vežėjui. Antrasis ir trečiasis keliauja su kroviniu ir pateikiami pareigūno prašymu (30 straipsnis).'],
-            [b('Elektroninis.'), ' Pakanka vieno, bet reikia išankstinio vežėjo ir gavėjo sutikimo (29 straipsnis).'],
+            [b('Popierinis.'), ' Surašomi trys egzemplioriai: siuntėjui, gavėjui ir vežėjui. Antrasis ir trečiasis keliauja su kroviniu ir pateikiami valstybinę kelių transporto priežiūrą vykdančio pareigūno prašymu (30 straipsnis).'],
+            [b('Elektroninis.'), ' Surašomas vienas egzempliorius (30 straipsnis). Reikia išankstinio vežėjo ir gavėjo sutikimo (29 straipsnis).'],
             [b('Siuntėjas'), ' pasirašytą važtaraštį vežėjui įteikia kartu su kroviniu ir atsako už krovinio duomenų teisingumą.'],
             [b('Vežėjas'), ' važtaraštyje pažymi pakuotės trūkumus arba tai, kad duomenų patikrinti negalėjo (31 straipsnis).'],
-            [b('Gavėjas'), ' patikrina svorį ar kiekį, pakuotę ir būklę. Trūkumą ar sužalojimą įrašo važtaraštyje arba atskirame akte (35 straipsnis).']
+            [b('Gavėjas'), ' patikrina svorį ar kiekį, pakuotę ir būklę. Krovinio trūkumą ar sužalojimą įrašo važtaraštyje arba atskirame akte (35 straipsnis).']
           ),
         ],
       },
@@ -1255,18 +1261,19 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         id: 'kada-teikti-i-vaz',
         heading: 'Kada duomenis teikti į i.VAZ',
         blocks: [
-          p('Pagal ', link('VMI taisykles', IVAZ_RULES), ' teikti privaloma, kai yra visos trys sąlygos:'),
+          p('Pagal ', link('VMI taisykles', IVAZ_RULES), ' duomenis teikti privaloma, jei pagal teisės aktus reikia išrašyti važtaraštį ir tenkinamos visos trys sąlygos:'),
           ul(
-            ['krovinys pakraunamas ir vežamas tik Lietuvoje;'],
+            ['krovinys pakraunamas ir kelių transporto priemonėmis vežamas tik Lietuvoje;'],
             ['siuntėjas ir gavėjas vykdo ekonominę veiklą;'],
             ['yra komerciniai vežimo santykiai.']
           ),
           p('Duomenis teikia važtaraščio rengėjas: ne anksčiau kaip prieš 7 dienas ir ne vėliau kaip iki važtaraštyje nurodytos išgabenimo datos ir laiko. Jei gavėjas pasikeičia kelyje, duomenis reikia patikslinti per 5 darbo dienas po pristatymo.'),
-          p('Teikti neprivaloma, pavyzdžiui, kai:'),
+          p('Net jei visos trys sąlygos tenkinamos, duomenų teikti neprivaloma, pavyzdžiui, kai:'),
           ul(
             ['siuntėjas ir gavėjas yra tas pats asmuo;'],
-            ['siuntėjas nėra PVM mokėtojas arba per paskutinius 12 mėnesių jo pajamos Lietuvoje neviršijo 45 000 EUR;'],
-            ['vežamos muitinės prižiūrimos prekės.']
+            ['siuntėjas nėra PVM mokėtojas;'],
+            ['siuntėjas yra PVM mokėtojas, bet jo atlygis be PVM už Lietuvoje patiektas prekes ir suteiktas paslaugas per paskutinius 12 mėnesių iš viso neviršijo 45 000 EUR;'],
+            ['vežamos Lietuvos Respublikos muitinės prižiūrimos prekės.']
           ),
           p('Kitos išimtys, pavyzdžiui, dėl akcizais apmokestinamų prekių, žemės ūkio produktų ir atliekų, surašytos taisyklių 11 punkte.'),
         ],
@@ -1275,7 +1282,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         id: 'vaztarastis-ir-saskaita',
         heading: 'Kai važtaraštis ir sąskaita nesutampa',
         blocks: [
-          p('Prekes priima sandėlis, o sąskaitą vėliau gauna buhalterija, todėl skirtumas gali paaiškėti tik tada, kai prekės jau išdėliotos. Patikrinkite iš karto:'),
+          p('Jei prekes priima sandėlis, o sąskaitą vėliau gauna buhalterija, skirtumas gali paaiškėti tik tada, kai prekės jau išdėliotos. Patikrinkite iš karto:'),
           ul(
             ['ar tie patys prekių kodai ir mato vienetai;'],
             ['ar gautas kiekis toks, koks parašytas važtaraštyje ir sąskaitoje;'],
@@ -1302,12 +1309,12 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
       },
       {
         question: 'Ar važtaraštis gali būti elektroninis?',
-        answer: 'Taip, jei vežėjas ir gavėjas iš anksto sutinka ir užtikrinama, kad dokumentas tikras, nepakeistas ir įskaitomas. Vienas iš kodekse nurodytų būdų yra VMI i.VAZ paslauga.',
+        answer: 'Taip, jei vežėjas ir gavėjas iš anksto sutinka ir užtikrinama, kad dokumentas tikras ir įskaitomas, o jo duomenys nepakeisti, išskyrus ištaisytas technines klaidas. Vienas iš kodekse nurodytų būdų tai užtikrinti yra VMI i.VAZ paslauga.',
       },
       {
         question: 'Kuo krovinio važtaraštis skiriasi nuo CMR?',
         answer:
-          'Krovinio važtaraštis naudojamas vežant Lietuvoje, o CMR vežant už atlygį tarp skirtingų šalių. Lietuviškame važtaraštyje privalomi transporto priemonės markė ir numeris, pakrovimo laikas ir važtaraščio numeris, kurių CMR konvencijos sąraše nėra.',
+          'Krovinio važtaraštis naudojamas vežant Lietuvoje, o CMR paprastai naudojamas, kai krovinys keliais už atlygį vežamas iš vienos šalies į kitą ir bent viena iš jų yra CMR konvencijos šalis. Lietuviškame važtaraštyje privalomi transporto priemonės markė ir numeris, pakrovimo laikas ir važtaraščio numeris, kurių CMR konvencijos sąraše nėra.',
       },
     ],
     sources: [
@@ -1325,19 +1332,19 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
 
   pdfToExcelLt: {
     crumb: 'PDF į „Excel“',
-    h1: 'Kaip konvertuoti PDF į „Excel“: keturi būdai ir ką patikrinti po to',
+    h1: 'Kaip konvertuoti PDF į „Excel“: keturi būdai ir ką po to patikrinti',
     intro: [
       [
-        'Lentelę iš PDF į „Excel“ galima perkelti neperrašant ranka, bet tinkamas būdas priklauso nuo to, ar faile yra tekstas, ar tik vaizdas. Čia palyginome keturis būdus ir surašėme, kur po konvertavimo dažniausiai lieka klaidų.',
+        'Lentelę iš PDF į „Excel“ galima perkelti neperrašant ranka, bet tinkamas būdas priklauso nuo to, ar faile yra tekstas, ar tik vaizdas. Čia palyginome keturis būdus ir surašėme, kur po konvertavimo gali likti klaidų.',
       ],
       ['Informaciją rinkome iš „Microsoft“ ir „Google“ pagalbos puslapių 2026 m. gruodžio 23 d., nuorodos yra tekste.'],
     ],
     sections: [
       {
         id: 'tekstas-ar-vaizdas',
-        heading: 'Pirma patikrinkite, ar PDF yra tekstas',
+        heading: 'Pirma patikrinkite, ar PDF faile yra tekstas',
         blocks: [
-          p('Atidarykite PDF ir pabandykite pele pažymėti vieną žodį. Jei pavyksta, faile yra tekstas, ir lentelę dažniausiai galima perkelti tiksliai. Jei pažymimas tik visas puslapis arba nieko, tai skenuotas lapas ar nuotrauka, ir tekstą pirma reikia atpažinti.'),
+          p('Atidarykite PDF ir pabandykite pele pažymėti vieną žodį. Jei pavyksta, faile yra tekstas, ir lentelę paprastai galima perkelti be teksto atpažinimo. Jei žodžio pažymėti nepavyksta arba pažymimas visas puslapis, greičiausiai tai skenuotas lapas ar nuotrauka, todėl tekstą pirma reikia atpažinti.'),
         ],
       },
       {
@@ -1350,7 +1357,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             head: ['Būdas', 'Kada tinka', 'Ką žinoti'],
             rows: [
               ['„Excel“, duomenys iš PDF', 'PDF su tekstu ir tvarkinga lentele', 'Yra „Microsoft 365“ versijoje, skirtoje „Windows“'],
-              ['„Word“, tada kopijuoti', 'Viena trumpa lentelė', 'Eilučių ir puslapių lūžiai gali pasikeisti'],
+              ['„Word“ ir kopijavimas', 'Viena trumpa lentelė', 'Eilučių ir puslapių lūžiai gali pasikeisti'],
               ['„Excel“, duomenys iš paveikslėlio', 'Nuotrauka ar ekrano iškarpa', 'Lietuvių kalbos tarp palaikomų nėra'],
               ['„Google“ diskas', 'Skenuotas tekstas be lentelės', 'Failas iki 2 MB, lentelės greičiausiai neišliks'],
             ],
@@ -1377,14 +1384,14 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             items: [
               ['Skirtuke „Duomenys“ pasirinkite ', link('„Gauti duomenis“, „iš failo“, „iš PDF“', XL_IMPORT), '.'],
               ['Nurodykite failą. Kairėje pamatysite faile rastų lentelių ir puslapių sąrašą.'],
-              ['Pasirinkite lentelę ir pasižiūrėkite peržiūrą. Įkelkite ją iš karto arba pirma sutvarkykite stulpelius.'],
+              ['Pasirinkite lentelę ir patikrinkite, kaip ji atrodo peržiūroje. Spauskite „Įkelti“ arba, jei pirma reikia sutvarkyti stulpelius, „Transformuoti duomenis“.'],
               ['Pasitikrinkite eilučių skaičių ir bendrą sumą.'],
             ],
           },
           p(
             'Jei lentelė tęsiasi per kelis puslapius, panašias lenteles iš gretimų puslapių „Excel“ ',
             link('pagal numatytuosius nustatymus sujungia', PQ_PDF),
-            '. Kelis vienodos formos PDF galima paimti iš vieno aplanko.'
+            '. Kelis vienodos formos PDF failus galima iš karto įkelti iš vieno aplanko.'
           ),
         ],
       },
@@ -1394,9 +1401,9 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         blocks: [
           ul(
             [b('Bendra suma.'), ' Susumuokite stulpelį ir palyginkite su suma PDF faile. Taip greitai pastebėsite dingusią eilutę.'],
-            [b('Kablelis ir taškas.'), ' 1.250 gali būti tūkstantis du šimtai penkiasdešimt arba vienas ir ketvirtis. Pasižiūrėkite, kaip skaičius parašytas PDF faile.'],
-            [b('Nuliai kodo pradžioje.'), ' Jei kodas 00451 virto 451, stulpeliui nustatykite teksto formatą ir įkelkite iš naujo.'],
-            [b('Dvi eilutės vietoj vienos.'), ' Ilgas prekės pavadinimas gali persikelti į kitą eilutę be kiekio.'],
+            [b('Kablelis ir taškas.'), ' 1.250 gali reikšti ir 1 250, ir 1,25. Pasižiūrėkite, kaip skaičius parašytas PDF faile.'],
+            [b('Nuliai kodo pradžioje.'), ' Jei kodas 00451 virto 451, „Power Query“ rengyklėje pakeiskite stulpelio duomenų tipą į „Tekstas“, pasirinkite „Pakeisti dabartinį“ ir įkelkite iš naujo. Langelių formatas pačiame lape dingusių nulių negrąžina.'],
+            [b('Dvi eilutės vietoj vienos.'), ' Ilgo prekės pavadinimo pabaiga gali atsidurti atskiroje eilutėje, kurioje nėra kiekio.'],
             [b('Lietuviškos raidės.'), ' Ypač jei tekstas atpažintas iš nuotraukos.']
           ),
           p('Ar perkeltas sąrašas sutampa su tuo, kurį jau turite, patikrinsite ', link('nemokamu sąrašų palyginimo įrankiu', '/lt/sarasu-palyginimas'), '.'),
@@ -1404,9 +1411,9 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
       },
       {
         id: 'internetiniai-konverteriai',
-        heading: 'Prieš įkeliant į internetinį konverterį',
+        heading: 'Prieš įkeliant failą į internetinį konverterį',
         blocks: [
-          p('Sąskaitose, užsakymuose ir kainoraščiuose yra klientų duomenų ir kainų. Įkeldami tokį failą į nemokamą konverterį, jį perduodate kitai įmonei. Pasižiūrėkite, kas ji, kur ir kiek laiko saugo failus, o jei to nerandate, naudokite programą savo kompiuteryje.'),
+          p('Sąskaitose, užsakymuose ir kainoraščiuose yra klientų duomenų ir kainų. Įkeldami tokį failą į internetinį konverterį ar „Google“ diską, paprastai perduodate jį kitai įmonei. Pasižiūrėkite, kas ji, kur ir kiek laiko saugo failus, o jei to nerandate, naudokite programą savo kompiuteryje.'),
           p('Plačiau apie tai rašome straipsnyje apie ', link('duomenų saugumą naudojant DI', '/blog/data-security-for-ai'), '.'),
         ],
       },
@@ -1414,9 +1421,9 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         id: 'kada-konvertuoti-nebeverta',
         heading: 'Kada konvertuoti nebeverta',
         blocks: [
-          p('Vienam kainoraščiui per mėnesį „Excel“ pakanka. Kai kiekvieną dieną gaunate skirtingos formos užsakymus ar sąskaitas, kiekvieną kartą vis tiek tenka tvarkyti stulpelius ir ieškoti savo prekių kodų.'),
+          p('Vienam kainoraščiui per mėnesį „Excel“ pakanka. Kai skirtingos formos užsakymus ar sąskaitas gaunate kasdien, vis tiek kaskart tenka tvarkyti stulpelius ir ieškoti savo prekių kodų.'),
           p(
-            'Tada duomenis iš tokių failų gali perkelti DI, o patvirtinti žmogus. Kaip tai vyksta, rašome puslapiuose apie ',
+            'Tada duomenis iš tokių failų gali perkelti DI, o juos patvirtina žmogus. Kaip tai vyksta, rašome puslapiuose apie ',
             link('verslo procesų automatizavimą su DI', '/services/process-automation'),
             ' ir ',
             link('gaunamų sąskaitų tikrinimą', '/services/invoice-checking'),
@@ -1431,16 +1438,16 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
       {
         question: 'Kaip nemokamai konvertuoti PDF į „Excel“?',
         answer:
-          'Jei jau turite „Microsoft 365“ „Windows“ kompiuteryje, papildomai mokėti nereikia: „Excel“ lentelę iš PDF perskaito pats. Skenuotą tekstą nemokamai atpažįsta „Google“ diskas, bet lentelės stulpeliai greičiausiai neišliks.',
+          'Jei „Windows“ kompiuteryje jau turite „Microsoft 365“, papildomai mokėti nereikia: „Excel“ lentelę iš PDF nuskaito be kitų programų. Skenuotą tekstą nemokamai atpažįsta „Google“ diskas, bet lentelės stulpeliai greičiausiai neišliks.',
       },
       {
-        question: 'Kodėl iš skenuoto PDF „Excel“ nieko neranda?',
+        question: 'Kodėl „Excel“ skenuotame PDF faile nieko neranda?',
         answer:
-          'Skenuotame faile yra puslapio vaizdas, o ne tekstas. Pirma reikia teksto atpažinimo (OCR). „Excel“ funkcija „Duomenys iš paveikslėlio“ lietuvių kalbos tarp palaikomų nenurodo, todėl raides ir skaičius patikrinkite.',
+          'Skenuotame faile yra puslapio vaizdas, o ne tekstas. Pirma reikia teksto atpažinimo (OCR). „Excel“ funkcijos „Duomenys iš paveikslėlio“ palaikomų kalbų sąraše lietuvių kalbos nėra, todėl patikrinkite ir raides, ir skaičius.',
       },
       {
-        question: 'Ar galima iš karto perkelti kelis PDF?',
-        answer: 'Taip, „Excel“ gali paimti visus vieno aplanko failus. Tai veikia gerai, kai visų failų lentelės vienodos.',
+        question: 'Ar galima iš karto perkelti kelis PDF failus?',
+        answer: 'Taip, „Excel“ gali įkelti visus vieno aplanko failus. Visų failų lentelėse turi būti tie patys stulpeliai ir antraštės.',
       },
     ],
     sources: [

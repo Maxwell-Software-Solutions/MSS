@@ -708,7 +708,7 @@ export const PAGES: Record<string, PageMetadata> = {
   pdfToExcelLt: {
     title: 'Kaip konvertuoti PDF į Excel: keturi būdai | Maxwell',
     description:
-      'Kaip PDF lentelę perkelti į „Excel“: tiesiai iš „Excel“, per „Word“, iš paveikslėlio ar per „Google“ diską, ir ką patikrinti po konvertavimo.',
+      'Kaip PDF lentelę perkelti į „Excel“: pačiame „Excel“, per „Word“, iš paveikslėlio ar per „Google“ diską, ir ką patikrinti po konvertavimo.',
     keywords: ['pdf į excel', 'konvertuoti pdf į excel', 'kaip konvertuoti pdf į excel', 'pdf į excel nemokamai'],
     canonical: '/lt/pdf-i-excel',
     publishedTime: '2026-12-24',
