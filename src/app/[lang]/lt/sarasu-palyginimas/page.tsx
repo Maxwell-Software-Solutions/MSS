@@ -49,6 +49,39 @@ export default function ListComparePage(): ReactElement {
         </div>
       </section>
 
+      <section aria-labelledby="formula-heading" className="section">
+        <div className="wrap">
+          <div className="split split-sticky border-t border-border-strong pt-6">
+            <h2 id="formula-heading">Kaip palyginti du stulpelius „Excel“ formule</h2>
+            <div>
+              <p className="measure text-secondary">
+                Jei kodai jau yra „Excel“ lape, pavyzdžiui, A ir B stulpeliuose, į langelį C2 įrašykite šią formulę ir
+                nukopijuokite ją žemyn:
+              </p>
+              <p className="note mt-4">
+                <code>=IF(COUNTIF(B:B;A2)=0;&quot;nėra&quot;;&quot;yra&quot;)</code>
+              </p>
+              <p className="mt-4 measure text-secondary">
+                Prie kiekvieno A stulpelio kodo matysite, ar jis yra B stulpelyje. Funkciją COUNTIF ir jos apribojimus aprašo{' '}
+                <a
+                  href="https://support.microsoft.com/lt-lt/excel/get-started/use-the-countif-function-in-microsoft-excel"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link"
+                >
+                  „Microsoft“<span className="sr-only"> (atsidaro naujame skirtuke)</span>
+                </a>
+                .
+              </p>
+              <p className="mt-4 measure text-secondary">
+                Formulė parodo tik tai, ar kodas yra. Ar sutampa kiekiai, ji nepasako, o dėl tarpo kodo pradžioje ar gale
+                gali suklysti. Įrankis šio puslapio viršuje palygina ir kodus, ir kiekius.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="band" aria-labelledby="more-heading">
         <div className="wrap band-split">
           <h2 id="more-heading">Reikia daugiau nei paprastų sąrašų?</h2>
@@ -62,7 +95,11 @@ export default function ListComparePage(): ReactElement {
             <Link href="/services/invoice-checking?lang=lt" className="link">
               Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI
             </Link>
-            “.
+            “, o{' '}
+            <Link href="/lt/pdf-i-excel" className="link">
+              kaip konvertuoti PDF į „Excel“
+            </Link>
+            , rašome atskirame gide.
           </p>
           <div className="band-actions">
             <Link href="/lt/dokumentu-sutikrinimas" className="btn btn-accent btn-lg">

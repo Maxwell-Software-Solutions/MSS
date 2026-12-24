@@ -647,7 +647,72 @@ export const PAGES: Record<string, PageMetadata> = {
       'nemokamas įrankis',
     ],
     canonical: '/lt/sarasu-palyginimas',
-    modifiedTime: '2026-12-22',
+    modifiedTime: '2026-12-24',
+  },
+  // Lithuanian guides for people who move orders and invoices into their system or fill in consignment notes, live since
+  // 24 Dec 2026; src/app/components/guides/guides.ts
+  rivileImportLt: {
+    title: 'Rivilė: duomenų importas, API ir užsakymų įkėlimas | Maxwell',
+    description:
+      'Kaip į „Rivilę“ įkelti užsakymus: EIP failas, „Rivile GAMA“ API, „Rivile ERP“, reikalavimai, kainos, būtini laukai ir ką išbandyti pirmiausia.',
+    keywords: ['rivilė duomenų importas', 'rivilė importas', 'rivilė API', 'rivilė GAMA API', 'rivilė API kaina', 'užsakymų importas į rivilę'],
+    canonical: '/lt/rivile-importas',
+    publishedTime: '2026-12-24',
+    modifiedTime: '2026-12-24',
+  },
+  rivileInvoicesLt: {
+    title: 'Rivilė: sąskaitų importas failu, per API ar iš PDF | Maxwell',
+    description:
+      'Kaip tiekėjų sąskaitas įkelti į „Rivile GAMA“ ir „Rivile ERP“: EIP failas, API, PDF skaitmeninimas, būtini laukai, kodai ir ką patikrina žmogus.',
+    keywords: ['rivilė sąskaitų importas', 'sąskaitų importas į rivilę', 'rivilė pirkimo sąskaitos', 'rivilė OCR', 'sąskaitų skaitmenizavimas rivilė'],
+    canonical: '/lt/rivile-saskaitu-importas',
+    publishedTime: '2026-12-24',
+    modifiedTime: '2026-12-24',
+  },
+  finvaldaImportLt: {
+    title: 'Finvalda: importas iš Excel, API ir užsakymai | Maxwell',
+    description:
+      'Kaip į „Finvaldą“ įkelti klientų užsakymus: operacijų importas iš „Excel“, būtini duomenys, „Finvaldos“ API, reikalingi moduliai ir dažnos klaidos.',
+    keywords: ['finvalda importas', 'finvalda API', 'finvalda importas iš excel', 'pardavimo rezervavimas finvalda'],
+    canonical: '/lt/finvalda-importas',
+    publishedTime: '2026-12-24',
+    modifiedTime: '2026-12-24',
+  },
+  orderIntakeLt: {
+    title: 'Užsakymų valdymas: nuo el. laiško iki sistemos | Maxwell',
+    description:
+      'Užsakymų priėmimas laišku, PDF, „Excel“ forma, savitarna ar EDI: kada kuris būdas tinka, prekių užsakymo formos pavyzdys ir ko reikia sistemai.',
+    keywords: ['užsakymų valdymas', 'užsakymų valdymo sistema', 'užsakymų priėmimas', 'užsakymo forma pavyzdys', 'prekių užsakymo forma'],
+    canonical: '/lt/uzsakymu-valdymas',
+    publishedTime: '2026-12-24',
+    modifiedTime: '2026-12-24',
+  },
+  cmrGuideLt: {
+    title: 'CMR važtaraštis: pavyzdys, pildymas ir klaidos | Maxwell',
+    description:
+      'Užpildytas CMR važtaraščio pavyzdys langelis po langelio, tuščia forma PDF ir „Excel“, dažnos klaidos, pretenzijų terminai ir 0 proc. PVM įrodymai.',
+    keywords: ['cmr važtaraštis', 'cmr važtaraštis pavyzdys', 'cmr pildymas', 'cmr forma pdf', 'cmr blankas excel', 'krovinio važtaraštis'],
+    canonical: '/lt/cmr-vaztarastis',
+    publishedTime: '2026-12-24',
+    modifiedTime: '2026-12-24',
+  },
+  waybillLt: {
+    title: 'Krovinio važtaraštis: forma, pavyzdys ir i.VAZ | Maxwell',
+    description:
+      'Krovinio važtaraščio forma PDF ir „Excel“, užpildytas pavyzdys, privalomi duomenys, kiek egzempliorių reikia ir kada duomenis teikti į i.VAZ.',
+    keywords: ['krovinio važtaraštis', 'krovinio važtaraštis forma', 'krovinio važtaraštis pavyzdys', 'krovinio važtaraštis pdf', 'i.VAZ'],
+    canonical: '/lt/krovinio-vaztarastis',
+    publishedTime: '2026-12-24',
+    modifiedTime: '2026-12-24',
+  },
+  pdfToExcelLt: {
+    title: 'Kaip konvertuoti PDF į Excel: keturi būdai | Maxwell',
+    description:
+      'Kaip PDF lentelę perkelti į „Excel“: tiesiai iš „Excel“, per „Word“, iš paveikslėlio ar per „Google“ diską, ir ką patikrinti po konvertavimo.',
+    keywords: ['pdf į excel', 'konvertuoti pdf į excel', 'kaip konvertuoti pdf į excel', 'pdf į excel nemokamai'],
+    canonical: '/lt/pdf-i-excel',
+    publishedTime: '2026-12-24',
+    modifiedTime: '2026-12-24',
   },
 };
 

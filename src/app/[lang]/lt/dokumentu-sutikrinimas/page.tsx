@@ -155,6 +155,14 @@ export default function DocumentCrossCheckPage(): ReactElement {
               <Link href="/lt/sarasu-palyginimas" className="link">
                 nemokamas sąrašų palyginimo įrankis
               </Link>
+              . Jei važtaraščius pildote patys, pravers{' '}
+              <Link href="/lt/cmr-vaztarastis" className="link">
+                užpildytas CMR pavyzdys
+              </Link>{' '}
+              ir{' '}
+              <Link href="/lt/krovinio-vaztarastis" className="link">
+                krovinio važtaraščio forma
+              </Link>
               .
             </p>
           </div>

@@ -7,7 +7,17 @@ import { BLOG_POSTS, PAGES } from '@/lib/seo/data';
 const CANONICAL_HOST = process.env.NEXT_PUBLIC_CANONICAL_HOST ?? 'www.maxwellsoftwaresolutions.com';
 const CANONICAL_PROTOCOL = 'https';
 // The folders under src/app/[lang]/lt
-const LITHUANIAN_ONLY_PAGES = ['sarasu-palyginimas', 'dokumentu-sutikrinimas'];
+const LITHUANIAN_ONLY_PAGES = [
+  'sarasu-palyginimas',
+  'dokumentu-sutikrinimas',
+  'rivile-importas',
+  'rivile-saskaitu-importas',
+  'finvalda-importas',
+  'uzsakymu-valdymas',
+  'cmr-vaztarastis',
+  'krovinio-vaztarastis',
+  'pdf-i-excel',
+];
 
 /** The registry's pages that exist in English only (engineering pages, blog posts): no Lithuanian version at ?lang=lt */
 const ENGLISH_ONLY_PAGES: ReadonlySet<string> = new Set(

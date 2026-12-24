@@ -122,14 +122,21 @@ describe('Lithuanian list-compare page', () => {
     expect(screen.getByRole('link', { name: /Dokumentų sutikrinimas su DI agentu/ })).toHaveAttribute('href', '/lt/dokumentu-sutikrinimas');
   });
 
-  it('points to the invoice checking page in Lithuanian, beside the call to action', () => {
+  it('answers how to compare two columns with a formula, for those who search for that', () => {
+    render(<Page />);
+    expect(screen.getByRole('heading', { level: 2, name: 'Kaip palyginti du stulpelius „Excel“ formule' })).toBeInTheDocument();
+    expect(screen.getByText('=IF(COUNTIF(B:B;A2)=0;"nėra";"yra")')).toBeInTheDocument();
+  });
+
+  it('points to the invoice checking page in Lithuanian and to the PDF guide, beside the call to action', () => {
     render(<Page />);
     const link = screen.getByRole('link', { name: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI' });
     expect(link).toHaveAttribute('href', '/services/invoice-checking?lang=lt');
     expect(link.closest('p')!.textContent).toBe(
-      'Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje „Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI“.'
+      'Sąskaitų faktūrų nuskaitymą ir tikrinimą aprašome puslapyje „Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI“, o kaip konvertuoti PDF į „Excel“, rašome atskirame gide.'
     );
     expect(link.closest('section')).toContainElement(screen.getByRole('link', { name: /Dokumentų sutikrinimas su DI agentu/ }));
+    expect(screen.getByRole('link', { name: 'kaip konvertuoti PDF į „Excel“' })).toHaveAttribute('href', '/lt/pdf-i-excel');
   });
 
   // Client and employer names are not listed in this test: the repository is public

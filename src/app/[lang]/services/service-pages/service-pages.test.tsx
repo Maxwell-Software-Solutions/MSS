@@ -91,7 +91,13 @@ function allText(slug: ServicePageSlug, lang: ServicePageLang): string[] {
   const content = SERVICE_PAGE_CONTENT[slug][lang];
   const blocks = (list: readonly Block[]): string[] =>
     list.flatMap((block) =>
-      block.type === 'p' ? [plain(block.content)] : block.type === 'figure' ? [block.caption.replace(/\s/g, ' ')] : block.items.map(plain)
+      block.type === 'p'
+        ? [plain(block.content)]
+        : block.type === 'figure'
+          ? [block.caption.replace(/\s/g, ' ')]
+          : block.type === 'table'
+            ? [...block.head, ...block.rows.flat()]
+            : block.items.map(plain)
     );
   return [
     ...content.intro.map(plain),
@@ -118,7 +124,7 @@ function copyLinks(slug: ServicePageSlug, lang: ServicePageLang): string[] {
     ...(content.summary?.items.flat() ?? []),
     ...(content.afterSummary?.flat() ?? []),
     ...[...content.sections.flatMap((section) => section.blocks), ...content.cta.blocks].flatMap((block) =>
-      block.type === 'p' ? block.content : block.type === 'figure' ? [] : block.items.flat()
+      block.type === 'p' ? block.content : 'items' in block ? block.items.flat() : []
     ),
     ...content.faq.items.flatMap((item) => (typeof item.answer === 'string' ? [] : item.answer)),
   ];
@@ -460,6 +466,18 @@ describe.each(LANGS)('/services/invoice-checking (%s): the parts only this page 
       section.blocks.some((block) => block.type === 'p' && inlineText(block.content).includes(day))
     );
     expect(dated?.id).toBe(lang === 'lt' ? 'kas-galioja-dabar-e-saskaitos-fakturos-ir-i-saf' : 'what-applies-now-e-invoicing-and-i-saf');
+  });
+});
+
+describe('Lithuanian pages that link the Lithuanian guides', () => {
+  it.each([
+    ['invoice-checking', ['/lt/rivile-saskaitu-importas']],
+    ['process-automation', ['/lt/uzsakymu-valdymas', '/lt/rivile-importas', '/lt/finvalda-importas']],
+  ] as const)('%s links its guides, on the Lithuanian version only', async (slug, guides) => {
+    const { container } = await renderPage(slug, 'lt');
+    for (const guide of guides) expect(container.querySelectorAll(`a[href="${guide}"]`)).toHaveLength(1);
+    const english = await renderPage(slug, 'en');
+    for (const guide of guides) expect(english.container.querySelector(`a[href="${guide}"]`)).toBeNull();
   });
 });
 

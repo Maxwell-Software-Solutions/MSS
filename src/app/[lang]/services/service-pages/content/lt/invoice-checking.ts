@@ -416,6 +416,10 @@ const content: ServicePageContent = {
               ': sąskaita, važtaraštis, CMR ir pakavimo lapas lyginami tarpusavyje.',
             ],
             [
+              { link: 'Sąskaitų importas į „Rivilę“', href: '/lt/rivile-saskaitu-importas' },
+              ': kuo skiriasi „Rivile GAMA“ ir „Rivile ERP“, kokių duomenų reikia ir ką verta išbandyti pirmiausia.',
+            ],
+            [
               { link: 'Sąrašų palyginimo įrankis', href: '/lt/sarasu-palyginimas' },
               ': įklijuokite sąskaitos ir važtaraščio eilutes ir pamatysite, kurie kodai ar kiekiai skiriasi; duomenys apdorojami tik jūsų naršyklėje.',
             ],

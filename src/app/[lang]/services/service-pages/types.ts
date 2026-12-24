@@ -9,8 +9,8 @@ import type { ServicePageSlug } from './slugs';
 export type ServicePageLang = 'en' | 'lt';
 
 /**
- * A run of inline text: plain, bold, or a link. A link to a site path starts with "/"; a link to another site (a
- * source cited in the text) starts with https:// and opens in a new tab.
+ * A run of inline text: plain, bold, or a link. A link to a site path starts with "/" (a file to download with
+ * "/data/"); a link to another site (a source cited in the text) starts with https:// and opens in a new tab.
  */
 export type Inline = string | { strong: string } | { link: string; href: string };
 
@@ -24,8 +24,22 @@ export interface FigureBlock {
   caption: string;
 }
 
+/** A table; on a phone each row stands on its own, with the column's name before each value */
+export interface TableBlock {
+  type: 'table';
+  /** What the table shows, for screen readers */
+  caption: string;
+  head: string[];
+  /** The cells row by row; an empty cell is left out on a phone */
+  rows: string[][];
+}
+
 /** One block of a section, in reading order */
-export type Block = { type: 'p'; content: Inline[] } | { type: 'ul' | 'ol'; items: Inline[][] } | FigureBlock;
+export type Block =
+  | { type: 'p'; content: Inline[] }
+  | { type: 'ul' | 'ol'; items: Inline[][] }
+  | FigureBlock
+  | TableBlock;
 
 /** An H2 section of the page body */
 export interface ServicePageSection {

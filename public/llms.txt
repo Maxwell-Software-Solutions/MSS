@@ -55,6 +55,13 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [Dirbtinio intelekto mokymai įmonėms](https://www.maxwellsoftwaresolutions.com/services/ai-training?lang=lt): gyvi nuotoliniai mokymai vaizdo skambučiu, lietuvių arba anglų kalba. Temos: saugus DI naudojimas darbe, įmonės DI naudojimo taisyklės, DI vadovams ir praktika. Formatai: 2 valandų užsiėmimas visiems darbuotojams arba pusės dienos dirbtuvės vadovams ar vienai komandai.
 - [Dokumentų sutikrinimas](https://www.maxwellsoftwaresolutions.com/lt/dokumentu-sutikrinimas): DI palygina sąskaitas, važtaraščius, CMR ir sertifikatus
 - [Sąrašų palyginimas](https://www.maxwellsoftwaresolutions.com/lt/sarasu-palyginimas): nemokamas įrankis naršyklėje
+- [Užsakymų priėmimas ir valdymas](https://www.maxwellsoftwaresolutions.com/lt/uzsakymu-valdymas): penki būdai priimti užsakymus, užsakymo formos pavyzdys ir ko reikia sistemai
+- [Užsakymų importas į „Rivilę“](https://www.maxwellsoftwaresolutions.com/lt/rivile-importas): failas, API, reikalavimai, kainos ir laukai
+- [Tiekėjų sąskaitų importas į „Rivilę“](https://www.maxwellsoftwaresolutions.com/lt/rivile-saskaitu-importas): failas, API, PDF skaitmeninimas, laukai, kodai ir ką patikrina žmogus
+- [Užsakymų importas į „Finvaldą“](https://www.maxwellsoftwaresolutions.com/lt/finvalda-importas): „Excel“ importas, API, moduliai ir dažnos klaidos
+- [CMR važtaraštis](https://www.maxwellsoftwaresolutions.com/lt/cmr-vaztarastis): užpildytas pavyzdys, tuščia forma PDF ir „Excel“, dažnos klaidos, terminai ir PVM
+- [Krovinio važtaraštis](https://www.maxwellsoftwaresolutions.com/lt/krovinio-vaztarastis): forma, užpildytas pavyzdys, privalomi duomenys ir i.VAZ
+- [PDF į „Excel“](https://www.maxwellsoftwaresolutions.com/lt/pdf-i-excel): keturi būdai ir ką patikrinti po konvertavimo
 - [Atvejų studijos](https://www.maxwellsoftwaresolutions.com/case-studies?lang=lt)
 - [Apie mus](https://www.maxwellsoftwaresolutions.com/about?lang=lt): įmonės duomenys ir steigėjai
 - [Kontaktai](https://www.maxwellsoftwaresolutions.com/contact?lang=lt)

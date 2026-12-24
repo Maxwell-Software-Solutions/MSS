@@ -21,11 +21,11 @@ function metadataFor(url: string): ReturnType<typeof generateMetadata> {
 }
 
 describe('sitemap', () => {
-  it('lists 78 unique absolute URLs on the www host', () => {
-    // 28 pages (18 of them also in Lithuanian) and 20 posts (the 12 AI posts also in Lithuanian)
+  it('lists 85 unique absolute URLs on the www host', () => {
+    // 35 pages (18 of them also in Lithuanian) and 20 posts (the 12 AI posts also in Lithuanian)
     const urls = entries.map((entry) => entry.url);
-    expect(urls).toHaveLength(78);
-    expect(new Set(urls).size).toBe(78);
+    expect(urls).toHaveLength(85);
+    expect(new Set(urls).size).toBe(85);
     for (const url of urls) expect(url.startsWith(`${SITE}/`)).toBe(true);
     expect(urls).toEqual(expect.arrayContaining([`${SITE}/`, `${SITE}/?lang=lt`]));
   });

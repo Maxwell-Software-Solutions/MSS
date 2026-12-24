@@ -48,4 +48,10 @@ describe('llms.txt', () => {
       expect(ownLinks).toContain(`${SITE_CONFIG.url}/blog/${slug}?lang=lt`);
     }
   });
+
+  it('lists every Lithuanian-only page: the document check, the list tool and the guides', () => {
+    const pages = Object.values(PAGES).filter((page) => page.canonical.startsWith('/lt/'));
+    expect(pages.length).toBeGreaterThan(2);
+    for (const page of pages) expect(ownLinks).toContain(`${SITE_CONFIG.url}${page.canonical}`);
+  });
 });

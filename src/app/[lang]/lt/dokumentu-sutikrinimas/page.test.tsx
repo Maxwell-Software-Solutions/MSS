@@ -103,6 +103,12 @@ describe('Lithuanian document cross-check page', () => {
     expect(link.closest('.doc-hero-copy')).toContainElement(screen.getAllByRole('link', { name: CTA })[0]!);
   });
 
+  it('points those who fill in the documents themselves to the two consignment note guides', () => {
+    render(<Page />);
+    expect(screen.getByRole('link', { name: 'užpildytas CMR pavyzdys' })).toHaveAttribute('href', '/lt/cmr-vaztarastis');
+    expect(screen.getByRole('link', { name: 'krovinio važtaraščio forma' })).toHaveAttribute('href', '/lt/krovinio-vaztarastis');
+  });
+
   it('says that invoice reading and checking is a service of its own and links to its page in Lithuanian', () => {
     render(<Page />);
     const answer = screen.getByRole('heading', { name: 'Ar tai sąskaitų nuskaitymas?' }).nextElementSibling as HTMLElement;

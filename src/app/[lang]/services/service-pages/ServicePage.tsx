@@ -11,7 +11,7 @@ import type { ServicePageSlug } from './slugs';
 import { inlineText, type Block, type Inline, type ServicePageLang, type SourceItem } from './types';
 
 /** A link to another site, opened in a new tab and announced as such (as on the AI posts and the glossary) */
-function OutsideLink({ href, lang, children }: { href: string; lang: ServicePageLang; children: ReactNode }): ReactElement {
+export function OutsideLink({ href, lang, children }: { href: string; lang: ServicePageLang; children: ReactNode }): ReactElement {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className="link">
       {children}
@@ -22,12 +22,19 @@ function OutsideLink({ href, lang, children }: { href: string; lang: ServicePage
 
 /**
  * Inline runs to React. Site links go through LocalLink, so the Lithuanian version links the Lithuanian pages; a source
- * on another site opens in a new tab.
+ * on another site opens in a new tab, and a file under /data/ is downloaded.
  */
-function renderInline(runs: readonly Inline[], lang: ServicePageLang): ReactNode[] {
+export function renderInline(runs: readonly Inline[], lang: ServicePageLang): ReactNode[] {
   return runs.map((run, index) => {
     if (typeof run === 'string') return run;
     if ('strong' in run) return <strong key={index}>{run.strong}</strong>;
+    if (run.href.startsWith('/data/')) {
+      return (
+        <a key={index} href={run.href} download className="link">
+          {run.link}
+        </a>
+      );
+    }
     if (run.href.startsWith('/')) {
       return (
         <LocalLink key={index} href={run.href} className="link">
@@ -53,8 +60,8 @@ function checkItem(item: readonly Inline[], index: number, lang: ServicePageLang
   );
 }
 
-/** A section block: paragraphs in the body text style, lists with the site's check marks, steps numbered, pictures */
-function renderBlock(block: Block, index: number, lang: ServicePageLang): ReactElement {
+/** A section block: paragraphs in the body text style, lists with the site's check marks, steps numbered, pictures, tables */
+export function renderBlock(block: Block, index: number, lang: ServicePageLang): ReactElement {
   const gap = index === 0 ? '' : 'mt-4 ';
   switch (block.type) {
     case 'p':
@@ -100,11 +107,37 @@ function renderBlock(block: Block, index: number, lang: ServicePageLang): ReactE
           <figcaption className="mt-3 text-sm text-muted">{block.caption}</figcaption>
         </figure>
       );
+    case 'table':
+      return (
+        <table key={index} className={`${gap}table table-stack`}>
+          <caption className="sr-only">{block.caption}</caption>
+          <thead>
+            <tr>
+              {block.head.map((cell) => (
+                <th key={cell} scope="col">
+                  {cell}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row, rowIndex) => (
+              <tr key={rowIndex}>
+                {row.map((cell, cellIndex) => (
+                  <td key={cellIndex} data-label={block.head[cellIndex]}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      );
   }
 }
 
 /** A source line: on the Lithuanian version, an English title is marked as English for screen readers */
-function sourceTitle(source: SourceItem): ReactNode {
+export function sourceTitle(source: SourceItem): ReactNode {
   if (!source.en || !source.title.startsWith(source.en)) return source.title;
   return (
     <>
