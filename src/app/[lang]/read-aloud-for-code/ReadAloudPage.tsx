@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import LocalLink from '@/app/components/LocalLink';
 import type { ReactElement } from 'react';
 import './read-aloud.css';
 import StoreBadge from './StoreBadge';
@@ -53,9 +53,9 @@ export default function ReadAloudPage(): ReactElement {
             </div>
             <p className="form-note">
               {c.free}{' '}
-              <Link href={PRIVACY_PATH} className="link">
+              <LocalLink href={PRIVACY_PATH} className="link">
                 {c.privacy.link}
-              </Link>
+              </LocalLink>
               .
             </p>
           </div>
@@ -120,9 +120,9 @@ export default function ReadAloudPage(): ReactElement {
           <div className="ra-privacy">
             <p className="lead">{c.privacy.body}</p>
             <p>
-              <Link href={PRIVACY_PATH} className="link">
+              <LocalLink href={PRIVACY_PATH} className="link">
                 {c.privacy.link}
-              </Link>
+              </LocalLink>
             </p>
           </div>
         </div>
