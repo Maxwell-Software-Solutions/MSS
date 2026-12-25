@@ -69,11 +69,11 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
         },
         {
           title: 'Natural voices, no setup',
-          body: 'Microsoft Edge’s online neural voices are built in, with no key and no setup. Sonia reads in British English by default. For offline reading, Kokoro voices run on your PC and take over by themselves if you lose the connection. The Windows voices are there too.',
+          body: 'Microsoft Edge’s online neural voices are built in, with no key and no setup. Sonia reads in British English by default. For offline reading, Kokoro voices run on your PC and take over by themselves if you lose the connection. The Windows voice is there too.',
         },
         {
-          title: 'Azure voices if you want them',
-          body: 'Add your own Azure Speech key to use Azure neural voices through your own Azure account. The key is stored encrypted for your Windows user.',
+          title: 'An Azure voice if you want it',
+          body: 'Add your own Azure Speech key to use an Azure neural voice through your own Azure account. The key is stored encrypted for your Windows user.',
         },
         {
           title: 'Out of your way',
@@ -105,12 +105,12 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
           term: 'Claude Code',
           def: 'Running on Windows itself, in Windows Terminal, the console or the Claude desktop app. Claude Code inside WSL is not supported yet.',
         },
-        { term: 'Internet', def: 'For the online voices, the optional Azure voices, and to install and update the app. Kokoro and Windows voices work offline.' },
+        { term: 'Internet', def: 'For the online voices, the optional Azure voice, and to install and update the app. The Kokoro voices and the Windows voice work offline.' },
       ],
     },
     privacy: {
       heading: 'Private by design',
-      body: 'We collect nothing: no account, no analytics, no tracking. Snips, selections and your Claude Code sessions stay on your PC. When an online voice reads, the text being read goes to Microsoft’s speech service and the audio comes back, never through us. To keep everything on your PC, choose a Kokoro or Windows voice in Settings.',
+      body: 'We collect nothing: no account, no analytics, no tracking. The picture of a snip and your Claude Code session files stay on your PC. When an online voice reads, the text being read goes to Microsoft’s speech service and the audio comes back, never through us. To keep everything on your PC, choose a Kokoro or Windows voice in Settings.',
       link: 'Read the privacy policy',
     },
     faq: {
@@ -173,11 +173,11 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
         },
         {
           title: 'Natūralūs balsai be nustatymų',
-          body: 'Programoje jau yra Microsoft Edge internetiniai neuroniniai balsai, be jokio rakto ir nustatymų. Numatytasis balsas Sonia skaito britų anglų kalba. Skaityti be interneto galite Kokoro balsais, kurie veikia jūsų kompiuteryje ir patys perima skaitymą, jei dingsta ryšys. Galite rinktis ir Windows balsus.',
+          body: 'Programoje jau yra Microsoft Edge internetiniai neuroniniai balsai, be jokio rakto ir nustatymų. Numatytasis balsas Sonia skaito britų anglų kalba. Skaityti be interneto galite Kokoro balsais, kurie veikia jūsų kompiuteryje ir patys perima skaitymą, jei dingsta ryšys. Yra ir Windows balsas.',
         },
         {
-          title: 'Azure balsai, jei norite',
-          body: 'Įveskite savo Azure Speech raktą ir naudokite Azure neuroninius balsus per savo Azure paskyrą. Raktas saugomas užšifruotas jūsų Windows naudotojui.',
+          title: 'Azure balsas, jei norite',
+          body: 'Įveskite savo Azure Speech raktą ir naudokite Azure neuroninį balsą per savo Azure paskyrą. Raktas saugomas užšifruotas jūsų Windows naudotojui.',
         },
         {
           title: 'Netrukdo',
@@ -209,12 +209,12 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
           term: 'Claude Code',
           def: 'Veikiantis pačioje Windows: Windows Terminal, konsolėje arba Claude darbalaukio programoje. Claude Code WSL aplinkoje kol kas nepalaikomas.',
         },
-        { term: 'Internetas', def: 'Internetiniams balsams, pasirenkamiems Azure balsams ir programai įdiegti bei atnaujinti. Kokoro ir Windows balsai veikia be interneto.' },
+        { term: 'Internetas', def: 'Internetiniams balsams, pasirenkamam Azure balsui ir programai įdiegti bei atnaujinti. Kokoro balsai ir Windows balsas veikia be interneto.' },
       ],
     },
     privacy: {
       heading: 'Privatumas iš pat pradžių',
-      body: 'Mes nieko nerenkame: jokios paskyros, analitikos ar sekimo. Iškarpos, pažymėtas tekstas ir jūsų Claude Code sesijos lieka jūsų kompiuteryje. Kai skaito internetinis balsas, skaitomas tekstas keliauja į Microsoft kalbos sintezės paslaugą ir grįžta garso įrašas, niekada per mus. Jei norite, kad viskas liktų jūsų kompiuteryje, nustatymuose pasirinkite Kokoro arba Windows balsą.',
+      body: 'Mes nieko nerenkame: jokios paskyros, analitikos ar sekimo. Iškarpos vaizdas ir jūsų Claude Code sesijų failai lieka jūsų kompiuteryje. Kai skaito internetinis balsas, skaitomas tekstas keliauja į Microsoft kalbos sintezės paslaugą ir grįžta garso įrašas, niekada per mus. Jei norite, kad viskas liktų jūsų kompiuteryje, nustatymuose pasirinkite Kokoro arba Windows balsą.',
       link: 'Skaityti privatumo politiką',
     },
     faq: {
