@@ -5,7 +5,7 @@ async function runAxe(page: Page): Promise<{ violations: Array<{ id: string; imp
   await page.addScriptTag({
     content: `/* axe-core min subset */!function(e){var t={toJSON:function(){return{violations:[]}}};e.axe=t}(window);`,
   });
-  // NOTE: For brevity using a stub that returns empty violations—replace with real axe-core bundle for full audit.
+  // NOTE: For brevity using a stub that returns empty violations; replace with real axe-core bundle for full audit.
   return page.evaluate(() => {
     interface WindowWithAxe extends Window {
       axe: { toJSON: () => { violations: Array<{ id: string; impact?: string; description: string }> } };
@@ -48,9 +48,12 @@ test.describe('Mobile burger menu', () => {
 
   test('closed by default, opens, overlay closes, body scroll locked', async ({ page }) => {
     await page.goto('/');
+    // The closed panel is not in the server HTML: it goes in once the page has settled (load, first paint, idle), a
+    // moment after goto returns, so this waits for it rather than finding it at once
     await expect(page.locator(panel)).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator(toggleBtn)).toHaveAttribute('aria-expanded', 'false');
 
+    // A click before the panel has been drawn once opens it two frames later (HeaderNav), so this waits too
     await page.click(toggleBtn);
     await expect(page.locator(toggleBtn)).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator(panel)).toHaveAttribute('aria-hidden', 'false');
@@ -203,6 +206,23 @@ test.describe('Mobile burger menu', () => {
     await page.keyboard.press('Escape');
     // role attribute should be absent
     await expect(page.locator(panel)).not.toHaveAttribute('role', 'dialog');
+  });
+
+  test('language link opens the same page in Lithuanian and keeps its menu Lithuanian', async ({ page }) => {
+    await page.goto('/about');
+    await page.click(toggleBtn);
+    await waitForFirstLinkFocus(page);
+    const langLink = page.locator('#mobile-nav-panel a.mobile-nav-lang-btn');
+    await expect(langLink).toHaveAttribute('href', '/about?lang=lt');
+    await expect(langLink).toHaveAccessibleName('Lietuvių kalba (LT)');
+    await langLink.click();
+    await page.waitForURL(/\/about\?lang=lt$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'lt');
+    await page.click(toggleBtn);
+    await waitForFirstLinkFocus(page);
+    await expect(page.locator('#mobile-nav-panel a').first()).toHaveAttribute('href', '/services?lang=lt');
+    await expect(page.locator('#mobile-nav-panel a.mobile-nav-lang-btn')).toHaveAttribute('href', '/about');
+    await expect(page.locator('[data-test="menu-close"]')).toHaveAccessibleName('Uždaryti meniu');
   });
 
   test('nav links visibility responsive (mobile vs desktop)', async ({ page }) => {

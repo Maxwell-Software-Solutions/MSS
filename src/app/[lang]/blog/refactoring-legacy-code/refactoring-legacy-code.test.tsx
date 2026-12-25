@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { BLOG_POSTS } from '@/lib/seo/data';
 import RefactoringLegacyCodePost from './RefactoringLegacyCodePost';
 
 expect.extend(toHaveNoViolations);
@@ -24,7 +25,7 @@ describe('Refactoring Legacy Code blog post', () => {
   it('renders the post metadata', () => {
     render(<RefactoringLegacyCodePost />);
     expect(screen.getByText('December 19, 2024')).toBeInTheDocument();
-    expect(screen.getByText('12 min read')).toBeInTheDocument();
+    expect(screen.getByText(BLOG_POSTS['refactoring-legacy-code']!.readTime)).toBeInTheDocument();
     expect(screen.getByText('Software Modernization')).toBeInTheDocument();
   });
 
@@ -43,14 +44,20 @@ describe('Refactoring Legacy Code blog post', () => {
 
   it('renders table of contents links', () => {
     render(<RefactoringLegacyCodePost />);
-    expect(screen.getByRole('link', { name: /• What is Legacy Code\?/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /• Understanding Technical Debt/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /• Refactoring Strategies/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /• Step-by-Step Process/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /• Tools and Techniques/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /• Common Pitfalls/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /• Measuring Success/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /• Worked Example/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'What is Legacy Code?' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Understanding Technical Debt' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Refactoring Strategies' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Step-by-Step Process' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Tools and Techniques' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Common Pitfalls' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Measuring Success' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Worked Example' })).toBeInTheDocument();
+  });
+
+  it('marks the success metric targets as examples', () => {
+    render(<RefactoringLegacyCodePost />);
+    expect(screen.getByText(/The targets below are examples; set your own/)).toBeInTheDocument();
+    expect(screen.getByText('Target: 50%+ reduction')).toBeInTheDocument();
   });
 
   it('renders the introduction section', () => {

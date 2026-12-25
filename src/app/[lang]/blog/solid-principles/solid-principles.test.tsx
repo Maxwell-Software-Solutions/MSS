@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { BLOG_POSTS } from '@/lib/seo/data';
 import SOLIDPrinciplesPost from './SOLIDPrinciplesPost';
 
 expect.extend(toHaveNoViolations);
@@ -22,7 +23,7 @@ describe('SOLID Principles blog post', () => {
   it('renders the post metadata', () => {
     render(<SOLIDPrinciplesPost />);
     expect(screen.getByText('December 19, 2024')).toBeInTheDocument();
-    expect(screen.getByText('8 min read')).toBeInTheDocument();
+    expect(screen.getByText(BLOG_POSTS['solid-principles']!.readTime)).toBeInTheDocument();
     expect(screen.getByText('Software Architecture')).toBeInTheDocument();
   });
 

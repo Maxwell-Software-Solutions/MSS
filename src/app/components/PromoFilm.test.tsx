@@ -140,11 +140,14 @@ describe('PromoFilm', () => {
     expect(load).toHaveBeenCalledTimes(1); // same files: nothing to do
   });
 
-  it('looks for the Lithuanian voice first in Lithuanian, with the English files behind it', () => {
+  it('plays the English-voiced files in Lithuanian too, and asks for no Lithuanian-voiced file that is not there', () => {
     jest.spyOn(LanguageContext, 'useLanguage').mockReturnValue({ language: 'lt', setLanguage: jest.fn(), t: (key: string) => key });
     const { container } = renderWithProviders(<PromoFilm />);
     report(near(), 0.2);
-    expect(sourcesOf(container)).toEqual(['/video/maxwell-film-16x9.lt.mp4', '/video/maxwell-film-16x9.mp4']);
+    expect(sourcesOf(container)).toEqual(['/video/maxwell-film-16x9.mp4']);
+    expect(sourcesOf(container).some((src) => src.includes('.lt.'))).toBe(false);
+    // the Lithuanian captions still come with it
+    expect(Array.from(container.querySelectorAll('track'), (track) => track.getAttribute('srclang'))).toContain('lt');
   });
 
   it('starts when half of the stage is on screen, stops when it has gone, and does not start from the middle', () => {

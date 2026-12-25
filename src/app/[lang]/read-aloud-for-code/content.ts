@@ -136,7 +136,8 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
     },
     band: {
       heading: 'Get Read Aloud for Code',
-      body: 'Free on the Microsoft Store for Windows 10 and 11.',
+      // TODO: back to 'Free on the Microsoft Store for Windows 10 and 11.' once the Store listing is live.
+      body: 'Coming soon to the Microsoft Store: free, for Windows 10 and 11.',
       contact: 'Questions or ideas? Write to us:',
     },
     trademark:
@@ -239,7 +240,7 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
     },
     band: {
       heading: 'Atsisiųskite Read Aloud for Code',
-      body: 'Nemokamai Microsoft Store, skirta Windows 10 ir 11.',
+      body: 'Netrukus Microsoft Store: nemokamai, skirta Windows 10 ir 11.',
       contact: 'Klausimų ar idėjų? Rašykite mums:',
     },
     trademark:

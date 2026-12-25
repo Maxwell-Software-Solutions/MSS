@@ -28,16 +28,16 @@ export const COMPANY = {
 
 /** Date of the current wording of the three legal pages. Change it whenever their text changes. */
 export const LEGAL_UPDATED = {
-  iso: '2026-11-24',
-  en: '24 November 2026',
-  lt: '2026 m. lapkričio 24 d.',
+  iso: '2026-12-10',
+  en: '10 December 2026',
+  lt: '2026 m. gruodžio 10 d.',
 } as const;
 
 /** Date of the current wording of the Read Aloud for Code privacy policy. Change it whenever its text changes. */
 export const READ_ALOUD_PRIVACY_UPDATED = {
-  iso: '2026-12-03',
-  en: '3 December 2026',
-  lt: '2026 m. gruodžio 3 d.',
+  iso: '2026-12-25',
+  en: '25 December 2026',
+  lt: '2026 m. gruodžio 25 d.',
 } as const;
 
 export const VDAI = {

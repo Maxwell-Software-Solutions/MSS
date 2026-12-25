@@ -7,9 +7,11 @@ import ContactDetailsCard from './ContactDetailsCard';
 import ContactFormCard from './ContactFormCard';
 import ContactHero from './ContactHero';
 import { useContactForm } from './useContactForm';
+import { useLanguage } from '@/lib/LanguageContext';
 
 export default function ContactForm(): ReactNode {
   const { status, error, handleSubmit } = useContactForm();
+  const { t } = useLanguage();
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export default function ContactForm(): ReactNode {
   }, []);
 
   return (
-    <div ref={rootRef} role="region" aria-label="Contact form" className="relative isolate">
+    <div ref={rootRef} role="region" aria-label={t('contactForm.ariaLabel')} className="relative isolate">
       <div className="wrap page-head">
         <ContactHero />
       </div>

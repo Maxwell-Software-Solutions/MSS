@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/founders',
   },
-  // Noindex: page contains placeholder content (photos pending) — re-enable once content is complete
+  // Noindex: page contains placeholder content (photos pending); re-enable once content is complete
   robots: {
     index: false,
     follow: true,
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const founders = [
   {
     name: 'Mantas Maxwell Brasiunas',
-    title: 'Founder & Principal Engineer',
+    title: 'Founder, AI software engineer',
     bio: 'Drives product vision and leads strategic architecture decisions with a focus on reliability and maintainability. With extensive experience in building scalable systems, Mantas ensures that every technical decision aligns with long-term business objectives while maintaining code quality and team velocity.',
     imagePosition: 'right' as const,
   },
@@ -55,7 +55,7 @@ export default function FoundersPage(): React.ReactElement {
               </div>
               <div
                 role="img"
-                aria-label={`${founder.name} — ${founder.title}`}
+                aria-label={`${founder.name}, ${founder.title}`}
                 className="person-pending"
               >
                 Photo Pending

@@ -10,6 +10,11 @@ const bundledTranslations: Record<Language, Record<string, string>> = { en, lt }
  * Load translations for server-side rendering
  */
 export async function loadServerTranslations(language: Language): Promise<Record<string, string>> {
+  return serverTranslations(language);
+}
+
+/** The whole dictionary of a language, synchronously, for server components such as the About page. */
+export function serverTranslations(language: Language): Record<string, string> {
   return bundledTranslations[language] ?? {};
 }
 
@@ -41,8 +46,23 @@ export function getCriticalTranslations(translations: Record<string, string>): R
     'footer.legal.office',
     'footer.legal.country',
     'footer.legal.email',
+    'a11y.skipToContent',
+    'nav.menuOpen',
+    'nav.menuClose',
+    'nav.theme',
+    'footer.email',
+    'footer.phone',
+    'footer.hoursLabel',
+    'footer.company',
+    'footer.resources',
+    'footer.connect',
+    'footer.process',
+    'footer.insights',
+    'footer.glossary',
+    'footer.readAloud',
+    'footer.rights',
 
-    // Homepage hero (P0 — must render server-side for Google to see H1)
+    // Homepage hero (P0: must render server-side for Google to see H1)
     'hero.title',
     'hero.subtitle',
     'hero.subtitle.short',
@@ -155,140 +175,13 @@ export function getCriticalTranslations(translations: Record<string, string>): R
     'contact.linkedin.label',
     'contact.linkedin.company',
 
-    // Page titles
-    'about.title',
-    'blog.title',
-    'services.hero.title',
-
-    // Hero content
-    'about.eyebrow',
-    'about.team.eyebrow',
-    'about.intro',
-    'about.description',
-    'blog.subtitle',
-    'services.hero.subtitle',
-    'services.hero.description',
-    
-    // Section headings
-    'about.principles.heading',
-    'about.founders.heading',
-    'about.founders.description',
-    'services.heading',
-    'services.description',
-    'services.process.heading',
-    'services.process.description',
-    'services.hero.eyebrow',
-    'services.hero.note',
-    
-    // Services CTA
-    'services.cta.title',
-    'services.cta.body', 
-    'services.cta.primary',
-    'services.cta.secondary',
-    
-    // AI service cards (lead the page)
-    'services.ai.heading',
-    'services.ai.description',
-    'services.adoption.title',
-    'services.adoption.body',
-    'services.adoption.tagline',
-    'services.agents.title',
-    'services.agents.body',
-    'services.agents.tagline',
-    'services.product.title',
-    'services.product.body',
-    'services.product.tagline',
-    'services.prototype.title',
-    'services.prototype.body',
-    'services.prototype.tagline',
-
-    // Engineering service cards
-    'services.audit.title',
-    'services.audit.body',
-    'services.audit.tagline',
-    'services.refactor.title',
-    'services.refactor.body', 
-    'services.refactor.tagline',
-    'services.reliability.title',
-    'services.reliability.body',
-    'services.reliability.tagline',
-    'services.testing.title',
-    'services.testing.body',
-    'services.testing.tagline',
-    'services.cicd.title',
-    'services.cicd.body',
-    'services.cicd.tagline',
-    
-    // Process timeline steps
-    'services.process.discover.title',
-    'services.process.discover.body',
-    'services.process.audit.title', 
-    'services.process.audit.body',
-    'services.process.plan.title',
-    'services.process.plan.body',
-    'services.process.implement.title',
-    'services.process.implement.body',
-    'services.process.sustain.title',
-    'services.process.sustain.body',
-    
-    // Founder names and roles (most visible in cards)
-    'about.founder.mantas.name',
-    'about.founder.mantas.role', 
-    'about.founder.mantas.bio',
-    'about.founder.petras.name',
-    'about.founder.petras.role',
-    'about.founder.petras.bio', 
-    'about.founder.marek.name',
-    'about.founder.marek.role',
-    'about.founder.marek.bio',
-    
-    // Blog content - all blog translations
-    'blog.title',
-    'blog.subtitle',
-    'blog.readMore',
-    'blog.minRead',
-    'blog.solid.date',
-    'blog.solid.duration',
-    'blog.solid.category',
-    'blog.solid.title',
-    'blog.solid.excerpt',
-    'blog.tdd.date',
-    'blog.tdd.duration',
-    'blog.tdd.category',
-    'blog.tdd.title', 
-    'blog.tdd.excerpt',
-    'blog.refactoring.date',
-    'blog.refactoring.duration',
-    'blog.refactoring.category',
-    'blog.refactoring.title',
-    'blog.refactoring.excerpt',
-    'blog.api.date',
-    'blog.api.duration',
-    'blog.api.category',
-    'blog.api.title',
-    'blog.api.excerpt',
-    'blog.microservices.date',
-    'blog.microservices.duration',
-    'blog.microservices.category',
-    'blog.microservices.title',
-    'blog.microservices.excerpt',
-    'blog.cicd.date',
-    'blog.cicd.duration',
-    'blog.cicd.category',
-    'blog.cicd.title',
-    'blog.cicd.excerpt',
-    
-    // Principles
-    'about.principles.correctness.title',
-    'about.principles.correctness.body',
-    'about.principles.observability.title', 
-    'about.principles.observability.body',
-    'about.principles.automation.title',
-    'about.principles.automation.body',
+    // Not listed: the About page and the blog index render on the server with the whole dictionary, and the services
+    // hub keeps its copy in services/hub-content.ts. Only keys read in the browser on pages that exist in both
+    // languages belong here (server-translations.test.ts checks them).
   ];
 
   // Whole groups for pages that read keys without a fallback, so their server HTML never shows a raw key
-  const criticalPrefixes = ['contactPage.', 'contactForm.', 'blog.', 'footer.'];
+  const criticalPrefixes = ['contactPage.', 'contactForm.', 'footer.'];
 
   const critical: Record<string, string> = {};
   for (const key of criticalKeys) {

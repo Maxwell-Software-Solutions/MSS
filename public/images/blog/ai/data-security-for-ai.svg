@@ -1,0 +1,43 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#171717"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="30%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#818181" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#818181" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="72%" cy="58%" r="45%">
+      <stop offset="0%" stop-color="#92761c" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#92761c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d7b030" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#d7b030" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#d7b030" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <rect width="1200" height="3" fill="#818181"/>
+  <g opacity="0.05" stroke="#ababab" stroke-width="1">
+    <line x1="0" y1="105" x2="1200" y2="105"/><line x1="0" y1="210" x2="1200" y2="210"/><line x1="0" y1="315" x2="1200" y2="315"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="525" x2="1200" y2="525"/>
+    <line x1="150" y1="0" x2="150" y2="630"/><line x1="300" y1="0" x2="300" y2="630"/><line x1="450" y1="0" x2="450" y2="630"/><line x1="600" y1="0" x2="600" y2="630"/><line x1="750" y1="0" x2="750" y2="630"/><line x1="900" y1="0" x2="900" y2="630"/><line x1="1050" y1="0" x2="1050" y2="630"/>
+  </g>
+  <rect x="300" y="135" width="600" height="370" rx="28" fill="none" stroke="#ababab" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 10"/>
+  <g stroke="#ababab" stroke-opacity="0.45" stroke-width="2.5" fill="#1b1b1b">
+    <path d="M410 400 V 430 A 120 28 0 0 0 650 430 V 400"/>
+    <ellipse cx="530" cy="400" rx="120" ry="28"/>
+    <path d="M410 330 V 360 A 120 28 0 0 0 650 360 V 330"/>
+    <ellipse cx="530" cy="330" rx="120" ry="28"/>
+    <path d="M410 260 V 290 A 120 28 0 0 0 650 290 V 260"/>
+    <ellipse cx="530" cy="260" rx="120" ry="28"/>
+  </g>
+  <g fill="#ababab" fill-opacity="0.4"><circle cx="470" cy="375" r="5"/><circle cx="470" cy="305" r="5"/><circle cx="470" cy="445" r="5"/></g>
+  <path d="M705 300 V 262 C 705 222, 795 222, 795 262 V 300" fill="none" stroke="#c9a227" stroke-width="10" stroke-linecap="round"/>
+  <rect x="680" y="295" width="140" height="120" rx="16" fill="#141414" stroke="#c9a227" stroke-width="4"/>
+  <circle cx="750" cy="345" r="14" fill="#d7b030"/>
+  <rect x="744" y="352" width="12" height="32" rx="5" fill="#d7b030"/>
+</svg>

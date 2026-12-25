@@ -1,10 +1,12 @@
 'use client';
 
 import type { ReactElement } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import { BOOKING_URL } from '@/lib/booking';
-import { CheckIcon, ExternalIcon, FaqSection, LineIcon } from '@/app/components/ui';
+import { CheckIcon, ExternalIcon, LineIcon } from '@/app/components/ui/LineIcon';
+import { FaqSection } from '@/app/components/ui/FaqSection';
+import { InlineLinks } from '@/app/components/ui/InlineLinks';
 
 export default function AdvisoryPage(): ReactElement {
   const ht = useHydratedTranslation();
@@ -38,7 +40,7 @@ export default function AdvisoryPage(): ReactElement {
   const processSteps = [
     {
       step: '01',
-      title: ht('advisory.process.step1.title', 'Book an intro call (free, 15 min)'),
+      title: ht('advisory.process.step1.title', 'Book an intro call (free, 30 min)'),
       body: ht('advisory.process.step1.body', 'We learn about your product, stack, and the technical decisions keeping you up at night. No commitment.'),
     },
     {
@@ -56,7 +58,7 @@ export default function AdvisoryPage(): ReactElement {
   const faqs = [
     {
       question: ht('advisory.faq.q1', 'What kind of questions can I ask?'),
-      answer: ht('advisory.faq.a1', 'Anything technical: architecture decisions, hiring advice, vendor selection, security concerns, scaling strategy, code reviews, build vs buy — whatever you are wrestling with.'),
+      answer: ht('advisory.faq.a1', 'Anything technical: architecture decisions, hiring advice, vendor selection, security concerns, scaling strategy, code reviews, build vs buy, whatever you are wrestling with.'),
     },
     {
       question: ht('advisory.faq.q2', 'How do the async reviews work?'),
@@ -68,7 +70,7 @@ export default function AdvisoryPage(): ReactElement {
     },
     {
       question: ht('advisory.faq.q4', 'What if I need more than 4 reviews in a month?'),
-      answer: ht('advisory.faq.a4', 'Additional reviews are available at an hourly rate, or you can upgrade to the Engineering Partner Retainer for unlimited access.'),
+      answer: ht('advisory.faq.a4', 'Additional reviews are available at an hourly rate, or you can upgrade to the Engineering Partner Retainer: a dedicated senior engineer, 3 to 5 days a week.'),
     },
   ];
 
@@ -78,7 +80,7 @@ export default function AdvisoryPage(): ReactElement {
         <div className="eyebrow" suppressHydrationWarning>
           {ht('advisory.eyebrow', 'CTO-in-a-Box')}
         </div>
-        <h1 suppressHydrationWarning>Technical Leadership Without the Full-Time Salary</h1>
+        <h1 suppressHydrationWarning>{ht('advisory.headline', 'Async technical advice for startup founders')}</h1>
         <p className="lead" suppressHydrationWarning>
           {ht(
             'advisory.subheadline',
@@ -201,10 +203,21 @@ export default function AdvisoryPage(): ReactElement {
               </tbody>
             </table>
           </div>
+          <p className="block-gap measure text-secondary" suppressHydrationWarning>
+            <InlineLinks
+              parts={[
+                ht('advisory.compare.note.a', 'Need someone to own technical direction, not only answer questions? A '),
+                { text: ht('advisory.compare.note.link1', 'fractional CTO'), href: '/services/fractional-cto' },
+                ht('advisory.compare.note.b', ' works with you every week. Want an objective picture of your codebase first? Start with a '),
+                { text: ht('advisory.compare.note.link2', 'code audit'), href: '/services/code-audit' },
+                ht('advisory.compare.note.c', '.'),
+              ]}
+            />
+          </p>
         </div>
       </section>
 
-      <FaqSection title={ht('advisory.faq.heading', 'Frequently asked questions')} items={faqs} />
+      <FaqSection title={ht('advisory.faq.heading', 'Frequently asked questions')} items={faqs} schema />
 
       <section className="band">
         <div className="wrap band-split">
@@ -212,7 +225,7 @@ export default function AdvisoryPage(): ReactElement {
           <p suppressHydrationWarning>
             {ht(
               'advisory.bottomcta.body',
-              'No hiring risk. No long-term contracts. Cancel anytime. Book a free 15-minute intro call and see if it is a fit.'
+              'No hiring risk. No long-term contracts. Cancel anytime. Book a free 30-minute intro call and see if it is a fit.'
             )}
           </p>
           <Link

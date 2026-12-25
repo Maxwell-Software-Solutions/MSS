@@ -34,6 +34,22 @@ describe('renderInline', () => {
     expect(outside).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
+  it('keeps Lithuanian readers on the Lithuanian version of a page', () => {
+    render(
+      <p>
+        {renderInline(
+          '[politika](/privacy) [kontaktai](/contact) [failas](/.well-known/security.txt) [skyrius](#cookies) [paštas](mailto:admin@maxwellsoftwaresolutions.com)',
+          'lt',
+        )}
+      </p>,
+    );
+    expect(screen.getByRole('link', { name: 'politika' })).toHaveAttribute('href', '/privacy?lang=lt');
+    expect(screen.getByRole('link', { name: 'kontaktai' })).toHaveAttribute('href', '/contact?lang=lt');
+    expect(screen.getByRole('link', { name: 'failas' })).toHaveAttribute('href', '/.well-known/security.txt');
+    expect(screen.getByRole('link', { name: 'skyrius' })).toHaveAttribute('href', '#cookies');
+    expect(screen.getByRole('link', { name: 'paštas' })).toHaveAttribute('href', 'mailto:admin@maxwellsoftwaresolutions.com');
+  });
+
   it('never turns other schemes into links', () => {
     render(<p>{renderInline('[x](javascript:alert(1))')}</p>);
     expect(screen.queryByRole('link')).toBeNull();

@@ -40,20 +40,35 @@ export default function Rail({ label, className = '', children, ...rest }: RailP
 
     const paint = (): void => {
       frame = 0;
-      const max = rail.scrollWidth - rail.clientWidth;
+      // every read before the first write, so the browser lays the page out once at most
+      const { scrollWidth, clientWidth, scrollLeft } = rail;
+      const max = scrollWidth - clientWidth;
       const scrollable = max > 1;
       mark(scrollable);
-      thumb?.style.setProperty('--seen', String(scrollable ? rail.clientWidth / rail.scrollWidth : 1));
-      thumb?.style.setProperty('--at', String(scrollable ? rail.scrollLeft / max : 0));
+      thumb?.style.setProperty('--seen', String(scrollable ? clientWidth / scrollWidth : 1));
+      thumb?.style.setProperty('--at', String(scrollable ? scrollLeft / max : 0));
     };
     const schedule = (): void => {
       if (!frame) frame = requestAnimationFrame(paint);
     };
 
-    paint();
+    // The first measurement waits for the observer's first report. It comes right after the browser's own layout and
+    // before that frame is painted, so nothing has to be laid out ahead of time while the page starts. Later reports
+    // (a new size) wait for the next frame, as scrolling does.
+    let measured = false;
+    const resizes =
+      typeof ResizeObserver === 'function'
+        ? new ResizeObserver(() => {
+            if (measured) schedule();
+            else {
+              measured = true;
+              paint();
+            }
+          })
+        : null;
+    if (resizes) resizes.observe(rail);
+    else schedule();
     rail.addEventListener('scroll', schedule, { passive: true });
-    const resizes = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null;
-    resizes?.observe(rail);
     return () => {
       cancelAnimationFrame(frame);
       rail.removeEventListener('scroll', schedule);

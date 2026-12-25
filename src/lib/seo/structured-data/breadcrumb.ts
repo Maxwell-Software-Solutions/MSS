@@ -1,29 +1,33 @@
-import { SITE_CONFIG } from '../data';
-import type { BreadcrumbList } from './types';
+import { absoluteUrl } from './ids';
+import type { JsonLdNode } from './types';
 
 export interface BreadcrumbItem {
   name: string;
+  /** Site path ("/", "/services?lang=lt") or absolute URL */
   url: string;
 }
 
 /**
  * Generate BreadcrumbList schema from path items
  *
- * Improves navigation understanding for search engines and
- * displays breadcrumb trails in search results.
+ * Item URLs come out absolute. The list's `@id` is the last item's URL plus "#breadcrumb", which is what
+ * `generateWebPageSchema` points at for the same page.
  *
- * @param items - Array of breadcrumb items (name + URL)
- * @returns BreadcrumbList schema object for JSON-LD
+ * @param items - Array of breadcrumb items (name + URL), home first, the current page last
+ * @returns BreadcrumbList node for JSON-LD
  */
-export function generateBreadcrumbSchema(items: BreadcrumbItem[]): BreadcrumbList {
+export function generateBreadcrumbSchema(items: ReadonlyArray<BreadcrumbItem>): JsonLdNode {
+  const urls = items.map((item) => absoluteUrl(item.url));
+  const last = urls[urls.length - 1];
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    ...(last ? { '@id': `${last}#breadcrumb` } : {}),
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: `${SITE_CONFIG.url}${item.url}`,
+      item: urls[index],
     })),
   };
 }
@@ -37,18 +41,6 @@ export function generateBreadcrumbSchema(items: BreadcrumbItem[]): BreadcrumbLis
  * @param pathname - URL pathname (e.g., "/blog/solid-principles")
  * @param titleMap - Optional mapping of slugs to display names
  * @returns Array of breadcrumb items
- *
- * @example
- * ```typescript
- * const breadcrumbs = breadcrumbsFromPath('/blog/solid-principles', {
- *   'solid-principles': 'SOLID Principles: The Foundation of Clean Code'
- * });
- * // Returns: [
- * //   { name: 'Home', url: '/' },
- * //   { name: 'Blog', url: '/blog' },
- * //   { name: 'SOLID Principles: The Foundation of Clean Code', url: '/blog/solid-principles' }
- * // ]
- * ```
  */
 export function breadcrumbsFromPath(pathname: string, titleMap: Record<string, string> = {}): BreadcrumbItem[] {
   const segments = pathname.split('/').filter(Boolean);

@@ -65,6 +65,19 @@ describe('Security page', () => {
     expect(screen.getByRole('heading', { name: 'Apsauga sąžiningiems tyrėjams' })).toBeInTheDocument();
   });
 
+  it('keeps Lithuanian readers in Lithuanian: page links carry ?lang=lt, link text is Lithuanian', () => {
+    renderPage('lt');
+    const report = within(document.getElementById('report') as HTMLElement);
+    expect(report.getByRole('link', { name: 'mūsų faile security.txt' })).toHaveAttribute(
+      'href',
+      '/.well-known/security.txt',
+    );
+    for (const link of screen.getAllByRole('link', { name: /^Privatumo politik/ })) {
+      expect(link).toHaveAttribute('href', '/privacy?lang=lt');
+    }
+    expect(screen.queryByRole('link', { name: 'security.txt' })).toBeNull();
+  });
+
   it('has no accessibility violations in English', async () => {
     const { container } = renderPage();
     expect(await axe(container)).toHaveNoViolations();

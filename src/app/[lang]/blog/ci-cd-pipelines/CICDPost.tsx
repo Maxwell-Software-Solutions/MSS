@@ -1,8 +1,20 @@
-'use client';
-
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import type { ReactElement } from 'react';
-import { BlogPostLayout, TableOfContents, ArticleSection, Alert } from '@/app/components/ui';
+import { BlogPostLayout } from '@/app/components/ui/BlogPostLayout';
+import { TableOfContents, ArticleSection, Alert } from '@/app/components/ui';
+import RelatedArticles from '@/app/components/RelatedArticles';
+import { postByline } from '../post-byline';
+
+const SLUG = 'ci-cd-pipelines';
+
+/** The report the introduction quotes, on the site of its authors (DORA ran the 2016 study with Puppet) */
+const STATE_OF_DEVOPS_2016 = 'https://dora.dev/research/2016/';
+/** Source of the 70/20/10 test split: Google Testing Blog, 22 April 2015 */
+const TEST_SPLIT = 'https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html';
+/** Source of the ten-minute build guideline: Martin Fowler, Continuous Integration (revised 18 January 2024) */
+const TEN_MINUTE_BUILD = 'https://martinfowler.com/articles/continuousIntegration.html';
+/** DORA's current definitions of its software delivery metrics */
+const DORA_METRICS = 'https://dora.dev/guides/dora-metrics/';
 
 export default function CICDPost(): ReactElement {
   const tocItems = [
@@ -21,8 +33,7 @@ export default function CICDPost(): ReactElement {
   return (
     <BlogPostLayout
       title="Modern CI/CD Pipelines: Automating Your Software Delivery"
-      date="December 22, 2024"
-      readTime="11 min read"
+      {...postByline(SLUG)}
       category="DevOps & Automation"
       heroImage="/images/blog/cicd-hero.svg"
       heroAlt="CI/CD pipeline diagram showing automated build, test, and deployment stages"
@@ -32,9 +43,9 @@ export default function CICDPost(): ReactElement {
       <ArticleSection id="introduction" title="Introduction">
         <p>
           Continuous Integration and Continuous Delivery (CI/CD) has become the backbone of modern software
-          development. Organizations with mature CI/CD practices deploy code 200x more frequently, recover from
-          incidents 24x faster, and have 3x lower change failure rates according to the 2016 State of DevOps
-          Report (Puppet and DORA).
+          development. In the <a href={STATE_OF_DEVOPS_2016}>2016 State of DevOps Report</a> (Puppet and DORA), high
+          performers deployed code 200x more frequently than low performers, recovered from incidents 24x faster, and
+          had 3x lower change failure rates.
         </p>
         <p>
           This guide covers building production-ready CI/CD pipelines that enable fast, reliable, and safe software
@@ -50,7 +61,7 @@ export default function CICDPost(): ReactElement {
         <p>Understanding the core concepts:</p>
         <div className="space-y-4 my-6">
           <div className="note">
-            <h4 className="mb-2">Continuous Integration (CI)</h4>
+            <h3 className="subhead mb-2">Continuous Integration (CI)</h3>
             <p className="text-sm">
               Developers integrate code into a shared repository multiple times per day. Each integration triggers
               automated builds and tests to detect problems early.
@@ -63,16 +74,16 @@ export default function CICDPost(): ReactElement {
             </ul>
           </div>
           <div className="note">
-            <h4 className="mb-2">Continuous Delivery (CD)</h4>
+            <h3 className="subhead mb-2">Continuous Delivery (CD)</h3>
             <p className="text-sm">
               Every code change that passes automated tests is automatically prepared for release to production. Manual
               approval gate before production deployment.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Continuous Deployment</h4>
+            <h3 className="subhead mb-2">Continuous Deployment</h3>
             <p className="text-sm">
-              Takes CD one step further—every change that passes all stages automatically deploys to production without
+              Takes CD one step further: every change that passes all stages automatically deploys to production without
               human intervention.
             </p>
           </div>
@@ -110,12 +121,16 @@ export default function CICDPost(): ReactElement {
         </div>
         <Alert variant="success">
           <strong>Optimize for Speed:</strong> Parallelize independent stages. Run unit tests, linting, and security
-          scans concurrently. Aim for &lt;10 minute feedback cycles.
+          scans concurrently. Aim for &lt;10 minute feedback cycles, the{' '}
+          <a href={TEN_MINUTE_BUILD}>ten-minute build</a> guideline of continuous integration.
         </Alert>
       </ArticleSection>
 
       <ArticleSection id="testing-strategy" title="Automated Testing Strategy">
-        <p>The testing pyramid guides your test distribution:</p>
+        <p>
+          The testing pyramid guides your test distribution. The 70/20/10 split below is the first guess{' '}
+          <a href={TEST_SPLIT}>Google&apos;s testing blog</a> suggests; the right mix differs from team to team:
+        </p>
         <div className="note my-6">
           <pre className="text-sm" tabIndex={0}>
             {`        ┌───────────┐
@@ -183,7 +198,7 @@ export default function CICDPost(): ReactElement {
         <p>Choose the right deployment strategy for your risk tolerance:</p>
         <div className="space-y-4 my-6">
           <div className="note">
-            <h4 className="mb-2">1. Blue-Green Deployment</h4>
+            <h3 className="subhead mb-2">1. Blue-Green Deployment</h3>
             <p className="text-sm mb-2">
               Maintain two identical production environments. Deploy to inactive environment, test, then switch traffic
               instantly.
@@ -196,7 +211,7 @@ export default function CICDPost(): ReactElement {
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">2. Canary Deployment</h4>
+            <h3 className="subhead mb-2">2. Canary Deployment</h3>
             <p className="text-sm mb-2">
               Route small percentage of traffic to new version. Gradually increase if metrics look good.
             </p>
@@ -208,7 +223,7 @@ export default function CICDPost(): ReactElement {
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">3. Rolling Deployment</h4>
+            <h3 className="subhead mb-2">3. Rolling Deployment</h3>
             <p className="text-sm mb-2">
               Update instances one at a time or in small batches. Common in Kubernetes environments.
             </p>
@@ -219,7 +234,7 @@ export default function CICDPost(): ReactElement {
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">4. Feature Flags</h4>
+            <h3 className="subhead mb-2">4. Feature Flags</h3>
             <p className="text-sm mb-2">Deploy code to production but keep features disabled until ready to release.</p>
             <p className="text-sm">
               ✅ Decouple deployment from release
@@ -308,7 +323,7 @@ terraform apply`}
         </ul>
         <Alert variant="error">
           <strong>Security Gates:</strong> Block deployments if critical vulnerabilities are detected. Make security
-          failures as visible as test failures. Shift left—find issues early in development, not production.
+          failures as visible as test failures. Shift left: find issues early in development, not production.
         </Alert>
       </ArticleSection>
 
@@ -316,28 +331,31 @@ terraform apply`}
         <p>CI/CD doesn&apos;t end at deployment. Monitor what you deploy:</p>
         <div className="space-y-4 my-6">
           <div className="note">
-            <h4 className="mb-2">Metrics</h4>
+            <h3 className="subhead mb-2">Metrics</h3>
             <p className="text-sm">
               Track deployment frequency, lead time, MTTR (Mean Time To Recovery), change failure rate. Use
               Prometheus, CloudWatch, Datadog.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Logging</h4>
+            <h3 className="subhead mb-2">Logging</h3>
             <p className="text-sm">
               Centralized logging with ELK Stack (Elasticsearch, Logstash, Kibana), Splunk, or CloudWatch Logs.
               Structured logging for easier parsing.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Tracing</h4>
+            <h3 className="subhead mb-2">Tracing</h3>
             <p className="text-sm">
-              Distributed tracing for microservices with Jaeger, Zipkin, or AWS X-Ray. Understand request flows across
-              services.
+              Distributed tracing for{' '}
+              <Link href="/blog/microservices-architecture" className="link">
+                microservices
+              </Link>{' '}
+              with Jaeger, Zipkin, or AWS X-Ray. Understand request flows across services.
             </p>
           </div>
           <div className="note">
-            <h4 className="mb-2">Alerting</h4>
+            <h3 className="subhead mb-2">Alerting</h3>
             <p className="text-sm">
               PagerDuty, Opsgenie for on-call rotations. Alert on actionable issues, not noise. Define SLOs (Service
               Level Objectives) and SLIs (Service Level Indicators).
@@ -409,9 +427,10 @@ terraform apply`}
           <li>Improve reliability through consistent, repeatable processes</li>
         </ul>
         <p>
-          Building a mature CI/CD practice takes time. Start with basic automation and iterate. Measure DORA metrics
-          (deployment frequency, lead time, MTTR, change failure rate) to track progress. The investment in automation
-          pays exponential dividends in velocity and reliability.
+          Building a mature CI/CD practice takes time. Start with basic automation and iterate. Measure{' '}
+          <a href={DORA_METRICS}>DORA metrics</a> (originally deployment frequency, lead time, MTTR and change failure
+          rate; DORA now uses five, with failed deployment recovery time in place of MTTR) to track progress. The
+          investment in automation pays exponential dividends in velocity and reliability.
         </p>
         <Alert variant="info">
           <strong>Next Steps:</strong> Audit your current deployment process. Identify the biggest manual bottleneck.
@@ -421,11 +440,14 @@ terraform apply`}
           <h3 className="mb-3">Need Help Optimising Your CI/CD Pipeline?</h3>
           <p className="mb-6">
             Our{' '}
-            <Link href="/services" className="link font-medium">
-              CI/CD Pipeline Optimisation service
+            <Link href="/services/packages#ci-cd-accelerator" className="link font-medium">
+              CI/CD Accelerator package
             </Link>{' '}
-            helps teams at Maxwell Software Solutions build faster, safer delivery pipelines with measurable DORA metric
-            improvements.
+            helps teams build faster, safer delivery pipelines. To see where your delivery stands first, start with a{' '}
+            <Link href="/services/code-audit" className="link font-medium">
+              code audit
+            </Link>
+            .
           </p>
           <Link
             href="/contact"
@@ -435,6 +457,8 @@ terraform apply`}
           </Link>
         </div>
       </ArticleSection>
+
+      <RelatedArticles currentSlug={SLUG} />
     </BlogPostLayout>
   );
 }

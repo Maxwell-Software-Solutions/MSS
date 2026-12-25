@@ -1,7 +1,10 @@
-import { screen, within } from '@testing-library/react';
+import { render as renderBare, screen, within } from '@testing-library/react';
 import { renderWithProviders as render } from '@/test/test-utils';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import RealAiWork from './RealAiWork';
+import { LanguageProvider } from '@/lib/LanguageContext';
+
+jest.mock('@/lib/LanguageContext');
 
 expect.extend(toHaveNoViolations);
 
@@ -17,10 +20,23 @@ describe('RealAiWork', () => {
     expect(screen.getByText(/design your own sign and watch it glow as you type/i)).toBeInTheDocument();
   });
 
-  it('says whose project the law firm work is', () => {
-    render(<RealAiWork />);
-    expect(screen.getByText("Our founder's own project")).toBeInTheDocument();
-    expect(screen.getByText(/^a law firm$/i)).toBeInTheDocument();
+  // The cattery is a client project (owner, 10 Dec 2026); the law-firm work is the founder's own, and its card says so
+  it('labels the law-firm card, and only that card, as the founder’s own project, in either language', () => {
+    const cardOf = (container: HTMLElement, title: RegExp): HTMLElement =>
+      within(container).getByText(title).closest('.proof') as HTMLElement;
+    const { container, unmount } = render(<RealAiWork />);
+    expect(cardOf(container, /^a law firm$/i)).toHaveTextContent("Our founder's own project");
+    expect(cardOf(container, /^miausairovi cattery$/i)).not.toHaveTextContent(/own project/i);
+    expect(container.textContent?.match(/own project/gi)).toHaveLength(1);
+    unmount();
+    const lt = renderBare(
+      <LanguageProvider initialLanguage="lt">
+        <RealAiWork />
+      </LanguageProvider>
+    );
+    expect(cardOf(lt.container, /^advokatų kontora$/i)).toHaveTextContent('Paties mūsų įkūrėjo projektas');
+    expect(cardOf(lt.container, /^miausairovi cattery$/i)).not.toHaveTextContent(/įkūrėjo projekt/i);
+    expect(lt.container.textContent).toContain('Svetainę sukūrėme ir prižiūrime. Klientas komentuoja peržiūros versiją');
   });
 
   it('links the cattery and the neon-sign builder to their own sites, in a new tab', () => {

@@ -1,12 +1,17 @@
 'use client';
 
 import type { ReactElement } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
-import { CheckIcon } from '@/app/components/ui';
+import { CheckIcon } from '@/app/components/ui/LineIcon';
+import { InlineLinks, type InlinePart } from '@/app/components/ui/InlineLinks';
 
 interface PackageCardProps {
+  /** Anchor for links that name this package */
+  id?: string;
   name: string;
+  /** The package's own page, where it has one: the name links to it */
+  nameHref?: string;
   price: string;
   period: string;
   idealFor: string;
@@ -18,7 +23,9 @@ interface PackageCardProps {
 }
 
 function PackageCard({
+  id,
   name,
+  nameHref,
   price,
   period,
   idealFor,
@@ -29,10 +36,18 @@ function PackageCard({
   highlighted = false,
 }: PackageCardProps): ReactElement {
   return (
-    <div className={highlighted ? 'tier tier-featured' : 'tier'}>
+    <div id={id} className={highlighted ? 'tier tier-featured' : 'tier'}>
       <div className="tier-name">
         {badge && <span className="tier-badge">{badge}</span>}
-        <h2>{name}</h2>
+        <h2>
+          {nameHref ? (
+            <Link href={nameHref} className="link">
+              {name}
+            </Link>
+          ) : (
+            name
+          )}
+        </h2>
       </div>
       <div className="price">{price}</div>
       {period && <div className="price-period">{period}</div>}
@@ -60,6 +75,7 @@ export default function ServicesPackagesPage(): ReactElement {
   const packages: PackageCardProps[] = [
     {
       name: ht('packages.audit.name', 'Code Health Audit'),
+      nameHref: '/services/code-audit',
       price: ht('packages.audit.price', 'Price on request'),
       period: ht('packages.audit.period', 'one-time'),
       idealFor: ht('packages.audit.idealFor', 'Ideal for: teams that need an objective assessment before committing to a larger engagement or ahead of a fundraise.'),
@@ -76,6 +92,7 @@ export default function ServicesPackagesPage(): ReactElement {
     },
     {
       name: ht('packages.sprint.name', 'Sprint-in-a-Box'),
+      nameHref: '/start-a-sprint',
       price: ht('packages.sprint.price', 'Price on request'),
       period: ht('packages.sprint.period', 'fixed price'),
       idealFor: ht('packages.sprint.idealFor', 'Ideal for: founders and product teams who need a working MVP or feature shipped in 2 weeks without hiring a full team.'),
@@ -91,12 +108,14 @@ export default function ServicesPackagesPage(): ReactElement {
       ctaHref: '/start-a-sprint',
     },
     {
+      id: 'engineering-partner-retainer',
       name: ht('packages.retainer.name', 'Engineering Partner Retainer'),
+      nameHref: '/services/hire-developer',
       price: ht('packages.retainer.price', 'Price on request'),
       period: ht('packages.retainer.period', 'per month'),
       idealFor: ht('packages.retainer.idealFor', 'Ideal for: growing companies that need ongoing senior engineering capacity without the overhead of a full-time hire.'),
       includes: [
-        ht('packages.retainer.include1', 'Dedicated senior engineer, 3–5 days/week'),
+        ht('packages.retainer.include1', 'Dedicated senior engineer, 3 to 5 days/week'),
         ht('packages.retainer.include2', 'Code review and architecture guidance'),
         ht('packages.retainer.include3', 'CI/CD pipeline improvements'),
         ht('packages.retainer.include4', 'Testing strategy and implementation'),
@@ -109,6 +128,7 @@ export default function ServicesPackagesPage(): ReactElement {
       highlighted: true,
     },
     {
+      id: 'ci-cd-accelerator',
       name: ht('packages.cicd.name', 'CI/CD Accelerator'),
       price: ht('packages.cicd.price', 'Price on request'),
       period: ht('packages.cicd.period', 'one-time'),
@@ -126,6 +146,7 @@ export default function ServicesPackagesPage(): ReactElement {
     },
     {
       name: ht('packages.cto.name', 'Fractional CTO'),
+      nameHref: '/services/fractional-cto',
       price: ht('packages.cto.price', 'Price on request'),
       period: ht('packages.cto.period', 'per month'),
       idealFor: ht('packages.cto.idealFor', 'Ideal for: early-stage startups and scale-ups needing strategic technical leadership without a full-time C-suite cost.'),
@@ -142,17 +163,44 @@ export default function ServicesPackagesPage(): ReactElement {
     },
   ];
 
+  // Which package fits which situation, each linked to its own page or, for the CI/CD Accelerator, to the guide
+  const choose: InlinePart[][] = [
+    [
+      { text: ht('packages.audit.name', 'Code Health Audit'), href: '/services/code-audit' },
+      ht('packages.choose.audit', ' if you need an objective picture of the codebase before a bigger decision.'),
+    ],
+    [
+      { text: ht('packages.sprint.name', 'Sprint-in-a-Box'), href: '/start-a-sprint' },
+      ht('packages.choose.sprint', ' if you need a clearly scoped feature, MVP or proof of concept built.'),
+    ],
+    [
+      { text: ht('packages.retainer.name', 'Engineering Partner Retainer'), href: '/services/hire-developer' },
+      ht('packages.choose.retainer', ' if you need senior engineering capacity every week.'),
+    ],
+    [
+      ht('packages.choose.cicd.before', 'CI/CD Accelerator if releases are slow, manual or fragile. Our guide to '),
+      { text: ht('packages.choose.cicd.link', 'modern CI/CD pipelines'), href: '/blog/ci-cd-pipelines' },
+      ht('packages.choose.cicd.after', ' explains the practices behind it.'),
+    ],
+    [
+      { text: ht('packages.cto.name', 'Fractional CTO'), href: '/services/fractional-cto' },
+      ht('packages.choose.cto.before', ' if you need someone to own technical direction, or '),
+      { text: ht('packages.choose.cto.link', 'CTO-in-a-Box'), href: '/advisory' },
+      ht('packages.choose.cto.after', ' if async advice is enough.'),
+    ],
+  ];
+
   return (
     <>
       <header className="wrap page-head">
         <div className="eyebrow" suppressHydrationWarning>
           {ht('packages.eyebrow', 'Service Packages')}
         </div>
-        <h1 suppressHydrationWarning>Choose the Right Engagement</h1>
+        <h1 suppressHydrationWarning>{ht('packages.title', 'Choose the right software engineering package')}</h1>
         <p className="lead" suppressHydrationWarning>
           {ht(
             'packages.subtitle',
-            'Five focused service packages — from a one-off audit to ongoing strategic leadership. All are fixed in scope and priced transparently.'
+            'Five focused service packages, from a one-off audit to ongoing strategic leadership. All are fixed in scope, and we confirm the price in writing before work starts.'
           )}
         </p>
       </header>
@@ -160,13 +208,31 @@ export default function ServicesPackagesPage(): ReactElement {
       <section aria-labelledby="packages-heading" className="section">
         <div className="wrap">
           <h2 id="packages-heading" className="sr-only" suppressHydrationWarning>
-            {ht('packages.title', 'Service Packages')}
+            {ht('packages.eyebrow', 'Service Packages')}
           </h2>
           <div className="tiers tiers-3" suppressHydrationWarning>
             {packages.map((pkg) => (
               <PackageCard key={pkg.name} {...pkg} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="choose-heading" className="section">
+        <div className="wrap split">
+          <h2 id="choose-heading" suppressHydrationWarning>
+            {ht('packages.choose.heading', 'How to choose')}
+          </h2>
+          <ul className="checks rows" suppressHydrationWarning>
+            {choose.map((parts, i) => (
+              <li key={i}>
+                <CheckIcon />
+                <span>
+                  <InlineLinks parts={parts} />
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -224,7 +290,7 @@ export default function ServicesPackagesPage(): ReactElement {
                 <tr>
                   <td>{ht('packages.cicd.name', 'CI/CD Accelerator')}</td>
                   <td>{ht('packages.cicd.price', 'Price on request')}</td>
-                  <td>{ht('packages.compare.cicd.duration', '3–4 weeks')}</td>
+                  <td>{ht('packages.compare.cicd.duration', '3 to 4 weeks')}</td>
                   <td>{ht('packages.compare.cicd.for', 'Slow deploys, broken pipelines, manual releases')}</td>
                 </tr>
                 <tr>
@@ -248,7 +314,7 @@ export default function ServicesPackagesPage(): ReactElement {
           <p suppressHydrationWarning>
             {ht(
               'packages.ai.body',
-              'We help AI startups and product teams ship models into production — from RAG pipelines and LLM-powered features to embedding search and AI-assisted workflows. If you are building with AI and need engineering support, talk to us.'
+              'We also take AI into production for companies of any size, from RAG pipelines and LLM-powered features to embedding search and AI-assisted workflows. If you are building with AI and need engineering support, talk to us.'
             )}
           </p>
           <Link href="/contact" className="btn btn-lg" suppressHydrationWarning>

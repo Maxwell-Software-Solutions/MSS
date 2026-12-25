@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 import type { FounderInfo } from './founders-data';
 import Image from 'next/image';
 import { useLanguage } from '@/lib/LanguageContext';
+import { founderAnchor } from '@/lib/seo/structured-data';
 
 export function FounderCard({ f }: { f: FounderInfo }): ReactElement {
   const { t } = useLanguage();
@@ -14,7 +15,10 @@ export function FounderCard({ f }: { f: FounderInfo }): ReactElement {
   const founderKey = firstName; // maxwell, petras, marek
 
   return (
-    <figure className="relative rounded-2xl border border-foreground/10 p-6 sm:p-8 overflow-hidden group min-h-[20rem] sm:min-h-[22rem] flex flex-col">
+    <figure
+      id={founderAnchor(f.name)}
+      className="relative rounded-2xl border border-foreground/10 p-6 sm:p-8 overflow-hidden group min-h-[20rem] sm:min-h-[22rem] flex flex-col"
+    >
       <div
         className={`absolute inset-0 pointer-events-none rounded-2xl ${f.gradient} opacity-10 group-hover:opacity-20 transition-opacity`}
         aria-hidden="true"

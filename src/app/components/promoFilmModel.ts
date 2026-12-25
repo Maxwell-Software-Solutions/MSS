@@ -22,12 +22,18 @@ export interface FilmSource {
 }
 
 /**
- * The files to try, best first. In Lithuanian the Lithuanian-voiced cut comes first (maxwell-film-16x9.lt.mp4 and
- * so on) and the English files follow it, so the site keeps working until those files exist: the browser moves
- * on to the next source by itself when one is missing.
+ * Cuts whose Lithuanian-voiced files (maxwell-film-16x9.lt.mp4 and so on) are in public/video. None are yet, so
+ * Lithuanian visitors get the English-voiced film with Lithuanian captions, and no request for a missing file.
+ * Add a cut here when its .lt files are uploaded.
  */
-export function filmSources(cut: Cut, language: string, webm: boolean): FilmSource[] {
-  const voices: Voice[] = language === 'lt' ? ['lt', 'en'] : ['en'];
+export const LT_VOICED: ReadonlySet<Cut> = new Set<Cut>();
+
+/**
+ * The files to try, best first. In Lithuanian the Lithuanian-voiced cut comes first, where it exists (LT_VOICED), and
+ * the English files follow it: the browser moves on to the next source by itself if one cannot be played.
+ */
+export function filmSources(cut: Cut, language: string, webm: boolean, ltVoiced: ReadonlySet<Cut> = LT_VOICED): FilmSource[] {
+  const voices: Voice[] = language === 'lt' && ltVoiced.has(cut) ? ['lt', 'en'] : ['en'];
   const sources: FilmSource[] = [];
   for (const voice of voices) {
     const stem = `${STEM}${SIZE[cut]}${voice === 'lt' ? '.lt' : ''}`;

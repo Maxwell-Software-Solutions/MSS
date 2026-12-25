@@ -1,24 +1,33 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
+import { THEME_STORAGE_KEY as STORAGE_KEY } from '@/lib/theme-script';
 
 export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'site.theme';
+/** The stored choice; null when there is none or storage is blocked (it then throws, e.g. Safari with cookies off) */
+function storedTheme(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Get the initial theme based on:
  * 1. localStorage value (if set)
  * 2. System preference (prefers-color-scheme)
  * 3. Default to 'dark'
+ * The layout's head script (lib/theme-script.ts) applies the same rule before the first paint.
  */
-function getInitialTheme(): Theme {
+export function getInitialTheme(): Theme {
   if (typeof window === 'undefined') {
     return 'dark'; // SSR default
   }
 
   // Check localStorage first
-  const stored = localStorage.getItem(STORAGE_KEY);
+  const stored = storedTheme();
   if (stored === 'light' || stored === 'dark') {
     return stored;
   }
@@ -32,20 +41,23 @@ function getInitialTheme(): Theme {
 }
 
 /**
- * Apply theme to document root
+ * Apply theme to document root. Only a change is written: the head script has normally set it before the first paint,
+ * and a repeated write still wakes everything that watches the attribute (the hero's lines read their colours again).
  */
 function applyTheme(theme: Theme): void {
-  if (typeof document !== 'undefined') {
-    document.documentElement.dataset.theme = theme;
-  }
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  if (root.dataset.theme !== theme) root.dataset.theme = theme;
 }
 
 /**
  * Persist theme to localStorage
  */
 function persistTheme(theme: Theme): void {
-  if (typeof localStorage !== 'undefined') {
+  try {
     localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    // storage blocked: the choice lasts for this page only
   }
 }
 
@@ -73,7 +85,7 @@ export function useTheme() {
 
     const handleChange = (e: MediaQueryListEvent) => {
       // Only update if user hasn't manually set a preference
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = storedTheme();
       if (!stored) {
         const newTheme = e.matches ? 'dark' : 'light';
         setThemeState(newTheme);

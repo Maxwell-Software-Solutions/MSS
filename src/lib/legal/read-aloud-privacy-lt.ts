@@ -4,7 +4,10 @@ import type { LegalDoc } from './types';
 const contact = mail(COMPANY.emails.general);
 const office = COMPANY.street + ', ' + COMPANY.city + ', Lietuva';
 
-/** The Lithuanian text of `read-aloud-privacy-en.ts`: the same sections, in the same order, with the same links. */
+/**
+ * The Lithuanian text of `read-aloud-privacy-en.ts`: the same sections, in the same order, with the same links. The
+ * app's own words (menu items, buttons, file names) stay in English, as the app shows them.
+ */
 export const readAloudPrivacyLt: LegalDoc = {
   lang: 'lt',
   eyebrow: 'Read Aloud for Code',
@@ -17,7 +20,7 @@ export const readAloudPrivacyLt: LegalDoc = {
   meta: {
     title: 'Read Aloud for Code privatumo politika',
     description:
-      'Read Aloud for Code nieko nerenka. Ką ji skaito, kas lieka jūsų kompiuteryje, kaip veikia internetiniai Microsoft balsai ir pasirenkami Azure balsai.',
+      'Read Aloud for Code nieko nerenka. Ką ji skaito, kas lieka jūsų kompiuteryje, kaip veikia internetiniai Microsoft balsai ir pasirenkamas Azure balsas.',
   },
   sections: [
     {
@@ -27,10 +30,10 @@ export const readAloudPrivacyLt: LegalDoc = {
         {
           kind: 'ul',
           items: [
-            'Numatytieji balsai veikia internetu. Kai skaito toks balsas, skaitomas tekstas siunčiamas į Microsoft internetinę kalbos sintezės paslaugą, tą pačią, kurią naudoja Microsoft Edge funkcija „Skaityti garsiai“, ir grįžta garso įrašas. Per mus jis nekeliauja.',
-            'Jei norite, kad viskas liktų jūsų kompiuteryje, nustatymuose pasirinkite Kokoro arba Windows balsą. Visa kita programa daro jūsų kompiuteryje.',
+            'Numatytasis balsas veikia internetu. Kai jis skaito, skaitomas tekstas siunčiamas į Microsoft internetinę kalbos sintezės paslaugą, tą pačią, kurią naudoja Microsoft Edge funkcija „Skaityti garsiai“, ir grįžta garso įrašas. Per mus jis nekeliauja.',
+            'Jei norite, kad viskas liktų jūsų kompiuteryje, nustatymuose pasirinkite Kokoro arba Windows balsą. Tada tai, ką skaitote, niekur nesiunčiama.',
             'Per programą mes nieko nerenkame: jokios paskyros, analitikos, telemetrijos, sekimo ar reklamos.',
-            'Jei įvedate savo Azure Speech raktą, skaitomas tekstas siunčiamas į jūsų pačių Azure Speech išteklių su jūsų raktu.',
+            'Jei įvedate savo Azure Speech raktą ir pasirenkate Azure balsą, skaitomas tekstas siunčiamas į jūsų pačių Azure Speech išteklių su jūsų raktu.',
             'Prie Claude Code programa jungiasi tik jums sutikus ir tik jūsų kompiuteryje (127.0.0.1).',
             'Klausimai: ' + contact + '.',
           ],
@@ -58,32 +61,19 @@ export const readAloudPrivacyLt: LegalDoc = {
     },
     {
       id: 'on-your-pc',
-      title: 'Ką programa daro jūsų kompiuteryje',
+      title: 'Ką programa skaito',
       blocks: [
         {
-          kind: 'ul',
-          items: [
-            '**Claude Code atsakymai.** Prijungus, Claude Code siunčia programai kiekvieną atsakymą, kai jis rodomas, ir pranešimą, kai išsiunčiate užklausą. Claude Code į tą pranešimą įdeda jūsų užklausą; programa jos neskaito garsiai ir nesaugo, o pranešimą naudoja tik tam, kad žinotų, kurioje sesijoje rašėte paskutinį kartą. Šie kreipiniai siunčiami adresu 127.0.0.1, kurį pasiekti gali tik programos jūsų pačių kompiuteryje. Kreipinius iš interneto puslapių programa atmeta.',
-            '**Ekrane matoma sesija.** Kad skaitytų tik priešais jus esančią sesiją, programa žiūri, kuris langas yra priekyje, o Claude darbalaukio programos atveju ir į sesijų įrašus, kuriuos ta programa laiko jūsų kompiuteryje. Ji sužino tik tai, kuri sesija rodoma, o ne jūsų pokalbius.',
-            '**Iškarpos.** Kai apibrėžiate sritį, programa nufotografuoja tik ją ir atpažįsta tekstą Windows įdiegtu teksto atpažinimu. Nedidelis modelis jūsų kompiuteryje nusprendžia, kurios eilutės yra sąsajos tekstas ir praleidžiamos. Vaizdas nesaugomas.',
-            '**Pažymėtas tekstas.** Kad perskaitytų pažymėtą tekstą, programa jį nukopijuoja per iškarpinę ir po to grąžina tai, kas iškarpinėje buvo. Jei Windows esate įjungę iškarpinės istoriją (Win+V), Windows nukopijuotą tekstą gali joje laikyti.',
-            '**Balsai.** Įdiegti Kokoro balsai ir Windows balsai kalbą kuria jūsų kompiuteryje. Internetiniai balsai to nedaro, žr. [Internetiniai balsai](#online-voices).',
-            'Tekstas laikomas atmintyje tik tol, kol skaitomas. Programa nesaugo to, ką skaito, ir pati nesiunčia jokių žurnalų ar strigčių ataskaitų.',
-          ],
+          kind: 'p',
+          text: 'Programa garsiai skaito tekstą, kurį jai pateikiate: Claude Code atsakymus (kai ją prijungiate prie Claude Code), pažymėtą tekstą, iškarpinėje esantį tekstą ir ekrano sritį, kurią apibrėžiate. Skaito balsu, kurį pasirenkate dėklo meniu arba nustatymuose.',
         },
-      ],
-    },
-    {
-      id: 'claude-code',
-      title: 'Prisijungimas prie Claude Code',
-      blocks: [
         {
           kind: 'ul',
           items: [
-            'Prieš prisijungdama programa paklausia. Tik jums sutikus ji įrašo savo įrašus (kabliukus, angl. hooks) į Claude Code nustatymus faile `%USERPROFILE%\\.claude\\settings.json`. Prieš tai ji išsaugo to failo atsarginę kopiją, o likusios failo dalies nekeičia.',
-            'Šie įrašai nurodo Claude Code siųsti kreipinius programai adresu 127.0.0.1 ir niekur kitur.',
-            'Jei prie Claude Code prijungta kita skaitymo programa, mūsų programa jos įrašus atideda ir grąžina, kai atsijungiate.',
-            'Dėklo meniu punktas **Disconnect from Claude Code** įrašus pašalina. Programos pašalinimas jų nepašalina: Windows Store programoms nevykdo jokio valymo žingsnio. Jei ketinate programą pašalinti, pirmiausia atsijunkite.',
+            '**Iškarpos.** Kai apibrėžiate sritį, programa nufotografuoja ją ir siaurą paraštę aplink (apie 6 mm, nes ranka brėžiamas stačiakampis lengvai užkliudo tekstą). Vaizde esantį tekstą jūsų kompiuteryje atpažįsta Windows įdiegtas teksto atpažinimas. Nedidelis modelis jūsų kompiuteryje nusprendžia, kurios dalys yra sąsajos tekstas ir praleidžiamos. Vaizdas, tekstas ir šie sprendimai laikomi atmintyje tik tol, kol skaitoma, ir į diską neįrašomi. Vaizdas niekur nesiunčiamas; balsui perduodamas tik likęs tekstas.',
+            '**Pažymėtas tekstas.** Kad perskaitytų pažymėtą tekstą, programa jį nukopijuoja (kaip Ctrl+C) ir po to grąžina tai, kas iškarpinėje buvo. Jei Windows esate įjungę iškarpinės istoriją (Win+V), nukopijuotas tekstas atsiranda ir joje, kaip ir bet kuri kopija. Terminale programa jokių klavišų nesiunčia: ji skaito tai, kas jau yra iškarpinėje. Terminalą ji atpažįsta pagal priekyje esančios programos pavadinimą.',
+            '**Balsai.** Kokoro balsai ir Windows balsas kalbą kuria jūsų kompiuteryje. Internetiniai balsai to nedaro, žr. [Internetiniai balsai](#online-voices).',
+            'Programa nesaugo to, ką skaito, nei kaip teksto, nei kaip garso, ir pati nesiunčia jokių žurnalų ar strigčių ataskaitų. Vienintelė išimtis, kurią galite įjungti tik ranka, aprašyta skyriuje [Kas laikoma jūsų kompiuteryje](#stored).',
           ],
         },
       ],
@@ -94,29 +84,74 @@ export const readAloudPrivacyLt: LegalDoc = {
       blocks: [
         {
           kind: 'p',
-          text: 'Programoje jau yra Microsoft Edge internetiniai neuroniniai balsai, be jokio rakto ir nustatymų. Numatytasis balsas yra Sonia (britų anglų kalba). Taip pat galite rinktis Ryan, Libby ir kelis kitus anglų kalbos balsus.',
+          text: 'Numatytasis programos balsas yra Sonia (britų anglų kalba), vienas iš šešių į programą įdėtų Microsoft Edge internetinių balsų: Sonia, Ryan, Libby, Aria, Jenny ir Guy. Jiems nereikia nei rakto, nei nustatymų. Kol pasirinktas vienas iš jų:',
+        },
+        {
+          kind: 'ul',
+          items: [
+            'Skaitomas tekstas šifruotu ryšiu siunčiamas į Microsoft internetinę kalbos sintezės paslaugą (speech.platform.bing.com), tą pačią, kurią naudoja Microsoft Edge funkcija „Skaityti garsiai“, kartu su balso pavadinimu ir greičiu. Paslauga grąžina garso įrašą. Kad atsakymas ateitų greičiau, ta pati teksto dalis gali būti išsiųsta dviem ryšiais iš karto.',
+            'Programa nesiunčia jokios jūsų paskyros, vardo ar rakto. Kiekvienu ryšiu perduodama tai, ko paslauga reikalauja iš kiekvieno ryšio: laikas, iš laiko sudarytas žetonas ir tik tam ryšiui sugeneruoti atsitiktiniai skaičiai. Kaip ir bet kuri interneto paslauga, Microsoft paslauga mato jūsų IP adresą.',
+            'Kad skaitymas prasidėtų greitai, programa ryšius su šia paslauga užmezga šiek tiek iš anksto: kai pasileidžia, kai dirba Claude Code ir kai paspaudžiate skaitymo spartųjį klavišą. Ji laiko juos atvirus iki pusvalandžio po paskutinio naudojimo. Joks tekstas nesiunčiamas, kol niekas neskaitoma.',
+            'Kai paslauga atsako lėtai arba yra nepasiekiama, vietoj jos skaito Kokoro balsas jūsų kompiuteryje, o jei ir jis negali, Windows balsas.',
+          ],
         },
         {
           kind: 'p',
-          text: 'Kai skaito internetinis balsas, programa skaitomą tekstą šifruotu ryšiu siunčia į Microsoft internetinę kalbos sintezės paslaugą, tą pačią, kurią naudoja Microsoft Edge funkcija „Skaityti garsiai“, ir gauna garso įrašą. Tekstas nekeliauja per mus, ir mes jo niekada nematome. Microsoft jį tvarko pagal [Microsoft privatumo patvirtinimą](https://privacy.microsoft.com/privacystatement).',
+          text: 'Tekstas nekeliauja per mus, ir mes jo niekada nematome. Ką Microsoft daro su tuo, ką gauna, nustato pačios Microsoft sąlygos ir [Microsoft privatumo patvirtinimas](https://privacy.microsoft.com/privacystatement), o ne ši politika. Jei norite, kad viskas liktų jūsų kompiuteryje, nustatymuose pasirinkite Kokoro arba Windows balsą: tada niekas nesiunčiama. Tai pasakoma ir lange, kuriame programa klausia prieš prisijungdama prie Claude Code.',
         },
+      ],
+    },
+    {
+      id: 'local-voices',
+      title: 'Kokoro balsai ir Windows balsas',
+      blocks: [
         {
           kind: 'p',
-          text: 'Jei nėra interneto ryšio arba paslauga atsako lėtai, skaito Kokoro balsas jūsų kompiuteryje, o jei ir jis negali, Windows balsas. Jei norite, kad viskas liktų jūsų kompiuteryje, nustatymuose pasirinkite Kokoro arba Windows balsą. Tai pasakoma ir lange, kurį matote pirmą kartą paleidę programą.',
+          text: 'Kokoro balsai veikia jūsų kompiuteryje, naudodami su programa pateikiamą modelį. Windows balsas yra pačios Windows kalbos sintezės variklis jūsų kompiuteryje. Su bet kuriuo iš jų programa niekur nesiunčia to, ką skaitote.',
         },
       ],
     },
     {
       id: 'azure',
-      title: 'Pasirenkami Azure balsai',
+      title: 'Pasirenkamas Azure balsas',
       blocks: [
         {
           kind: 'p',
-          text: 'Azure balsai išjungti, kol programoje neįvedate savo Azure Speech rakto ir regiono. Kai skaito Azure balsas, programa skaitomą tekstą HTTPS ryšiu siunčia į jūsų pačių Azure Speech išteklių jūsų pasirinktame regione ir gauna garso įrašą. Microsoft tą tekstą tvarko pagal jūsų pačių sutartį su Microsoft dėl Azure. Jis nekeliauja per mus, ir mes niekada nematome nei jūsų rakto, nei teksto.',
+          text: 'Azure balsas išjungtas, kol programoje neįvedate savo Azure Speech rakto ir regiono ir jo nepasirenkate. Kai jis skaito, programa skaitomą tekstą HTTPS ryšiu siunčia į jūsų pačių Azure Speech išteklių jūsų nurodytame regione su jūsų raktu ir gauna garso įrašą. Microsoft tą tekstą tvarko pagal jūsų pačių sutartį su Microsoft dėl Azure. Jis nekeliauja per mus, ir mes niekada nematome nei jūsų rakto, nei teksto. Be rakto arba pasirinkus kitą balsą į Azure niekas nesiunčiama.',
         },
         {
           kind: 'p',
-          text: 'Jūsų raktas saugomas jūsų kompiuteryje, užšifruotas Windows duomenų apsauga taip, kad jį perskaityti galėtų tik jūsų Windows naudotojas. Jei Azure nepasiekiamas, skaito balsas jūsų kompiuteryje.',
+          text: 'Jūsų raktas saugomas jūsų kompiuteryje, užšifruotas Windows duomenų apsauga taip, kad jį perskaityti galėtų tik jūsų Windows naudotojas. Bet kada galite jį pašalinti nustatymuose (**Remove**). Jei Azure nepasiekiamas, skaito balsas jūsų kompiuteryje.',
+        },
+      ],
+    },
+    {
+      id: 'extensions',
+      title: 'Plėtiniai, kuriuos pridedate patys',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'Programa gali įkelti plėtinius, kuriuos patys įdedate į jos aplanką „Extensions“, pavyzdžiui, papildomus balsus. Pati ji jokio plėtinio neatsisiunčia, o be plėtinių veikia tiksliai taip, kaip čia aprašyta. Plėtinys veikia jūsų kompiuteryje su programos teisėmis. Plėtinys, naudojantis internetinį balsą, skaitomą tekstą siunčia to balso paslaugai pagal savo autoriaus ir tos paslaugos sąlygas, o ne mūsų. Pati programa dėl plėtinio nieko nesiunčia, ir mes iš jo nieko negauname. Plėtinys gali rašyti savo eilutes į programos žurnalą. Nustatymuose rodomi įdiegti plėtiniai, ir kiekvieną galite išjungti.',
+        },
+      ],
+    },
+    {
+      id: 'claude-code',
+      title: 'Prisijungimas prie Claude Code',
+      blocks: [
+        {
+          kind: 'ul',
+          items: [
+            'Prieš prisijungdama programa paklausia. Tik jums sutikus (**Connect**) ji įrašo du įrašus (kabliukus, angl. hooks) į Claude Code nustatymus faile `%USERPROFILE%\\.claude\\settings.json`. Prieš tai ji išsaugo to failo atsarginę kopiją, o likusios failo dalies nekeičia.',
+            'Su šiais įrašais Claude Code siunčia programai dviejų rūšių kreipinius adresu 127.0.0.1, kurį pasiekti gali tik programos jūsų pačių kompiuteryje: vieną, kai išsiunčiate užklausą, ir kitą, kai parodomas atsakymas. Kreipinius iš interneto puslapių programa atmeta.',
+            'Užklausos kreipinyje yra jūsų užklausos tekstas, nes taip jį siunčia Claude Code. Programa iš jo naudoja tik sesijos identifikatorių ir jos stenogramos failo vietą, kad žinotų, kuriame lange rašėte. Pačios užklausos ji nenaudoja, nesaugo ir į žurnalą nerašo.',
+            'Atsakymo kreipinyje yra atsakymo tekstas. Programa jį garsiai perskaito jūsų pasirinktu balsu, jei ta sesija yra ekrane. Taigi su internetiniu balsu atsakymo tekstas siunčiamas to balso paslaugai, kaip aprašyta aukščiau. Kodo blokų eilutės praleidžiamos dar prieš tekstui pasiekiant bet kurį balsą.',
+            'Atsakymo tekstą programa laiko atmintyje iki dešimties minučių, tik tam, kad ta pati dalis nebūtų perskaityta du kartus. Į diską ji jo niekada neįrašo.',
+            '**Ekrane matoma sesija.** Kad žinotų, kuri sesija yra priešais jus, programa žiūri į priekyje esančio lango pavadinimą, į tai, ar tas langas priklauso Claude darbalaukio programai (ir kuriai jos kopijai, jei naudojate kelias), į sesijos stenogramos failo pradžią (dėl vieno lauko, nurodančio, kas pradėjo sesiją) ir į sesijų įrašus, kuriuos Claude darbalaukio programa laiko jūsų kompiuteryje (kuri sesija rodoma). Nieko iš to ji nesaugo diske ir niekur nesiunčia. Tai, ką fone paleidžia kitos programos, niekada neskaitoma.',
+            'Jei prie Claude Code prijungta kita skaitymo programa, mūsų programa jos įrašus atideda ir grąžina, kai atsijungiate.',
+            'Dėklo meniu punktas **Disconnect from Claude Code** įrašus pašalina. Programos pašalinimas jų nepašalina: Windows Store programoms nevykdo jokio valymo žingsnio. Jei ketinate programą pašalinti, pirmiausia atsijunkite.',
+            'Claude Code, veikiantis WSL viduje, šioje versijoje neskaitomas. Kad galėtų jums apie tai pranešti, programa patikrina, ar jau veikiančioje WSL distribucijoje yra Claude Code aplankas: prieš siūlydama prisijungti ir vieną kartą, praėjus dešimčiai minučių nuo paleidimo, jei ji prijungta, bet negavo nė vieno kreipinio. Ji WSL nepaleidžia ir neskaito to, kas yra tame aplanke.',
+          ],
         },
       ],
     },
@@ -126,25 +161,47 @@ export const readAloudPrivacyLt: LegalDoc = {
       blocks: [
         {
           kind: 'table',
-          caption: 'Failai, kuriuos programa laiko savo aplanke jūsų Windows naudotojo profilyje',
+          caption: 'Failai, kuriuos programa laiko savo aplanke, skirtame jūsų Windows paskyrai',
           head: ['Kas', 'Kodėl'],
           rows: [
-            ['Nustatymai', 'Jūsų pasirinktas balsas ir greitis.'],
+            [
+              'Nustatymai (`settings.json`)',
+              'Jūsų balsas ir greitis, pakeisti spartieji klavišai, ar rodoma skaitymo juosta ir kur, ar jau rodytas pirmojo paleidimo langas, ar skaitomi Claude Code atsakymai ir kuriuos plėtinius išjungėte.',
+            ],
             ['Azure raktas ir regionas', 'Tik jei juos įvedate; užšifruoti jūsų Windows naudotojui.'],
-            ['Claude Code nustatymų atsarginės kopijos', 'Daromos prieš kiekvieną Claude Code nustatymų pakeitimą, kad jį būtų galima atšaukti.'],
+            [
+              'Claude Code nustatymų atsarginės kopijos',
+              'Iki dešimties kopijų; kiekviena daroma prieš programos atliekamą Claude Code nustatymų pakeitimą, kad jį būtų galima atšaukti.',
+            ],
             ['Kitų skaitymo programų įrašai', 'Tik jei buvo prijungta kita skaitymo programa; grąžinami, kai atsijungiate.'],
+            [
+              'Žurnalas (`log.txt`)',
+              'Pačios programos pranešimai ir klaidos, ne daugiau kaip 512 KB: tokios eilutės kaip „spartųjį klavišą užėmusi kita programa“, kuris balsas naudojamas, per kiek laiko prasidėjo skaitymas, ir pirmieji aštuoni Claude Code sesijos identifikatoriaus simboliai. Niekada tai, kas buvo skaityta, jūsų užklausos ar raktas.',
+            ],
           ],
         },
         {
           kind: 'p',
-          text: 'Nė vienas šių failų niekur nesiunčiamas. Galite juos ištrinti bet kada.',
+          text: 'Nė vienas šių failų niekur nesiunčiamas. Galite juos ištrinti bet kada, o pašalinus programą Windows pašalina visą aplanką.',
+        },
+        {
+          kind: 'p',
+          text: 'Programa nesaugo to, ką skaito, nei kaip teksto, nei kaip garso. Yra viena išimtis, kurią galite įjungti tik ranka: jei į `settings.json` įrašote eilutę `RecordFolder`, programa kiekvienos internetinio Microsoft balso sukurtos dalies garsą taip pat išsaugo kaip garso failą tame aplanke, balsui patikrinti. Programoje tam nėra jokio valdiklio, ir tai išjungta, kol to patys neįrašote.',
+        },
+        {
+          kind: 'p',
+          text: 'Už šio aplanko ribų, tik jums sutikus: du įrašai Claude Code nustatymuose (kol atsijungiate) ir, jei įjungiate **Start with Windows**, pačios Windows paleisties nustatymas šiai programai. Failai, kuriuos patys padėjote kitur, pavyzdžiui, `RecordFolder` garso failai, lieka, kol juos ištrinate.',
         },
       ],
     },
     {
-      id: 'microsoft-store',
-      title: 'Microsoft Store ir Windows',
+      id: 'receive',
+      title: 'Ką gauname mes',
       blocks: [
+        {
+          kind: 'p',
+          text: 'Nieko. Programoje nėra paskyros, analitikos, telemetrijos ar strigčių ataskaitų, ir ji nesikreipia į mūsų serverius. Vienintelis mūsų adresas programoje yra šis puslapis, kuris atsidaro jūsų naršyklėje, kai spustelite **Privacy policy**. Jei prašote mūsų pagalbos, nustatymuose yra **Copy diagnostics**: jis į jūsų iškarpinę nukopijuoja programos versiją, Windows versiją, naudojamus nustatymus ir paskutines žurnalo eilutes (niekada tai, kas buvo skaityta, ir niekada raktą), kad galėtumėte įklijuoti į el. laišką, jei norite.',
+        },
         {
           kind: 'p',
           text: 'Programą įdiegiate ir atnaujinate per Microsoft Store, kurią Microsoft valdo pagal [Microsoft privatumo patvirtinimą](https://privacy.microsoft.com/privacystatement). Microsoft savo Partner Center mums rodo atsisiuntimų ir įdiegimų sumas, kaip ir kiekvienai Store programai. Jei jūsų Windows diagnostikos duomenų nustatymai leidžia Windows siųsti strigčių ataskaitas Microsoft, Microsoft ten gali mums rodyti programos strigčių santraukas. Iš to mes nesužinome, kas jūs esate.',
@@ -157,7 +214,7 @@ export const readAloudPrivacyLt: LegalDoc = {
       blocks: [
         {
           kind: 'p',
-          text: 'Programa mums neperduoda jokių asmens duomenų, todėl neturime ką apie jus parodyti, ištaisyti ar ištrinti. Jei mums parašote, jūsų laišką tvarkome taip, kaip aprašyta mūsų svetainės [privatumo politikoje](/privacy), ir jūs turite joje išvardytas teises, įskaitant teisę pateikti skundą Valstybinei duomenų apsaugos inspekcijai.',
+          text: 'Programa mums neperduoda jokių asmens duomenų, todėl neturime ką apie jus parodyti, ištaisyti ar ištrinti. Programa sąmoningai nerenka informacijos apie nieką, įskaitant vaikus. Jei mums parašote, jūsų laišką tvarkome taip, kaip aprašyta mūsų svetainės [privatumo politikoje](/privacy), ir jūs turite joje išvardytas teises, įskaitant teisę pateikti skundą Valstybinei duomenų apsaugos inspekcijai.',
         },
       ],
     },

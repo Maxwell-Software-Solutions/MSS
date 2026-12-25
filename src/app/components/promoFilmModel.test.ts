@@ -1,4 +1,6 @@
-import { HOLD_BEFORE_END, clamp01, ctaPoint, endScale, filmSources, frameAt, growth, holdPoint, pinProgress, posterOf, settleAt, voiceOf } from './promoFilmModel';
+import { readdirSync } from 'fs';
+import { join } from 'path';
+import { HOLD_BEFORE_END, LT_VOICED, clamp01, ctaPoint, endScale, filmSources, frameAt, growth, holdPoint, pinProgress, posterOf, settleAt, voiceOf } from './promoFilmModel';
 import type { Layout } from './promoFilmModel';
 
 const srcs = (list: Array<{ src: string }>): string[] => list.map((item) => item.src);
@@ -9,14 +11,34 @@ describe('film files', () => {
     expect(srcs(filmSources('tall', 'en', false))).toEqual(['/video/maxwell-film-4x5.mp4']);
   });
 
-  it('looks for the Lithuanian-voiced cut first in Lithuanian and keeps the English files as the fallback', () => {
-    expect(srcs(filmSources('wide', 'lt', true))).toEqual([
+  it('asks for no Lithuanian-voiced file while none is uploaded: Lithuanian gets the English files', () => {
+    expect(LT_VOICED.size).toBe(0);
+    expect(srcs(filmSources('wide', 'lt', true))).toEqual(['/video/maxwell-film-16x9.webm', '/video/maxwell-film-16x9.mp4']);
+    expect(srcs(filmSources('tall', 'lt', false))).toEqual(['/video/maxwell-film-4x5.mp4']);
+  });
+
+  it('lists only files that are in public/video', () => {
+    const files = new Set(readdirSync(join(process.cwd(), 'public', 'video')));
+    for (const cut of ['wide', 'tall'] as const) {
+      for (const language of ['en', 'lt']) {
+        for (const webm of [true, false]) {
+          for (const { src } of filmSources(cut, language, webm)) expect(files).toContain(src.replace('/video/', ''));
+        }
+      }
+      expect(files).toContain(posterOf(cut).replace('/video/', ''));
+    }
+  });
+
+  it('looks for the Lithuanian-voiced cut first once it is uploaded, and keeps the English files as the fallback', () => {
+    const voiced = new Set(['wide', 'tall'] as const);
+    expect(srcs(filmSources('wide', 'lt', true, voiced))).toEqual([
       '/video/maxwell-film-16x9.lt.webm',
       '/video/maxwell-film-16x9.lt.mp4',
       '/video/maxwell-film-16x9.webm',
       '/video/maxwell-film-16x9.mp4',
     ]);
-    expect(srcs(filmSources('tall', 'lt', false))).toEqual(['/video/maxwell-film-4x5.lt.mp4', '/video/maxwell-film-4x5.mp4']);
+    expect(srcs(filmSources('tall', 'lt', false, voiced))).toEqual(['/video/maxwell-film-4x5.lt.mp4', '/video/maxwell-film-4x5.mp4']);
+    expect(srcs(filmSources('wide', 'en', false, voiced))).toEqual(['/video/maxwell-film-16x9.mp4']);
   });
 
   it('tells which voice a file carries, and names the poster of each cut', () => {

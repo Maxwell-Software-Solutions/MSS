@@ -1,63 +1,38 @@
-import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import ArticleStructuredData from '@/app/components/ArticleStructuredData';
+import Link from '@/app/components/IntentLink';
+import RelatedArticles from '@/app/components/RelatedArticles';
 import StructuredData from '@/app/components/StructuredData';
-import { generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { generateBlogPostingSchema, generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { generateBlogMetadata } from '@/lib/seo/utils';
 import { Alert, ButtonLink } from '@/app/components/ui';
+import { ArticleHeader, ArtImage } from '@/app/components/ui/BlogPostLayout';
+import { postByline } from '../post-byline';
 
-export const metadata: Metadata = {
-  title: 'Test-Driven Development: A Practical Guide',
-  description:
-    'Discover how TDD reduces costs, improves reliability, and delivers business value. Learn why leading companies invest in test-driven development.',
-  alternates: {
-    canonical: '/blog/test-driven-development',
-  },
-};
+const SLUG = 'test-driven-development';
+
+export const metadata = generateBlogMetadata(SLUG);
 
 export default function TDDPost(): ReactElement {
   const breadcrumb = generateBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Blog', url: '/blog' },
-    { name: 'Test-Driven Development', url: '/blog/test-driven-development' },
+    { name: 'Test-Driven Development', url: `/blog/${SLUG}` },
   ]);
   return (
     <>
-      <StructuredData schema={breadcrumb} />
-      <ArticleStructuredData
-        title="Test-Driven Development: Building Business Confidence Through Code Quality"
-        description="Discover how TDD reduces costs, improves reliability, and delivers business value. Learn why leading companies invest in test-driven development."
-        datePublished="2024-12-19"
-        imageUrl="https://www.maxwellsoftwaresolutions.com/images/blog/tdd-business-value.svg"
-      />
-      <article className="article prose-flow">
-        {/* Header */}
-        <header className="article-head">
-          <nav>
-            <Link href="/blog" className="article-back">
-              ← Back to Insights
-            </Link>
-          </nav>
-          <h1>
-            Test-Driven Development: Building Business Confidence Through Code Quality
-          </h1>
-          <div className="article-meta">
-            <time dateTime="2024-12-19">December 19, 2024</time>
-            <span>•</span>
-            <span>10 min read</span>
-            <span>•</span>
-            <span>Business Value</span>
-          </div>
-        </header>
+      <StructuredData schema={[breadcrumb, generateBlogPostingSchema(SLUG)]} />
+      <article className="article prose-flow" lang="en">
+        <ArticleHeader
+          title="Test-Driven Development: Building Business Confidence Through Code Quality"
+          {...postByline(SLUG)}
+          category="Business Value"
+        />
 
         {/* Hero Image */}
         <div className="art article-art">
-          <Image
-            src="/images/blog/tdd-business-value.svg"
-            alt="Test-Driven Development showing business metrics and code quality"
-            fill
-            className="object-cover"
+          <ArtImage
+            src="/images/blog/tdd-hero.svg"
+            alt="The red, green, refactor cycle of test-driven development"
             priority
           />
         </div>
@@ -67,8 +42,8 @@ export default function TDDPost(): ReactElement {
           <h2 className="mb-4 text-accent">Executive Summary</h2>
           <p className="mb-4">
             Test-Driven Development (TDD) isn&apos;t just a development practice. It is a business strategy that
-            reduces costs, improves reliability, and accelerates time-to-market. Teams that adopt it report
-            <strong>fewer production bugs</strong> and <strong>faster delivery cycles</strong>.
+            reduces costs, improves reliability, and accelerates time-to-market. Studies at IBM and Microsoft found{' '}
+            <strong>far fewer defects</strong>, for <strong>some extra development time up front</strong>.
           </p>
         </section>
 
@@ -77,11 +52,11 @@ export default function TDDPost(): ReactElement {
           <h2 className="mb-6">Why TDD Matters for Business</h2>
           <p className="lead mb-4">
             In today&apos;s competitive market, software quality directly impacts business outcomes. Every bug that
-            reaches production costs money—in customer support, lost revenue, and damaged reputation. Test-Driven
+            reaches production costs money: in customer support, lost revenue, and damaged reputation. Test-Driven
             Development turns this equation around by preventing problems before they happen.
           </p>
           <p>
-            TDD isn&apos;t about writing more code—it&apos;s about writing better code. By writing tests first,
+            TDD isn&apos;t about writing more code. It&apos;s about writing better code. By writing tests first,
             developers create software that&apos;s more reliable, maintainable, and aligned with business requirements.
             The result? Faster feature delivery, fewer production issues, and happier customers.
           </p>
@@ -209,10 +184,10 @@ export default function TDDPost(): ReactElement {
             <h3 className="mb-4 mt-6">What Goes Well</h3>
             <Alert variant="info" icon="✅" title="With TDD in place">
               <ul className="list-none pl-0 space-y-1">
-                <li>• Payment-related bugs are caught before production</li>
-                <li>• A faster development cycle once the tests exist</li>
-                <li>• Easy to add new payment methods</li>
-                <li>• Confident deployment to production</li>
+                <li><span aria-hidden="true">• </span>Payment-related bugs are caught before production</li>
+                <li><span aria-hidden="true">• </span>A faster development cycle once the tests exist</li>
+                <li><span aria-hidden="true">• </span>Easy to add new payment methods</li>
+                <li><span aria-hidden="true">• </span>Confident deployment to production</li>
               </ul>
             </Alert>
           </div>
@@ -256,7 +231,7 @@ export default function TDDPost(): ReactElement {
                     <span className="font-semibold">$60,000</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Faster Development</span>
+                    <span>Easier Later Changes</span>
                     <span className="font-semibold">$40,000</span>
                   </div>
                   <div className="flex justify-between">
@@ -273,7 +248,7 @@ export default function TDDPost(): ReactElement {
               </div>
             </div>
             <div className="mt-6">
-              <div className="text-2xl font-light tabular-nums text-accent">ROI: 212% in Year 1</div>
+              <div className="text-2xl font-light tabular-nums text-accent">Example ROI: 212% in year 1</div>
               <p>$40K investment → $125K return = $85K net benefit</p>
             </div>
           </div>
@@ -286,38 +261,52 @@ export default function TDDPost(): ReactElement {
             <div>
               <h3 className="mb-4">Phase 1: Foundation (Weeks 1-2)</h3>
               <ul className="list-none pl-0 space-y-2">
-                <li>• Train development team on TDD principles</li>
-                <li>• Set up testing frameworks and tools</li>
-                <li>• Start with simple, low-risk features</li>
-                <li>• Establish coding standards and practices</li>
+                <li><span aria-hidden="true">• </span>Train development team on TDD principles</li>
+                <li><span aria-hidden="true">• </span>Set up testing frameworks and tools</li>
+                <li><span aria-hidden="true">• </span>Start with simple, low-risk features</li>
+                <li><span aria-hidden="true">• </span>Establish coding standards and practices</li>
               </ul>
             </div>
             <div>
               <h3 className="mb-4">Phase 2: Expansion (Weeks 3-8)</h3>
               <ul className="list-none pl-0 space-y-2">
-                <li>• Apply TDD to new feature development</li>
-                <li>• Refactor existing code with tests</li>
-                <li>• Measure and track quality metrics</li>
-                <li>• Share success stories and lessons learned</li>
+                <li><span aria-hidden="true">• </span>Apply TDD to new feature development</li>
+                <li><span aria-hidden="true">• </span>Refactor existing code with tests</li>
+                <li><span aria-hidden="true">• </span>Measure and track quality metrics</li>
+                <li><span aria-hidden="true">• </span>Share success stories and lessons learned</li>
               </ul>
             </div>
           </div>
           <div className="note mt-8">
             <h3 className="mb-4">Success Metrics to Track</h3>
+            <p className="mb-4 text-sm">
+              Measure these before you start and again a few months in. For comparison, here is what published studies
+              found, including the extra time.
+            </p>
             <div className="grid md:grid-cols-3 gap-4">
               <div>
                 <div className="text-2xl font-light tabular-nums text-accent">↓ 50%</div>
-                <div className="text-sm">Production Bugs</div>
+                <div className="text-sm">Defects found in testing, one IBM team</div>
               </div>
               <div>
-                <div className="text-2xl font-light tabular-nums text-accent">↑ 30%</div>
-                <div className="text-sm">Development Speed</div>
+                <div className="text-2xl font-light tabular-nums text-accent">↑ 15 to 35%</div>
+                <div className="text-sm">Initial development time, four IBM and Microsoft teams</div>
               </div>
               <div>
-                <div className="text-2xl font-light tabular-nums text-accent">↑ 95%</div>
-                <div className="text-sm">Code Coverage</div>
+                <div className="text-2xl font-light tabular-nums text-accent">95%</div>
+                <div className="text-sm">Code covered by unit tests, the same IBM team</div>
               </div>
             </div>
+            <p className="mt-4 text-sm">
+              Sources:{' '}
+              <a href="https://doi.org/10.1109/ICSE.2003.1201238" target="_blank" rel="noopener noreferrer">
+                Maximilien and Williams, 2003<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              {', '}
+              <a href="https://doi.org/10.1007/s10664-008-9062-z" target="_blank" rel="noopener noreferrer">
+                Nagappan et al., 2008<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
           </div>
         </section>
 
@@ -325,7 +314,7 @@ export default function TDDPost(): ReactElement {
         <section>
           <h2 className="mb-6">The Bottom Line</h2>
           <p className="mb-4">
-            Test-Driven Development isn&apos;t just a technical practice—it&apos;s a business strategy that pays
+            Test-Driven Development isn&apos;t just a technical practice. It&apos;s a business strategy that pays
             dividends. While the initial investment may seem significant, the long-term benefits in cost reduction,
             faster delivery, and improved reliability make TDD one of the smartest investments a development team can
             make.
@@ -333,7 +322,7 @@ export default function TDDPost(): ReactElement {
           <p>
             The companies that embrace TDD today will be the ones leading their markets tomorrow. They&apos;ll ship
             faster, with fewer bugs, and maintain the agility needed to respond to changing market conditions. In the
-            world of software development, quality isn&apos;t just nice to have—it&apos;s a competitive advantage.
+            world of software development, quality isn&apos;t just nice to have. It&apos;s a competitive advantage.
           </p>
         </section>
 
@@ -341,9 +330,8 @@ export default function TDDPost(): ReactElement {
         <section className="callout block-gap">
           <h2 className="mb-4">Ready to Transform Your Development Process?</h2>
           <p className="mb-6">
-            At Maxwell Software Solutions, we&apos;ve helped dozens of teams implement TDD and achieve measurable
-            business results. Our{' '}
-            <Link href="/services" className="text-accent underline hover:no-underline font-medium">
+            At Maxwell Software Solutions, we help teams put TDD into practice. Our{' '}
+            <Link href="/services#engineering" className="text-accent underline hover:no-underline font-medium">
               Testing Strategy &amp; Implementation service
             </Link>{' '}
             gives your team the practices, tools, and confidence to ship reliable software from day one.
@@ -357,6 +345,8 @@ export default function TDDPost(): ReactElement {
             </ButtonLink>
           </div>
         </section>
+
+        <RelatedArticles currentSlug={SLUG} />
       </article>
     </>
   );

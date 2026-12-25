@@ -123,7 +123,7 @@
     <text x="410" y="23" font-family="sans-serif" font-size="12" font-weight="600" fill="#ababab" text-anchor="middle">Safe Refactor</text>
 
     <rect x="504" y="0" width="148" height="36" rx="18" fill="#dbb844" fill-opacity="0.1" stroke="#dbb844" stroke-opacity="0.3" stroke-width="1"/>
-    <text x="578" y="23" font-family="sans-serif" font-size="12" font-weight="600" fill="#dbb844" text-anchor="middle">Faster Delivery</text>
+    <text x="578" y="23" font-family="sans-serif" font-size="12" font-weight="600" fill="#dbb844" text-anchor="middle">Early Feedback</text>
   </g>
 
   <!-- Accent line top -->

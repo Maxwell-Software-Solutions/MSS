@@ -16,7 +16,7 @@ export const securityLt: LegalDoc = {
   meta: {
     title: 'Saugumas',
     description:
-      'Kaip pranešti Maxwell software solutions, MB apie spragą, ko tikėtis, apsauga sąžiningiems tyrėjams ir kaip saugome duomenis.',
+      'Kaip pranešti Maxwell software solutions, MB apie spragą, ko tikėtis, kokią apsaugą suteikiame sąžiningiems tyrėjams ir kaip saugome duomenis.',
   },
   sections: [
     {
@@ -25,7 +25,7 @@ export const securityLt: LegalDoc = {
       blocks: [
         {
           kind: 'p',
-          text: 'Jei manote radę saugumo problemą šioje svetainėje, rašykite adresu ' + security + ' ir pateikite pakankamai informacijos, kad galėtume ją atkartoti: paveiktą puslapį ar adresą, ką darėte, kas įvyko ir, jei turite, koncepcijos įrodymą (angl. proof of concept). Pakanka paprasto teksto. Tas pats adresas nurodytas mūsų faile [security.txt](/.well-known/security.txt).',
+          text: 'Jei manote radę saugumo problemą šioje svetainėje, rašykite adresu ' + security + ' ir pateikite pakankamai informacijos, kad galėtume ją atkartoti: paveiktą puslapį ar adresą, ką darėte, kas įvyko ir, jei turite, koncepcijos įrodymą (angl. proof of concept). Pakanka paprasto teksto. Tas pats adresas nurodytas [mūsų faile security.txt](/.well-known/security.txt).',
         },
       ],
     },
@@ -154,7 +154,7 @@ export const securityLt: LegalDoc = {
       blocks: [
         {
           kind: 'p',
-          text: 'Pranešimai apie spragas: ' + security + '. Viskas, kas susiję su asmens duomenimis: ' + privacy + '. Tą patį kontaktą nurodo mūsų [security.txt](/.well-known/security.txt).',
+          text: 'Pranešimai apie spragas: ' + security + '. Viskas, kas susiję su asmens duomenimis: ' + privacy + '. Tą patį kontaktą nurodo mūsų [failas security.txt](/.well-known/security.txt).',
         },
       ],
     },

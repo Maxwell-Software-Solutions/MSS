@@ -1,19 +1,31 @@
 'use client';
 import type { ReactElement } from 'react';
-import Link from 'next/link';
+import LocalLink from './LocalLink';
 
 import BrandLogo from './BrandLogo';
 import { CONTACT_EMAIL, CONTACT_EMAIL_MAILTO, CONTACT_PHONE, CONTACT_PHONE_TEL } from '@/app/[lang]/contact/contact.constants';
 import { useLanguage } from '@/lib/LanguageContext';
 import { COMPANY } from '@/lib/legal/company';
 
+/** The AI service pages, AI training last; each has a Lithuanian version, so LocalLink adds ?lang=lt on Lithuanian pages */
+const serviceLinks = [
+  { href: '/services/custom-ai-solutions', labelKey: 'footer.service.customAiSolutions' },
+  { href: '/services/ai-agents', labelKey: 'footer.service.aiAgents' },
+  { href: '/services/process-automation', labelKey: 'footer.service.processAutomation' },
+  { href: '/services/document-checking', labelKey: 'footer.service.documentChecking' },
+  { href: '/services/ai-strategy', labelKey: 'footer.service.aiStrategy' },
+  { href: '/services/ai-product-development', labelKey: 'footer.service.aiProductDevelopment' },
+  { href: '/services/ai-training', labelKey: 'footer.service.aiTraining' },
+];
+
 const primaryLinks = [
-  { href: '/services', label: 'Services' },
-  { href: '/case-studies', label: 'Case studies' },
-  { href: '/services#process-heading', label: 'Consulting process' },
-  { href: '/blog', label: 'Insights & articles' },
+  { href: '/services', labelKey: 'nav.services' },
+  { href: '/case-studies', labelKey: 'nav.caseStudies' },
+  { href: '/services#process-heading', labelKey: 'footer.process' },
+  { href: '/blog', labelKey: 'footer.insights' },
+  { href: '/ai-glossary', labelKey: 'footer.glossary' },
   // Our own free app; the product name is the same in both languages
-  { href: '/read-aloud-for-code', label: 'Read Aloud for Code' },
+  { href: '/read-aloud-for-code', labelKey: 'footer.readAloud' },
 ];
 
 const resourceLinks = [
@@ -39,7 +51,7 @@ export default function SiteFooter(): ReactElement {
   return (
     <footer className="border-t border-border bg-wash text-sm text-secondary" role="contentinfo">
       <div className="mx-auto max-w-6xl px-6 py-14 sm:px-10 sm:py-16">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.7fr)_repeat(2,minmax(0,1fr))]">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
           <div>
             <BrandLogo className="h-9 w-auto text-foreground" label="Maxwell Software Solutions" />
 
@@ -49,7 +61,7 @@ export default function SiteFooter(): ReactElement {
 
             <dl className="mt-8 grid gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <dt className="text-muted">Email</dt>
+                <dt className="text-muted">{t('footer.email')}</dt>
                 <dd className="mt-1">
                   <a
                     className="inline-flex min-h-11 items-center break-words font-medium text-foreground hover:text-accent lg:min-h-0"
@@ -60,7 +72,7 @@ export default function SiteFooter(): ReactElement {
                 </dd>
               </div>
               <div>
-                <dt className="text-muted">Phone</dt>
+                <dt className="text-muted">{t('footer.phone')}</dt>
                 <dd className="mt-1">
                   <a
                     className="inline-flex min-h-11 items-center font-medium text-foreground hover:text-accent lg:min-h-0"
@@ -71,39 +83,52 @@ export default function SiteFooter(): ReactElement {
                 </dd>
               </div>
               <div>
-                <dt className="text-muted">Hours</dt>
+                <dt className="text-muted">{t('footer.hoursLabel')}</dt>
                 <dd className="mt-1 text-foreground">{t('footer.hours')}</dd>
               </div>
             </dl>
           </div>
 
-          <nav aria-label="Company">
-            <p className="font-medium text-foreground">Company</p>
+          <nav aria-label={t('footer.aiServices')}>
+            <p className="font-medium text-foreground">{t('footer.aiServices')}</p>
             <ul className="mt-2 lg:mt-4 lg:space-y-3">
-              {primaryLinks.map((link) => (
+              {serviceLinks.map((link) => (
                 <li key={link.href}>
-                  <Link className={linkClass} href={link.href}>
-                    {link.label}
-                  </Link>
+                  <LocalLink className={linkClass} href={link.href}>
+                    {t(link.labelKey)}
+                  </LocalLink>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <nav aria-label="Resources">
-            <p className="font-medium text-foreground">Resources</p>
+          <nav aria-label={t('footer.company')}>
+            <p className="font-medium text-foreground">{t('footer.company')}</p>
+            <ul className="mt-2 lg:mt-4 lg:space-y-3">
+              {primaryLinks.map((link) => (
+                <li key={link.href}>
+                  <LocalLink className={linkClass} href={link.href}>
+                    {t(link.labelKey)}
+                  </LocalLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t('footer.resources')}>
+            <p className="font-medium text-foreground">{t('footer.resources')}</p>
             <ul className="mt-2 lg:mt-4 lg:space-y-3">
               {resourceLinks.map((link) => (
                 <li key={link.href}>
-                  <Link className={linkClass} href={link.href}>
+                  <LocalLink className={linkClass} href={link.href}>
                     {t(link.labelKey)}
-                  </Link>
+                  </LocalLink>
                 </li>
               ))}
             </ul>
 
             <div className="mt-8">
-              <p className="font-medium text-foreground">Connect</p>
+              <p className="font-medium text-foreground">{t('footer.connect')}</p>
               <ul className="mt-2 flex flex-col lg:mt-4 lg:gap-3">
                 {socialLinks.map((link) => (
                   <li key={link.href}>
@@ -168,16 +193,16 @@ export default function SiteFooter(): ReactElement {
           </address>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p suppressHydrationWarning>© {currentYear} Maxwell Software Solutions. All rights reserved.</p>
+            <p suppressHydrationWarning>© {currentYear} Maxwell Software Solutions. {t('footer.rights')}</p>
             <div className="flex flex-wrap gap-x-5">
               {resourceLinks.map((link) => (
-                <Link
+                <LocalLink
                   key={link.href}
                   className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-foreground lg:min-h-0 lg:min-w-0"
                   href={link.href}
                 >
                   {t(link.labelKey)}
-                </Link>
+                </LocalLink>
               ))}
             </div>
           </div>

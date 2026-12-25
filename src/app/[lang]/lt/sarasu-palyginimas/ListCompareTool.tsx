@@ -20,12 +20,12 @@ const formatNumber = new Intl.NumberFormat('lt-LT', { maximumFractionDigits: 6 }
 /** "iš 1 eilutės", "iš 5 eilučių", "iš 21 eilutės" */
 const rowsAfterIš = (count: number): string => `${count} ${count % 10 === 1 && count % 100 !== 11 ? 'eilutės' : 'eilučių'}`;
 
-/** A quantity, or a dash that screen readers announce as "nėra" */
+/** A quantity, or a hyphen that screen readers announce as "nėra" */
 function Quantity({ value }: { value: number | null }): ReactElement {
   if (value !== null) return <>{formatNumber(value)}</>;
   return (
     <>
-      <span aria-hidden="true">–</span>
+      <span aria-hidden="true">-</span>
       <span className="sr-only">nėra</span>
     </>
   );

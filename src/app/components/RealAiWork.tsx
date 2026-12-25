@@ -3,8 +3,7 @@
 import type { ReactElement } from 'react';
 import Rail from './Rail';
 import SageLogo from './SageLogo';
-import { LineIcon } from './ui';
-import type { LineIconName } from './ui';
+import { LineIcon, type LineIconName } from './ui/LineIcon';
 import { useLanguage } from '@/lib/LanguageContext';
 // The rail rules for phones live in home.css, and this section also appears on the case studies page.
 // A relative path: Jest maps the "@/" alias before its stylesheet stub, so only relative CSS imports are stubbed.

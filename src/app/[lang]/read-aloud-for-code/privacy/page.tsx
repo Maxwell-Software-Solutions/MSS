@@ -1,17 +1,15 @@
 import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
 import LegalDocument from '@/app/components/legal/LegalDocument';
-import { LEGAL_DOCS } from '@/lib/legal';
 import { pageLanguage } from '@/lib/legal/language';
-import { PAGES } from '@/lib/seo/data';
+import { generateMetadata as genMeta } from '@/lib/seo/utils';
 
 interface PageProps {
   params: Promise<{ lang: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { title, description } = LEGAL_DOCS.readAloudPrivacy[pageLanguage((await params).lang)].meta;
-  return { title, description, alternates: { canonical: PAGES.readAloudPrivacy!.canonical } };
+  return genMeta('readAloudPrivacy', (await params).lang);
 }
 
 /** The app's own privacy policy, the address the Microsoft Store listing links to. */

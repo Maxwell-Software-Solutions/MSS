@@ -99,6 +99,9 @@
   .item h3 + p,
   .item h2 + p { margin-top: var(--space-2); }
   .item p { color: var(--color-text-secondary); }
+  .item h3 a { color: inherit; text-decoration: none; }
+  .item h3 a:hover,
+  .item h3 a:focus-visible { text-decoration: underline; }
   .item-icon {
     display: block;
     width: 1.5rem;
@@ -523,8 +526,17 @@
 
   /* ---- Tables ---- */
   .table-scroll { overflow-x: auto; }
+  /* In posts, a soft shadow at an edge where the table goes on, so a phone shows that it scrolls. The covers move with
+     the table and hide each shadow at its end; post tables sit on the page background, which the covers match. */
+  .prose-flow .table-scroll {
+    background:
+      linear-gradient(to right, var(--color-background) 40%, transparent) left / 2.5rem 100% no-repeat local,
+      linear-gradient(to left, var(--color-background) 40%, transparent) right / 2.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--color-text) 22%, transparent), transparent) left / 0.875rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--color-text) 22%, transparent), transparent) right / 0.875rem 100% no-repeat scroll;
+  }
   .table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
-  .table th {
+  .table thead :is(th, td) {
     padding: 0 var(--space-5) var(--space-3) 0;
     border-bottom: 1px solid var(--color-border-strong);
     font-size: 0.875rem;
@@ -538,10 +550,29 @@
     vertical-align: top;
     color: var(--color-text-secondary);
   }
+  .table tbody th {
+    padding: var(--space-4) var(--space-5) var(--space-4) 0;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+    text-align: left;
+    font-weight: 500;
+    color: var(--color-text);
+  }
   .table td:first-child { font-weight: 500; color: var(--color-text); }
   .table :is(th, td):last-child { padding-right: 0; }
   .table :is(th, td).is-featured { color: var(--color-accent); }
   .table-wide { min-width: 38rem; }
+
+  /* On a phone each row stands on its own, with the column's name before each value; an empty cell is left out */
+  @media (max-width: 639px) {
+    .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .table-stack :is(tbody, tr, td) { display: block; }
+    .table-stack tr { padding-block: var(--space-4); border-bottom: 1px solid var(--color-border-strong); }
+    .table-stack td { padding: 0; border: 0; }
+    .table-stack td + td { margin-top: var(--space-2); }
+    .table-stack td:empty { display: none; }
+    .table-stack td::before { content: attr(data-label) ': '; font-weight: 400; color: var(--color-muted); }
+  }
 
   /* ---- Mid-page call to action. The closing one is the full-width .band ---- */
   .callout {
@@ -571,7 +602,7 @@
     .band-split > .band-actions { margin-top: 0; }
   }
 
-  /* ---- Footer: below desktop the two link lists sit side by side ---- */
+  /* ---- Footer: below desktop the link lists sit two side by side ---- */
   @media (max-width: 1023px) {
     footer[role="contentinfo"] > div > .grid:first-child {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -625,6 +656,16 @@
     font-size: 0.875rem;
     color: var(--color-muted);
   }
+  /* Byline link: underlined, so it stands out from the meta line by more than colour */
+  .article-meta a {
+    color: var(--color-text-secondary);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--transition-base);
+  }
+  .article-meta a:hover { color: var(--color-accent); }
   .article-art { aspect-ratio: 1200 / 630; margin-bottom: var(--head-gap); }
   .article-art-wide { aspect-ratio: 3 / 1; margin-bottom: var(--head-gap); }
 
@@ -634,9 +675,14 @@
   .toc li + li { margin-top: var(--space-1); }
   .toc a { color: var(--color-text-secondary); text-decoration: none; transition: color var(--transition-base); }
   .toc a:hover { color: var(--color-accent); }
+  /* Related reading at the end of a post: the contents list's look, last thing in the article. Its own top margin
+     (the space .prose-flow gives a section after a section), so it keeps that space after a plain list too. */
+  .toc.related-reading { margin-top: var(--space-8); margin-bottom: 0; }
 
   @media (min-width: 640px) {
     .toc-columns { column-count: 2; column-gap: var(--column-gap); }
+    /* A contents item never starts in one column and ends in the other */
+    .toc-columns > li { break-inside: avoid; }
   }
 
   .alert {
@@ -668,6 +714,8 @@
     color: var(--color-text);
   }
   .prose-flow :where(h4) { margin-top: var(--space-5); margin-bottom: var(--space-2); color: var(--color-text); font-weight: 500; }
+  /* A sub-heading straight under an h2 is an h3 (no skipped level) that keeps the h4 look */
+  .prose-flow :where(h3.subhead) { margin-top: var(--space-5); margin-bottom: var(--space-2); font-size: 1rem; line-height: 1.4; letter-spacing: -0.015em; font-weight: 500; color: var(--color-text); }
   .prose-flow :where(p, ul, ol) { max-width: 33em; }
   .prose-flow :where(p + p, p + ul, p + ol, ul + p, ol + p) { margin-top: var(--space-4); }
   .prose-flow :where(ul) { padding-left: 1.25rem; list-style: disc; }

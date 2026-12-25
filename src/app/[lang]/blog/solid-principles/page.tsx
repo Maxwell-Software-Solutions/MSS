@@ -1,61 +1,38 @@
-import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import ArticleStructuredData from '@/app/components/ArticleStructuredData';
+import Link from '@/app/components/IntentLink';
+import RelatedArticles from '@/app/components/RelatedArticles';
 import StructuredData from '@/app/components/StructuredData';
-import { generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { generateBlogPostingSchema, generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { generateBlogMetadata } from '@/lib/seo/utils';
 import { ButtonLink } from '@/app/components/ui';
+import { ArticleHeader, ArtImage } from '@/app/components/ui/BlogPostLayout';
+import { postByline } from '../post-byline';
 
-export const metadata: Metadata = {
-  title: 'SOLID Principles: The Foundation of Clean Code',
-  description:
-    'Master the five SOLID principles that form the foundation of clean, maintainable, and scalable software architecture.',
-  alternates: {
-    canonical: '/blog/solid-principles',
-  },
-};
+const SLUG = 'solid-principles';
+
+export const metadata = generateBlogMetadata(SLUG);
 
 export default function SOLIDPrinciplesPost(): ReactElement {
   const breadcrumb = generateBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Blog', url: '/blog' },
-    { name: 'SOLID Principles', url: '/blog/solid-principles' },
+    { name: 'SOLID Principles', url: `/blog/${SLUG}` },
   ]);
   return (
     <>
-      <StructuredData schema={breadcrumb} />
-      <ArticleStructuredData
-        title="SOLID Principles: The Foundation of Clean Code"
-        description="Master the five SOLID principles that form the foundation of clean, maintainable, and scalable software architecture."
-        datePublished="2024-12-19"
-        imageUrl="https://www.maxwellsoftwaresolutions.com/images/blog/solid-principles-hero.svg"
-      />
-      <article className="article prose-flow">
-        {/* Header */}
-        <header className="article-head">
-          <nav>
-            <Link href="/blog" className="article-back">
-              ← Back to Insights
-            </Link>
-          </nav>
-          <h1>SOLID Principles: The Foundation of Clean Code</h1>
-          <div className="article-meta">
-            <time dateTime="2024-12-19">December 19, 2024</time>
-            <span>•</span>
-            <span>8 min read</span>
-            <span>•</span>
-            <span>Software Architecture</span>
-          </div>
-        </header>
+      <StructuredData schema={[breadcrumb, generateBlogPostingSchema(SLUG)]} />
+      <article className="article prose-flow" lang="en">
+        <ArticleHeader
+          title="SOLID Principles: The Foundation of Clean Code"
+          {...postByline(SLUG)}
+          category="Software Architecture"
+        />
 
         {/* Hero Image */}
         <div className="art article-art">
-          <Image
+          <ArtImage
             src="/images/blog/solid-principles-hero.svg"
             alt="SOLID Principles illustration showing five interconnected building blocks"
-            fill
-            className="object-cover"
             priority
           />
         </div>
@@ -161,11 +138,9 @@ export default function SOLIDPrinciplesPost(): ReactElement {
                 </div>
               </div>
               <div className="art relative h-64">
-                <Image
+                <ArtImage
                   src="/images/blog/srp-illustration.svg"
                   alt="Single Responsibility Principle showing one class with one responsibility"
-                  fill
-                  className="object-cover"
                 />
               </div>
             </div>
@@ -176,11 +151,9 @@ export default function SOLIDPrinciplesPost(): ReactElement {
             <h2 className="mb-6">2. Open/Closed Principle (OCP)</h2>
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div className="art relative h-64 order-2 lg:order-1">
-                <Image
+                <ArtImage
                   src="/images/blog/ocp-illustration.svg"
                   alt="Open/Closed Principle showing extension without modification"
-                  fill
-                  className="object-cover"
                 />
               </div>
               <div className="order-1 lg:order-2">
@@ -225,11 +198,9 @@ export default function SOLIDPrinciplesPost(): ReactElement {
                 </div>
               </div>
               <div className="art relative h-64">
-                <Image
+                <ArtImage
                   src="/images/blog/lsp-illustration.svg"
                   alt="Liskov Substitution Principle showing proper inheritance hierarchy"
-                  fill
-                  className="object-cover"
                 />
               </div>
             </div>
@@ -240,11 +211,9 @@ export default function SOLIDPrinciplesPost(): ReactElement {
             <h2 className="mb-6">4. Interface Segregation Principle (ISP)</h2>
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div className="art relative h-64 order-2 lg:order-1">
-                <Image
+                <ArtImage
                   src="/images/blog/isp-illustration.svg"
                   alt="Interface Segregation Principle showing focused interfaces"
-                  fill
-                  className="object-cover"
                 />
               </div>
               <div className="order-1 lg:order-2">
@@ -292,11 +261,9 @@ export default function SOLIDPrinciplesPost(): ReactElement {
                 </div>
               </div>
               <div className="art relative h-64">
-                <Image
+                <ArtImage
                   src="/images/blog/dip-illustration.svg"
                   alt="Dependency Inversion Principle showing abstraction layers"
-                  fill
-                  className="object-cover"
                 />
               </div>
             </div>
@@ -346,13 +313,13 @@ export default function SOLIDPrinciplesPost(): ReactElement {
         <section>
           <h2 className="mb-6">Conclusion</h2>
           <p className="mb-4">
-            SOLID principles are not just theoretical concepts—they&apos;re practical guidelines that help developers
+            SOLID principles are not just theoretical concepts. They&apos;re practical guidelines that help developers
             write better code. While it may take time to master these principles, the investment pays off in the long
             run with more maintainable, scalable, and robust software.
           </p>
           <p>
             Remember, these principles are meant to guide your design decisions, not to be followed rigidly. The goal is
-            to create code that&apos;s easy to understand, modify, and extend—code that your future self and your
+            to create code that&apos;s easy to understand, modify, and extend: code that your future self and your
             teammates will thank you for.
           </p>
         </section>
@@ -362,10 +329,10 @@ export default function SOLIDPrinciplesPost(): ReactElement {
           <h2 className="mb-4">Ready to Improve Your Code Quality?</h2>
           <p className="mb-6">
             At Maxwell Software Solutions, we specialize in helping teams write cleaner, more maintainable code. Our{' '}
-            <Link href="/services" className="link font-medium">
+            <Link href="/services/code-audit" className="link font-medium">
               Code Quality Audit service
             </Link>{' '}
-            identifies SOLID violations, technical debt, and architectural issues — with actionable recommendations your
+            identifies SOLID violations, technical debt, and architectural issues, with actionable recommendations your
             team can implement immediately.
           </p>
           <div className="band-actions">
@@ -377,6 +344,8 @@ export default function SOLIDPrinciplesPost(): ReactElement {
             </ButtonLink>
           </div>
         </section>
+
+        <RelatedArticles currentSlug={SLUG} />
       </article>
     </>
   );

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
 
 type ButtonLinkVariant = 'accent' | 'ghost' | 'secondary';

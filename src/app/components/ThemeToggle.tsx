@@ -2,6 +2,18 @@
 
 import type { ReactElement } from 'react';
 import { useTheme } from '@/hooks/useTheme';
+import { useLanguage } from '@/lib/LanguageContext';
+
+/** Labels in the page language, so the Lithuanian pages carry no English text. */
+const LABELS = {
+  en: { loading: 'Toggle theme', loadingText: 'Loading theme...', toLight: 'Switch to light theme', toDark: 'Switch to dark theme' },
+  lt: {
+    loading: 'Keisti temą',
+    loadingText: 'Įkeliama tema...',
+    toLight: 'Perjungti į šviesią temą',
+    toDark: 'Perjungti į tamsią temą',
+  },
+} as const;
 
 /**
  * Theme toggle button component
@@ -10,6 +22,7 @@ import { useTheme } from '@/hooks/useTheme';
  */
 export default function ThemeToggle(): ReactElement {
   const { theme, toggleTheme, mounted } = useTheme();
+  const labels = LABELS[useLanguage().language === 'lt' ? 'lt' : 'en'];
 
   // Prevent hydration mismatch by not rendering until mounted
   if (!mounted) {
@@ -17,16 +30,17 @@ export default function ThemeToggle(): ReactElement {
       <button
         type="button"
         className="theme-toggle"
-        aria-label="Toggle theme"
+        aria-label={labels.loading}
         disabled
         style={{ opacity: 0, pointerEvents: 'none' }}
       >
-        <span className="sr-only">Loading theme...</span>
+        <span className="sr-only">{labels.loadingText}</span>
       </button>
     );
   }
 
   const isDark = theme === 'dark';
+  const label = isDark ? labels.toLight : labels.toDark;
 
   return (
     <button
@@ -34,10 +48,10 @@ export default function ThemeToggle(): ReactElement {
       className="theme-toggle"
       onClick={toggleTheme}
       aria-pressed={isDark}
-      aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
-      title={`Switch to ${isDark ? 'light' : 'dark'} theme`}
+      aria-label={label}
+      title={label}
     >
-      <span className="sr-only">{isDark ? 'Switch to light theme' : 'Switch to dark theme'}</span>
+      <span className="sr-only">{label}</span>
 
       {/* Sun icon for dark mode (clicking shows light) */}
       <svg

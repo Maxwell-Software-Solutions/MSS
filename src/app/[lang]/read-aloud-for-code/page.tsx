@@ -10,7 +10,13 @@ import { generateMetadata as genMeta } from '@/lib/seo/utils';
 const PAGE = PAGES.readAloudForCode!;
 const PAGE_URL = `${SITE_CONFIG.url}${PAGE.canonical}`;
 
-export const metadata: Metadata = genMeta('readAloudForCode');
+interface PageProps {
+  params: Promise<{ lang: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  return genMeta('readAloudForCode', (await params).lang);
+}
 
 export default function Page(): ReactElement {
   const breadcrumb = generateBreadcrumbSchema([

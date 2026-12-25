@@ -4,8 +4,10 @@ import { memo, useEffect, useRef, useState, type ReactElement } from 'react';
 import Link from 'next/link';
 import CalendlyCTA from '../CalendlyCTA';
 import { useLanguage } from '@/lib/LanguageContext';
+import { localizedHref } from '@/lib/localize';
 import { POSTER_VIEWBOX, ribbonPosterLines } from './ribbon';
 import type { RibbonHandle } from './ribbonRenderer';
+import { whenPageSettled } from './whenPageSettled';
 import './hero.css';
 
 const posterLines = ribbonPosterLines();
@@ -49,7 +51,7 @@ const RibbonPoster = memo(function RibbonPoster(): ReactElement {
 });
 
 export default function HeroStage(): ReactElement {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const stageRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const copyRef = useRef<HTMLDivElement | null>(null);
@@ -102,8 +104,7 @@ export default function HeroStage(): ReactElement {
     const onMotionChange = (): void => ribbonRef.current?.setReduced(motion.matches);
     motion.addEventListener?.('change', onMotionChange);
 
-    // after first paint: the page is complete without this, so nothing waits on it
-    const boot = window.setTimeout(() => {
+    const boot = (): void => {
       import('./ribbonRenderer')
         .then(({ startRibbon }) => {
           if (cancelled) return;
@@ -123,11 +124,15 @@ export default function HeroStage(): ReactElement {
           ribbon.setPaused(pausedRef.current);
         })
         .catch(showPoster);
-    }, 0);
+    };
+
+    // once the page has loaded, its first picture is on screen and the browser is idle: the poster already shows the same
+    // picture, so nothing waits on the live lines, and they never compete with that first picture
+    const cancelBoot = whenPageSettled(boot);
 
     return () => {
       cancelled = true;
-      window.clearTimeout(boot);
+      cancelBoot();
       motion.removeEventListener?.('change', onMotionChange);
       observer.disconnect();
       root.removeAttribute('data-hero-passed');
@@ -150,10 +155,10 @@ export default function HeroStage(): ReactElement {
             <span className="hero-lede-short">{t('hero.subtitle.short')}</span>
           </p>
           <div className="hero-actions flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="btn btn-accent btn-lg">
+            <Link href={localizedHref('/contact', language)} className="btn btn-accent btn-lg">
               {t('hero.cta.primary')}
             </Link>
-            <Link href="/services" className="btn hero-btn-quiet btn-lg">
+            <Link href={localizedHref('/services', language)} className="btn hero-btn-quiet btn-lg">
               {t('hero.cta.secondary')}
             </Link>
           </div>

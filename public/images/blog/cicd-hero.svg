@@ -120,19 +120,19 @@
     </g>
   </g>
 
-  <!-- Stats row -->
+  <!-- The delivery metrics the post says to track (DORA), no figures -->
   <g transform="translate(60, 450)">
     <rect x="0" y="0" width="180" height="60" rx="10" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.06"/>
-    <text x="20" y="26" font-family="sans-serif" font-size="22" font-weight="800" fill="#d7b030">99.8%</text>
-    <text x="20" y="46" font-family="sans-serif" font-size="12" fill="#a6a6a6">Deployment success</text>
+    <text x="20" y="26" font-family="sans-serif" font-size="22" font-weight="800" fill="#d7b030">Frequency</text>
+    <text x="20" y="46" font-family="sans-serif" font-size="12" fill="#a6a6a6">How often you deploy</text>
 
     <rect x="210" y="0" width="180" height="60" rx="10" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.06"/>
-    <text x="230" y="26" font-family="sans-serif" font-size="22" font-weight="800" fill="#ababab">4 min</text>
-    <text x="230" y="46" font-family="sans-serif" font-size="12" fill="#a6a6a6">Avg pipeline time</text>
+    <text x="230" y="26" font-family="sans-serif" font-size="22" font-weight="800" fill="#ababab">Lead time</text>
+    <text x="230" y="46" font-family="sans-serif" font-size="12" fill="#a6a6a6">Commit to production</text>
 
     <rect x="420" y="0" width="180" height="60" rx="10" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.06"/>
-    <text x="440" y="26" font-family="sans-serif" font-size="22" font-weight="800" fill="#dbb844">12×</text>
-    <text x="440" y="46" font-family="sans-serif" font-size="12" fill="#a6a6a6">Daily deploys</text>
+    <text x="440" y="26" font-family="sans-serif" font-size="22" font-weight="800" fill="#dbb844">Failure rate</text>
+    <text x="440" y="46" font-family="sans-serif" font-size="12" fill="#a6a6a6">Deploys that fail</text>
   </g>
 
   <!-- Accent line top -->

@@ -2,7 +2,7 @@ import { existsSync } from 'fs';
 import { join } from 'path';
 import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import Page, { metadata } from './page';
+import Page, { generateMetadata } from './page';
 import ReadAloudPage from './ReadAloudPage';
 import PrivacyPage from './privacy/page';
 import { DEMO_VIDEO, MICROSOFT_STORE_URL, PRIVACY_PATH, READ_ALOUD_CONTENT, STORE_BADGE } from './content';
@@ -40,9 +40,10 @@ function stringsOf(value: unknown): string[] {
 }
 
 describe('Read Aloud for Code page', () => {
-  it('has its own address, a short title and description, and is in the sitemap', () => {
+  it('has its own address, a short title and description, and is in the sitemap', async () => {
     expect(PAGES.readAloudForCode?.canonical).toBe(PATH);
-    expect(metadata.alternates?.canonical).toBe(PATH);
+    const metadata = await generateMetadata({ params: Promise.resolve({ lang: 'en' }) });
+    expect(String(metadata.alternates?.canonical).endsWith(PATH)).toBe(true);
     expect(PAGES.readAloudForCode!.title.length).toBeLessThanOrEqual(60);
     expect(PAGES.readAloudForCode!.description.length).toBeLessThanOrEqual(160);
     const urls = sitemap().map((entry) => entry.url);
@@ -178,7 +179,7 @@ describe('Read Aloud for Code privacy policy', () => {
     const claude = within(document.getElementById('claude-code') as HTMLElement);
     expect(claude.getByText(/backup copy/)).toBeInTheDocument();
     expect(claude.getByText('Disconnect from Claude Code')).toBeInTheDocument();
-    expect(within(document.getElementById('stored') as HTMLElement).getAllByRole('row')).toHaveLength(5);
+    expect(within(document.getElementById('stored') as HTMLElement).getAllByRole('row')).toHaveLength(6);
   });
 
   it('gives the contact address', async () => {

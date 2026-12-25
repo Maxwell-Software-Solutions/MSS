@@ -1,74 +1,38 @@
-import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { Alert, ButtonLink } from '@/app/components/ui';
-import dynamic from 'next/dynamic';
-import ArticleStructuredData from '@/app/components/ArticleStructuredData';
+import { ArticleHeader, ArtImage } from '@/app/components/ui/BlogPostLayout';
+import RelatedArticles from '@/app/components/RelatedArticles';
 import StructuredData from '@/app/components/StructuredData';
-import { generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { generateBlogPostingSchema, generateBreadcrumbSchema } from '@/lib/seo/structured-data';
+import { generateBlogMetadata } from '@/lib/seo/utils';
+import { postByline } from '../post-byline';
 
-// Defer large lower-page sections to reduce TTFB / initial JS
-const RefactoringStrategies = dynamic(() => import('./sections/RefactoringStrategies'), { ssr: true });
-const StepByStepProcess = dynamic(() => import('./sections/StepByStepProcess'), { ssr: true });
-const ToolsAndTechniques = dynamic(() => import('./sections/ToolsAndTechniques'), { ssr: true });
-const CommonPitfalls = dynamic(() => import('./sections/CommonPitfalls'), { ssr: true });
-const MeasuringSuccess = dynamic(() => import('./sections/MeasuringSuccess'), { ssr: true });
-const CaseStudies = dynamic(() => import('./sections/CaseStudies'), { ssr: true });
+const SLUG = 'refactoring-legacy-code';
 
-export const metadata: Metadata = {
-  title: 'Refactoring Legacy Code: Where to Start',
-  description:
-    'Learn proven strategies for refactoring legacy code, reducing technical debt, and improving software maintainability. Expert tips for modernizing old codebases.',
-  keywords:
-    'refactoring legacy code, technical debt, software modernization, code quality, software maintenance, legacy system upgrade, software refactoring, code improvement',
-  alternates: {
-    canonical: '/blog/refactoring-legacy-code',
-  },
-};
+export const metadata = generateBlogMetadata(SLUG);
 
 export default function RefactoringLegacyCodePost(): ReactElement {
   const breadcrumb = generateBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Blog', url: '/blog' },
-    { name: 'Refactoring Legacy Code', url: '/blog/refactoring-legacy-code' },
+    { name: 'Refactoring Legacy Code', url: `/blog/${SLUG}` },
   ]);
   return (
     <>
-      <StructuredData schema={breadcrumb} />
-      <ArticleStructuredData
-        title="Refactoring Legacy Code: Complete Guide to Modernizing Your Software Architecture"
-        description="Learn proven strategies for refactoring legacy code, reducing technical debt, and improving software maintainability. Expert tips for modernizing old codebases."
-        datePublished="2024-12-19"
-        imageUrl="https://www.maxwellsoftwaresolutions.com/images/blog/refactoring-legacy-code.svg"
-      />
-      <article className="article prose-flow">
-        {/* Header */}
-        <header className="article-head">
-          <nav>
-            <Link href="/blog" className="article-back">
-              ← Back to Insights
-            </Link>
-          </nav>
-          <h1>
-            Refactoring Legacy Code: Complete Guide to Modernizing Your Software Architecture
-          </h1>
-          <div className="article-meta">
-            <time dateTime="2024-12-19">December 19, 2024</time>
-            <span>•</span>
-            <span>12 min read</span>
-            <span>•</span>
-            <span>Software Modernization</span>
-          </div>
-        </header>
+      <StructuredData schema={[breadcrumb, generateBlogPostingSchema(SLUG)]} />
+      <article className="article prose-flow" lang="en">
+        <ArticleHeader
+          title="Refactoring Legacy Code: Complete Guide to Modernizing Your Software Architecture"
+          {...postByline(SLUG)}
+          category="Software Modernization"
+        />
 
         {/* Hero Image */}
         <div className="art article-art">
-          <Image
+          <ArtImage
             src="/images/blog/refactoring-legacy-code.svg"
             alt="Legacy code refactoring showing transformation from old to new architecture"
-            fill
-            className="object-cover"
             priority
           />
         </div>
@@ -80,44 +44,68 @@ export default function RefactoringLegacyCodePost(): ReactElement {
             <ul className="list-none space-y-2 pl-0">
               <li>
                 <a href="#what-is-legacy-code" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • What is Legacy Code?
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    What is Legacy Code?
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#technical-debt" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Understanding Technical Debt
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Understanding Technical Debt
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#refactoring-strategies" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Refactoring Strategies
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Refactoring Strategies
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#step-by-step-process" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Step-by-Step Process
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Step-by-Step Process
+                  </span>
                 </a>
               </li>
             </ul>
             <ul className="list-none space-y-2 pl-0">
               <li>
                 <a href="#tools-and-techniques" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Tools and Techniques
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Tools and Techniques
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#common-pitfalls" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Common Pitfalls
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Common Pitfalls
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#measuring-success" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Measuring Success
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Measuring Success
+                  </span>
                 </a>
               </li>
               <li>
                 <a href="#case-studies" className="text-secondary no-underline transition-colors hover:text-accent">
-                  • Worked Example
+                  <span>
+                    <span aria-hidden="true">• </span>
+                    Worked Example
+                  </span>
                 </a>
               </li>
             </ul>
@@ -135,8 +123,11 @@ export default function RefactoringLegacyCodePost(): ReactElement {
           </p>
           <p>
             In this comprehensive guide, we&apos;ll explore proven strategies for refactoring legacy code, reducing
-            technical debt, and modernizing your software architecture. Whether you&apos;re dealing with a 10-year-old
-            monolith or a system that&apos;s grown beyond its original design, these techniques will help you transform
+            technical debt, and modernizing your software architecture. Whether you&apos;re dealing with a 10-year-old{' '}
+            <Link href="/blog/microservices-architecture" className="link">
+              monolith
+            </Link>{' '}
+            or a system that&apos;s grown beyond its original design, these techniques will help you transform
             your codebase into a maintainable, scalable foundation for future growth.
           </p>
         </section>
@@ -175,18 +166,18 @@ export default function RefactoringLegacyCodePost(): ReactElement {
               <div className="space-y-4">
                 <Alert variant="info" icon="🚨" title="Red Flags">
                   <ul className="list-none pl-0 space-y-1">
-                    <li>• Developers afraid to make changes</li>
-                    <li>• Simple features take weeks to implement</li>
-                    <li>• Frequent production bugs and hotfixes</li>
-                    <li>• High turnover in development team</li>
+                    <li><span aria-hidden="true">• </span>Developers afraid to make changes</li>
+                    <li><span aria-hidden="true">• </span>Simple features take weeks to implement</li>
+                    <li><span aria-hidden="true">• </span>Frequent production bugs and hotfixes</li>
+                    <li><span aria-hidden="true">• </span>High turnover in development team</li>
                   </ul>
                 </Alert>
                 <Alert variant="warning" icon="⚠️" title="Warning Signs">
                   <ul className="list-none pl-0 space-y-1">
-                    <li>• Code reviews take longer than coding</li>
-                    <li>• New team members struggle to onboard</li>
-                    <li>• Deployment frequency decreasing</li>
-                    <li>• Technical debt discussions in every sprint</li>
+                    <li><span aria-hidden="true">• </span>Code reviews take longer than coding</li>
+                    <li><span aria-hidden="true">• </span>New team members struggle to onboard</li>
+                    <li><span aria-hidden="true">• </span>Deployment frequency decreasing</li>
+                    <li><span aria-hidden="true">• </span>Technical debt discussions in every sprint</li>
                   </ul>
                 </Alert>
               </div>
@@ -198,7 +189,7 @@ export default function RefactoringLegacyCodePost(): ReactElement {
         <section id="technical-debt">
           <h2 className="mb-6">Understanding Technical Debt: The Hidden Cost of Legacy Code</h2>
           <p className="mb-6">
-            Technical debt is like financial debt—it accumulates interest over time. Every shortcut taken, every hack
+            Technical debt is like financial debt: it accumulates interest over time. Every shortcut taken, every hack
             implemented, and every outdated pattern left in place makes future development more expensive and
             time-consuming.
           </p>
@@ -254,7 +245,7 @@ export default function RefactoringLegacyCodePost(): ReactElement {
 
         </section>
 
-        {/* Refactoring Strategies (dynamically loaded below for code splitting) */}
+        {/* Refactoring Strategies */}
         <section id="refactoring-strategies">
           <h2 className="mb-6">Proven Refactoring Strategies for Legacy Code</h2>
 
@@ -327,7 +318,7 @@ export default function RefactoringLegacyCodePost(): ReactElement {
           </div>
         </section>
 
-        {/* Step-by-Step Process (dynamic) */}
+        {/* Step-by-Step Process */}
         <section id="step-by-step-process">
           <h2 className="mb-6">Step-by-Step Refactoring Process</h2>
 
@@ -339,7 +330,11 @@ export default function RefactoringLegacyCodePost(): ReactElement {
               <div>
                 <h3 className="mb-2">Assessment and Planning</h3>
                 <p className="mb-3">
-                  Before starting any refactoring work, thoroughly assess your codebase and create a comprehensive plan.
+                  Before starting any refactoring work, thoroughly{' '}
+                  <Link href="/services/code-audit" className="link">
+                    assess your codebase
+                  </Link>{' '}
+                  and create a comprehensive plan.
                 </p>
                 <ul className="space-y-1 text-sm">
                   <li>Run code quality analysis tools (SonarQube, CodeClimate)</li>
@@ -406,7 +401,7 @@ export default function RefactoringLegacyCodePost(): ReactElement {
           </div>
         </section>
 
-        {/* Tools and Techniques (dynamic) */}
+        {/* Tools and Techniques */}
         <section id="tools-and-techniques">
           <h2 className="mb-6">Essential Tools and Techniques for Code Refactoring</h2>
 
@@ -463,7 +458,7 @@ export default function RefactoringLegacyCodePost(): ReactElement {
           </div>
         </section>
 
-        {/* Common Pitfalls (dynamic) */}
+        {/* Common Pitfalls */}
         <section id="common-pitfalls">
           <h2 className="mb-6">Common Pitfalls and How to Avoid Them</h2>
 
@@ -503,13 +498,14 @@ export default function RefactoringLegacyCodePost(): ReactElement {
           </div>
         </section>
 
-        {/* Measuring Success (dynamic) */}
+        {/* Measuring Success */}
         <section id="measuring-success">
           <h2 className="mb-6">Measuring Refactoring Success</h2>
 
           <p className="mb-6">
             To justify continued investment in refactoring, you need to measure and track the impact of your efforts.
-            Here are the key metrics to monitor:
+            Here are the key metrics to monitor. The targets below are examples; set your own from where your team is
+            today.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -559,7 +555,7 @@ export default function RefactoringLegacyCodePost(): ReactElement {
           </div>
         </section>
 
-        {/* Case Studies (dynamic) */}
+        {/* Worked Example */}
         <section id="case-studies">
           <h2 className="mb-6">A Worked Refactoring Example</h2>
 
@@ -574,10 +570,10 @@ export default function RefactoringLegacyCodePost(): ReactElement {
                     outages, slow performance, and difficulty adding new features.
                   </p>
                   <ul className="list-none pl-0 text-sm space-y-2">
-                    <li>• Slow page loads during peak traffic</li>
-                    <li>• Production outages every month</li>
-                    <li>• New features take months to implement</li>
-                    <li>• High developer turnover due to frustration</li>
+                    <li><span aria-hidden="true">• </span>Slow page loads during peak traffic</li>
+                    <li><span aria-hidden="true">• </span>Production outages every month</li>
+                    <li><span aria-hidden="true">• </span>New features take months to implement</li>
+                    <li><span aria-hidden="true">• </span>High developer turnover due to frustration</li>
                   </ul>
                 </div>
                 <div>
@@ -586,38 +582,30 @@ export default function RefactoringLegacyCodePost(): ReactElement {
                     A comprehensive refactoring strategy built on the Strangler Fig pattern.
                   </p>
                   <ul className="list-none pl-0 text-sm space-y-2">
-                    <li>• Extract payment processing into a microservice</li>
-                    <li>• Refactor database queries and add caching</li>
-                    <li>• Put a comprehensive testing strategy in place</li>
-                    <li>• Migrate legacy components gradually</li>
+                    <li><span aria-hidden="true">• </span>Extract payment processing into a microservice</li>
+                    <li><span aria-hidden="true">• </span>Refactor database queries and add caching</li>
+                    <li><span aria-hidden="true">• </span>Put a comprehensive testing strategy in place</li>
+                    <li><span aria-hidden="true">• </span>Migrate legacy components gradually</li>
                   </ul>
                 </div>
               </div>
               <Alert variant="success" icon="📊" title="What to Expect Over the Following Year">
                 <ul className="list-none pl-0 text-sm space-y-2">
-                  <li>• Faster page loads, because the hot paths are measured and cached</li>
-                  <li>• Far fewer production outages, because the riskiest code now has tests</li>
-                  <li>• Quicker feature delivery, because new work lands in the extracted services</li>
-                  <li>• Lower running costs, because the platform does less wasted work</li>
+                  <li><span aria-hidden="true">• </span>Faster page loads, because the hot paths are measured and cached</li>
+                  <li><span aria-hidden="true">• </span>Far fewer production outages, because the riskiest code now has tests</li>
+                  <li><span aria-hidden="true">• </span>Quicker feature delivery, because new work lands in the extracted services</li>
+                  <li><span aria-hidden="true">• </span>Lower running costs, because the platform does less wasted work</li>
                 </ul>
               </Alert>
             </div>
           </div>
         </section>
 
-        {/* Inject dynamically split sections at end for now (demo). In a real refactor, original inline content would be removed. */}
-        <RefactoringStrategies />
-        <StepByStepProcess />
-        <ToolsAndTechniques />
-        <CommonPitfalls />
-        <MeasuringSuccess />
-        <CaseStudies />
-
         {/* Conclusion */}
         <section>
           <h2 className="mb-6">The Path Forward: Building a Maintainable Future</h2>
           <p className="mb-4">
-            Refactoring legacy code is not just a technical exercise—it&apos;s an investment in your team&apos;s
+            Refactoring legacy code is not just a technical exercise. It&apos;s an investment in your team&apos;s
             productivity, your product&apos;s reliability, and your business&apos;s ability to compete in an
             ever-changing market. While the journey may seem daunting, the rewards are substantial and measurable.
           </p>
@@ -634,10 +622,10 @@ export default function RefactoringLegacyCodePost(): ReactElement {
           <p className="mb-6">
             At Maxwell Software Solutions, we specialize in helping teams modernize legacy systems and build
             maintainable, scalable software architectures. Our{' '}
-            <Link href="/services" className="text-accent underline hover:no-underline font-medium">
+            <Link href="/services#engineering" className="text-accent underline hover:no-underline font-medium">
               Technical Debt Reduction service
             </Link>{' '}
-            uses systematic refactoring techniques to transform legacy codebases safely — while keeping your production
+            uses systematic refactoring techniques to transform legacy codebases safely, while keeping your production
             systems running.
           </p>
           <div className="band-actions">
@@ -649,6 +637,8 @@ export default function RefactoringLegacyCodePost(): ReactElement {
             </ButtonLink>
           </div>
         </section>
+
+        <RelatedArticles currentSlug={SLUG} />
       </article>
     </>
   );

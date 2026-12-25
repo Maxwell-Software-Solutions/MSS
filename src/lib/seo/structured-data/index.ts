@@ -7,12 +7,18 @@ export { generateOrganizationSchema, generateLocalBusinessSchema } from './organ
 
 export { generateWebSiteSchema } from './website';
 
-export { generateProfessionalServiceSchema } from './professional-service';
+export { generateWebPageSchema, type WebPageSchemaInput } from './webpage';
+
+export { generateServiceCatalogSchema, generateServiceSchema, serviceId, serviceUrl } from './services';
+
+export { generatePersonSchemas, founderAnchor, personId } from './person';
 
 export { generateBreadcrumbSchema, breadcrumbsFromPath, type BreadcrumbItem } from './breadcrumb';
 
-export { generateArticleSchema } from './article';
+export { toSchemaDateTime } from './date';
 
-export { generateFAQSchema } from './faq';
+export { generateBlogPostingSchema, blogImageUrl } from './blog-posting';
+
+export { generateFAQSchema, type FAQSchemaOptions } from './faq';
 
 export type * from './types';

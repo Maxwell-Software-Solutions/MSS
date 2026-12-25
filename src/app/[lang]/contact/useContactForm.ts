@@ -1,4 +1,3 @@
-import axios from 'axios';
 import { useCallback, useState } from 'react';
 import type { FormEvent } from 'react';
 
@@ -8,6 +7,7 @@ export type ContactFormStatus = 'idle' | 'sending' | 'sent' | 'error';
 
 export interface UseContactFormResult {
   status: ContactFormStatus;
+  /** Short diagnostic code for a failed send ('not-configured', 'http-<status>' or 'network'); never shown to visitors. */
   error: string;
   handleSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>;
 }
@@ -29,6 +29,13 @@ export function useContactForm(): UseContactFormResult {
       return;
     }
 
+    const endpoint = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL;
+    if (!endpoint) {
+      setStatus('error');
+      setError('not-configured');
+      return;
+    }
+
     const body = new URLSearchParams({
       token: process.env.NEXT_PUBLIC_SHARED_TOKEN || '',
       name: String(form.get('name') || ''),
@@ -37,43 +44,19 @@ export function useContactForm(): UseContactFormResult {
     });
 
     try {
-      await axios.post(process.env.NEXT_PUBLIC_APPS_SCRIPT_URL!, body);
-      setStatus('sent');
-    } catch (err: unknown) {
-      setStatus('error');
-
-      if (axios.isAxiosError(err)) {
-        const payload = err.response?.data;
-
-        if (typeof payload === 'string') {
-          try {
-            const parsed = JSON.parse(payload);
-            setError(typeof parsed?.error === 'string' ? parsed.error : 'Submission failed');
-            return;
-          } catch {
-            setError(payload || 'Submission failed');
-            return;
-          }
-        }
-
-        if (payload && typeof payload === 'object' && 'error' in payload) {
-          const message = (payload as { error?: string }).error;
-          setError(message || 'Submission failed');
-          return;
-        }
-
-        if (err.message) {
-          setError(err.message);
-          return;
-        }
-      }
-
-      if (err instanceof Error && err.message) {
-        setError(err.message);
+      // A URLSearchParams body goes as application/x-www-form-urlencoded, a simple request with no CORS preflight
+      // (as before), and fetch follows the Apps Script redirect to script.googleusercontent.com by itself.
+      const response = await fetch(endpoint, { method: 'POST', body });
+      if (!response.ok) {
+        setStatus('error');
+        setError(`http-${response.status}`);
         return;
       }
-
-      setError('Submission failed');
+      setStatus('sent');
+    } catch {
+      // Network failure or a blocked request; ContactStatusMessage shows its own fixed text, never the browser's
+      setStatus('error');
+      setError('network');
     }
   }, []);
 

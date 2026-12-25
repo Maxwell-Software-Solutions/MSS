@@ -1,9 +1,10 @@
 'use client';
 import type { ReactElement } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/IntentLink';
 import { useHydratedTranslation } from '@/lib/useHydratedTranslation';
 import CTA from '@/app/components/ui/CTA';
-import { CheckIcon, FaqSection } from '@/app/components/ui';
+import { CheckIcon } from '@/app/components/ui/LineIcon';
+import { FaqSection } from '@/app/components/ui/FaqSection';
 
 interface TierProps {
   name: string;

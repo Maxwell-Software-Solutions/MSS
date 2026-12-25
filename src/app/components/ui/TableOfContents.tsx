@@ -23,7 +23,12 @@ export function TableOfContents({
       <ul className={columns === 2 ? 'toc-columns' : undefined}>
         {items.map((item) => (
           <li key={item.href}>
-            <a href={item.href}>• {item.label}</a>
+            <a href={item.href}>
+              <span>
+                <span aria-hidden="true">• </span>
+                {item.label}
+              </span>
+            </a>
           </li>
         ))}
       </ul>

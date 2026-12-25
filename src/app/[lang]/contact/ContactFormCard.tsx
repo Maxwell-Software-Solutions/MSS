@@ -1,7 +1,7 @@
 import type { FormEvent, ReactElement } from 'react';
-import Link from 'next/link';
 
 import ButtonPrimary from '@/app/components/ButtonPrimary';
+import LocalLink from '@/app/components/LocalLink';
 import ContactStatusMessage from './ContactStatusMessage';
 import { CONTACT_FORM_HONEYPOT_FIELD } from './contact.constants';
 import type { ContactFormStatus } from './useContactForm';
@@ -18,7 +18,8 @@ export default function ContactFormCard({ status, error, onSubmit }: ContactForm
 
   return (
     <div>
-      <form onSubmit={onSubmit}>
+      {/* POST: a send before the page is interactive must not put the visitor's details in the address */}
+      <form method="post" onSubmit={onSubmit}>
         <div className="form-stack">
           <label className="block">
             <span className="form-label">{t('contactForm.name.label')}</span>
@@ -79,9 +80,9 @@ export default function ContactFormCard({ status, error, onSubmit }: ContactForm
 
           <p className="form-note">
             {t('contactForm.privacy')}{' '}
-            <Link className="link" href="/privacy">
+            <LocalLink className="link" href="/privacy">
               {t('contactForm.privacy.link')}
-            </Link>
+            </LocalLink>
           </p>
         </div>
 
