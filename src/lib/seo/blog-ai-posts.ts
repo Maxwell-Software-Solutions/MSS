@@ -283,9 +283,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     // Comparison with prompt engineering, tools and memory, four techniques for long agent tasks and their sources added
     modifiedTime: '2026-12-22',
     title: 'Context Engineering: A Practical Guide to AI Context for Business',
-    seoTitle: 'What Is Context Engineering? A Guide for Business',
+    seoTitle: 'Context Engineering: Practical Setup for Business',
     description:
-      'What context engineering is, how it differs from prompt engineering, and how to give AI the right instructions, documents, data, tools and memory.',
+      'What context engineering is and what a practical setup looks like: instructions, documents, live data, tools and memory, kept short enough to stay accurate.',
     excerpt:
       'What context engineering is, how it differs from prompt engineering and how to give AI the right context for business tasks: instructions, examples, company documents, tools and memory, retrieval (RAG), techniques for long agent tasks and safe connections with MCP, plus a practical checklist.',
     keywords: [
@@ -306,9 +306,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     tags: ['context engineering', 'RAG', 'Model Context Protocol', 'AI agents', 'AI for business'],
     lt: {
       title: 'Kontekstas dirbtiniam intelektui: praktinis konteksto inžinerijos vadovas',
-      seoTitle: 'Kontekstas dirbtiniam intelektui: vadovas verslui',
+      seoTitle: 'Konteksto inžinerija: kaip DI pateikti kontekstą',
       description:
-        'Kontekstas dirbtiniam intelektui: kas yra konteksto inžinerija, kuo ji skiriasi nuo užklausų kūrimo ir kaip DI pateikti dokumentus, duomenis ir įrankius.',
+        'Kas yra konteksto inžinerija ir kaip ją pritaikyti įmonėje: kokius nurodymus, dokumentus, duomenis ir įrankius pateikti DI ir kodėl daugiau ne visada geriau.',
       excerpt:
         'Kas yra konteksto inžinerija, kuo ji skiriasi nuo užklausų kūrimo ir kaip parengti tinkamą DI kontekstą verslui: instrukcijos, pavyzdžiai, įmonės dokumentai, įrankiai ir atmintis, paieška (RAG), būdai ilgoms agentų užduotims ir saugus sistemų prijungimas per MCP, taip pat praktinis kontrolinis sąrašas.',
       category: 'DI inžinerija',
@@ -381,9 +381,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     // OWASP 2026 re-checked, EU rules for AI security (AI Act as amended in July 2026) added
     modifiedTime: '2026-12-22',
     title: 'AI Security Risks: The 2026 OWASP LLM Top 10 and How to Reduce Them',
-    seoTitle: 'AI Security Risks 2026: OWASP LLM Top 10, EU Rules',
+    seoTitle: 'OWASP Top 10 for LLM Apps 2026: AI Security Risks',
     description:
-      'Prompt injection, data leaks, overpowered AI agents: the 2026 OWASP Top 10 for LLM apps explained, the key controls and the EU AI Act security dates.',
+      'The OWASP Top 10 for LLM applications (2026) in plain words: prompt injection, data leaks, agents with too many rights, and a checklist for your company.',
     excerpt:
       'Prompt injection, data leaks, overpowered agents, risky plugins and unchecked output: what the 2026 OWASP Top 10 for LLM apps means for your company, which controls to use and what the EU AI Act requires for security.',
     keywords: [
@@ -402,9 +402,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     tags: ['AI security', 'LLM security', 'OWASP', 'prompt injection', 'AI agents'],
     lt: {
       title: 'Dirbtinio intelekto saugumas: OWASP LLM Top 10 (2026) ir kaip mažinti rizikas',
-      seoTitle: 'DI saugumo rizikos: OWASP LLM Top 10 ir DI aktas',
+      seoTitle: 'Dirbtinio intelekto saugumas: OWASP LLM Top 10',
       description:
-        'DI saugumo rizikos įmonei: 2026 m. OWASP Top 10 LLM programoms nuo įvesties manipuliacijos iki per didelių agentų galių, apsaugos priemonės ir DI akto terminai.',
+        'OWASP LLM Top 10 (2026) paprastais žodžiais: įvesties manipuliacija, duomenų nutekėjimas, per daug teisių turintys DI agentai ir kontrolinis sąrašas įmonei.',
       excerpt:
         'Įvesties manipuliacija, duomenų nutekėjimas, per daug galių turintys agentai, rizikingi papildiniai ir nepatikrinta išvestis: ką 2026 m. OWASP LLM Top 10 reiškia jūsų įmonei, kokias apsaugos priemones taikyti ir ko saugumo srityje reikalauja ES DI aktas.',
       category: 'DI saugumas',
@@ -430,9 +430,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     // Data processing agreement (GDPR Article 28), EU data residency and transfers, analysis of data already held
     modifiedTime: '2026-12-22',
     title: 'Data Security for AI: A GDPR, DPA and AI Act Checklist for EU Companies',
-    seoTitle: 'Data Security for AI in the EU: GDPR, DPA, AI Act',
+    seoTitle: 'AI Tools and GDPR: Data Protection in the EU',
     description:
-      'Data security for AI in the EU: what the GDPR asks, what a data processing agreement with an AI vendor must contain, data residency, transfers, AI Act dates.',
+      'What the GDPR asks before data goes into an AI tool, what the data protection or processing agreement (DPA) must contain, and when data may leave the EEA.',
     excerpt:
       'How to keep company data safe and compliant when you use AI: what the GDPR asks, what a data processing agreement with an AI vendor must contain, EU data residency and transfers, vendor settings, where the EU AI Act stands in December 2026, and a checklist.',
     keywords: [
@@ -453,9 +453,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     tags: ['Data security', 'GDPR', 'EU AI Act', 'DPIA', 'Data residency', 'Lithuania'],
     lt: {
       title: 'Duomenų saugumas naudojant DI: BDAR, duomenų tvarkymo sutartis ir DI aktas',
-      seoTitle: 'Duomenų saugumas naudojant DI: BDAR ir DI aktas',
+      seoTitle: 'DI įrankiai ir BDAR: duomenų apsauga įmonėje',
       description:
-        'Duomenų saugumas naudojant DI: ko reikalauja BDAR, ką turi apimti duomenų tvarkymo sutartis su DI tiekėju, perdavimas už EEE ribų ir DI akto terminai.',
+        'Ko reikalauja BDAR prieš įkeliant duomenis į DI įrankį, kas turi būti duomenų tvarkymo sutartyje su tiekėju ir kada duomenis galima perduoti už EEE ribų.',
       excerpt:
         'Kaip apsaugoti įmonės duomenis ir laikytis reikalavimų naudojant DI: ko reikalauja BDAR, ką turi apimti duomenų tvarkymo sutartis su DI tiekėju, duomenų tvarkymo vieta ir perdavimas už EEE ribų, tiekėjų nustatymai ir ES DI akto padėtis 2026 m. gruodį. Pabaigoje rasite kontrolinį sąrašą.',
       category: 'DI saugumas',
@@ -487,9 +487,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     // Title, opening and AI Guard facts brought up to date, and what users and analysts say added
     modifiedTime: '2026-12-22',
     title: 'Datadog AI Security: AI Guard, Agent Observability and How Users Rate It',
-    seoTitle: 'Datadog AI Security: AI Guard, Ratings and Limits',
+    seoTitle: 'Datadog AI Guard and AI Monitoring: What They Do',
     description:
-      'Datadog AI security in 2026: what AI Guard blocks and Agent Observability records, how users and analysts rate Datadog, where data goes, and alternatives.',
+      'Datadog AI security: what AI Guard blocks and Agent Observability records, how users rate Datadog, where your data goes, and the alternatives.',
     excerpt:
       'What Datadog offers for AI security as of December 2026: Agent Observability, evaluations, AI Guard runtime checks and Cloud SIEM rules, how users and analysts rate it, the alerts that matter, EU data checks and credible alternatives.',
     keywords: [
@@ -508,9 +508,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     tags: ['AI security', 'Datadog', 'LLM observability', 'AI agents', 'OpenTelemetry'],
     lt: {
       title: 'Datadog ir DI saugumas: AI Guard, Agent Observability ir naudotojų įvertinimai',
-      seoTitle: 'Datadog ir DI saugumas: AI Guard ir įvertinimai',
+      seoTitle: 'Datadog AI Guard ir DI stebėsena: ką jie apima',
       description:
-        'Datadog ir DI saugumas 2026 m.: ką blokuoja AI Guard ir fiksuoja Agent Observability, kaip Datadog vertina naudotojai ir analitikai, kur tvarkomi duomenys.',
+        'Datadog ir DI saugumas: ką blokuoja AI Guard ir fiksuoja Agent Observability, kaip Datadog vertina naudotojai, kur tvarkomi duomenys ir kokios alternatyvos.',
       excerpt:
         'Ką Datadog siūlo DI saugumui 2026 m. gruodį: Agent Observability, vertinimai, AI Guard patikros vykdymo metu ir Cloud SIEM taisyklės, kaip platformą vertina naudotojai ir analitikai, svarbiausi įspėjimai, ES duomenų apsaugos patikra ir patikimos alternatyvos.',
       category: 'DI saugumas',
@@ -533,9 +533,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     ...common('ai-business-process-automation'),
     modifiedTime: '2026-12-22',
     title: 'AI Business Process Automation: Which Processes to Automate First',
-    seoTitle: 'AI Business Process Automation: Tools and Examples',
+    seoTitle: 'AI Business Process Automation: What to Automate',
     description:
-      'AI business process automation in practice: how it differs from RPA, examples by department, which tools fit, and how to pilot and measure the first process.',
+      'Business process automation with AI: what to automate first in finance, purchasing, sales and logistics, when rules or RPA are enough, and how to test it.',
     excerpt:
       'How AI business process automation differs from RPA, which processes and tools to start with, examples by department, how to measure a pilot and where people stay in control.',
     keywords: [
@@ -555,9 +555,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     tags: ['AI automation', 'Business process automation', 'SMEs', 'Document processing', 'Human oversight', 'Lithuania'],
     lt: {
       title: 'Verslo procesų automatizavimas su DI: ką automatizuoti pirmiausia',
-      seoTitle: 'Verslo procesų automatizavimas su DI: kaip pradėti',
+      seoTitle: 'Kaip automatizuoti verslo procesus su DI',
       description:
-        'Verslo procesų automatizavimas su DI: kuo jis skiriasi nuo RPA, pavyzdžiai pagal skyrius, kokie įrankiai tinka ir kaip išbandyti bei įvertinti pirmąjį procesą.',
+        'Verslo procesų automatizavimas naudojant dirbtinį intelektą: nuo ko pradėti finansų, pirkimų ir pardavimo skyriuose, kada pakanka RPA ir kaip tai išbandyti.',
       excerpt:
         'Kuo verslo procesų automatizavimas su DI skiriasi nuo RPA, nuo kurių procesų ir įrankių pradėti, pavyzdžiai pagal skyrius, kaip įvertinti bandomąjį projektą ir kur kontrolę turi išlaikyti žmonės.',
       category: 'DI verslui',
@@ -589,9 +589,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     ...common('ai-agents-for-business'),
     modifiedTime: '2026-12-22',
     title: 'AI Agents for Business: What They Can Do and How to Start',
-    seoTitle: 'AI Agents for Business: Uses, Risks and Approvals',
+    seoTitle: 'AI Agents in Business: Where They Work and Fail',
     description:
-      'What AI agents can do in your CRM, ERP and email, which 13 platforms let a person approve an action first, where agents still fail and which EU rules apply.',
+      'Using AI agents in business: what they can do in CRM, ERP and email, where they still fail, and 13 platforms that let a person approve an action first.',
     excerpt:
       'What an AI agent is, how it differs from a chatbot or a fixed automation, what it can do in your CRM, ERP, email and documents, which platforms support approval steps, where it fails, which EU rules apply, and how to start with one.',
     keywords: [
@@ -611,9 +611,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     tags: ['AI agents', 'custom AI agents', 'AI for business', 'human in the loop', 'business automation', 'EU AI Act'],
     lt: {
       title: 'Individualūs DI agentai verslui: ką jie gali ir kaip pradėti',
-      seoTitle: 'DI agentai verslui: galimybės, rizikos ir kontrolė',
+      seoTitle: 'Kas yra AI agentai ir ką jie gali versle',
       description:
-        'Ką DI agentai gali atlikti CRM, ERP ir el. pašte, kurios 13 platformų leidžia žmogui patvirtinti veiksmą, kur agentai klysta ir kokios ES taisyklės taikomos.',
+        'Kas yra AI (DI) agentai, ką jie gali atlikti CRM, ERP ir el. pašte, kur dar klysta ir kuriose platformose veiksmą gali patvirtinti žmogus.',
       excerpt:
         'Kas yra DI agentas, kuo jis skiriasi nuo pokalbių roboto ir įprasto automatizavimo, ką jis gali atlikti jūsų CRM ir ERP sistemose, el. pašte ir dokumentuose, kuriose platformose yra patvirtinimo žingsnis, kur klysta, kokios ES taisyklės taikomos ir kaip pradėti nuo vieno agento.',
       category: 'DI verslui',
@@ -645,9 +645,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     // What AI-assisted coding is, AI across the lifecycle and two FAQ items added; titles name AI-assisted coding
     modifiedTime: '2026-12-22',
     title: 'AI in Software Development: Responsible AI-Assisted Coding for Teams',
-    seoTitle: 'AI in Software Development: AI-Assisted Coding',
+    seoTitle: 'AI-Assisted Coding: Research and Safe Practices',
     description:
-      'AI in software development: what AI-assisted coding is, where AI helps across the lifecycle, what 2026 research shows and six practices for secure code.',
+      'AI-assisted software development: where coding assistants help, what 2025 and 2026 studies measured on speed and security, and six practices for your team.',
     excerpt:
       'What AI-assisted coding is, how teams use AI across the software development lifecycle, what the 2025 and 2026 research shows on speed and security, and six practices that keep quality up: context, small tasks, tests, review, scanning and ownership.',
     keywords: [
@@ -675,9 +675,9 @@ export const AI_BLOG_POSTS: Record<AiPostSlug, AiBlogPostMeta> = {
     ],
     lt: {
       title: 'DI kuriant programinę įrangą: kaip komandai atsakingai programuoti su DI',
-      seoTitle: 'DI kuriant programinę įrangą: programavimas su DI',
+      seoTitle: 'Programavimas su DI: nauda, rizikos ir patarimai',
       description:
-        'DI kuriant programinę įrangą: kas yra programavimas su DI, kur DI padeda visame kūrimo cikle, ką rodo 2026 m. tyrimai ir šešios saugaus kodo praktikos.',
+        'Programavimas su DI: kur asistentai padeda kuriant programinę įrangą, ką 2025 ir 2026 m. tyrimai rodo apie greitį ir saugumą, ir šeši patarimai komandai.',
       excerpt:
         'Kas yra programavimas su DI, kaip komandos naudoja DI visame programinės įrangos kūrimo cikle, ką 2025 ir 2026 m. tyrimai rodo apie spartą ir saugumą ir kokios šešios praktikos padeda išlaikyti kokybę: kontekstas, mažos užduotys, testai, peržiūra, skenavimas ir atsakomybė.',
       category: 'DI inžinerija',

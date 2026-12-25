@@ -281,7 +281,7 @@ export const PAGES: Record<string, PageMetadata> = {
     keywords: [...KEYWORD_SETS.ai, 'AI agents Vilnius', 'AI services Lithuania', ...KEYWORD_SETS.core, 'code quality audit Vilnius'],
     canonical: '/services',
     // 18 Dec 2026: the AI strategy section links the AI training page
-    modifiedTime: '2026-12-22',
+    modifiedTime: '2026-12-25',
     lt: {
       title: 'DI ir programinės įrangos kūrimo paslaugos',
       description:
@@ -322,9 +322,9 @@ export const PAGES: Record<string, PageMetadata> = {
     canonical: '/services/ai-agents',
     modifiedTime: '2026-12-22',
     lt: {
-      title: 'DI agentų kūrimas verslui Lietuvoje ir ES',
+      title: 'AI agentai Lietuvoje: kūrimas ir diegimas įmonėms',
       description:
-        'DI agentų kūrimas įmonėms Lietuvoje ir ES: agentai rūšiuoja užklausas, atnaujina CRM ir ERP įrašus, o svarbius veiksmus prieš juos atliekant tvirtina žmogus.',
+        'AI (DI) agentų kūrimas įmonėms Lietuvoje ir ES: agentai rūšiuoja užklausas, atnaujina CRM ir ERP įrašus, o svarbius veiksmus pirma patvirtina žmogus.',
     },
   },
   processAutomation: {
@@ -385,7 +385,7 @@ export const PAGES: Record<string, PageMetadata> = {
     lt: {
       title: 'Sąskaitų skaitmenizavimas ir tikrinimas su DI',
       description:
-        'Sąskaitų faktūrų atpažinimas ir tikrinimas su DI: tiekėjas, PVM kodas, dublikatai, sumos ir užsakymas. PDF, skenuotos ir e. sąskaitos. Sprendžia žmogus.',
+        'Automatinis sąskaitų nuskaitymas ir tikrinimas: tiekėjas, PVM kodas, dublikatai, sumos ir užsakymas. PDF, skenuotos ir e. sąskaitos. Sprendžia žmogus.',
     },
   },
   aiStrategy: {
@@ -438,7 +438,7 @@ export const PAGES: Record<string, PageMetadata> = {
     lt: {
       title: 'Dirbtinio intelekto mokymai įmonėms ir vadovams',
       description:
-        'Dirbtinio intelekto mokymai įmonėms gyvai nuotoliu: saugus DI naudojimas, įmonės DI taisyklės, DI vadovams ir praktika. Trukmė: 2 valandos arba pusė dienos.',
+        'Dirbtinio intelekto (AI) mokymai įmonėms nuotoliu, realiuoju laiku: saugus naudojimas, įmonės taisyklės, DI vadovams ir praktika. 2 valandos arba pusė dienos.',
     },
   },
   contact: {
@@ -636,10 +636,11 @@ export const PAGES: Record<string, PageMetadata> = {
   },
   // Free in-browser tool, Lithuanian only, same /lt/ rules as the page above
   listCompareLt: {
-    title: 'Nemokamas Excel ir PDF sąrašų palyginimas | Maxwell',
+    title: 'Kaip palyginti du Excel stulpelius nemokamai | Maxwell',
     description:
-      'Įklijuokite du sąrašus iš Excel ar PDF ir iš karto pamatykite, kurie kodai ar kiekiai nesutampa. Veikia naršyklėje, duomenys niekur nesiunčiami.',
+      'Įklijuokite du „Excel“ stulpelius ar sąrašus iš PDF ir iš karto pamatysite, kurie kodai ar kiekiai nesutampa. Veikia naršyklėje, duomenys nesiunčiami.',
     keywords: [
+      'kaip palyginti du stulpelius excel',
       'sąrašų palyginimas',
       'Excel sąrašų palyginimas',
       'sąskaitos ir važtaraščio palyginimas',
@@ -658,7 +659,7 @@ export const PAGES: Record<string, PageMetadata> = {
     keywords: ['rivilė duomenų importas', 'rivilė importas', 'rivilė API', 'rivilė GAMA API', 'rivilė API kaina', 'užsakymų importas į rivilę'],
     canonical: '/lt/rivile-importas',
     publishedTime: '2026-12-24',
-    modifiedTime: '2026-12-24',
+    modifiedTime: '2026-12-25',
   },
   rivileInvoicesLt: {
     title: 'Rivilė: sąskaitų importas failu, per API ar iš PDF | Maxwell',
@@ -667,7 +668,7 @@ export const PAGES: Record<string, PageMetadata> = {
     keywords: ['rivilė sąskaitų importas', 'sąskaitų importas į rivilę', 'rivilė pirkimo sąskaitos', 'rivilė OCR', 'sąskaitų skaitmenizavimas rivilė'],
     canonical: '/lt/rivile-saskaitu-importas',
     publishedTime: '2026-12-24',
-    modifiedTime: '2026-12-24',
+    modifiedTime: '2026-12-25',
   },
   finvaldaImportLt: {
     title: 'Finvalda: importas iš Excel, API ir užsakymai | Maxwell',
@@ -676,7 +677,7 @@ export const PAGES: Record<string, PageMetadata> = {
     keywords: ['finvalda importas', 'finvalda API', 'finvalda importas iš excel', 'pardavimo rezervavimas finvalda'],
     canonical: '/lt/finvalda-importas',
     publishedTime: '2026-12-24',
-    modifiedTime: '2026-12-24',
+    modifiedTime: '2026-12-25',
   },
   orderIntakeLt: {
     title: 'Užsakymų valdymas: nuo el. laiško iki sistemos | Maxwell',
@@ -685,7 +686,7 @@ export const PAGES: Record<string, PageMetadata> = {
     keywords: ['užsakymų valdymas', 'užsakymų valdymo sistema', 'užsakymų priėmimas', 'užsakymo forma pavyzdys', 'prekių užsakymo forma'],
     canonical: '/lt/uzsakymu-valdymas',
     publishedTime: '2026-12-24',
-    modifiedTime: '2026-12-24',
+    modifiedTime: '2026-12-25',
   },
   cmrGuideLt: {
     title: 'CMR važtaraštis: pavyzdys, pildymas ir klaidos | Maxwell',
@@ -694,7 +695,7 @@ export const PAGES: Record<string, PageMetadata> = {
     keywords: ['cmr važtaraštis', 'cmr važtaraštis pavyzdys', 'cmr pildymas', 'cmr forma pdf', 'cmr blankas excel', 'krovinio važtaraštis'],
     canonical: '/lt/cmr-vaztarastis',
     publishedTime: '2026-12-24',
-    modifiedTime: '2026-12-24',
+    modifiedTime: '2026-12-25',
   },
   waybillLt: {
     title: 'Krovinio važtaraštis: forma, pavyzdys ir i.VAZ | Maxwell',
@@ -703,7 +704,7 @@ export const PAGES: Record<string, PageMetadata> = {
     keywords: ['krovinio važtaraštis', 'krovinio važtaraštis forma', 'krovinio važtaraštis pavyzdys', 'krovinio važtaraštis pdf', 'i.VAZ'],
     canonical: '/lt/krovinio-vaztarastis',
     publishedTime: '2026-12-24',
-    modifiedTime: '2026-12-24',
+    modifiedTime: '2026-12-25',
   },
   pdfToExcelLt: {
     title: 'Kaip konvertuoti PDF į Excel: keturi būdai | Maxwell',
@@ -712,7 +713,7 @@ export const PAGES: Record<string, PageMetadata> = {
     keywords: ['pdf į excel', 'konvertuoti pdf į excel', 'kaip konvertuoti pdf į excel', 'pdf į excel nemokamai'],
     canonical: '/lt/pdf-i-excel',
     publishedTime: '2026-12-24',
-    modifiedTime: '2026-12-24',
+    modifiedTime: '2026-12-25',
   },
 };
 
@@ -765,9 +766,9 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
   'refactoring-legacy-code': {
     slug: 'refactoring-legacy-code',
     title: 'Refactoring Legacy Code: Complete Guide to Modernizing Your Software Architecture',
-    seoTitle: 'Refactoring Legacy Code: Where to Start',
+    seoTitle: 'Refactoring Legacy Code Safely, Step by Step',
     description:
-      'Learn proven strategies for refactoring legacy code, reducing technical debt, and improving software maintainability. Expert tips for modernizing old codebases.',
+      'How to refactor old code without breaking it: tests and rollback first, then small steps, with the Strangler Fig pattern, a worked example and common mistakes.',
     excerpt: 'Transform unmaintainable legacy code into clean, testable systems without breaking production.',
     keywords: [...KEYWORD_SETS.core, 'legacy code refactoring', 'code modernization', 'technical debt'],
     canonical: '/blog/refactoring-legacy-code',
@@ -801,9 +802,9 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     slug: 'ci-cd-pipelines',
     title: 'Modern CI/CD Pipelines: Automating Your Software Delivery',
     // Search Console, 28 days to 15 Dec 2026: "ci cd automation", "ci/cd automation", "modern ci cd pipeline"
-    seoTitle: 'Modern CI/CD Pipeline Automation, Stage by Stage',
+    seoTitle: 'CI/CD Automation: Stages of a Modern Pipeline',
     description:
-      'What a modern CI/CD pipeline includes: stages, test pyramid, blue-green and canary releases, security gates, infrastructure as code and DORA metrics.',
+      'A modern CI/CD pipeline stage by stage: build, tests, security scans, staging and release, with blue-green and canary deployment, and DORA metrics to watch.',
     excerpt:
       'Master continuous integration and deployment with practical examples of pipeline configuration, testing strategies, and deployment automation.',
     keywords: [...KEYWORD_SETS.devops, 'pipeline automation', 'deployment strategies', 'build automation'],
@@ -822,9 +823,9 @@ export const BLOG_POSTS: Record<string, BlogPostMeta> = {
     title: 'API Design Best Practices: Building RESTful APIs That Scale',
     // Search Console, 28 days to 15 Dec 2026: "api design principles", "api design", "api design best practices",
     // "rest api best practices", "best practices for rest api design"
-    seoTitle: 'REST API Design: Principles and Best Practices',
+    seoTitle: 'API Design Principles and REST Best Practices',
     description:
-      'API design principles and REST best practices with examples: resource naming, HTTP methods and status codes, versioning, error format, security and pagination.',
+      'API design principles with REST examples: how to name resources, which HTTP methods and status codes to use, and how to handle versions, errors and security.',
     excerpt:
       'Create APIs that developers love with clear naming conventions, proper versioning, comprehensive documentation, and robust error handling.',
     keywords: [...KEYWORD_SETS.architecture, 'API design', 'REST API', 'API best practices', 'web services'],

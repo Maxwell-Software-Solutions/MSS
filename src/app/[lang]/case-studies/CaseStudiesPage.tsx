@@ -12,7 +12,7 @@ export default function CaseStudiesPage(): ReactElement {
     <>
       <header className="wrap page-head">
         <div className="eyebrow">{t('nav.caseStudies')}</div>
-        <h1>{t('realWork.heading')}</h1>
+        <h1>{t('realWork.heading.page')}</h1>
         <p className="lead">
           <span className="copy-long">{t('realWork.lead')}</span>
           <span className="copy-short">{t('realWork.lead.short')}</span>

@@ -44,6 +44,12 @@ describe.each(KEYS)('guide %s', (key) => {
     expect(container.innerHTML).not.toMatch(/[–—]/);
   });
 
+  it('lists every other guide under "Kiti gidai"', () => {
+    const { container } = renderGuide(key);
+    const hrefs = Array.from(container.querySelectorAll('#kiti-gidai ~ ul a'), (a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(KEYS.filter((other) => other !== key).map((other) => PAGES[other]!.canonical));
+  });
+
   it('links site pages that exist, files that exist and other sites in a new tab', () => {
     const { container } = renderGuide(key);
     const registry = new Set([...Object.values(PAGES), ...Object.values(BLOG_POSTS)].map((entry) => entry.canonical));

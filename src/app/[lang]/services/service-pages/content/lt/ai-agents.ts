@@ -10,8 +10,8 @@ const content: ServicePageContent = {
   slug: 'ai-agents',
   lang: 'lt',
   h1: 'DI agentų kūrimas verslui: agentai, kurie dirba jūsų sistemose',
-  metaTitle: 'DI agentų kūrimas verslui Lietuvoje ir ES',
-  metaDescription: 'DI agentų kūrimas įmonėms Lietuvoje ir ES: agentai rūšiuoja užklausas, atnaujina CRM ir ERP įrašus, o svarbius veiksmus prieš juos atliekant tvirtina žmogus.',
+  metaTitle: 'AI agentai Lietuvoje: kūrimas ir diegimas įmonėms',
+  metaDescription: 'AI (DI) agentų kūrimas įmonėms Lietuvoje ir ES: agentai rūšiuoja užklausas, atnaujina CRM ir ERP įrašus, o svarbius veiksmus pirma patvirtina žmogus.',
   primaryKeyword: 'DI agentų kūrimas verslui',
   intro: [
     [

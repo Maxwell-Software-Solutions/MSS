@@ -145,6 +145,7 @@ export function getCriticalTranslations(translations: Record<string, string>): R
     // Real AI work (home page and case studies page) and the founder note
     'realWork.eyebrow',
     'realWork.heading',
+    'realWork.heading.page',
     'realWork.lead',
     'realWork.lead.short',
     'realWork.newTab',

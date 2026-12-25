@@ -9,7 +9,7 @@ const content: ServicePageContent = {
   lang: 'lt',
   h1: 'Sąskaitų faktūrų skaitmenizavimas ir tikrinimas su DI',
   metaTitle: 'Sąskaitų skaitmenizavimas ir tikrinimas su DI',
-  metaDescription: 'Sąskaitų faktūrų atpažinimas ir tikrinimas su DI: tiekėjas, PVM kodas, dublikatai, sumos ir užsakymas. PDF, skenuotos ir e. sąskaitos. Sprendžia žmogus.',
+  metaDescription: 'Automatinis sąskaitų nuskaitymas ir tikrinimas: tiekėjas, PVM kodas, dublikatai, sumos ir užsakymas. PDF, skenuotos ir e. sąskaitos. Sprendžia žmogus.',
   primaryKeyword: 'sąskaitų faktūrų skaitmenizavimas',
   intro: [
     [

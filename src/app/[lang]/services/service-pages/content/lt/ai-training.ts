@@ -14,7 +14,7 @@ const content: ServicePageContent = {
   lang: 'lt',
   h1: 'Dirbtinio intelekto mokymai įmonėms: darbuotojams, vadovams ir komandoms',
   metaTitle: 'Dirbtinio intelekto mokymai įmonėms ir vadovams',
-  metaDescription: 'Dirbtinio intelekto mokymai įmonėms gyvai nuotoliu: saugus DI naudojimas, įmonės DI taisyklės, DI vadovams ir praktika. Trukmė: 2 valandos arba pusė dienos.',
+  metaDescription: 'Dirbtinio intelekto (AI) mokymai įmonėms nuotoliu, realiuoju laiku: saugus naudojimas, įmonės taisyklės, DI vadovams ir praktika. 2 valandos arba pusė dienos.',
   primaryKeyword: 'dirbtinio intelekto mokymai įmonėms',
   intro: [
     [

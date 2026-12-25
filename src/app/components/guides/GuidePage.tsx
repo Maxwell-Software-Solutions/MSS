@@ -8,6 +8,9 @@ import { OutsideLink, renderBlock, renderInline, sourceTitle } from '@/app/[lang
 import { inlineText } from '@/app/[lang]/services/service-pages/types';
 import { GUIDES, type GuideKey } from './guides';
 
+/** Every guide, in the order of the registry: each page lists the others, so a reader and a search engine reach them all */
+const OTHER_GUIDES = Object.keys(GUIDES) as GuideKey[];
+
 /** One Lithuanian guide: the opening, its sections, the questions, the sources and the closing band with the call booking */
 export default function GuidePage({ page: key }: { page: GuideKey }): ReactElement {
   const guide = GUIDES[key];
@@ -68,6 +71,19 @@ export default function GuidePage({ page: key }: { page: GuideKey }): ReactEleme
                     {sourceTitle(source)}
                   </OutsideLink>
                 </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="kiti-gidai" className="section">
+        <div className="wrap">
+          <div className="split split-sticky border-t border-border-strong pt-6">
+            <h2 id="kiti-gidai">Kiti gidai</h2>
+            <ul className="rows">
+              {OTHER_GUIDES.filter((other) => other !== key).map((other) => (
+                <li key={other}>{renderInline([{ link: GUIDES[other].h1, href: PAGES[other]!.canonical }], 'lt')}</li>
               ))}
             </ul>
           </div>
