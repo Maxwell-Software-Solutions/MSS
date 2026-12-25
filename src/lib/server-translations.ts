@@ -59,7 +59,6 @@ export function getCriticalTranslations(translations: Record<string, string>): R
     'footer.process',
     'footer.insights',
     'footer.glossary',
-    'footer.readAloud',
     'footer.rights',
 
     // Homepage hero (P0: must render server-side for Google to see H1)

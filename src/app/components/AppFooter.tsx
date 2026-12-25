@@ -24,8 +24,6 @@ const primaryLinks = [
   { href: '/services#process-heading', labelKey: 'footer.process' },
   { href: '/blog', labelKey: 'footer.insights' },
   { href: '/ai-glossary', labelKey: 'footer.glossary' },
-  // Our own free app; the product name is the same in both languages
-  { href: '/read-aloud-for-code', labelKey: 'footer.readAloud' },
 ];
 
 const resourceLinks = [
