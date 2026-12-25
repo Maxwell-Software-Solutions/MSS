@@ -10,7 +10,7 @@
 import { CANONICAL_BASE_URL } from './url';
 import { AI_BLOG_POSTS } from './blog-ai-posts';
 import { CONTACT_EMAIL } from '@/app/[lang]/contact/contact.constants';
-import { LEGAL_UPDATED } from '@/lib/legal/company';
+import { LEGAL_UPDATED, READ_ALOUD_PRIVACY_UPDATED } from '@/lib/legal/company';
 
 // ============================================================================
 // Dates
@@ -714,6 +714,40 @@ export const PAGES: Record<string, PageMetadata> = {
     canonical: '/lt/pdf-i-excel',
     publishedTime: '2026-12-24',
     modifiedTime: '2026-12-25',
+  },
+  // Free Windows app; its privacy policy is a page of its own, as the Microsoft Store listing links to one
+  readAloudForCode: {
+    title: 'Read Aloud for Code: Free Windows App',
+    description:
+      'Free Windows app that reads Claude Code replies aloud as they arrive, plus any snipped screen area or selection. Natural voices, nothing collected.',
+    keywords: [
+      'read aloud for code',
+      'Claude Code text to speech',
+      'read aloud Windows app',
+      'text to speech for developers',
+      'read screen text aloud',
+      'offline text to speech Windows',
+    ],
+    canonical: '/read-aloud-for-code',
+    modifiedTime: '2026-12-25',
+    lt: {
+      title: 'Read Aloud for Code: nemokama Windows programa',
+      description:
+        'Nemokama Windows programa, garsiai skaitanti Claude Code atsakymus, kai tik jie pasirodo, taip pat iškirptą ekrano sritį ar pažymėtą tekstą. Niekas nerenkama.',
+    },
+  },
+  readAloudPrivacy: {
+    title: 'Read Aloud for Code Privacy Policy',
+    description:
+      'Read Aloud for Code collects nothing. What it reads, what stays on your PC, the online Microsoft voices, and the optional Azure voice.',
+    keywords: ['read aloud for code privacy', 'privacy policy'],
+    canonical: '/read-aloud-for-code/privacy',
+    modifiedTime: READ_ALOUD_PRIVACY_UPDATED.iso,
+    lt: {
+      title: 'Read Aloud for Code privatumo politika',
+      description:
+        'Read Aloud for Code nieko nerenka. Ką ji skaito, kas lieka jūsų kompiuteryje, kaip veikia internetiniai Microsoft balsai ir pasirenkamas Azure balsas.',
+    },
   },
 };
 

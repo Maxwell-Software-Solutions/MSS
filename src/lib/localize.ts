@@ -45,6 +45,9 @@ export const BILINGUAL_PATHS: ReadonlySet<string> = new Set([
   '/blog/ai-in-software-development',
   // The AI glossary
   '/ai-glossary',
+  // Our own free Windows app and its privacy policy
+  '/read-aloud-for-code',
+  '/read-aloud-for-code/privacy',
 ]);
 
 /** True when the page at this path (no query, no hash) has a Lithuanian version at ?lang=lt. */

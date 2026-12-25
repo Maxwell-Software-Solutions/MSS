@@ -8,9 +8,8 @@ import { PageContainer } from '@/app/components/ui/PageContainer';
 import { PageHeader } from '@/app/components/ui/PageHeader';
 import { TableOfContents } from '@/app/components/ui/TableOfContents';
 import { useLanguage } from '@/lib/LanguageContext';
-import { LEGAL_DOCS } from '@/lib/legal';
+import { LEGAL_DATES, LEGAL_DOCS } from '@/lib/legal';
 import type { LegalKind } from '@/lib/legal';
-import { LEGAL_UPDATED } from '@/lib/legal/company';
 import type { LegalBlock, LegalLanguage } from '@/lib/legal/types';
 import { renderInline } from './renderInline';
 
@@ -134,7 +133,7 @@ export default function LegalDocument({ kind, requestedLanguage }: LegalDocument
           subtitle={doc.intro}
           meta={
             <span>
-              {doc.updatedLabel}: <time dateTime={LEGAL_UPDATED.iso}>{doc.updated}</time>
+              {doc.updatedLabel}: <time dateTime={LEGAL_DATES[kind].iso}>{doc.updated}</time>
             </span>
           }
         />

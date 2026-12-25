@@ -32,10 +32,12 @@ const PRIORITY: Record<string, number> = {
   cmrGuideLt: 0.7,
   waybillLt: 0.7,
   pdfToExcelLt: 0.7,
+  readAloudForCode: 0.7,
   contact: 0.7,
   privacy: 0.3,
   security: 0.3,
   terms: 0.3,
+  readAloudPrivacy: 0.3,
 };
 
 /** How often each page tends to change (default monthly) */
@@ -45,6 +47,7 @@ const CHANGE_FREQUENCY: Record<string, MetadataRoute.Sitemap[number]['changeFreq
   privacy: 'yearly',
   security: 'yearly',
   terms: 'yearly',
+  readAloudPrivacy: 'yearly',
 };
 
 /**
