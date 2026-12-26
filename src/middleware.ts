@@ -17,6 +17,7 @@ const LITHUANIAN_ONLY_PAGES = [
   'cmr-vaztarastis',
   'krovinio-vaztarastis',
   'pakavimo-lapas',
+  'pvm-saskaita-faktura-pavyzdys',
   'pdf-i-excel',
 ];
 

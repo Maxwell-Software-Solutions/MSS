@@ -62,6 +62,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [CMR važtaraštis](https://www.maxwellsoftwaresolutions.com/lt/cmr-vaztarastis): užpildytas pavyzdys, tuščia forma PDF ir „Excel“, dažnos klaidos, terminai ir PVM
 - [Krovinio važtaraštis](https://www.maxwellsoftwaresolutions.com/lt/krovinio-vaztarastis): forma, užpildytas pavyzdys, privalomi duomenys ir i.VAZ
 - [Pakavimo lapas](https://www.maxwellsoftwaresolutions.com/lt/pakavimo-lapas): užpildytas pavyzdys lietuvių ir anglų kalbomis, tuščia „Excel“ forma ir kas turi sutapti su sąskaita ir CMR
+- [PVM sąskaita faktūra](https://www.maxwellsoftwaresolutions.com/lt/pvm-saskaita-faktura-pavyzdys): užpildytas pavyzdys, privalomi rekvizitai pagal PVM įstatymo 80 straipsnį ir tuščia „Excel“ forma lietuvių ir anglų kalbomis
 - [PDF į „Excel“](https://www.maxwellsoftwaresolutions.com/lt/pdf-i-excel): keturi būdai ir ką patikrinti po konvertavimo
 - [Atvejų studijos](https://www.maxwellsoftwaresolutions.com/case-studies?lang=lt)
 - [Apie mus](https://www.maxwellsoftwaresolutions.com/about?lang=lt): įmonės duomenys ir steigėjai

@@ -2,11 +2,12 @@ import type { Block, FaqItem, Inline, ServicePageSection, SourceItem } from '@/a
 
 /**
  * Lithuanian guides for people who move orders and invoices into their system, fill in a CMR, a domestic consignment
- * note or a packing list, or need a PDF table in Excel, each on its own /lt/ address. Topics follow what Google
- * suggests in Lithuania (23 and 25 Dec 2026): "rivilė duomenų importas", "rivilė sąskaitų importas", "finvalda API",
- * "užsakymų valdymas", "cmr važtaraštis", "krovinio važtaraštis", "pakavimo lapas", "pdf į excel". Facts about the
- * systems come from the makers' own pages, linked where they are used; what nobody states in public is left out or
- * called open. The prices are the makers', not ours.
+ * note, a packing list or a VAT invoice, or need a PDF table in Excel, each on its own /lt/ address. Topics follow what
+ * Google suggests in Lithuania (23 and 25 Dec 2026): "rivilė duomenų importas", "rivilė sąskaitų importas", "finvalda
+ * API", "užsakymų valdymas", "cmr važtaraštis", "krovinio važtaraštis", "pakavimo lapas", "pvm sąskaita faktūra
+ * pavyzdys", "pdf į excel". Facts about the systems come from the makers' own pages and facts about the law from the
+ * law and the tax office, linked where they are used; what nobody states in public is left out or called open. The
+ * prices are the makers', not ours.
  */
 export type GuideKey =
   | 'rivileImportLt'
@@ -16,6 +17,7 @@ export type GuideKey =
   | 'cmrGuideLt'
   | 'waybillLt'
   | 'packingListLt'
+  | 'vatInvoiceLt'
   | 'pdfToExcelLt';
 
 export interface Guide {
@@ -60,6 +62,13 @@ const EFTI = 'https://transport.ec.europa.eu/transport-themes/logistics-and-mult
 const A2M_DOCS = 'https://trade.ec.europa.eu/access-to-markets/en/content/additional-customs-clearance-documents';
 const A2M_TERM = 'https://trade.ec.europa.eu/access-to-markets/lt/glossary/packing-list';
 const UCC = 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32013R0952';
+const PVM_LAW_2027 = 'https://www.e-tar.lt/portal/lt/legalAct/TAR.ED68997709F5/aehNuryNOF';
+const PVM_LAW_2026 = 'https://www.e-tar.lt/portal/lt/legalAct/TAR.ED68997709F5/SyuwJSCZTS';
+const VMI_INVOICE_INFO = 'https://www.vmi.lt/evmi/pvm-s%C4%85skaitos-fakt%C5%ABros-rekvizitai-80-str.-';
+const VMI_REGISTER = 'https://www.vmi.lt/evmi/apskaita-pvm-s%C4%85skait%C5%B3-fakt%C5%ABr%C5%B3-registras-78-str.-';
+const RULES_780 = 'https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.167576/asr';
+const FA_LAW = 'https://www.e-tar.lt/portal/lt/legalAct/TAR.43178AA9832E/asr';
+const ISAF_TERMS = 'https://www.vmi.lt/evmi/pvm-s%C4%85skait%C5%B3-fakt%C5%ABr%C5%B3-registr%C5%B3-duomen%C5%B3-teikimas-ir-tikslinimas';
 
 const p = (...content: Inline[]): Block => ({ type: 'p', content });
 const ul = (...items: Inline[][]): Block => ({ type: 'ul', items });
@@ -1360,7 +1369,9 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         heading: 'Kas yra pakavimo lapas ir kada jo prašo',
         blocks: [
           p(
-            'Pakavimo lapas yra prekybos dokumentas, kuris keliauja kartu su sąskaita faktūra ir transporto dokumentais. Jame surašyta, kaip siunta supakuota: kiek yra vietų, kas sudėta kiekvienoje, kiek jos sveria ir kokie jų matmenys. Taip jį aprašo ',
+            'Pakavimo lapas yra prekybos dokumentas, kuris keliauja kartu su ',
+            link('sąskaita faktūra', '/lt/pvm-saskaita-faktura-pavyzdys'),
+            ' ir transporto dokumentais. Jame surašyta, kaip siunta supakuota: kiek yra vietų, kas sudėta kiekvienoje, kiek jos sveria ir kokie jų matmenys. Taip jį aprašo ',
             link('Europos Komisijos prekybos portalas', A2M_DOCS),
             '. To paties portalo žodynėlio mašininiame vertime į lietuvių kalbą jis vadinamas ',
             link('pakuočių sąrašu', A2M_TERM),
@@ -1635,6 +1646,426 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
       id: 'pakavimo-lapai-ir-cmr',
       heading: 'Pakavimo lapus, sąskaitas ir CMR lyginate ranka?',
       text: `Per 30 minučių pokalbį parodysime, kaip DI sutikrina tokius dokumentus, o kiekvieną pažymėtą eilutę patvirtina arba atmeta žmogus. ${FREE_RULE}`,
+    },
+  },
+
+  vatInvoiceLt: {
+    crumb: 'PVM sąskaita faktūra',
+    h1: 'PVM sąskaita faktūra: užpildytas pavyzdys, rekvizitai ir forma',
+    intro: [
+      [
+        'Čia rasite užpildytą PVM sąskaitos faktūros pavyzdį, privalomus rekvizitus pagal PVM įstatymo 80 straipsnį ir tuščią formą lietuvių ir anglų kalbomis. ',
+        link('Atsisiųskite užpildytą pavyzdį', '/data/pvm-saskaita-faktura-pavyzdys.xlsx'),
+        ' arba ',
+        link('tuščią formą „Excel“ formatu', '/data/pvm-saskaita-faktura-forma.xlsx'),
+        '.',
+      ],
+      [
+        'Informaciją 2026 m. gruodžio 26 d. rinkome iš PVM įstatymo redakcijos, galiojančios nuo 2027 m. sausio 1 d., VMI komentaro ir Vyriausybės nutarimo Nr. 780, nuorodos yra tekste. Tai bendra informacija, o ne mokesčių ar teisinė konsultacija.',
+      ],
+    ],
+    sections: [
+      {
+        id: 'kas-yra-pvm-saskaita-faktura',
+        heading: 'Kas yra PVM sąskaita faktūra ir kada ją išrašyti',
+        blocks: [
+          p(
+            'PVM sąskaita faktūra yra dokumentas, kuriuo įforminamas prekių tiekimas arba paslaugų teikimas. Pareiga ją išrašyti nustatyta ',
+            link('PVM įstatymo', PVM_LAW_2027),
+            ' 79 straipsnyje, o privalomi rekvizitai išvardyti 80 straipsnyje. Abu straipsniai nuo 2027 m. sausio 1 d. nesikeičia: palyginome redakciją, galiojančią iki 2026 m. gruodžio 31 d., su redakcija, galiojančia nuo 2027 m. sausio 1 d.'
+          ),
+          p(
+            'Nustatytos formos nėra. ',
+            link('VMI komentare', VMI_COMMENT),
+            ' rašoma, kad PVM sąskaita faktūra yra laisvos formos dokumentas, kuriame turi būti visi įstatyme nustatyti rekvizitai. Todėl ją galima parengti ir apskaitos programa, ir „Excel“ programa.'
+          ),
+          ul(
+            [
+              b('Kada išrašyti.'),
+              ' Nedelsiant, kai prekės patiektos ar paslaugos suteiktos (79 straipsnio 2 dalis). VMI komentare tai paaiškinta taip: per trumpiausią terminą, per kurį įmanoma tai padaryti.',
+            ],
+            [
+              b('Ilgalaikės paslaugos ir energija.'),
+              ' Už nuomą, telekomunikacijų paslaugas, ilgą laiką tiekiamą elektrą, dujas ar šilumą sąskaitą galima išrašyti už visą mėnesį, ne vėliau kaip iki kito mėnesio 10 dienos.',
+            ],
+            [
+              b('Prekės į kitą ES šalį.'),
+              ' Kai prekės tiekiamos į kitą valstybę narę taikant 0 proc. tarifą (PVM įstatymo VI skyrius), sąskaita išrašoma ne vėliau kaip iki kito mėnesio 15 dienos (79 straipsnio 2 dalies 2 punktas).',
+            ],
+            [
+              b('Avansas.'),
+              ' Jei gaunamas avansas, dėl kurio pagal PVM įstatymo 14 straipsnį atsiranda prievolė apskaičiuoti PVM, avanso gavimas įforminamas PVM sąskaita faktūra, o galutinėje sąskaitoje atlygis sumažinamas gautu avansu (79 straipsnio 4 dalis). Ar dėl jūsų avanso tokia prievolė atsiranda, sprendžia buhalteris.',
+            ]
+          ),
+        ],
+      },
+      {
+        id: 'pvm-saskaitos-fakturos-pavyzdys',
+        heading: 'Užpildytas PVM sąskaitos faktūros pavyzdys',
+        blocks: [
+          p(
+            'Vilniaus įmonė parduoda prekes pirkėjui Kaune. Prekės tiekiamos Lietuvoje, jos nėra neapmokestinamos PVM, joms netaikomas nei lengvatinis, nei 0 proc. tarifas, todėl taikomas standartinis 21 proc. PVM tarifas (PVM įstatymo 2 ir 19 straipsniai). Tai ta pati siunta kaip mūsų ',
+            link('krovinio važtaraščio pavyzdyje', '/lt/krovinio-vaztarastis'),
+            '. Įmonės, kodai, adresai ir kainos išgalvoti.'
+          ),
+          {
+            type: 'table',
+            caption: 'Užpildyta PVM sąskaita faktūra: laukai ir įrašai',
+            head: ['Laukas', 'Įrašas'],
+            rows: [
+              ['Dokumento pavadinimas', 'PVM sąskaita faktūra'],
+              ['Serija ir numeris', 'PAV Nr. 0131'],
+              ['Išrašymo data', '2027-01-14'],
+              ['Prekių tiekimo data', 'Ta pati diena, todėl atskirai nerašoma'],
+              ['Pardavėjas', 'UAB „Pavyzdžio lentynos“, Pavyzdžio g. 1, Vilnius; įmonės kodas 000000001; PVM mokėtojo kodas LT000000001'],
+              ['Pirkėjas', 'UAB „Pavyzdžio prekyba“, Pavyzdžio g. 3, Kaunas; įmonės kodas 000000002; PVM mokėtojo kodas LT000000002'],
+              ['Apmokestinamoji vertė (suma be PVM)', '3 072,00 EUR'],
+              ['PVM tarifas', '21 proc.'],
+              ['PVM suma eurais', '645,12 EUR'],
+              ['Iš viso su PVM', '3 717,12 EUR'],
+              ['Apmokėti iki (neprivaloma)', '2027-02-13'],
+              ['Sąskaitą išrašė (neprivaloma)', 'Jonas Pavyzdys, vadybininkas'],
+            ],
+          },
+          p('Kiekvienai prekei skirta viena eilutė:'),
+          {
+            type: 'table',
+            caption: 'Prekės PVM sąskaitos faktūros pavyzdyje: kiekis, kaina ir suma',
+            head: ['Eil. Nr.', 'Prekės pavadinimas', 'Mato vnt.', 'Kiekis', 'Kaina be PVM, EUR', 'Suma be PVM, EUR', 'PVM tarifas'],
+            rows: [
+              ['1', 'Metalinės sandėlio lentynos', 'vnt.', '48', '48,50', '2 328,00', '21 proc.'],
+              ['2', 'Plastikinės dėžės', 'vnt.', '120', '6,20', '744,00', '21 proc.'],
+              ['', 'Iš viso be PVM', '', '', '', '3 072,00', ''],
+            ],
+          },
+          p(
+            'Pasitikrinkime. Eilutės: 48 × 48,50 = 2 328,00 ir 120 × 6,20 = 744,00, kartu 3 072,00 EUR. PVM: 3 072,00 × 21 / 100 = 645,12 EUR. Iš viso: 3 072,00 + 645,12 = 3 717,12 EUR.'
+          ),
+          p('Tuščioje „Excel“ formoje šias sumas skaičiuoja formulės, o užpildytame pavyzdyje yra jau apskaičiuoti skaičiai, be formulių.'),
+        ],
+      },
+      {
+        id: 'pvm-saskaitos-fakturos-rekvizitai',
+        heading: 'Privalomi PVM sąskaitos faktūros rekvizitai (80 straipsnis)',
+        blocks: [
+          p(
+            'PVM įstatymo 80 straipsnio 1 dalyje išvardyta, kas PVM sąskaitoje faktūroje privalo būti nurodyta. Lentelėje yra pirmieji 13 punktų ir tai, kaip jie atrodo mūsų pavyzdyje. Tą patį sąrašą lentelėje pateikia ir ',
+            link('VMI', VMI_INVOICE_INFO),
+            '.'
+          ),
+          {
+            type: 'table',
+            caption: 'Privalomi PVM sąskaitos faktūros rekvizitai pagal PVM įstatymo 80 straipsnio 1 dalį',
+            head: ['Punktas', 'Kas privaloma', 'Pavyzdyje'],
+            rows: [
+              ['1', 'Išrašymo data', '2027-01-14'],
+              ['2', 'Serija ir numeris, pagal kuriuos sąskaitą galima atpažinti', 'PAV Nr. 0131'],
+              ['3', 'Pardavėjo PVM mokėtojo kodas', 'LT000000001'],
+              ['4', 'Pirkėjo PVM mokėtojo kodas, kurį jis nurodė pirkdamas; tiekiant Lietuvoje visada, jei pirkėjas yra PVM mokėtojas', 'LT000000002'],
+              ['5', 'Pardavėjo pavadinimas (fizinio asmens vardas ir pavardė) ir adresas', 'UAB „Pavyzdžio lentynos“, Pavyzdžio g. 1, Vilnius'],
+              ['6', 'Pirkėjo pavadinimas (fizinio asmens vardas ir pavardė) ir adresas', 'UAB „Pavyzdžio prekyba“, Pavyzdžio g. 3, Kaunas'],
+              ['7', 'Prekių ar paslaugų pavadinimas ir kiekis', 'Metalinės sandėlio lentynos, 48 vnt.; plastikinės dėžės, 120 vnt.'],
+              ['8', 'Tiekimo data, jei ji nesutampa su išrašymo data', 'Sutampa, todėl nerašoma'],
+              ['9', 'Vieneto kaina be PVM ir į ją neįtrauktos nuolaidos', '48,50 EUR ir 6,20 EUR; nuolaidų nėra'],
+              ['10', 'Vienodu tarifu apmokestinamų prekių ar paslaugų apmokestinamoji vertė', '3 072,00 EUR'],
+              ['11', 'PVM tarifas', '21 proc.'],
+              ['12', 'PVM suma eurais', '645,12 EUR'],
+              ['13', 'Nuoroda, kad prekės ar paslaugos neapmokestinamos arba apmokestinamos 0 proc. tarifu', 'Netaikoma; žr. antrą pavyzdį'],
+            ],
+          },
+          p(
+            'Kiti šeši punktai (nuo 14 iki 19) skirti ypatingiems atvejams. Tai nauja transporto priemonė, tiekiama į kitą valstybę narę, maržos schemos, fiskalinis agentas ir trys nuorodos: „Atvirkštinis apmokestinimas“, kai PVM turi apskaičiuoti pirkėjas, „Pinigų apskaitos sistema“ ir „Sąskaitų faktūrų išsirašymas“, kai sąskaitą pardavėjo vardu išrašo pirkėjas. Ar jūsų sandoriui reikia kurios nors iš šių nuorodų, sprendžia buhalteris.'
+          ),
+          p(
+            'Kodėl tai svarbu ir pirkėjui: ',
+            link('Vyriausybės nutarime Nr. 780', RULES_780),
+            ' nustatyta, kad PVM sąskaita faktūra, kurioje nėra visų teisės aktuose nustatytų privalomų rekvizitų, juridinės galios neturi, o pirkimo PVM pagal ją negali būti pripažintas atskaitomu, išskyrus nutarimu patvirtintose taisyklėse nustatytus atvejus. Ar konkreti klaida turi tokių pasekmių, sprendžia buhalteris.'
+          ),
+        ],
+      },
+      {
+        id: 'kaip-israsyti-saskaita-faktura',
+        heading: 'Kaip išrašyti sąskaitą faktūrą: ką rašyti kiekviename lauke',
+        blocks: [
+          ul(
+            [
+              b('Serija ir numeris.'),
+              ' Pagal nutarimu Nr. 780 patvirtintas taisykles numeris sudaromas didėjančia seka ir yra paremtas viena ar keliomis serijomis, sudarytomis iš raidžių arba skaitmenų. Tas pats numeris su ta pačia serija negali būti dviejose sąskaitose. Pavyzdyje serija yra PAV, numeris 0131. VMI komentare rašoma, kad žodžius „serija“ ir „numeris“ galima rašyti arba nerašyti.',
+            ],
+            [b('Išrašymo data.'), ' Diena, kai sąskaita išrašoma.'],
+            [
+              b('Tiekimo data.'),
+              ' Rašoma tik tada, kai prekės patiektos ar paslaugos suteiktos ne tą dieną, kurią išrašyta sąskaita. Jei sąskaita išrašoma avansui, rašoma avanso gavimo diena, kai ji nesutampa su išrašymo data.',
+            ],
+            [
+              b('Pardavėjo ir pirkėjo PVM mokėtojų kodai.'),
+              ' Kai Lietuvos įmonė tiekia prekes ar teikia paslaugas Lietuvoje, pirkėjo PVM mokėtojo kodas, jei pirkėjas yra PVM mokėtojas, nurodomas visais atvejais (80 straipsnio 1 dalies 4 punktas).',
+            ],
+            [
+              b('Pavadinimai ir adresai.'),
+              ' Juridinis asmuo nurodo pavadinimą ir adresą, fizinis asmuo vardą, pavardę ir adresą. VMI komentare, remiantis ES Teisingumo Teismo sprendimu, rašoma, kad tinka adresas, kuriuo su asmeniu galima susisiekti.',
+            ],
+            [
+              b('Įmonių kodai ir dokumento pavadinimas.'),
+              ' Jų 80 straipsnio sąraše nėra, bet ',
+              link('Finansinės apskaitos įstatymo', FA_LAW),
+              ' 7 straipsnyje tarp apskaitos dokumente privalomos informacijos nurodytas ūkinę operaciją atlikusio subjekto pavadinimas ir juridinio asmens kodas, taip pat dokumento pavadinimas ir gavėjo pavadinimas bei kodas, išskyrus atvejus, kai pagal mokesčių įstatymus ar jų pagrindu priimtus teisės aktus ši informacija neprivaloma. VMI komentare rašoma, kad pavadinimas „PVM sąskaita faktūra“ nėra privaloma informacija. Pavyzdyje pavadinimą ir abu įmonių kodus įrašėme, nes taip įprasta; ar jie privalomi jūsų atveju, pasitarkite su buhalteriu.',
+            ],
+            [
+              b('Prekės pavadinimas ir kiekis.'),
+              ' Rašykite taip, kad būtų aišku, kas parduota, ir tuo pačiu mato vienetu kaip užsakyme ar važtaraštyje.',
+            ],
+            [
+              b('Vieneto kaina ir nuolaidos.'),
+              ' Kaina rašoma be PVM. Nuolaida, kuri neįtraukta į vieneto kainą, rašoma atskirai. VMI komentare rašoma, kad paslaugos vieneto kaina nurodoma tik tada, kai paslaugos apimtį galima išreikšti kiekiu.',
+            ],
+            [
+              b('Apmokestinamoji vertė, tarifas ir PVM suma.'),
+              ' Jei sąskaitoje yra skirtingais tarifais apmokestinamų prekių, apmokestinamoji vertė rašoma kiekvienam tarifui atskirai. PVM suma rašoma eurais. Pagal VMI komentarą kainą ir apmokestinamąją vertę prireikus galima nurodyti ir eurais, ir užsienio valiuta, o PVM sumą kita valiuta galima pridėti kaip papildomą informaciją.',
+            ],
+            [
+              b('Parašas, antspaudas, banko sąskaita, apmokėjimo terminas, suma žodžiais.'),
+              ' PVM įstatymo 80 straipsnio sąraše jų nėra. Formoje šie laukai pažymėti kaip neprivalomi: rašykite, jei taip susitarėte su pirkėju ar taip įprasta jūsų įmonėje.',
+            ]
+          ),
+        ],
+      },
+      {
+        id: 'pvm-saskaita-i-kita-es-sali',
+        heading: 'Antras pavyzdys: sąskaita pirkėjui kitoje ES šalyje ir 0 proc. PVM',
+        blocks: [
+          p(
+            'Ta pati Vilniaus įmonė 9 paletes prekių parduoda pirkėjui Rygoje. Tai siunta iš mūsų ',
+            link('pakavimo lapo', '/lt/pakavimo-lapas'),
+            ' ir ',
+            link('CMR važtaraščio', '/lt/cmr-vaztarastis'),
+            ' pavyzdžių, o ši sąskaita yra juose minima PVM sąskaita faktūra PAV Nr. 0127.'
+          ),
+          p(
+            'Pagal PVM įstatymo 49 straipsnio 1 dalį 0 proc. PVM tarifas taikomas prekėms, kurios tiekiamos kitoje valstybėje narėje įregistruotam PVM mokėtojui, nurodžiusiam pardavėjui tos valstybės jam suteiktą PVM mokėtojo kodą, ir išgabenamos iš Lietuvos į kitą valstybę narę. To paties straipsnio 6 dalyje nustatyta, kad 1 dalis netaikoma, jei pardavėjas nepateikia prekių tiekimo į kitas valstybes nares ataskaitos (88¹ straipsnis) arba joje nepateikia teisingos informacijos apie šį tiekimą ir negali to tinkamai pagrįsti. Pavyzdyje laikome, kad visos sąlygos įvykdytos: pirkėjas yra Latvijos PVM mokėtojas, nurodęs savo PVM mokėtojo kodą, prekės išvežamos į Rygą, o tiekimas įrašomas į ataskaitą. Todėl sąskaitoje nurodytas 0 proc. tarifas, o PVM suma lygi nuliui.'
+          ),
+          {
+            type: 'table',
+            caption: 'PVM sąskaita faktūra pirkėjui Latvijoje: kas skiriasi',
+            head: ['Laukas', 'Įrašas'],
+            rows: [
+              ['Serija ir numeris, data', 'PAV Nr. 0127, 2027-01-12'],
+              ['Pardavėjas', 'UAB „Pavyzdžio lentynos“, Pavyzdžio g. 1, Vilnius, Lietuva; PVM mokėtojo kodas LT000000001'],
+              ['Pirkėjas', 'SIA „Parauga noliktava“, Parauga iela 5, Rīga, Latvija; PVM mokėtojo kodas LV00000000000'],
+              ['Pristatymo sąlygos (neprivaloma)', 'DAP Parauga iela 5, Rīga (Incoterms® 2020)'],
+              ['Apmokestinamoji vertė (suma be PVM)', '7 738,00 EUR'],
+              ['PVM tarifas', '0 proc.'],
+              ['PVM suma eurais', '0,00 EUR'],
+              ['Nuoroda', 'PVM įstatymo 49 straipsnis. Prekės tiekiamos į kitą Europos Sąjungos valstybę narę'],
+              ['Iš viso', '7 738,00 EUR'],
+            ],
+          },
+          {
+            type: 'table',
+            caption: 'Prekės sąskaitoje PAV Nr. 0127: kiekis, kaina ir suma',
+            head: ['Eil. Nr.', 'Prekės pavadinimas', 'Mato vnt.', 'Kiekis', 'Kaina be PVM, EUR', 'Suma be PVM, EUR', 'PVM tarifas'],
+            rows: [
+              ['1', 'Metalinės sandėlio lentynos', 'vnt.', '96', '48,50', '4 656,00', '0 proc.'],
+              ['2', 'Plastikinės dėžės', 'vnt.', '360', '6,20', '2 232,00', '0 proc.'],
+              ['3', 'Gofruotojo kartono dėžės', 'vnt.', '1 000', '0,85', '850,00', '0 proc.'],
+              ['', 'Iš viso be PVM', '', '', '', '7 738,00', ''],
+            ],
+          },
+          p('Prekių tiekimo datos eilutės šiame pavyzdyje nepildėme. Jei tiekimo data nesutampa su sąskaitos išrašymo data, ji sąskaitoje nurodoma (80 straipsnio 1 dalies 8 punktas). Kuri diena laikoma tiekimo data, kai prekės vežamos ilgiau nei dieną, priklauso nuo sutarties ir pristatymo sąlygų: pasitarkite su buhalteriu.'),
+          ul(
+            [
+              b('Nuoroda privaloma.'),
+              ' Kai taikomas 0 proc. tarifas, sąskaitoje turi būti nuoroda į PVM įstatymo arba Direktyvos 2006/112/EB nuostatą arba kita nuoroda, kad taikomas 0 proc. tarifas (80 straipsnio 1 dalies 13 punktas). VMI komentare pateikti pavyzdžiai: „PVM įstatymo 49 straipsnis“, „Direktyvos 2006/112/EB 138(1) straipsnis“ arba sakinys „Prekės tiekiamos į kitą Europos Sąjungos valstybę“.',
+            ],
+            [
+              b('Pirkėjo PVM mokėtojo kodas.'),
+              ' VMI komentare jis vadinamas labai svarbia informacija prekiaujant su kitomis ES valstybėmis narėmis. Tai, kad pirkėjas pardavėjui nurodė kitos valstybės narės jam suteiktą PVM mokėtojo kodą, yra viena iš 49 straipsnio 1 dalies sąlygų.',
+            ],
+            [b('Terminas.'), ' Tokia sąskaita išrašoma ne vėliau kaip iki kito mėnesio 15 dienos: sausį patiektų prekių sąskaita iki vasario 15 dienos.'],
+            [
+              b('Įrodymai.'),
+              ' Pritaikęs 0 proc. tarifą, pardavėjas privalo turėti įrodymus, kad prekės išgabentos iš Lietuvos ir kad pirkėjas yra kitoje valstybėje narėje registruotas PVM mokėtojas (56 straipsnis). Apie važtaraštį kaip įrodymą rašome ',
+              link('CMR gide', '/lt/cmr-vaztarastis'),
+              '.',
+            ]
+          ),
+          p('Ar jūsų sandoriui galima taikyti 0 proc. tarifą ir ar turimų įrodymų pakanka, sprendžia buhalteris ar mokesčių konsultantas.'),
+        ],
+      },
+      {
+        id: 'pvm-saskaita-ir-kiti-dokumentai',
+        heading: 'PVM sąskaita faktūra, supaprastinta sąskaita ir ne PVM mokėtojo sąskaita faktūra',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'PVM sąskaita faktūra ir panašūs dokumentai: kas išrašo ir kuo skiriasi',
+            head: ['Dokumentas', 'Kas ir kada išrašo', 'Kuo skiriasi', 'Kur nustatyta'],
+            rows: [
+              [
+                'PVM sąskaita faktūra',
+                'PVM mokėtojas, patiekęs prekes ar suteikęs paslaugas',
+                'Visi 80 straipsnio 1 dalyje nurodyti rekvizitai',
+                'PVM įstatymo 79 ir 80 straipsniai',
+              ],
+              [
+                'Supaprastinta PVM sąskaita faktūra',
+                'Galima, kai visa sąskaitos suma su PVM neviršija 100 eurų, taip pat kai sąskaitą išrašo PVM mokėtojas, taikantis smulkiojo verslo schemą, išskyrus 79 straipsnio 14 dalyje nurodytus atvejus',
+                'Privalomų rekvizitų sąraše nėra pirkėjo pavadinimo ir adreso, pardavėjo adreso, tiekimo datos, kiekio ir vieneto kainos',
+                'PVM įstatymo 79 straipsnio 13 dalis ir 80 straipsnio 9 dalis',
+              ],
+              [
+                'Sąskaita faktūra (ne PVM mokėtojo)',
+                'Ūkio subjektas ne PVM mokėtojas; fiziniams asmenims taisyklėse padaryta išimtis',
+                'Privalomi serija ir numeris, pirkėjo pavadinimas ir kodas, prekės ar paslaugos pavadinimas ir kaina; PVM tarifo ir PVM sumos tarp privalomų rekvizitų nėra',
+                'Nutarimu Nr. 780 patvirtintų taisyklių 3, 5 ir 6 punktai',
+              ],
+              [
+                'PVM sąskaita faktūra avansui',
+                'Kai gaunamas avansas, dėl kurio atsiranda prievolė apskaičiuoti PVM',
+                'Galutinėje sąskaitoje atlygis sumažinamas gautu avansu',
+                'PVM įstatymo 79 straipsnio 4 dalis',
+              ],
+              [
+                'Kreditinis dokumentas (kreditinė sąskaita)',
+                'Tas, kas išrašė pradinę sąskaitą, kai po to pasikeičia vertė ar kiekis, suteikiama nuolaida ar prekės grąžinamos',
+                'Įformina jau išrašytos sąskaitos pasikeitimus',
+                'PVM įstatymo 83 straipsnis',
+              ],
+            ],
+          },
+          p(
+            'Supaprastintos sąskaitos negalima išrašyti, kai prekės tiekiamos į kitą valstybę narę taikant 0 proc. tarifą (79 straipsnio 14 dalis). Mūsų forma skirta įprastai PVM sąskaitai faktūrai. Kaip sandorius įformina individualią veiklą vykdantis gyventojas ar smulkiojo verslo schemą taikanti įmonė, čia nenagrinėjame: paklauskite buhalterio.'
+          ),
+        ],
+      },
+      {
+        id: 'pvm-saskaitos-fakturos-klaidos',
+        heading: 'Klaidos, kurių verta ieškoti išrašant ir gaunant sąskaitą',
+        blocks: [
+          ul(
+            [b('Nėra pirkėjo PVM mokėtojo kodo.'), ' Pirkėjas yra PVM mokėtojas, o jo PVM mokėtojo kodo nėra arba vietoj jo įrašytas įmonės kodas.'],
+            [b('Sumos nesutampa.'), ' Eilučių suma nelygi apmokestinamajai vertei, PVM apskaičiuotas ne pagal nurodytą tarifą arba bendra suma nelygi apmokestinamosios vertės ir PVM sumai.'],
+            [b('Ne tas pirkėjas.'), ' Failas nukopijuotas nuo ankstesnės sąskaitos ir liko senas pavadinimas, adresas ar kodas.'],
+            [b('Numeris kartojasi.'), ' Dvi sąskaitos su ta pačia serija ir numeriu arba numeris mažesnis už ankstesnį.'],
+            [b('Nėra nuorodos prie 0 proc. tarifo.'), ' Tarifas 0 proc., o kodėl, neparašyta.'],
+            [b('Nėra tiekimo datos.'), ' Prekės patiektos vieną dieną, sąskaita išrašyta kitą, o parašyta tik išrašymo data.'],
+            [b('Per bendras pavadinimas.'), ' Parašyta „prekės“ arba „paslaugos“, o kiekio ar mato vieneto nėra.'],
+            [b('PVM suma ne eurais.'), ' Sąskaita kita valiuta, o PVM sumos eurais nėra.'],
+            [b('Kiekis nesutampa su važtaraščiu ar užsakymu.'), ' Sąskaitoje 48 vienetai, važtaraštyje 46.']
+          ),
+          p(
+            'Lietuvoje registruoti PVM mokėtojai, išskyrus taikančius smulkiojo verslo schemą, išrašomų ir gaunamų PVM sąskaitų faktūrų registrų duomenis VMI teikia per i.SAF: kalendorinio mėnesio duomenis iki kito mėnesio 20 dienos. ',
+            link('VMI nurodo', ISAF_TERMS),
+            ', kad pateiktų duomenų savo iniciatyva netaiso, o apie klaidas ir neatitikimus mokesčių mokėtoją informuoja elektroniniu būdu. Todėl klaidą geriau pastebėti prieš išsiunčiant sąskaitą arba ją gavus, o ne po registro pateikimo.'
+          ),
+        ],
+      },
+      {
+        id: 'saskaita-faktura-excel',
+        heading: 'Kaip nesuklysti pildant sąskaitos faktūros „Excel“ formą',
+        blocks: [
+          ul(
+            [b('Sumas tegul skaičiuoja formulės.'), ' Mūsų formoje eilutės suma yra kiekis, padaugintas iš kainos, atėmus nuolaidą. Apmokestinamąją vertę, PVM sumą ir bendrą sumą forma apskaičiuoja pati.'],
+            [b('Tarifą rašykite skaičiumi.'), ' Langelyje 21, be ženklo „%“. Forma sudeda eilutes pagal tarifus 21, 12, 5 ir 0 proc. ir parodo, jei kuri nors eilutė liko su kitu tarifu.'],
+            [b('Forma PVM skaičiuoja nuo visos vienu tarifu apmokestinamos vertės.'), ' Jei jūsų apskaitos programa PVM skaičiuoja kiekvienai eilutei atskirai, gali atsirasti kelių centų skirtumas. Kurį būdą taikyti, pasitarkite su buhalteriu.'],
+            [b('Numerį imkite iš sąskaitų registro.'), ' Ne iš ankstesnio failo: numeriai turi didėti ir nesikartoti.'],
+            [b('Kiekvienai sąskaitai pradėkite nuo tuščios formos.'), ' Kopijuojant ankstesnę sąskaitą lieka senas pirkėjas, data ar nuoroda.'],
+            [b('Pavadinimus ir kodus kopijuokite.'), ' Iš sutarties ar užsakymo. Iš atminties nerašykite.'],
+            [b('Siųskite PDF.'), ' „Excel“ failą pasilikite sau. Elektroninė PVM sąskaita faktūra gali būti naudojama tik tada, kai yra išankstinis pirkėjo sutikimas (79 straipsnio 11 dalis).'],
+            [b('Išrašytos sąskaitos neperrašykite.'), ' Jei po išrašymo pasikeitė kiekis ar kaina arba prekės grąžintos, pasikeitimas įforminamas kreditiniu dokumentu (83 straipsnis).'],
+            [b('Saugokite.'), ' PVM sąskaitos faktūros, kuriomis įformintas tiekimas Lietuvoje, ir gautos PVM sąskaitos faktūros saugomos 10 metų nuo išrašymo dienos (78 straipsnio 7 dalis).']
+          ),
+          p(
+            'Formos laukai užrašyti lietuviškai ir angliškai, todėl ją galima siųsti ir užsienio pirkėjui. Sąskaitos ir važtaraščio ar užsakymo eilutes galite palyginti ',
+            link('nemokamu sąrašų palyginimo įrankiu', '/lt/sarasu-palyginimas'),
+            '.'
+          ),
+        ],
+      },
+      {
+        id: 'pvm-saskaitos-ir-di',
+        heading: 'Kur padeda DI',
+        blocks: [
+          p(
+            'Vieną sąskaitą patikrinti nesunku. Sunkiau, kai tiekėjų sąskaitų per mėnesį ateina šimtai: PDF failais, nuotraukomis, skirtingų formų. Tokias sąskaitas gali perskaityti DI. Sistema, kokias kuriame mes, iš kiekvienos sąskaitos paima tuos pačius laukus ir patikrina:'
+          ),
+          ul(
+            ['ar yra privalomi rekvizitai: serija ir numeris, data, abiejų šalių pavadinimai, adresai ir PVM mokėtojų kodai;'],
+            ['ar eilučių suma lygi apmokestinamajai vertei, ar PVM apskaičiuotas pagal nurodytą tarifą ir ar sutampa bendra suma;'],
+            ['ar tiekėjas ir jo kodai tokie pat kaip jūsų tiekėjų sąraše;'],
+            ['ar tokia sąskaita jau nebuvo užregistruota;'],
+            ['ar kiekiai ir kainos sutampa su užsakymu.']
+          ),
+          p(
+            'Ko ji nepadaro: nenusprendžia, ar PVM galima atskaityti, kuris tarifas turėjo būti taikomas ir ar sandoris iš tikrųjų įvyko. Skaitydamas prastą nuotrauką ar ranka rašytą skaičių, DI gali suklysti. Todėl kiekvieną pažymėtą sąskaitą patvirtina arba atmeta žmogus. Plačiau: ',
+            link('sąskaitų nuskaitymas ir tikrinimas su DI', '/services/invoice-checking'),
+            ' ir ',
+            link('sąskaitų importas į „Rivilę“', '/lt/rivile-saskaitu-importas'),
+            '.'
+          ),
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Ar yra privaloma PVM sąskaitos faktūros forma?',
+        answer: [
+          'Ne. ',
+          link('VMI komentare', VMI_COMMENT),
+          ' rašoma, kad nustatytos formos nėra: tai laisvos formos dokumentas, kuriame turi būti visi įstatyme nustatyti rekvizitai. Jie išvardyti PVM įstatymo 80 straipsnyje.',
+        ],
+      },
+      {
+        question: 'Ar PVM sąskaitą faktūrą reikia pasirašyti ir dėti antspaudą?',
+        answer: [
+          'PVM įstatymo 80 straipsnio sąraše parašo ir antspaudo nėra. ',
+          link('Finansinės apskaitos įstatymo', FA_LAW),
+          ' 7 straipsnyje parašas minimas kalbant apie dokumentus, kuriais pagrindžiamos grynųjų pinigų operacijos, ir tai su išimtimis. Jei atsiskaitoma grynaisiais arba pirkėjas prašo parašo, paklauskite buhalterio.',
+        ],
+      },
+      {
+        question: 'Per kiek laiko reikia išrašyti PVM sąskaitą faktūrą?',
+        answer:
+          'Nedelsiant, kai prekės patiektos ar paslaugos suteiktos. Už ilgalaikes paslaugas sąskaitą galima išrašyti už visą mėnesį ne vėliau kaip iki kito mėnesio 10 dienos, o kai prekės tiekiamos į kitą ES valstybę narę taikant 0 proc. tarifą, ne vėliau kaip iki kito mėnesio 15 dienos (PVM įstatymo 79 straipsnio 2 dalis).',
+      },
+      {
+        question: 'Kada galima išrašyti supaprastintą PVM sąskaitą faktūrą?',
+        answer:
+          'Kai visa sąskaitoje nurodytų prekių ir paslaugų vertė su PVM neviršija 100 eurų, taip pat kai sąskaitą išrašo PVM mokėtojas, taikantis smulkiojo verslo schemą Lietuvoje, arba kitoje valstybėje narėje įsisteigęs apmokestinamasis asmuo, taikantis šią schemą Lietuvoje (PVM įstatymo 79 straipsnio 13 dalis). To paties straipsnio 14 dalyje išvardyti atvejai, kai supaprastinta sąskaita neleidžiama, pavyzdžiui, kai prekės tiekiamos į kitą valstybę narę taikant 0 proc. tarifą. Ką supaprastintoje sąskaitoje privaloma nurodyti, išvardyta 80 straipsnio 9 dalyje.',
+      },
+      {
+        question: 'Ar PVM sąskaitą faktūrą galima siųsti el. paštu?',
+        answer:
+          'Pagal PVM įstatymo 79 straipsnio 11 dalį PVM sąskaitos faktūros gali būti popierinės ir elektroninės. Elektroninė yra ta, kuri išrašyta ir gauta elektroniniu formatu, ir ją galima naudoti tik tada, kai yra išankstinis pirkėjo sutikimas.',
+      },
+      {
+        question: 'Ar sumas galima rašyti ne eurais?',
+        answer: [
+          'PVM suma turi būti nurodyta eurais (80 straipsnio 1 dalies 12 punktas). Pagal ',
+          link('VMI komentarą', VMI_COMMENT),
+          ' vieneto kainą ir apmokestinamąją vertę prireikus galima nurodyti ir eurais, ir užsienio valiuta, o PVM sumą kita valiuta galima pridėti kaip papildomą informaciją.',
+        ],
+      },
+      {
+        question: 'Kiek laiko saugoti PVM sąskaitas faktūras?',
+        answer:
+          'Pagal PVM įstatymo 78 straipsnio 7 dalį PVM sąskaitos faktūros, kuriomis įformintas prekių tiekimas ar paslaugų teikimas Lietuvoje, ir Lietuvoje įsikūrusių apmokestinamųjų asmenų gautos PVM sąskaitos faktūros saugomos 10 metų nuo jų išrašymo dienos.',
+      },
+    ],
+    sources: [
+      { title: 'Lietuvos Respublikos pridėtinės vertės mokesčio įstatymas, suvestinė redakcija nuo 2027 m. sausio 1 d. (2, 14, 19, 49, 56, 78, 79, 80, 83 ir 88¹ straipsniai), Teisės aktų registras', url: PVM_LAW_2027 },
+      { title: 'Lietuvos Respublikos pridėtinės vertės mokesčio įstatymas, suvestinė redakcija nuo 2026 m. liepos 1 d. iki 2026 m. gruodžio 31 d., Teisės aktų registras', url: PVM_LAW_2026 },
+      { title: 'PVM įstatymo komentaras (2, 79 ir 80 straipsniai), VMI, 2026 m. lapkričio 25 d. redakcija', url: VMI_COMMENT },
+      { title: 'PVM sąskaitos faktūros informacija (80 str.), VMI, KM1209, 2026 m. balandžio 27 d.', url: VMI_INVOICE_INFO },
+      { title: 'Vyriausybės 2002 m. gegužės 29 d. nutarimas Nr. 780 ir juo patvirtintos Mokesčiams apskaičiuoti naudojamų apskaitos dokumentų išrašymo ir pripažinimo taisyklės, suvestinė redakcija nuo 2022 m. gegužės 1 d., Seimo teisės aktų registras', url: RULES_780 },
+      { title: 'Lietuvos Respublikos finansinės apskaitos įstatymas, suvestinė redakcija nuo 2025 m. gegužės 1 d. (3 ir 7 straipsniai), Teisės aktų registras', url: FA_LAW },
+      { title: 'Apskaita, PVM sąskaitų faktūrų registras (78 str.), VMI, KM1236, 2025 m. liepos 10 d.', url: VMI_REGISTER },
+      { title: 'PVM sąskaitų faktūrų registrų duomenų teikimas ir tikslinimas, VMI, žiūrėta 2026 m. gruodžio 26 d.', url: ISAF_TERMS },
+    ],
+    cta: {
+      id: 'saskaitu-tikrinimas',
+      heading: 'Tiekėjų sąskaitas tikrinate ir suvedate ranka?',
+      text: `Per 30 minučių pokalbį parodysime, kaip DI perskaito tiekėjų sąskaitas ir patikrina rekvizitus bei sumas, o kiekvieną pažymėtą sąskaitą patvirtina arba atmeta žmogus. ${FREE_RULE}`,
     },
   },
 

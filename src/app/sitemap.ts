@@ -32,6 +32,7 @@ const PRIORITY: Record<string, number> = {
   cmrGuideLt: 0.7,
   waybillLt: 0.7,
   packingListLt: 0.7,
+  vatInvoiceLt: 0.7,
   pdfToExcelLt: 0.7,
   readAloudForCode: 0.7,
   contact: 0.7,

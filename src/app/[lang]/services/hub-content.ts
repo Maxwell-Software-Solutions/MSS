@@ -401,6 +401,8 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
             ', ',
             { text: 'pakavimo lapas', href: '/lt/pakavimo-lapas' },
             ', ',
+            { text: 'PVM sąskaitos faktūros pavyzdys', href: '/lt/pvm-saskaita-faktura-pavyzdys' },
+            ', ',
             { text: 'sąskaitų importas į „Rivilę“', href: '/lt/rivile-saskaitu-importas' },
             ' ir ',
             { text: 'PDF lentelių perkėlimas į „Excel“', href: '/lt/pdf-i-excel' },

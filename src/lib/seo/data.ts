@@ -715,6 +715,23 @@ export const PAGES: Record<string, PageMetadata> = {
     publishedTime: '2026-12-26',
     modifiedTime: '2026-12-26',
   },
+  vatInvoiceLt: {
+    title: 'PVM sąskaita faktūra: pavyzdys ir Excel forma | Maxwell',
+    description:
+      'Užpildytas PVM sąskaitos faktūros pavyzdys, privalomi rekvizitai pagal PVM įstatymo 80 straipsnį ir tuščia „Excel“ forma lietuvių ir anglų kalbomis.',
+    keywords: [
+      'pvm sąskaita faktūra pavyzdys',
+      'sąskaita faktūra pavyzdys',
+      'pvm sąskaita faktūra pavyzdys excel',
+      'saskaita faktura sablonas excel',
+      'privalomi pvm sąskaitos faktūros rekvizitai',
+      'pvm sąskaitos faktūros rekvizitai 80 str',
+      'saskaita faktura anglu kalba sablonas',
+    ],
+    canonical: '/lt/pvm-saskaita-faktura-pavyzdys',
+    publishedTime: '2026-12-26',
+    modifiedTime: '2026-12-26',
+  },
   pdfToExcelLt: {
     title: 'Kaip konvertuoti PDF į Excel: keturi būdai | Maxwell',
     description:
