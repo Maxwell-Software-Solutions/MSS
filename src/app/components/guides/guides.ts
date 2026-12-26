@@ -1704,7 +1704,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         heading: 'Užpildytas PVM sąskaitos faktūros pavyzdys',
         blocks: [
           p(
-            'Vilniaus įmonė parduoda prekes pirkėjui Kaune. Prekės tiekiamos Lietuvoje, jos nėra neapmokestinamos PVM, joms netaikomas nei lengvatinis, nei 0 proc. tarifas, todėl taikomas standartinis 21 proc. PVM tarifas (PVM įstatymo 2 ir 19 straipsniai). Tai ta pati siunta kaip mūsų ',
+            'Vilniaus įmonė parduoda prekes pirkėjui Kaune. Prekės tiekiamos Lietuvoje, jų tiekimas apmokestinamas PVM, joms netaikomas nei lengvatinis, nei 0 proc. tarifas, todėl taikomas standartinis 21 proc. PVM tarifas (PVM įstatymo 2 ir 19 straipsniai). Tai ta pati siunta kaip mūsų ',
             link('krovinio važtaraščio pavyzdyje', '/lt/krovinio-vaztarastis'),
             '. Įmonės, kodai, adresai ir kainos išgalvoti.'
           ),
@@ -1749,7 +1749,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         heading: 'Privalomi PVM sąskaitos faktūros rekvizitai (80 straipsnis)',
         blocks: [
           p(
-            'PVM įstatymo 80 straipsnio 1 dalyje išvardyta, kas PVM sąskaitoje faktūroje privalo būti nurodyta. Lentelėje yra pirmieji 13 punktų ir tai, kaip jie atrodo mūsų pavyzdyje. Tą patį sąrašą lentelėje pateikia ir ',
+            'PVM įstatymo 80 straipsnio 1 dalyje išvardyta, kas PVM sąskaitoje faktūroje privalo būti nurodyta. Lentelėje yra pirmieji 13 punktų ir tai, kaip jie atrodo mūsų pavyzdyje. Tą patį sąrašą savo lentelėje pateikia ir ',
             link('VMI', VMI_INVOICE_INFO),
             '.'
           ),
@@ -1761,7 +1761,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
               ['1', 'Išrašymo data', '2027-01-14'],
               ['2', 'Serija ir numeris, pagal kuriuos sąskaitą galima atpažinti', 'PAV Nr. 0131'],
               ['3', 'Pardavėjo PVM mokėtojo kodas', 'LT000000001'],
-              ['4', 'Pirkėjo PVM mokėtojo kodas, kurį jis nurodė pirkdamas; tiekiant Lietuvoje visada, jei pirkėjas yra PVM mokėtojas', 'LT000000002'],
+              ['4', 'Pirkėjo PVM mokėtojo kodas, kurį jis nurodė pirkdamas; tiekiant Lietuvoje nurodomas visada, jei pirkėjas yra PVM mokėtojas', 'LT000000002'],
               ['5', 'Pardavėjo pavadinimas (fizinio asmens vardas ir pavardė) ir adresas', 'UAB „Pavyzdžio lentynos“, Pavyzdžio g. 1, Vilnius'],
               ['6', 'Pirkėjo pavadinimas (fizinio asmens vardas ir pavardė) ir adresas', 'UAB „Pavyzdžio prekyba“, Pavyzdžio g. 3, Kaunas'],
               ['7', 'Prekių ar paslaugų pavadinimas ir kiekis', 'Metalinės sandėlio lentynos, 48 vnt.; plastikinės dėžės, 120 vnt.'],
@@ -1774,7 +1774,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             ],
           },
           p(
-            'Kiti šeši punktai (nuo 14 iki 19) skirti ypatingiems atvejams. Tai nauja transporto priemonė, tiekiama į kitą valstybę narę, maržos schemos, fiskalinis agentas ir trys nuorodos: „Atvirkštinis apmokestinimas“, kai PVM turi apskaičiuoti pirkėjas, „Pinigų apskaitos sistema“ ir „Sąskaitų faktūrų išsirašymas“, kai sąskaitą pardavėjo vardu išrašo pirkėjas. Ar jūsų sandoriui reikia kurios nors iš šių nuorodų, sprendžia buhalteris.'
+            'Kiti šeši punktai (nuo 14 iki 19) skirti ypatingiems atvejams. Tai į kitą valstybę narę tiekiama nauja transporto priemonė, maržos schemos, fiskalinis agentas ir trys nuorodos: „Atvirkštinis apmokestinimas“, kai PVM turi apskaičiuoti pirkėjas, „Pinigų apskaitos sistema“ ir „Sąskaitų faktūrų išsirašymas“, kai sąskaitą pardavėjo vardu išrašo pirkėjas. Ar jūsų sandoriui reikia kurios nors iš šių nuorodų, sprendžia buhalteris.'
           ),
           p(
             'Kodėl tai svarbu ir pirkėjui: ',
@@ -1809,7 +1809,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
               b('Įmonių kodai ir dokumento pavadinimas.'),
               ' Jų 80 straipsnio sąraše nėra, bet ',
               link('Finansinės apskaitos įstatymo', FA_LAW),
-              ' 7 straipsnyje tarp apskaitos dokumente privalomos informacijos nurodytas ūkinę operaciją atlikusio subjekto pavadinimas ir juridinio asmens kodas, taip pat dokumento pavadinimas ir gavėjo pavadinimas bei kodas, išskyrus atvejus, kai pagal mokesčių įstatymus ar jų pagrindu priimtus teisės aktus ši informacija neprivaloma. VMI komentare rašoma, kad pavadinimas „PVM sąskaita faktūra“ nėra privaloma informacija. Pavyzdyje pavadinimą ir abu įmonių kodus įrašėme, nes taip įprasta; ar jie privalomi jūsų atveju, pasitarkite su buhalteriu.',
+              ' 7 straipsnyje tarp apskaitos dokumente privalomos informacijos nurodytas ūkinę operaciją atlikusio subjekto pavadinimas ir juridinio asmens kodas, taip pat dokumento pavadinimas ir gavėjo pavadinimas bei kodas, išskyrus atvejus, kai pagal mokesčių įstatymus ar jų pagrindu priimtus teisės aktus ši informacija neprivaloma. VMI komentare rašoma, kad pavadinimas „PVM sąskaita faktūra“ nėra privaloma informacija. Tačiau Finansinės apskaitos įstatymo 7 straipsnio 1 dalies 1 punkte, kuriame nurodytas ūkinę operaciją atlikusio subjekto kodas, minėtos išimties nėra. Be to, nutarime Nr. 780 nustatyta, kad išlaidos pagal PVM sąskaitą faktūrą gali būti pripažintos sąnaudomis tik tada, kai joje nurodytas pardavėjo kodas ir pirkėjo pavadinimas bei kodas (2.7 papunktis). Todėl pavyzdyje įrašėme abu įmonių kodus ir dokumento pavadinimą. Kokį kodą rašyti, kai pardavėjas ar pirkėjas yra fizinis asmuo arba užsienio įmonė, paklauskite buhalterio.',
             ],
             [
               b('Prekės pavadinimas ir kiekis.'),
@@ -1825,7 +1825,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             ],
             [
               b('Parašas, antspaudas, banko sąskaita, apmokėjimo terminas, suma žodžiais.'),
-              ' PVM įstatymo 80 straipsnio sąraše jų nėra. Formoje šie laukai pažymėti kaip neprivalomi: rašykite, jei taip susitarėte su pirkėju ar taip įprasta jūsų įmonėje.',
+              ' PVM įstatymo 80 straipsnio sąraše jų nėra. Formoje banko sąskaitos, apmokėjimo termino ir sumos žodžiais laukai pažymėti kaip neprivalomi, o parašui ir antspaudui atskirų laukų nėra. Pildykite ar pridėkite juos, jei taip susitarėte su pirkėju ar taip įprasta jūsų įmonėje.',
             ]
           ),
         ],
@@ -1871,7 +1871,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
               ['', 'Iš viso be PVM', '', '', '', '7 738,00', ''],
             ],
           },
-          p('Prekių tiekimo datos eilutės šiame pavyzdyje nepildėme. Jei tiekimo data nesutampa su sąskaitos išrašymo data, ji sąskaitoje nurodoma (80 straipsnio 1 dalies 8 punktas). Kuri diena laikoma tiekimo data, kai prekės vežamos ilgiau nei dieną, priklauso nuo sutarties ir pristatymo sąlygų: pasitarkite su buhalteriu.'),
+          p('Prekių tiekimo datos eilutė šiame pavyzdyje palikta tuščia. Tiekimo datą nurodyti privaloma, kai ji nesutampa su sąskaitos išrašymo data (80 straipsnio 1 dalies 8 punktas). Prekių tiekimu laikomas jų perdavimas, kai pirkėjas pagal sandorio sąlygas įgyja teisę jomis disponuoti kaip savininkas (4 straipsnio 1 dalis). Šios siuntos prekės pakrautos sausio 12 d., o pristatytos sausio 13 d. Tokiu atveju tiekimo data priklauso nuo sutarties ir pristatymo sąlygų, todėl prieš palikdami šią eilutę tuščią pasitarkite su buhalteriu.'),
           ul(
             [
               b('Nuoroda privaloma.'),
@@ -1909,14 +1909,14 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
               ],
               [
                 'Supaprastinta PVM sąskaita faktūra',
-                'Galima, kai visa sąskaitos suma su PVM neviršija 100 eurų, taip pat kai sąskaitą išrašo PVM mokėtojas, taikantis smulkiojo verslo schemą, išskyrus 79 straipsnio 14 dalyje nurodytus atvejus',
+                'Galima, kai visa sąskaitos suma su PVM neviršija 100 eurų, taip pat kai sąskaitą išrašo PVM mokėtojas, taikantis smulkiojo verslo schemą Lietuvoje, arba kitoje valstybėje narėje įsisteigęs apmokestinamasis asmuo, taikantis šią schemą Lietuvoje, išskyrus 79 straipsnio 14 dalyje nurodytus atvejus',
                 'Privalomų rekvizitų sąraše nėra pirkėjo pavadinimo ir adreso, pardavėjo adreso, tiekimo datos, kiekio ir vieneto kainos',
                 'PVM įstatymo 79 straipsnio 13 dalis ir 80 straipsnio 9 dalis',
               ],
               [
                 'Sąskaita faktūra (ne PVM mokėtojo)',
                 'Ūkio subjektas ne PVM mokėtojas; fiziniams asmenims taisyklėse padaryta išimtis',
-                'Privalomi serija ir numeris, pirkėjo pavadinimas ir kodas, prekės ar paslaugos pavadinimas ir kaina; PVM tarifo ir PVM sumos tarp privalomų rekvizitų nėra',
+                'Privalomi serija ir numeris, pirkėjo pavadinimas ir kodas (ekonominės veiklos nevykdančio fizinio asmens duomenys rašomi tik jo pageidavimu), prekės ar paslaugos pavadinimas ir kaina; PVM tarifo ir PVM sumos tarp privalomų rekvizitų nėra',
                 'Nutarimu Nr. 780 patvirtintų taisyklių 3, 5 ir 6 punktai',
               ],
               [
@@ -1943,7 +1943,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         heading: 'Klaidos, kurių verta ieškoti išrašant ir gaunant sąskaitą',
         blocks: [
           ul(
-            [b('Nėra pirkėjo PVM mokėtojo kodo.'), ' Pirkėjas yra PVM mokėtojas, o jo PVM mokėtojo kodo nėra arba vietoj jo įrašytas įmonės kodas.'],
+            [b('Nėra pirkėjo PVM mokėtojo kodo.'), ' Pirkėjas yra PVM mokėtojas, o sąskaitoje jo PVM mokėtojo kodo nėra arba vietoj šio kodo įrašytas įmonės kodas.'],
             [b('Sumos nesutampa.'), ' Eilučių suma nelygi apmokestinamajai vertei, PVM apskaičiuotas ne pagal nurodytą tarifą arba bendra suma nelygi apmokestinamosios vertės ir PVM sumai.'],
             [b('Ne tas pirkėjas.'), ' Failas nukopijuotas nuo ankstesnės sąskaitos ir liko senas pavadinimas, adresas ar kodas.'],
             [b('Numeris kartojasi.'), ' Dvi sąskaitos su ta pačia serija ir numeriu arba numeris mažesnis už ankstesnį.'],
@@ -1954,7 +1954,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             [b('Kiekis nesutampa su važtaraščiu ar užsakymu.'), ' Sąskaitoje 48 vienetai, važtaraštyje 46.']
           ),
           p(
-            'Lietuvoje registruoti PVM mokėtojai, išskyrus taikančius smulkiojo verslo schemą, išrašomų ir gaunamų PVM sąskaitų faktūrų registrų duomenis VMI teikia per i.SAF: kalendorinio mėnesio duomenis iki kito mėnesio 20 dienos. ',
+            'Lietuvoje registruoti PVM mokėtojai, išskyrus taikančius smulkiojo verslo schemą, išrašomų ir gaunamų PVM sąskaitų faktūrų registrų duomenis VMI teikia per i.SAF: mėnesio ar ketvirčio duomenis iki kito mėnesio 20 dienos, pusmečio duomenis iki kito pusmečio pirmo mėnesio 20 dienos. ',
             link('VMI nurodo', ISAF_TERMS),
             ', kad pateiktų duomenų savo iniciatyva netaiso, o apie klaidas ir neatitikimus mokesčių mokėtoją informuoja elektroniniu būdu. Todėl klaidą geriau pastebėti prieš išsiunčiant sąskaitą arba ją gavus, o ne po registro pateikimo.'
           ),
@@ -1967,7 +1967,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
           ul(
             [b('Sumas tegul skaičiuoja formulės.'), ' Mūsų formoje eilutės suma yra kiekis, padaugintas iš kainos, atėmus nuolaidą. Apmokestinamąją vertę, PVM sumą ir bendrą sumą forma apskaičiuoja pati.'],
             [b('Tarifą rašykite skaičiumi.'), ' Langelyje 21, be ženklo „%“. Forma sudeda eilutes pagal tarifus 21, 12, 5 ir 0 proc. ir parodo, jei kuri nors eilutė liko su kitu tarifu.'],
-            [b('Forma PVM skaičiuoja nuo visos vienu tarifu apmokestinamos vertės.'), ' Jei jūsų apskaitos programa PVM skaičiuoja kiekvienai eilutei atskirai, gali atsirasti kelių centų skirtumas. Kurį būdą taikyti, pasitarkite su buhalteriu.'],
+            [b('Forma PVM skaičiuoja nuo visos vienu tarifu apmokestinamos vertės.'), ' Jei jūsų apskaitos programa PVM skaičiuoja kiekvienai eilutei atskirai, gali atsirasti kelių centų skirtumas. Kurį būdą taikyti, paklauskite buhalterio.'],
             [b('Numerį imkite iš sąskaitų registro.'), ' Ne iš ankstesnio failo: numeriai turi didėti ir nesikartoti.'],
             [b('Kiekvienai sąskaitai pradėkite nuo tuščios formos.'), ' Kopijuojant ankstesnę sąskaitą lieka senas pirkėjas, data ar nuoroda.'],
             [b('Pavadinimus ir kodus kopijuokite.'), ' Iš sutarties ar užsakymo. Iš atminties nerašykite.'],
@@ -2026,12 +2026,12 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
       {
         question: 'Per kiek laiko reikia išrašyti PVM sąskaitą faktūrą?',
         answer:
-          'Nedelsiant, kai prekės patiektos ar paslaugos suteiktos. Už ilgalaikes paslaugas sąskaitą galima išrašyti už visą mėnesį ne vėliau kaip iki kito mėnesio 10 dienos, o kai prekės tiekiamos į kitą ES valstybę narę taikant 0 proc. tarifą, ne vėliau kaip iki kito mėnesio 15 dienos (PVM įstatymo 79 straipsnio 2 dalis).',
+          'Nedelsiant, kai prekės patiektos ar paslaugos suteiktos. Už ilgalaikes paslaugas ir ilgą laiką tiekiamą elektrą, dujas ar šilumą sąskaitą galima išrašyti už visą mėnesį ne vėliau kaip iki kito mėnesio 10 dienos, o kai prekės tiekiamos į kitą ES valstybę narę taikant 0 proc. tarifą, ne vėliau kaip iki kito mėnesio 15 dienos (PVM įstatymo 79 straipsnio 2 dalis).',
       },
       {
         question: 'Kada galima išrašyti supaprastintą PVM sąskaitą faktūrą?',
         answer:
-          'Kai visa sąskaitoje nurodytų prekių ir paslaugų vertė su PVM neviršija 100 eurų, taip pat kai sąskaitą išrašo PVM mokėtojas, taikantis smulkiojo verslo schemą Lietuvoje, arba kitoje valstybėje narėje įsisteigęs apmokestinamasis asmuo, taikantis šią schemą Lietuvoje (PVM įstatymo 79 straipsnio 13 dalis). To paties straipsnio 14 dalyje išvardyti atvejai, kai supaprastinta sąskaita neleidžiama, pavyzdžiui, kai prekės tiekiamos į kitą valstybę narę taikant 0 proc. tarifą. Ką supaprastintoje sąskaitoje privaloma nurodyti, išvardyta 80 straipsnio 9 dalyje.',
+          'Kai visa sąskaitoje nurodytų prekių ir paslaugų vertė su PVM neviršija 100 eurų, taip pat kai sąskaitą išrašo PVM mokėtojas, taikantis smulkiojo verslo schemą Lietuvoje, arba kitoje valstybėje narėje įsisteigęs apmokestinamasis asmuo, taikantis šią schemą Lietuvoje (PVM įstatymo 79 straipsnio 13 dalis). To paties straipsnio 14 dalyje išvardyti atvejai, kai supaprastintos sąskaitos išrašyti negalima, pavyzdžiui, kai prekės tiekiamos į kitą valstybę narę taikant 0 proc. tarifą. Ką supaprastintoje sąskaitoje privaloma nurodyti, išvardyta 80 straipsnio 9 dalyje.',
       },
       {
         question: 'Ar PVM sąskaitą faktūrą galima siųsti el. paštu?',
@@ -2053,7 +2053,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
       },
     ],
     sources: [
-      { title: 'Lietuvos Respublikos pridėtinės vertės mokesčio įstatymas, suvestinė redakcija nuo 2027 m. sausio 1 d. (2, 14, 19, 49, 56, 78, 79, 80, 83 ir 88¹ straipsniai), Teisės aktų registras', url: PVM_LAW_2027 },
+      { title: 'Lietuvos Respublikos pridėtinės vertės mokesčio įstatymas, suvestinė redakcija nuo 2027 m. sausio 1 d. (2, 4, 14, 19, 49, 56, 78, 79, 80, 83 ir 88¹ straipsniai), Teisės aktų registras', url: PVM_LAW_2027 },
       { title: 'Lietuvos Respublikos pridėtinės vertės mokesčio įstatymas, suvestinė redakcija nuo 2026 m. liepos 1 d. iki 2026 m. gruodžio 31 d., Teisės aktų registras', url: PVM_LAW_2026 },
       { title: 'PVM įstatymo komentaras (2, 79 ir 80 straipsniai), VMI, 2026 m. lapkričio 25 d. redakcija', url: VMI_COMMENT },
       { title: 'PVM sąskaitos faktūros informacija (80 str.), VMI, KM1209, 2026 m. balandžio 27 d.', url: VMI_INVOICE_INFO },
