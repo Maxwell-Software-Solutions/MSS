@@ -55,9 +55,9 @@ const rendered: Rendered[] = [
 ];
 
 describe('rendered titles and descriptions', () => {
-  it('cover all 89 indexable URLs', () => {
-    // 35 pages (18 of them also in Lithuanian) and 20 posts (the 12 AI posts also in Lithuanian)
-    expect(rendered).toHaveLength(89);
+  it('cover all 90 indexable URLs', () => {
+    // 38 pages (20 of them also in Lithuanian) and 20 posts (the 12 AI posts also in Lithuanian)
+    expect(rendered).toHaveLength(90);
   });
 
   it.each(rendered.map((r) => [r.page, r] as const))('%s: title 30 to 60 characters', (_, r) => {

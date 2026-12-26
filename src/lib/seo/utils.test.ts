@@ -73,8 +73,9 @@ describe('generateMetadata (genMeta)', () => {
   });
 
   it('keeps the words on the page images without the brand and inside the letters of the image font', () => {
+    // Round brackets are in both font files (their character maps hold U+0028 and U+0029)
     for (const { title } of PAGE_CARDS) {
-      expect(title).toMatch(/^[A-Za-z0-9ĄČĘĖĮŠŲŪŽąčęėįšųūž .,:&-]+$/);
+      expect(title).toMatch(/^[A-Za-z0-9ĄČĘĖĮŠŲŪŽąčęėįšųūž .,:&()-]+$/);
       expect(title).not.toContain('Maxwell');
       expect(title.length).toBeLessThanOrEqual(60);
     }

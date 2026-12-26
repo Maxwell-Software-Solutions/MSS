@@ -1,11 +1,12 @@
 import type { Block, FaqItem, Inline, ServicePageSection, SourceItem } from '@/app/[lang]/services/service-pages/types';
 
 /**
- * Lithuanian guides for people who move orders and invoices into their system, fill in a CMR or a domestic consignment
- * note, or need a PDF table in Excel, each on its own /lt/ address. Topics follow what Google suggests in Lithuania
- * (23 Dec 2026): "rivilė duomenų importas", "rivilė sąskaitų importas", "finvalda API", "užsakymų valdymas", "cmr
- * važtaraštis", "krovinio važtaraštis", "pdf į excel". Facts about the systems come from the makers' own pages, linked
- * where they are used; what nobody states in public is left out or called open. The prices are the makers', not ours.
+ * Lithuanian guides for people who move orders and invoices into their system, fill in a CMR, a domestic consignment
+ * note or a packing list, or need a PDF table in Excel, each on its own /lt/ address. Topics follow what Google
+ * suggests in Lithuania (23 and 25 Dec 2026): "rivilė duomenų importas", "rivilė sąskaitų importas", "finvalda API",
+ * "užsakymų valdymas", "cmr važtaraštis", "krovinio važtaraštis", "pakavimo lapas", "pdf į excel". Facts about the
+ * systems come from the makers' own pages, linked where they are used; what nobody states in public is left out or
+ * called open. The prices are the makers', not ours.
  */
 export type GuideKey =
   | 'rivileImportLt'
@@ -14,6 +15,7 @@ export type GuideKey =
   | 'orderIntakeLt'
   | 'cmrGuideLt'
   | 'waybillLt'
+  | 'packingListLt'
   | 'pdfToExcelLt';
 
 export interface Guide {
@@ -55,6 +57,9 @@ const IVAZ = 'https://www.vmi.lt/evmi/i.vaz?lang=lt';
 const IVAZ_RULES = 'https://www.e-tar.lt/portal/lt/legalAct/c2974f20f80111e5a52397090a2fa158/asr';
 const ECMR = 'https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.344741';
 const EFTI = 'https://transport.ec.europa.eu/transport-themes/logistics-and-multimodal-transport/efti-regulation_en';
+const A2M_DOCS = 'https://trade.ec.europa.eu/access-to-markets/en/content/additional-customs-clearance-documents';
+const A2M_TERM = 'https://trade.ec.europa.eu/access-to-markets/lt/glossary/packing-list';
+const UCC = 'https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32013R0952';
 
 const p = (...content: Inline[]): Block => ({ type: 'p', content });
 const ul = (...items: Inline[][]): Block => ({ type: 'ul', items });
@@ -1040,7 +1045,11 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
               ['Pristatymo vieta', 'Ryga', 'Ryga', 'Ryga'],
             ],
           },
-          p('Skirtumas yra 225 kg, arba 9 paletės po 25 kg: pakavimo lape jų svoris nepridėtas. Prekių nei trūksta, nei per daug, bet skirtumo priežastį verta užrašyti iš karto, pavyzdžiui, „bruto su paletėmis“.'),
+          p(
+            'Skirtumas yra 225 kg, arba 9 paletės po 25 kg: ',
+            link('pakavimo lape', '/lt/pakavimo-lapas'),
+            ' jų svoris nepridėtas. Prekių nei trūksta, nei per daug, bet skirtumo priežastį verta užrašyti iš karto, pavyzdžiui, „bruto su paletėmis“.'
+          ),
           p(
             'Dviejų dokumentų eilutes galite palyginti ',
             link('nemokamu sąrašų palyginimo įrankiu', '/lt/sarasu-palyginimas'),
@@ -1326,6 +1335,305 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
     cta: {
       id: 'vaztarasciai-ir-saskaitos',
       heading: 'Važtaraščius ir sąskaitas lyginate ranka?',
+      text: `Per 30 minučių pokalbį parodysime, kaip DI sutikrina tokius dokumentus, o kiekvieną pažymėtą eilutę patvirtina arba atmeta žmogus. ${FREE_RULE}`,
+    },
+  },
+
+  packingListLt: {
+    crumb: 'Pakavimo lapas',
+    h1: 'Pakavimo lapas (packing list): užpildytas pavyzdys ir forma',
+    intro: [
+      [
+        'Čia rasite užpildytą pakavimo lapo (angl. packing list) pavyzdį lietuvių ir anglų kalbomis, tuščią formą ir sužinosite, kurie skaičiai turi sutapti su sąskaita faktūra ir CMR važtaraščiu. ',
+        link('Atsisiųskite užpildytą pavyzdį', '/data/pakavimo-lapas-pavyzdys.xlsx'),
+        ' arba ',
+        link('tuščią formą „Excel“ formatu', '/data/pakavimo-lapas-forma.xlsx'),
+        '.',
+      ],
+      [
+        'Informaciją rinkome iš Europos Komisijos prekybos portalo „Access2Markets“, Sąjungos muitinės kodekso ir CMR konvencijos 2026 m. gruodžio 26 d., nuorodos yra tekste. Tai bendra informacija, o ne teisinė ar muitinės konsultacija.',
+      ],
+    ],
+    sections: [
+      {
+        id: 'kas-yra-pakavimo-lapas',
+        heading: 'Kas yra pakavimo lapas ir kada jo prašo',
+        blocks: [
+          p(
+            'Pakavimo lapas yra prekybos dokumentas, kuris keliauja kartu su sąskaita faktūra ir transporto dokumentais. Jame surašyta, kaip siunta supakuota: kiek yra vietų, kas sudėta kiekvienoje, kiek jos sveria ir kokie jų matmenys. Taip jį aprašo ',
+            link('Europos Komisijos prekybos portalas', A2M_DOCS),
+            '. To paties portalo žodynėlio mašininiame vertime į lietuvių kalbą jis vadinamas ',
+            link('pakuočių sąrašu', A2M_TERM),
+            ', o Lietuvos įmonės vartoja ir pavadinimą „pakavimo lapas“.'
+          ),
+          ul(
+            [
+              b('Muitinė.'),
+              ' Portale rašoma, kad atliekant muitinės formalumus pakavimo lapo gali prireikti kaip atvežto krovinio aprašo. Pagal ',
+              link('Sąjungos muitinės kodekso', UCC),
+              ' 163 straipsnį deklarantas, pateikdamas standartinę muitinės deklaraciją, turi turėti ir laikyti muitinės žinioje deklaraciją papildančius dokumentus, būtinus pasirinktai muitinės procedūrai. Muitinei jie pateikiami, kai to reikalaujama pagal Sąjungos teisės aktus arba kai jų reikia muitiniam tikrinimui atlikti. Pakavimo lapo kodeksas atskirai nemini. Ar jūsų siuntai jo reikės, paklauskite muitinės tarpininko.',
+            ],
+            [
+              b('Vežėjas ir ekspeditorius.'),
+              ' CMR važtaraštyje turi būti nurodytas įpakavimo būdas, vietų skaičius, jų ženklai ir numeriai, bruto masė arba kitaip išreikštas krovinio kiekis (',
+              link('CMR konvencijos', CMR_LT),
+              ' 6 straipsnis). Šiuos duomenis galima imti iš pakavimo lapo. Dokumentus, kurių reikia muitinės ir kitiems formalumams, siuntėjas turi pridėti prie važtaraščio arba, kaip rašoma konvencijos tekste anglų kalba, perduoti vežėjui (11 straipsnis).',
+            ],
+            [b('Pirkėjas ir jo sandėlis.'), ' Pagal pakavimo lapą sandėlis suskaičiuoja vietas ir randa, kurioje paletėje ar dėžėje yra kuri prekė.'],
+            [b('Bankas.'), ' Jei atsiskaitoma akredityvu ir tarp akredityve nurodytų dokumentų yra pakavimo lapas, jį reikės pateikti bankui kartu su kitais dokumentais.']
+          ),
+          p(
+            'Vienos privalomos formos nėra: eksportuotojas pakavimo lapą parengia pagal įprastą prekybos praktiką. Teisės akto, pagal kurį pakavimo lapas būtų privalomas kiekvienai siuntai, neradome. Jo gali reikalauti sutartis su pirkėju, akredityvas, vežėjas arba muitinė.'
+          ),
+        ],
+      },
+      {
+        id: 'pakavimo-lapo-pavyzdys',
+        heading: 'Užpildytas pakavimo lapo pavyzdys',
+        blocks: [
+          p(
+            'Vilniaus įmonė siunčia į Rygą 9 paletes prekių. Tai ta pati siunta kaip mūsų ',
+            link('CMR važtaraščio pavyzdyje', '/lt/cmr-vaztarastis'),
+            ', todėl abu dokumentus galite palyginti. Įmonės, adresai ir numeriai išgalvoti. Tai siunta ES viduje, todėl muitinės formalumų jai nėra; muitinei skirta dalis aktuali, kai prekės vežamos į ES nepriklausančią šalį arba iš jos.'
+          ),
+          {
+            type: 'table',
+            caption: 'Užpildytas pakavimo lapas: laukai ir įrašai',
+            head: ['Laukas', 'Įrašas'],
+            rows: [
+              ['Pakavimo lapo numeris ir data', 'Nr. 0127-P, 2027-01-12'],
+              ['Sąskaita faktūra', 'PVM sąskaita faktūra PAV Nr. 0127, 2027-01-12'],
+              ['Pardavėjas (siuntėjas)', 'UAB „Pavyzdžio lentynos“, Pavyzdžio g. 1, Vilnius, Lietuva'],
+              ['Pirkėjas', 'SIA „Parauga noliktava“, Parauga iela 5, Rīga, Latvija'],
+              ['Gavėjas ir pristatymo vieta', 'SIA „Parauga noliktava“, Parauga iela 5, Rīga, Latvija'],
+              ['Pristatymo sąlygos', 'DAP Parauga iela 5, Rīga (Incoterms® 2020)'],
+              ['Vežėjas ir transporto dokumentas', 'UAB „Pavyzdžio vežimai“, kelių transportas, CMR važtaraštis'],
+              ['Pakuotė', '9 EUR paletės, apvyniotos plėvele'],
+              ['Ženklai ir numeriai', 'Nuo 1/9 iki 9/9'],
+              ['Bruto svoris su paletėmis?', 'Taip, 9 paletės po 25 kg'],
+              ['Parengė', 'Vardas, pavardė, pareigos, parašas'],
+            ],
+          },
+          p('Kiekvienai vienodų palečių grupei skirta viena eilutė:'),
+          {
+            type: 'table',
+            caption: 'Prekės pakavimo lapo pavyzdyje: vietos, kiekiai, svoris ir matmenys',
+            head: ['Vietos Nr.', 'Prekė', 'Vienoje paletėje, vnt.', 'Iš viso, vnt.', 'Neto, kg', 'Bruto, kg', 'Vienos paletės matmenys, cm', 'Tūris, m³'],
+            rows: [
+              ['1-4 (4 paletės)', 'Metalinės sandėlio lentynos', '24', '96', '1 200', '1 348', '120 × 80 × 150', '5,76'],
+              ['5-7 (3 paletės)', 'Plastikinės dėžės', '120', '360', '504', '585', '120 × 80 × 175', '5,04'],
+              ['8-9 (2 paletės)', 'Gofruotojo kartono dėžės', '500', '1 000', '320', '374', '120 × 80 × 125', '2,40'],
+              ['Iš viso: 9 paletės', '', '', '', '2 024', '2 307', '', '13,20'],
+            ],
+          },
+          p(
+            'Viena lentynų paletė sveria 300 kg neto ir 337 kg bruto, plastikinių dėžių paletė 168 kg ir 195 kg, kartono dėžių paletė 160 kg ir 187 kg. Pasitikrinkime bruto svorį: 4 × 337 + 3 × 195 + 2 × 187 = 2 307 kg. Neto: 4 × 300 + 3 × 168 + 2 × 160 = 2 024 kg.'
+          ),
+          p('Tuščioje „Excel“ formoje šias sumas skaičiuoja formulės, o užpildytame pavyzdyje įrašyti jau apskaičiuoti skaičiai.'),
+        ],
+      },
+      {
+        id: 'pakavimo-lapo-laukai',
+        heading: 'Ką rašyti kiekviename lauke',
+        blocks: [
+          p(
+            'Europos Komisijos portalas išvardija, kas pakavimo lape paprastai nurodoma: eksportuotojas, importuotojas ir vežėjas, išdavimo data, sąskaitos numeris (portale: „number of the freight invoice“), pakuotės rūšis, vietų skaičius, kiekvienos vietos turinys, ženklai ir numeriai, neto ir bruto svoris, matmenys. Mūsų formoje yra šie laukai (sąskaitos laukas skirtas prekių sąskaitai faktūrai) ir keli papildomi.'
+          ),
+          ul(
+            [b('Numeris ir data.'), ' Pakavimo lapui suteikite numerį, susietą su sąskaitos numeriu. Pavyzdyje sąskaita yra PAV Nr. 0127, pakavimo lapas Nr. 0127-P.'],
+            [b('Sąskaita faktūra.'), ' Įrašykite sąskaitos, prie kurios pridedamas pakavimo lapas, numerį ir datą. Pagal juos dokumentus lengviau susieti.'],
+            [b('Pardavėjas, pirkėjas, gavėjas.'), ' Pavadinimai ir adresai tokie pat kaip sąskaitoje ir CMR. Jei prekes priima ne pirkėjas, o jo sandėlis ar kita įmonė, nurodykite abu.'],
+            [b('Pristatymo sąlygos.'), ' Portalo sąraše jų nėra, bet įrašyti verta. Sąlyga turi būti ta pati kaip sąskaitoje.'],
+            [b('Vietos numeris.'), ' Sunumeruokite kiekvieną vietą: paletę, dėžę ar ryšulį. Pavyzdyje paletės sunumeruotos nuo 1/9 iki 9/9.'],
+            [b('Pakuotės rūšis.'), ' Paletė, dėžė, statinė, maišas. Jei dėžės sukrautos ant palečių, parašykite ir palečių, ir dėžių skaičių.'],
+            [b('Ženklai ir numeriai.'), ' Tai, kas užrašyta ant pačios pakuotės. Dokumente jie turi būti tokie pat kaip ant pakuotės ir kaip CMR važtaraštyje.'],
+            [b('Prekės aprašymas ir kiekis.'), ' Rašykite tais pačiais žodžiais ir tuo pačiu mato vienetu kaip sąskaitoje. Jei sąskaitoje vienetai, o pakavimo lape dėžės, parašykite, kiek vienetų yra dėžėje.'],
+            [b('Neto svoris.'), ' Pačių prekių svoris be pakuotės.'],
+            [b('Bruto svoris.'), ' Prekių svoris kartu su pakuote. Parašykite, ar į jį įskaičiuotos paletės: pavyzdyje 9 paletės sveria 225 kg, todėl be jų bruto būtų 2 082 kg.'],
+            [b('Matmenys ir tūris.'), ' Ilgis, plotis ir aukštis centimetrais, tūris kubiniais metrais. Pagal juos vežėjas planuoja vietą transporto priemonėje.'],
+            [b('Parašas.'), ' Portale rašoma, kad pakavimo lapo paprastai pasirašyti nereikia, bet praktikoje originalas ir kopija dažnai pasirašomi. Paprastai pateikiamas originalas ir bent viena kopija.'],
+            [b('Kainos.'), ' Portalo sąraše kainų ir sumų nėra, joms skirta sąskaita. Mūsų formoje jų taip pat nėra.']
+          ),
+        ],
+      },
+      {
+        id: 'pakavimo-lapas-saskaita-cmr',
+        heading: 'Kuo pakavimo lapas skiriasi nuo sąskaitos ir CMR',
+        blocks: [
+          ul(
+            [b('Sąskaita faktūra'), ' parodo, kas parduota ir už kiek.'],
+            [b('Pakavimo lapas'), ' parodo, kaip tai supakuota: vietos, svoris, matmenys.'],
+            [b('CMR važtaraštis'), ' parodo, kas, iš kur ir kur veža krovinį. Jį pasirašo siuntėjas ir vežėjas.']
+          ),
+          p('Ta pati siunta trijuose dokumentuose. Šie duomenys turi sutapti:'),
+          {
+            type: 'table',
+            caption: 'Kas turi sutapti sąskaitoje, pakavimo lape ir CMR važtaraštyje',
+            head: ['Kas lyginama', 'Sąskaita', 'Pakavimo lapas', 'CMR'],
+            rows: [
+              ['Lentynos, vnt.', '96', '96', '96'],
+              ['Plastikinės dėžės, vnt.', '360', '360', '360'],
+              ['Kartono dėžės, vnt.', '1 000', '1 000', '1 000'],
+              ['Vietų (palečių) skaičius', 'Nenurodyta', '9', '9'],
+              ['Ženklai ir numeriai', 'Nenurodyta', 'Nuo 1/9 iki 9/9', 'Nuo 1/9 iki 9/9'],
+              ['Neto, kg', 'Nenurodyta', '2 024', 'Nenurodyta'],
+              ['Bruto, kg', 'Nenurodyta', '2 307', '2 307'],
+              ['Tūris, m³', 'Nenurodyta', '13,20', '13,20'],
+              ['Sąskaitos numeris', 'PAV Nr. 0127', 'PAV Nr. 0127', 'PAV Nr. 0127 (5 langelis)'],
+              ['Pristatymo vieta', 'Ryga', 'Ryga', 'Ryga'],
+            ],
+          },
+          p(
+            'Dar turi sutapti pardavėjo ir pirkėjo pavadinimai, adresai ir pristatymo sąlygos. ',
+            link('CMR gide', '/lt/cmr-vaztarastis'),
+            ' ta pati siunta parodyta su klaida: pakavimo lape įrašyta 2 082 kg bruto, nes nepridėtas palečių svoris, o CMR važtaraštyje 2 307 kg. Skirtumas yra 225 kg, arba 9 paletės po 25 kg.'
+          ),
+        ],
+      },
+      {
+        id: 'pakavimo-lapo-klaidos',
+        heading: 'Pakavimo lapo klaidos, dėl kurių dokumentai nesutampa',
+        blocks: [
+          ul(
+            [b('Bruto svoris su paletėmis ir be jų.'), ' Viename dokumente palečių svoris pridėtas, kitame ne. Prekių nei trūksta, nei per daug, bet skaičiai skiriasi.'],
+            [b('Vietos skaičiuojamos skirtingai.'), ' Pakavimo lape 40 dėžių, CMR važtaraštyje 2 paletės. Rašykite abu skaičius: 2 paletės, jose 40 dėžių.'],
+            [b('Suma nesutampa su eilutėmis.'), ' Viena eilutė pataisyta ranka, o eilutė „Iš viso“ liko nepakeista.'],
+            [b('Neto didesnis už bruto.'), ' Patikrinkite, ar skaičiai nesukeisti vietomis.'],
+            [b('Kitas mato vienetas.'), ' Sąskaitoje 1 000 vienetų, pakavimo lape 2 paletės, o kiek vienetų paletėje, neparašyta.'],
+            [b('Kitas prekės pavadinimas.'), ' Sąskaitoje pavadinimas lietuviškas, pakavimo lape sutrumpintas arba išverstas kitaip, todėl eilučių nepavyksta susieti.'],
+            [b('Senas sąskaitos numeris ar data.'), ' Failas nukopijuotas nuo ankstesnės siuntos, o antraštė nepakeista.'],
+            [b('Ženklai nesutampa.'), ' Ant palečių užrašyta viena, dokumente kita, arba paletės nesunumeruotos.'],
+            [b('Pakrauta ne tiek, kiek planuota.'), ' Viena paletė netilpo ir liko sandėlyje, o pakavimo lapas ir sąskaita nepataisyti.']
+          ),
+          p(
+            'Priimdamas krovinį, vežėjas turi patikrinti, ar važtaraštyje teisingai nurodytas vietų skaičius, ženklai ir numeriai, o jei patikrinti negali, tai įrašo važtaraštyje (CMR konvencijos 8 straipsnis). Todėl vietų skaičiaus neatitikimas gali paaiškėti jau pakraunant. Svorio skirtumą tarp dokumentų gali tekti aiškinti ir ginče su muitine: vieną muitinio tranzito bylą aprašėme ',
+            link('CMR gide', '/lt/cmr-vaztarastis'),
+            '. Jei muitinės ar kitiems formalumams reikalingų dokumentų trūksta arba jie netikslūs, už nuostolius, kurie dėl to atsirado, vežėjui atsako siuntėjas, išskyrus atvejus, kai kaltas pats vežėjas (11 straipsnis).'
+          ),
+        ],
+      },
+      {
+        id: 'packing-list-lietuviskai',
+        heading: 'Laukų pavadinimai lietuviškai ir angliškai',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Pakavimo lapo laukų pavadinimai lietuvių ir anglų kalbomis',
+            head: ['Lietuviškai', 'Angliškai'],
+            rows: [
+              ['Pakavimo lapas', 'Packing list'],
+              ['Numeris ir data', 'No. and date'],
+              ['Sąskaita faktūra', 'Commercial invoice'],
+              ['Pardavėjas (siuntėjas)', 'Seller (shipper)'],
+              ['Pirkėjas', 'Buyer'],
+              ['Gavėjas', 'Consignee'],
+              ['Pristatymo vieta', 'Place of delivery'],
+              ['Pristatymo sąlygos', 'Delivery terms'],
+              ['Vežėjas', 'Carrier'],
+              ['Vietos numeris', 'Package No.'],
+              ['Vietų skaičius', 'Number of packages'],
+              ['Pakuotės rūšis', 'Type of packaging'],
+              ['Ženklai ir numeriai', 'Marks and numbers'],
+              ['Prekės aprašymas', 'Description of goods'],
+              ['Kiekis vienoje vietoje', 'Quantity per package'],
+              ['Neto svoris', 'Net weight'],
+              ['Bruto svoris', 'Gross weight'],
+              ['Ilgis, plotis, aukštis', 'Length, width, height'],
+              ['Tūris', 'Volume'],
+              ['Iš viso', 'Total'],
+              ['Paletė, dėžė, statinė, maišas', 'Pallet, box, drum, bag'],
+            ],
+          },
+          p(
+            'Pavadinimai „type of packaging“, „number of packages“, „marks and numbers“, „net weight“ ir „gross weight“ yra tokie pat kaip Europos Komisijos portale. Ten pat rašoma, kad pakavimo lapą galima parengti bet kuria kalba, bet patariama turėti vertimą į anglų kalbą. Todėl mūsų formoje kiekvienas laukas užrašytas abiem kalbomis.'
+          ),
+        ],
+      },
+      {
+        id: 'pakavimo-lapas-excel',
+        heading: 'Kaip nesuklysti pildant „Excel“ formą',
+        blocks: [
+          ul(
+            [b('Sumas tegul skaičiuoja formulės.'), ' Mūsų formoje eilutė „Iš viso“ pati sudeda vietas, neto ir bruto svorį ir tūrį.'],
+            [b('Vienos vietos svorį ir vietų skaičių rašykite atskirai.'), ' Eilutės svorį apskaičiuoja formulė, todėl pakeitus palečių skaičių pasikeičia ir suma.'],
+            [b('Langelyje tik skaičius.'), ' Jei šalia skaičiaus įrašysite „kg“, formulė jo nebesudės.'],
+            [b('Pavadinimus ir kiekius kopijuokite iš sąskaitos.'), ' Rašant iš naujo atsiranda kitoks pavadinimas ar kitas skaičius.'],
+            [b('Kiekvienai siuntai pradėkite nuo tuščios formos.'), ' Kopijuojant ankstesnės siuntos failą lieka senas numeris, data ar gavėjas.'],
+            [b('Prieš išsiųsdami palyginkite su CMR.'), ' Trys dalykai: vietų skaičius, bruto svoris, ženklai.'],
+            [b('Siųskite PDF.'), ' „Excel“ failą pasilikite sau, o pirkėjui ir vežėjui siųskite PDF, kad skaičių niekas netyčia nepakeistų.'],
+            [b('Jei pakrauta ne tiek, kiek planuota, taisykite visus dokumentus.'), ' Pakavimo lapą, sąskaitą ir CMR, o ne tik vieną iš jų.']
+          ),
+          p(
+            'Dviejų dokumentų eilutes galite palyginti ',
+            link('nemokamu sąrašų palyginimo įrankiu', '/lt/sarasu-palyginimas'),
+            '.'
+          ),
+        ],
+      },
+      {
+        id: 'pakavimo-lapas-ir-di',
+        heading: 'Kur padeda DI',
+        blocks: [
+          p(
+            'Kai siuntų daug, o dokumentai ateina PDF failais, nuotraukomis ir skirtingomis kalbomis, juos gali perskaityti DI. Tokia sistema, kokias kuriame mes, iš sąskaitos, pakavimo lapo ir CMR paima tuos pačius laukus ir sudeda juos greta. Ji gali patikrinti:'
+          ),
+          ul(
+            ['ar eilučių sumos sutampa su eilute „Iš viso“;'],
+            ['ar vietų skaičius, bruto svoris ir ženklai tokie pat pakavimo lape ir CMR;'],
+            ['ar prekių kiekiai tokie pat pakavimo lape ir sąskaitoje;'],
+            ['ar visuose dokumentuose tas pats sąskaitos numeris, pardavėjas ir pirkėjas;'],
+            ['ar neto svoris nėra didesnis už bruto.']
+          ),
+          p(
+            'Ko ji nepadaro: nepasveria krovinio, nemato, kas iš tikrųjų pakrauta, ir nenusprendžia, kuris iš dviejų skirtingų skaičių teisingas. Skaitydamas prastą nuotrauką ar ranka rašytą skaičių, DI gali suklysti. Todėl kiekvieną pažymėtą neatitikimą patvirtina arba atmeta žmogus. Plačiau: ',
+            link('dokumentų sutikrinimas su DI', '/lt/dokumentu-sutikrinimas'),
+            ' ir ',
+            link('CMR važtaraščio pildymas', '/lt/cmr-vaztarastis'),
+            '.'
+          ),
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Ar pakavimo lapas privalomas?',
+        answer: [
+          'Teisės akto, pagal kurį jis būtų privalomas kiekvienai siuntai, neradome. ',
+          link('Europos Komisijos portale', A2M_DOCS),
+          ' rašoma, kad jo gali prireikti atliekant muitinės formalumus. Jo taip pat gali reikalauti sutartis, akredityvas ar vežėjas. Ar jo reikia jūsų siuntai, paklauskite muitinės tarpininko.',
+        ],
+      },
+      {
+        question: 'Ar pakavimo lape reikia nurodyti kainas?',
+        answer:
+          'Europos Komisijos portale išvardyta, kas paprastai nurodoma pakavimo lape. Kainų tame sąraše nėra: ten minimos pakuotės, kiekiai, svoris ir matmenys. Kainos rašomos sąskaitoje faktūroje.',
+      },
+      {
+        question: 'Ar pakavimo lapą reikia pasirašyti?',
+        answer:
+          'Europos Komisijos portale rašoma, kad paprastai pasirašyti nereikia, bet praktikoje originalas ir kopija dažnai pasirašomi. Jei pirkėjas, bankas ar paskirties šalies muitinė prašo parašo, pasirašykite.',
+      },
+      {
+        question: 'Kokia kalba rašyti pakavimo lapą?',
+        answer:
+          'Europos Komisijos portale rašoma, kad pakavimo lapą galima parengti bet kuria kalba, bet patariama turėti vertimą į anglų kalbą. Mūsų forma yra dvikalbė: lietuvių ir anglų.',
+      },
+      {
+        question: 'Ar bruto svoris rašomas su paletėmis?',
+        answer:
+          'Vienos taisyklės visiems dokumentams neradome. Svarbiausia, kad pakavimo lape ir CMR būtų tas pats skaičius ir būtų parašyta, ar palečių svoris įskaičiuotas. Kaip svorį nurodyti muitinės deklaracijoje, paklauskite muitinės tarpininko.',
+      },
+    ],
+    sources: [
+      { title: 'Papildomi muitinės formalumų dokumentai, Europos Komisijos portalas „Access2Markets“ (anglų kalba)', url: A2M_DOCS },
+      { title: 'Žodynėlio terminas „Pakuočių sąrašas“ (mašininis vertimas), Europos Komisijos portalas „Access2Markets“', url: A2M_TERM },
+      { title: 'Sąjungos muitinės kodeksas, Reglamentas (ES) Nr. 952/2013, EUR-Lex', url: UCC },
+      { title: 'Tarptautinio krovinių vežimo keliais sutarties konvencija (CMR), Teisės aktų registras', url: CMR_LT },
+      { title: 'CMR konvencijos tekstas anglų kalba, legislation.gov.uk', url: CMR_EN },
+    ],
+    cta: {
+      id: 'pakavimo-lapai-ir-cmr',
+      heading: 'Pakavimo lapus, sąskaitas ir CMR lyginate ranka?',
       text: `Per 30 minučių pokalbį parodysime, kaip DI sutikrina tokius dokumentus, o kiekvieną pažymėtą eilutę patvirtina arba atmeta žmogus. ${FREE_RULE}`,
     },
   },

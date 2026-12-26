@@ -61,6 +61,7 @@ By Mantas Maxwell Brasiunas, in English and Lithuanian (the Lithuanian version o
 - [Užsakymų importas į „Finvaldą“](https://www.maxwellsoftwaresolutions.com/lt/finvalda-importas): „Excel“ importas, API, moduliai ir dažnos klaidos
 - [CMR važtaraštis](https://www.maxwellsoftwaresolutions.com/lt/cmr-vaztarastis): užpildytas pavyzdys, tuščia forma PDF ir „Excel“, dažnos klaidos, terminai ir PVM
 - [Krovinio važtaraštis](https://www.maxwellsoftwaresolutions.com/lt/krovinio-vaztarastis): forma, užpildytas pavyzdys, privalomi duomenys ir i.VAZ
+- [Pakavimo lapas](https://www.maxwellsoftwaresolutions.com/lt/pakavimo-lapas): užpildytas pavyzdys lietuvių ir anglų kalbomis, tuščia „Excel“ forma ir kas turi sutapti su sąskaita ir CMR
 - [PDF į „Excel“](https://www.maxwellsoftwaresolutions.com/lt/pdf-i-excel): keturi būdai ir ką patikrinti po konvertavimo
 - [Atvejų studijos](https://www.maxwellsoftwaresolutions.com/case-studies?lang=lt)
 - [Apie mus](https://www.maxwellsoftwaresolutions.com/about?lang=lt): įmonės duomenys ir steigėjai

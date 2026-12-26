@@ -706,6 +706,15 @@ export const PAGES: Record<string, PageMetadata> = {
     publishedTime: '2026-12-24',
     modifiedTime: '2026-12-25',
   },
+  packingListLt: {
+    title: 'Pakavimo lapas (packing list): pavyzdys ir forma | Maxwell',
+    description:
+      'Užpildytas pakavimo lapo (packing list) pavyzdys lietuvių ir anglų kalbomis, tuščia „Excel“ forma ir kas turi sutapti su sąskaita ir CMR važtaraščiu.',
+    keywords: ['pakavimo lapas', 'pakavimo lapas pavyzdys', 'packing list pavyzdys'],
+    canonical: '/lt/pakavimo-lapas',
+    publishedTime: '2026-12-26',
+    modifiedTime: '2026-12-26',
+  },
   pdfToExcelLt: {
     title: 'Kaip konvertuoti PDF į Excel: keturi būdai | Maxwell',
     description:

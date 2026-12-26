@@ -399,6 +399,8 @@ export const HUB_CONTENT: Readonly<Record<HubLang, HubContent>> = {
             ', ',
             { text: 'krovinio važtaraštis', href: '/lt/krovinio-vaztarastis' },
             ', ',
+            { text: 'pakavimo lapas', href: '/lt/pakavimo-lapas' },
+            ', ',
             { text: 'sąskaitų importas į „Rivilę“', href: '/lt/rivile-saskaitu-importas' },
             ' ir ',
             { text: 'PDF lentelių perkėlimas į „Excel“', href: '/lt/pdf-i-excel' },
