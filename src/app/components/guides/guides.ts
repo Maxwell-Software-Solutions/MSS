@@ -1420,14 +1420,14 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             caption: 'Prekės pakavimo lapo pavyzdyje: vietos, kiekiai, svoris ir matmenys',
             head: ['Vietos Nr.', 'Prekė', 'Vienoje paletėje, vnt.', 'Iš viso, vnt.', 'Neto, kg', 'Bruto, kg', 'Vienos paletės matmenys, cm', 'Tūris, m³'],
             rows: [
-              ['1-4 (4 paletės)', 'Metalinės sandėlio lentynos', '24', '96', '1 200', '1 348', '120 × 80 × 150', '5,76'],
+              ['1-4 (4 paletės)', 'Metalinės sandėlio lentynos', '24', '96', '1 200', '1 348', '120 × 80 × 150', '5,76'],
               ['5-7 (3 paletės)', 'Plastikinės dėžės', '120', '360', '504', '585', '120 × 80 × 175', '5,04'],
-              ['8-9 (2 paletės)', 'Gofruotojo kartono dėžės', '500', '1 000', '320', '374', '120 × 80 × 125', '2,40'],
-              ['Iš viso: 9 paletės', '', '', '', '2 024', '2 307', '', '13,20'],
+              ['8-9 (2 paletės)', 'Gofruotojo kartono dėžės', '500', '1 000', '320', '374', '120 × 80 × 125', '2,40'],
+              ['Iš viso: 9 paletės', '', '', '', '2 024', '2 307', '', '13,20'],
             ],
           },
           p(
-            'Viena lentynų paletė sveria 300 kg neto ir 337 kg bruto, plastikinių dėžių paletė 168 kg ir 195 kg, kartono dėžių paletė 160 kg ir 187 kg. Pasitikrinkime bruto svorį: 4 × 337 + 3 × 195 + 2 × 187 = 2 307 kg. Neto: 4 × 300 + 3 × 168 + 2 × 160 = 2 024 kg.'
+            'Viena lentynų paletė sveria 300 kg neto ir 337 kg bruto, plastikinių dėžių paletė 168 kg ir 195 kg, kartono dėžių paletė 160 kg ir 187 kg. Pasitikrinkime bruto svorį: 4 × 337 + 3 × 195 + 2 × 187 = 2 307 kg. Neto: 4 × 300 + 3 × 168 + 2 × 160 = 2 024 kg.'
           ),
           p('Tuščioje „Excel“ formoje šias sumas skaičiuoja formulės, o užpildytame pavyzdyje yra jau apskaičiuoti skaičiai, be formulių.'),
         ],
@@ -1449,7 +1449,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             [b('Ženklai ir numeriai.'), ' Tai, kas užrašyta ant pačios pakuotės. Dokumente jie turi būti tokie pat kaip ant pakuotės ir kaip CMR važtaraštyje.'],
             [b('Prekės aprašymas ir kiekis.'), ' Rašykite tais pačiais žodžiais ir tuo pačiu mato vienetu kaip sąskaitoje. Jei sąskaitoje vienetai, o pakavimo lape dėžės, parašykite, kiek vienetų yra dėžėje.'],
             [b('Neto svoris.'), ' Pačių prekių svoris be pakuotės.'],
-            [b('Bruto svoris.'), ' Prekių svoris kartu su pakuote. Parašykite, ar į jį įskaičiuotos paletės: pavyzdyje 9 paletės sveria 225 kg, todėl be jų bruto būtų 2 082 kg.'],
+            [b('Bruto svoris.'), ' Prekių svoris kartu su pakuote. Parašykite, ar į jį įskaičiuotos paletės: pavyzdyje 9 paletės sveria 225 kg, todėl be jų bruto būtų 2 082 kg.'],
             [b('Matmenys ir tūris.'), ' Ilgis, plotis ir aukštis centimetrais, tūris kubiniais metrais. Pagal juos vežėjas planuoja vietą transporto priemonėje.'],
             [b('Parašas.'), ' Portale rašoma, kad pakavimo lapo paprastai pasirašyti nereikia, bet praktikoje originalas ir kopija dažnai pasirašomi. Paprastai pateikiamas originalas ir bent viena kopija.'],
             [b('Kainos.'), ' Portalo sąraše kainų ir sumų nėra, joms skirta sąskaita. Mūsų formoje jų taip pat nėra.']
@@ -1473,11 +1473,11 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             rows: [
               ['Lentynos, vnt.', '96', '96', '96'],
               ['Plastikinės dėžės, vnt.', '360', '360', '360'],
-              ['Kartono dėžės, vnt.', '1 000', '1 000', '1 000'],
+              ['Kartono dėžės, vnt.', '1 000', '1 000', '1 000'],
               ['Vietų (palečių) skaičius', 'Nenurodyta', '9', '9'],
               ['Ženklai ir numeriai', 'Nenurodyta', 'Nuo 1/9 iki 9/9', 'Nuo 1/9 iki 9/9'],
-              ['Neto, kg', 'Nenurodyta', '2 024', 'Nenurodyta'],
-              ['Bruto, kg', 'Nenurodyta', '2 307', '2 307'],
+              ['Neto, kg', 'Nenurodyta', '2 024', 'Nenurodyta'],
+              ['Bruto, kg', 'Nenurodyta', '2 307', '2 307'],
               ['Tūris, m³', 'Nenurodyta', '13,20', '13,20'],
               ['Sąskaitos numeris', 'PAV Nr. 0127', 'PAV Nr. 0127', 'PAV Nr. 0127 (5 langelis)'],
               ['Pristatymo vieta', 'Ryga', 'Ryga', 'Ryga'],
@@ -1486,7 +1486,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
           p(
             'Dar turi sutapti pardavėjo ir pirkėjo pavadinimai, adresai ir pristatymo sąlygos. ',
             link('CMR gide', '/lt/cmr-vaztarastis'),
-            ' ta pati siunta parodyta su klaida: pakavimo lape įrašyta 2 082 kg bruto, nes nepridėtas palečių svoris, o CMR važtaraštyje 2 307 kg. Skirtumas yra 225 kg, arba 9 paletės po 25 kg.'
+            ' ta pati siunta parodyta su klaida: pakavimo lape įrašyta 2 082 kg bruto, nes nepridėtas palečių svoris, o CMR važtaraštyje 2 307 kg. Skirtumas yra 225 kg, arba 9 paletės po 25 kg.'
           ),
         ],
       },
@@ -1499,7 +1499,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             [b('Vietos skaičiuojamos skirtingai.'), ' Pakavimo lape 40 dėžių, CMR važtaraštyje 2 paletės. Rašykite abu skaičius: 2 paletės, jose 40 dėžių.'],
             [b('Suma nesutampa su eilutėmis.'), ' Viena eilutė pataisyta ranka, o eilutė „Iš viso“ liko nepakeista.'],
             [b('Neto didesnis už bruto.'), ' Patikrinkite, ar skaičiai nesukeisti vietomis.'],
-            [b('Kitas mato vienetas.'), ' Sąskaitoje 1 000 vienetų, pakavimo lape 2 paletės, o kiek vienetų paletėje, neparašyta.'],
+            [b('Kitas mato vienetas.'), ' Sąskaitoje 1 000 vienetų, pakavimo lape 2 paletės, o kiek vienetų paletėje, neparašyta.'],
             [b('Kitas prekės pavadinimas.'), ' Sąskaitoje pavadinimas lietuviškas, pakavimo lape sutrumpintas arba išverstas kitaip, todėl eilučių nepavyksta susieti.'],
             [b('Senas sąskaitos numeris ar data.'), ' Failas nukopijuotas nuo ankstesnės siuntos, o antraštė nepakeista.'],
             [b('Ženklai nesutampa.'), ' Ant palečių užrašyta viena, dokumente kita, arba paletės nesunumeruotos.'],
