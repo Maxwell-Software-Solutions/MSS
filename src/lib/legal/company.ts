@@ -35,9 +35,9 @@ export const LEGAL_UPDATED = {
 
 /** Date of the current wording of the Read Aloud for Code privacy policy. Change it whenever its text changes. */
 export const READ_ALOUD_PRIVACY_UPDATED = {
-  iso: '2026-12-25',
-  en: '25 December 2026',
-  lt: '2026 m. gruodžio 25 d.',
+  iso: '2026-12-26',
+  en: '26 December 2026',
+  lt: '2026 m. gruodžio 26 d.',
 } as const;
 
 export const VDAI = {
