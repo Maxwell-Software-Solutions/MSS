@@ -142,13 +142,13 @@ export const readAloudPrivacyLt: LegalDoc = {
         {
           kind: 'ul',
           items: [
-            'Prieš prisijungdama programa paklausia. Tik jums sutikus (**Connect**) ji įrašo du įrašus (kabliukus, angl. hooks) į Claude Code nustatymus faile `%USERPROFILE%\\.claude\\settings.json`. Prieš tai ji išsaugo to failo atsarginę kopiją, o likusios failo dalies nekeičia.',
+            'Prieš prisijungdama programa paklausia. Tik jums sutikus (**Connect**) ji įrašo du įrašus (kabliukus, angl. hooks) į Claude Code nustatymus faile `%USERPROFILE%\\.claude\\settings.json`. Ji išsaugo failo, koks jis buvo, atsarginę kopiją. Visi kiti failo nustatymai išlieka, o pats failas perrašomas įprastu išdėstymu (dviejų tarpų įtrauka). Jei vėliau paleidžiant programą jos prievadas užimtas, programa pakeičia prievadą savo dviejuose įrašuose ir jums apie tai praneša.',
             'Su šiais įrašais Claude Code siunčia programai dviejų rūšių kreipinius adresu 127.0.0.1, kurį pasiekti gali tik programos jūsų pačių kompiuteryje: vieną, kai išsiunčiate užklausą, ir kitą, kai parodomas atsakymas. Kreipinius iš interneto puslapių programa atmeta.',
             'Užklausos kreipinyje yra jūsų užklausos tekstas, nes taip jį siunčia Claude Code. Programa iš jo naudoja tik sesijos identifikatorių ir jos stenogramos failo vietą, kad žinotų, kuriame lange rašėte. Pačios užklausos ji nenaudoja, nesaugo ir į žurnalą nerašo.',
             'Atsakymo kreipinyje yra atsakymo tekstas. Programa jį garsiai perskaito jūsų pasirinktu balsu, jei ta sesija yra ekrane. Taigi su internetiniu balsu atsakymo tekstas siunčiamas to balso paslaugai, kaip aprašyta aukščiau. Kodo blokų eilutės praleidžiamos dar prieš tekstui pasiekiant bet kurį balsą.',
             'Atsakymo tekstą programa laiko atmintyje iki dešimties minučių, tik tam, kad ta pati dalis nebūtų perskaityta du kartus. Į diską ji jo niekada neįrašo.',
             '**Ekrane matoma sesija.** Kad žinotų, kuri sesija yra priešais jus, programa žiūri į priekyje esančio lango pavadinimą, į tai, ar tas langas priklauso Claude darbalaukio programai (ir kuriai jos kopijai, jei naudojate kelias), į sesijos stenogramos failo pradžią (dėl vieno lauko, nurodančio, kas pradėjo sesiją) ir į sesijų įrašus, kuriuos Claude darbalaukio programa laiko jūsų kompiuteryje (kuri sesija rodoma). Nieko iš to ji nesaugo diske ir niekur nesiunčia. Tai, ką fone paleidžia kitos programos, niekada neskaitoma.',
-            'Jei prie Claude Code prijungta kita skaitymo programa, mūsų programa jos įrašus atideda ir grąžina, kai atsijungiate.',
+            'Jei prie Claude Code prijungta kita skaitymo programa, sutikimo lange jos įrašai išvardijami. Prisijungiant jie atidedami į failą šalia Claude Code nustatymų failo, `settings.readaloud-set-aside.json`, o atsijungiant grąžinami. Jei mūsų programos įrašus iš failo pašalinate patys, kitą kartą pasileidusi programa grąžina kitos skaitymo programos įrašus ir jums apie tai praneša.',
             'Dėklo meniu punktas **Disconnect from Claude Code** įrašus pašalina. Programos pašalinimas jų nepašalina: Windows Store programoms nevykdo jokio valymo žingsnio. Jei ketinate programą pašalinti, pirmiausia atsijunkite.',
             'Claude Code, veikiantis WSL viduje, šioje versijoje neskaitomas. Kad galėtų jums apie tai pranešti, programa patikrina, ar jau veikiančioje WSL distribucijoje yra Claude Code aplankas: prieš siūlydama prisijungti ir vieną kartą, praėjus dešimčiai minučių nuo paleidimo, jei ji prijungta, bet negavo nė vieno kreipinio. Ji WSL nepaleidžia ir neskaito to, kas yra tame aplanke.',
           ],
@@ -171,9 +171,8 @@ export const readAloudPrivacyLt: LegalDoc = {
             ['Azure raktas ir regionas', 'Tik jei juos įvedate; užšifruoti jūsų Windows naudotojui.'],
             [
               'Claude Code nustatymų atsarginės kopijos',
-              'Iki dešimties kopijų; kiekviena daroma prieš programos atliekamą Claude Code nustatymų pakeitimą, kad jį būtų galima atšaukti.',
+              'Iki dešimties kopijų, po vieną kiekvienam programos atliekamam Claude Code nustatymų pakeitimui: failas, koks jis buvo prieš pirmąjį programos pakeitimą, ir devynios naujausios.',
             ],
-            ['Kitų skaitymo programų įrašai', 'Tik jei buvo prijungta kita skaitymo programa; grąžinami, kai atsijungiate.'],
             [
               'Žurnalas (`log.txt`)',
               'Pačios programos pranešimai ir klaidos, ne daugiau kaip 512 KB: tokios eilutės kaip „spartųjį klavišą užėmusi kita programa“, kuris balsas naudojamas, per kiek laiko prasidėjo skaitymas, ir pirmieji aštuoni Claude Code sesijos identifikatoriaus simboliai. Niekada tai, kas buvo skaityta, jūsų užklausos ar raktas.',
@@ -190,7 +189,7 @@ export const readAloudPrivacyLt: LegalDoc = {
         },
         {
           kind: 'p',
-          text: 'Už šio aplanko ribų, tik jums sutikus: du įrašai Claude Code nustatymuose (kol atsijungiate) ir, jei įjungiate **Start with Windows**, pačios Windows paleisties nustatymas šiai programai. Failai, kuriuos patys padėjote kitur, pavyzdžiui, `RecordFolder` garso failai, lieka, kol juos ištrinate.',
+          text: 'Už šio aplanko ribų, tik jums sutikus: du įrašai Claude Code nustatymuose (kol atsijungiate) ir, jei įjungiate **Start with Windows**, pačios Windows paleisties nustatymas šiai programai. Kol programa prijungta, ji taip pat gali laikyti vieną nedidelį failą šalia Claude Code nustatymų failo, `settings.readaloud-set-aside.json`: jis atsiranda, kai programa jūsų vardu atideda kitos skaitymo programos įrašus arba kai jūsų nustatymuose jau buvo kabliukų. Jame laikomi tie įrašai ir pažyma, kurie kabliukų raktai buvo jūsų nustatymuose prieš programai prisijungiant, kad atsijungiant būtų pašalinta tik tai, ką pridėjo prisijungimas. Atsijungus failas pašalinamas; įrašai, kurių grąžinti nepavyko, jame lieka. Jis laikomas ten, o ne programos aplanke, kad pašalinus programą nebūtų ištrintas. Failai, kuriuos patys padėjote kitur, pavyzdžiui, `RecordFolder` garso failai, lieka, kol juos ištrinate.',
         },
       ],
     },

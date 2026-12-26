@@ -88,7 +88,7 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
         { title: 'Install', body: 'Get the app from the Microsoft Store and start it. It sits in the tray.' },
         {
           title: 'Say yes',
-          body: 'The app asks before it connects. With your yes it adds its hooks to Claude Code settings, after keeping a backup copy.',
+          body: 'The app asks before it connects. With your yes it adds its hooks to Claude Code settings and keeps a backup copy of the file as it was.',
         },
         {
           title: 'Listen',
@@ -192,7 +192,7 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
         { title: 'Įdiekite', body: 'Atsisiųskite programą iš Microsoft Store ir paleiskite. Ji įsikurs sistemos dėkle.' },
         {
           title: 'Sutikite',
-          body: 'Prieš prisijungdama programa paklausia. Jums sutikus, ji įrašo savo kabliukus į Claude Code nustatymus, prieš tai išsaugojusi atsarginę kopiją.',
+          body: 'Prieš prisijungdama programa paklausia. Jums sutikus, ji įrašo savo kabliukus į Claude Code nustatymus ir išsaugo failo, koks jis buvo, atsarginę kopiją.',
         },
         {
           title: 'Klausykitės',

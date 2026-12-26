@@ -179,7 +179,7 @@ describe('Read Aloud for Code privacy policy', () => {
     const claude = within(document.getElementById('claude-code') as HTMLElement);
     expect(claude.getByText(/backup copy/)).toBeInTheDocument();
     expect(claude.getByText('Disconnect from Claude Code')).toBeInTheDocument();
-    expect(within(document.getElementById('stored') as HTMLElement).getAllByRole('row')).toHaveLength(6);
+    expect(within(document.getElementById('stored') as HTMLElement).getAllByRole('row')).toHaveLength(5);
   });
 
   it('gives the contact address', async () => {
