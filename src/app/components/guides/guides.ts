@@ -1351,7 +1351,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         '.',
       ],
       [
-        'Informaciją rinkome iš Europos Komisijos prekybos portalo „Access2Markets“, Sąjungos muitinės kodekso ir CMR konvencijos 2026 m. gruodžio 26 d., nuorodos yra tekste. Tai bendra informacija, o ne teisinė ar muitinės konsultacija.',
+        'Informaciją 2026 m. gruodžio 26 d. rinkome iš Europos Komisijos prekybos portalo „Access2Markets“, Sąjungos muitinės kodekso ir CMR konvencijos, nuorodos yra tekste. Tai bendra informacija, o ne teisinė ar muitinės konsultacija.',
       ],
     ],
     sections: [
@@ -1371,7 +1371,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
               b('Muitinė.'),
               ' Portale rašoma, kad atliekant muitinės formalumus pakavimo lapo gali prireikti kaip atvežto krovinio aprašo. Pagal ',
               link('Sąjungos muitinės kodekso', UCC),
-              ' 163 straipsnį deklarantas, pateikdamas standartinę muitinės deklaraciją, turi turėti ir laikyti muitinės žinioje deklaraciją papildančius dokumentus, būtinus pasirinktai muitinės procedūrai. Muitinei jie pateikiami, kai to reikalaujama pagal Sąjungos teisės aktus arba kai jų reikia muitiniam tikrinimui atlikti. Pakavimo lapo kodeksas atskirai nemini. Ar jūsų siuntai jo reikės, paklauskite muitinės tarpininko.',
+              ' 163 straipsnį deklarantas, pateikdamas standartinę muitinės deklaraciją, turi turėti ir laikyti muitinės žinioje deklaraciją papildančius dokumentus, būtinus pasirinktai muitinės procedūrai. Muitinei jie pateikiami, kai to reikalaujama pagal Sąjungos teisės aktus arba kai jų reikia muitiniam tikrinimui atlikti. Kodekse pakavimo lapas atskirai neminimas. Ar jūsų siuntai jo reikės, paklauskite muitinės tarpininko.',
             ],
             [
               b('Vežėjas ir ekspeditorius.'),
@@ -1411,7 +1411,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
               ['Pakuotė', '9 EUR paletės, apvyniotos plėvele'],
               ['Ženklai ir numeriai', 'Nuo 1/9 iki 9/9'],
               ['Bruto svoris su paletėmis?', 'Taip, 9 paletės po 25 kg'],
-              ['Parengė', 'Vardas, pavardė, pareigos, parašas'],
+              ['Parengė', 'Jonas Pavyzdys, vadybininkas (pasirašo ranka)'],
             ],
           },
           p('Kiekvienai vienodų palečių grupei skirta viena eilutė:'),
@@ -1429,7 +1429,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
           p(
             'Viena lentynų paletė sveria 300 kg neto ir 337 kg bruto, plastikinių dėžių paletė 168 kg ir 195 kg, kartono dėžių paletė 160 kg ir 187 kg. Pasitikrinkime bruto svorį: 4 × 337 + 3 × 195 + 2 × 187 = 2 307 kg. Neto: 4 × 300 + 3 × 168 + 2 × 160 = 2 024 kg.'
           ),
-          p('Tuščioje „Excel“ formoje šias sumas skaičiuoja formulės, o užpildytame pavyzdyje įrašyti jau apskaičiuoti skaičiai.'),
+          p('Tuščioje „Excel“ formoje šias sumas skaičiuoja formulės, o užpildytame pavyzdyje yra jau apskaičiuoti skaičiai, be formulių.'),
         ],
       },
       {
@@ -1506,7 +1506,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             [b('Pakrauta ne tiek, kiek planuota.'), ' Viena paletė netilpo ir liko sandėlyje, o pakavimo lapas ir sąskaita nepataisyti.']
           ),
           p(
-            'Priimdamas krovinį, vežėjas turi patikrinti, ar važtaraštyje teisingai nurodytas vietų skaičius, ženklai ir numeriai, o jei patikrinti negali, tai įrašo važtaraštyje (CMR konvencijos 8 straipsnis). Todėl vietų skaičiaus neatitikimas gali paaiškėti jau pakraunant. Svorio skirtumą tarp dokumentų gali tekti aiškinti ir ginče su muitine: vieną muitinio tranzito bylą aprašėme ',
+            'Priimdamas krovinį, vežėjas turi patikrinti, ar važtaraštyje teisingai nurodytas vietų skaičius, ženklai ir numeriai, o jei patikrinti negali, įrašo tai važtaraštyje (CMR konvencijos 8 straipsnis). Todėl vietų skaičiaus neatitikimas gali paaiškėti jau pakraunant. Svorio skirtumą tarp dokumentų gali tekti aiškinti ir ginče su muitine: vieną muitinio tranzito bylą aprašėme ',
             link('CMR gide', '/lt/cmr-vaztarastis'),
             '. Jei muitinės ar kitiems formalumams reikalingų dokumentų trūksta arba jie netikslūs, už nuostolius, kurie dėl to atsirado, vežėjui atsako siuntėjas, išskyrus atvejus, kai kaltas pats vežėjas (11 straipsnis).'
           ),
@@ -1554,7 +1554,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
         heading: 'Kaip nesuklysti pildant „Excel“ formą',
         blocks: [
           ul(
-            [b('Sumas tegul skaičiuoja formulės.'), ' Mūsų formoje eilutė „Iš viso“ pati sudeda vietas, neto ir bruto svorį ir tūrį.'],
+            [b('Sumas tegul skaičiuoja formulės.'), ' Mūsų formoje eilutė „Iš viso“ pati sudeda vietas, neto svorį, bruto svorį ir tūrį.'],
             [b('Vienos vietos svorį ir vietų skaičių rašykite atskirai.'), ' Eilutės svorį apskaičiuoja formulė, todėl pakeitus palečių skaičių pasikeičia ir suma.'],
             [b('Langelyje tik skaičius.'), ' Jei šalia skaičiaus įrašysite „kg“, formulė jo nebesudės.'],
             [b('Pavadinimus ir kiekius kopijuokite iš sąskaitos.'), ' Rašant iš naujo atsiranda kitoks pavadinimas ar kitas skaičius.'],
@@ -1585,7 +1585,7 @@ export const GUIDES: Readonly<Record<GuideKey, Guide>> = {
             ['ar neto svoris nėra didesnis už bruto.']
           ),
           p(
-            'Ko ji nepadaro: nepasveria krovinio, nemato, kas iš tikrųjų pakrauta, ir nenusprendžia, kuris iš dviejų skirtingų skaičių teisingas. Skaitydamas prastą nuotrauką ar ranka rašytą skaičių, DI gali suklysti. Todėl kiekvieną pažymėtą neatitikimą patvirtina arba atmeta žmogus. Plačiau: ',
+            'Ko ji nepadaro: nepasveria krovinio, nemato, kas iš tikrųjų pakrauta, ir nenusprendžia, kuris iš dviejų skirtingų skaičių teisingas. Skaitydamas prastą nuotrauką ar ranka rašytą skaičių, DI gali suklysti. Todėl kiekvieną pažymėtą nesutapimą patvirtina arba atmeta žmogus. Plačiau: ',
             link('dokumentų sutikrinimas su DI', '/lt/dokumentu-sutikrinimas'),
             ' ir ',
             link('CMR važtaraščio pildymas', '/lt/cmr-vaztarastis'),
