@@ -146,7 +146,7 @@ export const readAloudPrivacyEn: LegalDoc = {
         {
           kind: 'ul',
           items: [
-            'The app asks before it connects. Only with your yes (**Connect**) does it add two entries (hooks) to Claude Code settings in `%USERPROFILE%\\.claude\\settings.json`. It keeps a backup copy of the file as it was. Every other setting in the file is kept, and the file is written again in a standard layout (two-space indentation). If the app’s port is taken when it starts later, the app changes the port in its own two entries and tells you.',
+            'The app asks before it connects. Only with your yes (**Connect**) does it add two entries (hooks) to Claude Code settings in `%USERPROFILE%\\.claude\\settings.json` (or `settings.json` in the folder `CLAUDE_CONFIG_DIR` names, if you set it; the consent window shows the file). It keeps a backup copy of the file as it was. Every other setting in the file is kept, and the file is written again in a standard layout (two-space indentation). If the app’s port is taken when it starts later, the app changes the port in its own two entries and tells you.',
             'With them, Claude Code sends two kinds of calls to the app on 127.0.0.1, an address that only programs on your own PC can reach: one when you send a prompt, and one when a reply is shown. The app turns away calls that come from a web page.',
             'The prompt call carries your prompt’s text, because that is how Claude Code sends it. The app uses only the session’s identifier and the place of its transcript file from it, to know which window you typed in. It does not use, keep or log the prompt.',
             'The reply call carries the reply’s text. The app reads it aloud if that session is the one on screen, with the voice you chose. So with an online voice, the reply’s text is sent to that voice’s service, as described above. The lines of code blocks are left out before the text reaches any voice.',
@@ -154,6 +154,7 @@ export const readAloudPrivacyEn: LegalDoc = {
             '**The session on screen.** To tell which session is in front of you, the app looks at the title of the window in front, at whether that window belongs to the Claude desktop app (and to which copy of it, if you run several), at the start of the session’s transcript file (for the one field that says what started the session) and at the session records the Claude desktop app keeps on your PC (which session it shows). It keeps none of this on disk and sends none of it anywhere. Runs that other programs start in the background are never read.',
             'If another reader is connected to Claude Code, the consent window names its entries. Connecting sets them aside in a file beside Claude Code’s settings file, `settings.readaloud-set-aside.json`, and disconnecting puts them back. If you take the app’s own entries out of the file yourself, the app puts the other reader’s entries back the next time it starts, and tells you.',
             '**Disconnect from Claude Code** in the tray menu removes the entries. Uninstalling does not: Windows runs no clean-up step for Store apps. Disconnect first if you plan to uninstall.',
+            'Whether or not it is connected, the app reads Claude Code’s settings file when it starts and when its menu or Settings opens, to see whether it is connected, and the Claude desktop app’s session records when it starts. Reading changes nothing; none of it is kept on disk or sent anywhere.',
             'Claude Code inside WSL is not read by this version. So that it can tell you, the app looks whether a WSL distribution that is already running has a Claude Code folder: before it asks you to connect, and once, ten minutes after it starts, if it is connected and no call has come. It does not start WSL and does not read what is in that folder.',
           ],
         },
@@ -179,7 +180,7 @@ export const readAloudPrivacyEn: LegalDoc = {
             ],
             [
               'Log (`log.txt`)',
-              'The app’s own notices and errors, at most 512 KB: lines such as “a hotkey is taken by another app”, which voice is in use, how long a read took to begin, and the first eight characters of a Claude Code session’s identifier. Never what was read, your prompts or your key.',
+              'The app’s own notices and errors, at most 512 KB: lines such as “a hotkey is taken by another app”, which voice is in use, how long a read took to begin, and the first eight characters of a Claude Code session’s identifier. The app does not write what was read, your prompts or your key to the log. An unexpected error’s own message is logged, and it could quote some of the text it failed on.',
             ],
           ],
         },
@@ -193,7 +194,7 @@ export const readAloudPrivacyEn: LegalDoc = {
         },
         {
           kind: 'p',
-          text: 'Outside that folder, only with your consent: the two entries in Claude Code settings (until you disconnect) and, if you turn on **Start with Windows**, Windows’ own startup setting for the app. While it is connected, the app may also keep one small file beside Claude Code’s settings file, `settings.readaloud-set-aside.json`: it is there when the app set another reader’s entries aside for you, or when your settings already had hooks. It holds those entries and a note of which hook keys were in your settings before the app connected, so that disconnecting removes only what connecting added. Disconnecting removes the file; entries that could not be put back stay in it. It is kept there and not in the app’s folder so that uninstalling the app does not delete it. Files you placed elsewhere yourself, such as the sound files of a `RecordFolder`, stay until you delete them.',
+          text: 'Outside that folder, only with your consent: the two entries in Claude Code settings (until you disconnect) and, if you turn on **Start with Windows**, Windows’ own startup setting for the app. While it is connected, the app may also keep one small file beside Claude Code’s settings file, `settings.readaloud-set-aside.json`: it is there when the app set another reader’s entries aside for you, or when your settings already had hooks. It holds those entries and a note of which hook keys were in your settings before the app connected, so that disconnecting removes only what connecting added. Disconnecting removes the file; entries that could not be put back stay in it. It is kept there and not in the app’s folder so that uninstalling the app does not delete it. While it changes Claude Code’s settings file, the app writes the new file and moves the old one under temporary names beside it (they begin with `.settings.json.readaloud-`), and it writes the set-aside file through a temporary file too. Normally they are gone a moment later. If another program holds the old file just then, it stays there until the app next changes the file, and then goes to the copies in the app’s folder. Files you placed elsewhere yourself, such as the sound files of a `RecordFolder`, stay until you delete them.',
         },
       ],
     },
@@ -203,7 +204,7 @@ export const readAloudPrivacyEn: LegalDoc = {
       blocks: [
         {
           kind: 'p',
-          text: 'Nothing. The app has no account, no analytics, no telemetry and no crash reporting, and it does not contact our servers. The one address of ours in the app is this page, which opens in your browser when you click **Privacy policy**. If you ask us for help, Settings has **Copy diagnostics**: it copies the app’s version, Windows version, settings in use and recent log lines (never what was read and never a key) to your clipboard, for you to paste into an e-mail if you choose to.',
+          text: 'Nothing. The app has no account, no analytics, no telemetry and no crash reporting, and it does not contact our servers. The one address of ours in the app is this page, which opens in your browser when you click **Privacy policy**. If you ask us for help, Settings has **Copy diagnostics**: it copies the app’s version, Windows version, settings in use and the newest 60 log lines to your clipboard, for you to paste into an e-mail if you choose to. It copies no key. The log lines are copied as they are, so what is said above about the log holds for them too.',
         },
         {
           kind: 'p',

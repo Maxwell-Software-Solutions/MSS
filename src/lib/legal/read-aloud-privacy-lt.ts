@@ -142,7 +142,7 @@ export const readAloudPrivacyLt: LegalDoc = {
         {
           kind: 'ul',
           items: [
-            'Prieš prisijungdama programa paklausia. Tik jums sutikus (**Connect**) ji įrašo du įrašus (kabliukus, angl. hooks) į Claude Code nustatymus faile `%USERPROFILE%\\.claude\\settings.json`. Ji išsaugo failo, koks jis buvo, atsarginę kopiją. Visi kiti failo nustatymai išlieka, o pats failas perrašomas įprastu išdėstymu (dviejų tarpų įtrauka). Jei vėliau paleidžiant programą jos prievadas užimtas, programa pakeičia prievadą savo dviejuose įrašuose ir jums apie tai praneša.',
+            'Prieš prisijungdama programa paklausia. Tik jums sutikus (**Connect**) ji įrašo du įrašus (kabliukus, angl. hooks) į Claude Code nustatymus faile `%USERPROFILE%\\.claude\\settings.json` (arba faile `settings.json` aplanke, kurį nurodo `CLAUDE_CONFIG_DIR`, jei jį nustatėte; sutikimo lange failas parodomas). Ji išsaugo failo, koks jis buvo, atsarginę kopiją. Visi kiti failo nustatymai išlieka, o pats failas perrašomas įprastu išdėstymu (dviejų tarpų įtrauka). Jei vėliau paleidžiant programą jos prievadas užimtas, programa pakeičia prievadą savo dviejuose įrašuose ir jums apie tai praneša.',
             'Su šiais įrašais Claude Code siunčia programai dviejų rūšių kreipinius adresu 127.0.0.1, kurį pasiekti gali tik programos jūsų pačių kompiuteryje: vieną, kai išsiunčiate užklausą, ir kitą, kai parodomas atsakymas. Kreipinius iš interneto puslapių programa atmeta.',
             'Užklausos kreipinyje yra jūsų užklausos tekstas, nes taip jį siunčia Claude Code. Programa iš jo naudoja tik sesijos identifikatorių ir jos stenogramos failo vietą, kad žinotų, kuriame lange rašėte. Pačios užklausos ji nenaudoja, nesaugo ir į žurnalą nerašo.',
             'Atsakymo kreipinyje yra atsakymo tekstas. Programa jį garsiai perskaito jūsų pasirinktu balsu, jei ta sesija yra ekrane. Taigi su internetiniu balsu atsakymo tekstas siunčiamas to balso paslaugai, kaip aprašyta aukščiau. Kodo blokų eilutės praleidžiamos dar prieš tekstui pasiekiant bet kurį balsą.',
@@ -150,6 +150,7 @@ export const readAloudPrivacyLt: LegalDoc = {
             '**Ekrane matoma sesija.** Kad žinotų, kuri sesija yra priešais jus, programa žiūri į priekyje esančio lango pavadinimą, į tai, ar tas langas priklauso Claude darbalaukio programai (ir kuriai jos kopijai, jei naudojate kelias), į sesijos stenogramos failo pradžią (dėl vieno lauko, nurodančio, kas pradėjo sesiją) ir į sesijų įrašus, kuriuos Claude darbalaukio programa laiko jūsų kompiuteryje (kuri sesija rodoma). Nieko iš to ji nesaugo diske ir niekur nesiunčia. Tai, ką fone paleidžia kitos programos, niekada neskaitoma.',
             'Jei prie Claude Code prijungta kita skaitymo programa, sutikimo lange jos įrašai išvardijami. Prisijungiant jie atidedami į failą šalia Claude Code nustatymų failo, `settings.readaloud-set-aside.json`, o atsijungiant grąžinami. Jei mūsų programos įrašus iš failo pašalinate patys, kitą kartą pasileidusi programa grąžina kitos skaitymo programos įrašus ir jums apie tai praneša.',
             'Dėklo meniu punktas **Disconnect from Claude Code** įrašus pašalina. Programos pašalinimas jų nepašalina: Windows Store programoms nevykdo jokio valymo žingsnio. Jei ketinate programą pašalinti, pirmiausia atsijunkite.',
+            'Nesvarbu, ar ji prijungta, programa perskaito Claude Code nustatymų failą, kai pasileidžia ir kai atidaromas jos meniu ar nustatymai, kad žinotų, ar yra prijungta, o pasileisdama perskaito ir Claude darbalaukio programos sesijų įrašus. Skaitymas nieko nekeičia; nieko iš to ji nesaugo diske ir niekur nesiunčia.',
             'Claude Code, veikiantis WSL viduje, šioje versijoje neskaitomas. Kad galėtų jums apie tai pranešti, programa patikrina, ar jau veikiančioje WSL distribucijoje yra Claude Code aplankas: prieš siūlydama prisijungti ir vieną kartą, praėjus dešimčiai minučių nuo paleidimo, jei ji prijungta, bet negavo nė vieno kreipinio. Ji WSL nepaleidžia ir neskaito to, kas yra tame aplanke.',
           ],
         },
@@ -175,7 +176,7 @@ export const readAloudPrivacyLt: LegalDoc = {
             ],
             [
               'Žurnalas (`log.txt`)',
-              'Pačios programos pranešimai ir klaidos, ne daugiau kaip 512 KB: tokios eilutės kaip „spartųjį klavišą užėmusi kita programa“, kuris balsas naudojamas, per kiek laiko prasidėjo skaitymas, ir pirmieji aštuoni Claude Code sesijos identifikatoriaus simboliai. Niekada tai, kas buvo skaityta, jūsų užklausos ar raktas.',
+              'Pačios programos pranešimai ir klaidos, ne daugiau kaip 512 KB: tokios eilutės kaip „spartųjį klavišą užėmusi kita programa“, kuris balsas naudojamas, per kiek laiko prasidėjo skaitymas, ir pirmieji aštuoni Claude Code sesijos identifikatoriaus simboliai. Programa į žurnalą nerašo to, kas buvo skaityta, jūsų užklausų ar rakto. Netikėtos klaidos pranešimas įrašomas toks, koks yra, ir jame gali būti pacituota dalis teksto, ties kuriuo klaida įvyko.',
             ],
           ],
         },
@@ -189,7 +190,7 @@ export const readAloudPrivacyLt: LegalDoc = {
         },
         {
           kind: 'p',
-          text: 'Už šio aplanko ribų, tik jums sutikus: du įrašai Claude Code nustatymuose (kol atsijungiate) ir, jei įjungiate **Start with Windows**, pačios Windows paleisties nustatymas šiai programai. Kol programa prijungta, ji taip pat gali laikyti vieną nedidelį failą šalia Claude Code nustatymų failo, `settings.readaloud-set-aside.json`: jis atsiranda, kai programa jūsų vardu atideda kitos skaitymo programos įrašus arba kai jūsų nustatymuose jau buvo kabliukų. Jame laikomi tie įrašai ir pažyma, kurie kabliukų raktai buvo jūsų nustatymuose prieš programai prisijungiant, kad atsijungiant būtų pašalinta tik tai, ką pridėjo prisijungimas. Atsijungus failas pašalinamas; įrašai, kurių grąžinti nepavyko, jame lieka. Jis laikomas ten, o ne programos aplanke, kad pašalinus programą nebūtų ištrintas. Failai, kuriuos patys padėjote kitur, pavyzdžiui, `RecordFolder` garso failai, lieka, kol juos ištrinate.',
+          text: 'Už šio aplanko ribų, tik jums sutikus: du įrašai Claude Code nustatymuose (kol atsijungiate) ir, jei įjungiate **Start with Windows**, pačios Windows paleisties nustatymas šiai programai. Kol programa prijungta, ji taip pat gali laikyti vieną nedidelį failą šalia Claude Code nustatymų failo, `settings.readaloud-set-aside.json`: jis atsiranda, kai programa jūsų vardu atideda kitos skaitymo programos įrašus arba kai jūsų nustatymuose jau buvo kabliukų. Jame laikomi tie įrašai ir pažyma, kurie kabliukų raktai buvo jūsų nustatymuose prieš programai prisijungiant, kad atsijungiant būtų pašalinta tik tai, ką pridėjo prisijungimas. Atsijungus failas pašalinamas; įrašai, kurių grąžinti nepavyko, jame lieka. Jis laikomas ten, o ne programos aplanke, kad pašalinus programą nebūtų ištrintas. Keisdama Claude Code nustatymų failą, programa naują failą įrašo, o senąjį perkelia laikinais vardais šalia jo (jie prasideda `.settings.json.readaloud-`), o atidėtų įrašų failą taip pat įrašo per laikiną failą. Paprastai po akimirkos jų nebelieka. Jei tuo metu senąjį failą laiko kita programa, jis lieka ten, kol programa kitą kartą keis failą, ir tada perkeliamas prie kopijų programos aplanke. Failai, kuriuos patys padėjote kitur, pavyzdžiui, `RecordFolder` garso failai, lieka, kol juos ištrinate.',
         },
       ],
     },
@@ -199,7 +200,7 @@ export const readAloudPrivacyLt: LegalDoc = {
       blocks: [
         {
           kind: 'p',
-          text: 'Nieko. Programoje nėra paskyros, analitikos, telemetrijos ar strigčių ataskaitų, ir ji nesikreipia į mūsų serverius. Vienintelis mūsų adresas programoje yra šis puslapis, kuris atsidaro jūsų naršyklėje, kai spustelite **Privacy policy**. Jei prašote mūsų pagalbos, nustatymuose yra **Copy diagnostics**: jis į jūsų iškarpinę nukopijuoja programos versiją, Windows versiją, naudojamus nustatymus ir paskutines žurnalo eilutes (niekada tai, kas buvo skaityta, ir niekada raktą), kad galėtumėte įklijuoti į el. laišką, jei norite.',
+          text: 'Nieko. Programoje nėra paskyros, analitikos, telemetrijos ar strigčių ataskaitų, ir ji nesikreipia į mūsų serverius. Vienintelis mūsų adresas programoje yra šis puslapis, kuris atsidaro jūsų naršyklėje, kai spustelite **Privacy policy**. Jei prašote mūsų pagalbos, nustatymuose yra **Copy diagnostics**: jis į jūsų iškarpinę nukopijuoja programos versiją, Windows versiją, naudojamus nustatymus ir 60 naujausių žurnalo eilučių, kad galėtumėte įklijuoti į el. laišką, jei norite. Rakto jis nekopijuoja. Žurnalo eilutės kopijuojamos tokios, kokios yra, todėl joms galioja tai, kas aukščiau pasakyta apie žurnalą.',
         },
         {
           kind: 'p',
