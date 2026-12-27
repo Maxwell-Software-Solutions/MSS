@@ -130,7 +130,7 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
         },
         {
           question: 'How do I remove it?',
-          answer: 'Choose Disconnect from Claude Code in the tray menu first, then uninstall the app as usual. Windows runs no clean-up step for Store apps, so the hooks would otherwise stay in Claude Code settings.',
+          answer: 'Choose Disconnect from Claude Code in the tray menu first, then uninstall the app as usual. Windows runs no clean-up step for Store apps, so the hooks would otherwise stay in Claude Code settings. If that happened, Claude Code keeps working: it records a failed hook call at each prompt, and some versions show a short notice. To stop that, install the app again and choose Disconnect, or open %USERPROFILE%\\.claude\\settings.json and delete the two hook entries whose address holds 127.0.0.1 and /readaloud/.',
         },
       ],
     },
@@ -234,7 +234,7 @@ export const READ_ALOUD_CONTENT: Record<LegalLanguage, ReadAloudContent> = {
         },
         {
           question: 'Kaip ją pašalinti?',
-          answer: 'Pirmiausia dėklo meniu pasirinkite „Disconnect from Claude Code“, tada pašalinkite programą įprastai. Windows nevykdo jokio valymo žingsnio Store programoms, todėl kitaip kabliukai liktų Claude Code nustatymuose.',
+          answer: 'Pirmiausia dėklo meniu pasirinkite „Disconnect from Claude Code“, tada pašalinkite programą įprastai. Windows nevykdo jokio valymo žingsnio Store programoms, todėl kitaip kabliukai liktų Claude Code nustatymuose. Jei taip nutiko, Claude Code veikia toliau: prie kiekvienos užklausos jis užregistruoja nepavykusį kabliuko kreipinį, o kai kurios versijos parodo trumpą pranešimą. Kad to nebeliktų, įdiekite programą iš naujo ir pasirinkite Disconnect arba atidarykite %USERPROFILE%\\.claude\\settings.json ir ištrinkite du kabliukų įrašus, kurių adrese yra 127.0.0.1 ir /readaloud/.',
         },
       ],
     },
